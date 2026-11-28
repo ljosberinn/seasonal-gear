@@ -22,6 +22,9 @@
     --color-primary-800: oklch(45.9% 0.187 3.815);
     --color-primary-900: oklch(40.8% 0.153 2.432);
     --color-primary-950: oklch(28.4% 0.109 3.907);
+
+    /* selected-state borders, rings and focus outlines; teal-500 falls below 3:1 on white, so light mode takes teal-600 */
+    --color-accent: var(--color-teal-600);
 }
 
 @layer base {
@@ -35,6 +38,12 @@
 
     html.dark {
         color-scheme: dark;
+        --color-accent: var(--color-teal-500);
+    }
+
+    /* native option lists otherwise inherit the select's muted or class-tinted text */
+    select :is(option, optgroup) {
+        @apply bg-white text-gray-950 dark:bg-gray-900 dark:text-gray-100;
     }
 
     /* chart roles for the statistics pages: one bar hue, a blue/red diverging pair, and a gap color */

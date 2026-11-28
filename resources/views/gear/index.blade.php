@@ -4,10 +4,10 @@
 
     // full class strings so Tailwind picks them up
     $statChips = [
-        'crit' => ['label' => 'Critical Strike', 'short' => 'Crit', 'text' => 'text-red-600 dark:text-red-400', 'dot' => 'bg-red-500', 'active' => 'border-red-500 bg-red-500/10 ring-red-500 dark:bg-red-950/60'],
-        'haste' => ['label' => 'Haste', 'short' => 'Haste', 'text' => 'text-amber-600 dark:text-amber-400', 'dot' => 'bg-amber-500', 'active' => 'border-amber-500 bg-amber-500/10 ring-amber-500 dark:bg-amber-950/60'],
-        'mastery' => ['label' => 'Mastery', 'short' => 'Mastery', 'text' => 'text-purple-600 dark:text-purple-400', 'dot' => 'bg-purple-500', 'active' => 'border-purple-500 bg-purple-500/10 ring-purple-500 dark:bg-purple-950/60'],
-        'vers' => ['label' => 'Versatility', 'short' => 'Vers', 'text' => 'text-green-600 dark:text-green-400', 'dot' => 'bg-green-500', 'active' => 'border-green-500 bg-green-500/10 ring-green-500 dark:bg-green-950/60'],
+        'crit' => ['label' => 'Critical Strike', 'short' => 'Crit', 'text' => 'text-red-600 dark:text-red-400', 'dot' => 'bg-red-500', 'active' => 'border-red-600 bg-red-500/10 ring-red-600 dark:border-red-500 dark:bg-red-950/60 dark:ring-red-500'],
+        'haste' => ['label' => 'Haste', 'short' => 'Haste', 'text' => 'text-amber-700 dark:text-amber-400', 'dot' => 'bg-amber-500', 'active' => 'border-amber-600 bg-amber-500/10 ring-amber-600 dark:border-amber-500 dark:bg-amber-950/60 dark:ring-amber-500'],
+        'mastery' => ['label' => 'Mastery', 'short' => 'Mastery', 'text' => 'text-purple-600 dark:text-purple-400', 'dot' => 'bg-purple-500', 'active' => 'border-purple-600 bg-purple-500/10 ring-purple-600 dark:border-purple-500 dark:bg-purple-950/60 dark:ring-purple-500'],
+        'vers' => ['label' => 'Versatility', 'short' => 'Vers', 'text' => 'text-green-700 dark:text-green-400', 'dot' => 'bg-green-500', 'active' => 'border-green-600 bg-green-500/10 ring-green-600 dark:border-green-500 dark:bg-green-950/60 dark:ring-green-500'],
     ];
     $query = request()->query();
     $formAction = $classKey === null ? route('gear.index') : route('gear.class', array_filter(['class' => $classKey, 'spec' => $specKey]));
@@ -117,11 +117,11 @@
                 @endforeach
 
                 @if ($hasFilters)
-                    <a href="{{ $formAction }}" class="ml-auto text-sm text-gray-500 underline underline-offset-4 hover:text-primary-500 dark:text-gray-400 dark:hover:text-primary-400">Reset Filters</a>
+                    <a href="{{ $formAction }}" class="ml-auto text-sm text-gray-500 underline underline-offset-4 hover:text-primary-700 dark:text-gray-400 dark:hover:text-primary-400">Reset Filters</a>
                 @endif
 
                 <noscript>
-                    <button type="submit" class="rounded-md bg-teal-600 px-3 py-0.5 text-sm font-bold text-white">Apply Filters</button>
+                    <button type="submit" class="rounded-md bg-teal-700 px-3 py-0.5 text-sm font-bold text-white">Apply Filters</button>
                 </noscript>
             </div>
 
@@ -158,7 +158,7 @@
 
             @if ($items !== [])
                 <div data-flyout data-export="{{ collect(['seasonal-gear', $classKey, $specKey])->filter()->implode('-') }}" class="relative">
-                    <button type="button" data-flyout-trigger aria-controls="export-formats" aria-expanded="false" class="flex cursor-pointer items-center gap-1 rounded-md border border-gray-200 bg-gray-50 px-2.5 py-0.5 text-sm text-gray-600 hover:border-gray-300 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-teal-500 dark:border-gray-800 dark:bg-gray-900/40 dark:text-gray-400 dark:hover:border-gray-700 dark:hover:text-gray-100">
+                    <button type="button" data-flyout-trigger aria-controls="export-formats" aria-expanded="false" class="flex cursor-pointer items-center gap-1 rounded-md border border-gray-200 bg-gray-50 px-2.5 py-0.5 text-sm text-gray-600 hover:border-gray-300 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-accent dark:border-gray-800 dark:bg-gray-900/40 dark:text-gray-400 dark:hover:border-gray-700 dark:hover:text-gray-100">
                         Export
                         <x-icon.chevron-down class="size-4" />
                     </button>
@@ -166,7 +166,7 @@
                         <ul class="grid gap-1 rounded-md border border-gray-200 bg-white p-1.5 shadow-lg dark:border-gray-800 dark:bg-gray-950">
                             @foreach (['json' => 'JSON', 'csv' => 'CSV'] as $format => $label)
                                 <li>
-                                    <button type="button" data-export-format="{{ $format }}" class="w-full cursor-pointer rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-left text-sm text-gray-600 hover:border-gray-300 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-teal-500 dark:border-gray-800 dark:bg-gray-900/40 dark:text-gray-400 dark:hover:border-gray-700 dark:hover:text-gray-100">{{ $label }}</button>
+                                    <button type="button" data-export-format="{{ $format }}" class="w-full cursor-pointer rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-left text-sm text-gray-600 hover:border-gray-300 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-accent dark:border-gray-800 dark:bg-gray-900/40 dark:text-gray-400 dark:hover:border-gray-700 dark:hover:text-gray-100">{{ $label }}</button>
                                 </li>
                             @endforeach
                         </ul>
@@ -218,7 +218,7 @@
                                         @endif
                                     </a>
                                     @if ($item['itemSet'])
-                                        <a href="{{ $itemSetUrl($item['itemSet']['id']) }}" title="Show only this set" class="col-start-2 row-start-2 justify-self-start text-xs text-gray-500 hover:text-primary-500 hover:underline dark:text-gray-400 dark:hover:text-primary-400">{{ $item['itemSet']['name'] }}</a>
+                                        <a href="{{ $itemSetUrl($item['itemSet']['id']) }}" title="Show only this set" class="col-start-2 row-start-2 justify-self-start text-xs text-gray-500 hover:text-primary-700 hover:underline dark:text-gray-400 dark:hover:text-primary-400">{{ $item['itemSet']['name'] }}</a>
                                     @endif
                                 </div>
                             </td>

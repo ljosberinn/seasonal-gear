@@ -52,7 +52,7 @@
                                 @foreach (Stat::SECONDARY_KEYS as $stat)
                                     @php($count = $encounter['profile']['presence'][$stat])
                                     @if ($count === 0)
-                                        <x-stats.heat-cell tone="none" value="·" class="text-gray-300 dark:text-gray-700" />
+                                        <x-stats.heat-cell tone="none" value="·" class="text-gray-500 dark:text-gray-400" />
                                     @else
                                         <x-stats.heat-cell :value="$count" :intensity="$count / max(1, $encounter['profile']['rated'])" />
                                     @endif
@@ -81,7 +81,9 @@
                             @php($armorMax = max(1, ...array_values(array_map(fn (array $types): int => max($types), $instance['armor']))))
                             @foreach ($armorSlots as $slot)
                                 <tr>
-                                    <td class="px-3 py-1.5">{{ $slot->label() }}</td>
+                                    <td class="px-3 py-1.5 whitespace-nowrap">
+                                        <span class="inline-flex items-center gap-2"><x-stats.slot-icon :for="$slot" />{{ $slot->label() }}</span>
+                                    </td>
                                     @foreach ($armorTypes as $armorType)
                                         @php($count = $instance['armor'][$slot->value][$armorType] ?? 0)
                                         @if ($count === 0)

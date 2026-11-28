@@ -6,9 +6,9 @@
 
     // full class strings so Tailwind picks them up; Stamina stays uncolored
     $statColors = [
-        'agi' => ['text' => 'text-yellow-600 dark:text-yellow-400', 'dot' => 'bg-yellow-500'],
+        'agi' => ['text' => 'text-yellow-700 dark:text-yellow-400', 'dot' => 'bg-yellow-500'],
         'int' => ['text' => 'text-blue-600 dark:text-blue-400', 'dot' => 'bg-blue-500'],
-        'spi' => ['text' => 'text-sky-500 dark:text-sky-300', 'dot' => 'bg-sky-300'],
+        'spi' => ['text' => 'text-sky-700 dark:text-sky-300', 'dot' => 'bg-sky-300'],
         'str' => ['text' => 'text-amber-800 dark:text-amber-600', 'dot' => 'bg-amber-800'],
     ];
     $effectLabels = ['use' => 'Use', 'equip' => 'Equip', 'hit' => 'Chance on hit'];
@@ -86,11 +86,11 @@
                 <x-forever.range legend="Item Level" name="item_level" :min="1" :low="$filter->minItemLevel" :high="$filter->maxItemLevel" />
 
                 @if (! $filter->isEmpty())
-                    <a href="{{ route('forever.index') }}" class="ml-auto text-sm text-gray-500 underline underline-offset-4 hover:text-primary-500 dark:text-gray-400 dark:hover:text-primary-400">Reset Filters</a>
+                    <a href="{{ route('forever.index') }}" class="ml-auto text-sm text-gray-500 underline underline-offset-4 hover:text-primary-700 dark:text-gray-400 dark:hover:text-primary-400">Reset Filters</a>
                 @endif
 
                 <noscript>
-                    <button type="submit" class="rounded-md bg-teal-600 px-3 py-0.5 text-sm font-bold text-white">Apply Filters</button>
+                    <button type="submit" class="rounded-md bg-teal-700 px-3 py-0.5 text-sm font-bold text-white">Apply Filters</button>
                 </noscript>
             </div>
 
@@ -196,13 +196,13 @@
                 @if ($paginator->onFirstPage())
                     <span class="text-gray-400 dark:text-gray-600">← Previous</span>
                 @else
-                    <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="underline underline-offset-4 hover:text-primary-500 dark:hover:text-primary-400">← Previous</a>
+                    <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="underline underline-offset-4 hover:text-primary-700 dark:hover:text-primary-400">← Previous</a>
                 @endif
 
                 <span class="text-gray-500 dark:text-gray-400">Page {{ $paginator->currentPage() }} of {{ $paginator->lastPage() }}</span>
 
                 @if ($paginator->hasMorePages())
-                    <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="underline underline-offset-4 hover:text-primary-500 dark:hover:text-primary-400">Next →</a>
+                    <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="underline underline-offset-4 hover:text-primary-700 dark:hover:text-primary-400">Next →</a>
                 @else
                     <span class="text-gray-400 dark:text-gray-600">Next →</span>
                 @endif

@@ -42,7 +42,7 @@
                 @isset($highlights['gaps'])
                     <li>
                         {{ $highlights['gaps']['specs'] }} of {{ Str::plural('spec', $highlights['gaps']['of'], prependCount: true) }} can't fill every slot from season content.
-                        The most common gap is {{ Slot::from($highlights['gaps']['slot'])->label() }} ({{ Str::plural('spec', $highlights['gaps']['slotSpecs'], prependCount: true) }}).
+                        The most common gap is <span class="inline-flex items-center gap-1.5 align-middle font-medium"><x-stats.slot-icon :for="Slot::from($highlights['gaps']['slot'])" />{{ Slot::from($highlights['gaps']['slot'])->label() }}</span> ({{ Str::plural('spec', $highlights['gaps']['slotSpecs'], prependCount: true) }}).
                     </li>
                 @endisset
                 @isset($highlights['lean'])
@@ -120,7 +120,9 @@
                         <tr>
                             <th class="px-3 py-2 text-left tracking-wide uppercase">Spec</th>
                             @foreach ($slots as $slot)
-                                <th class="px-2 py-2 font-medium whitespace-nowrap">{{ $slot->label() }}</th>
+                                <th class="px-2 py-2 font-medium whitespace-nowrap">
+                                    <span class="flex flex-col items-center gap-1"><x-stats.slot-icon :for="$slot" />{{ $slot->label() }}</span>
+                                </th>
                             @endforeach
                         </tr>
                     </thead>
@@ -136,7 +138,7 @@
                                 @foreach ($slots as $slot)
                                     @php($count = $spec['coverage'][$slot->value])
                                     @if ($count === null)
-                                        <x-stats.heat-cell tone="none" value="–" class="text-gray-400 dark:text-gray-600" :title="$spec['specName'].' can\'t use '.$slot->label()" />
+                                        <x-stats.heat-cell tone="none" value="–" class="text-gray-500 dark:text-gray-400" :title="$spec['specName'].' can\'t use '.$slot->label()" />
                                     @elseif ($count === 0)
                                         <x-stats.heat-cell tone="gap" :value="0" :href="route('gear.class', ['class' => $spec['classKey'], 'spec' => $spec['specKey'], 'slot' => $slot->value, 'sources' => array_keys(GearCatalog::SOURCE_TYPES)])" :title="'No season '.$slot->label().' for '.$spec['specName'].' '.$spec['className']" />
                                     @else

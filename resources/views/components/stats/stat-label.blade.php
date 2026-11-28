@@ -17,7 +17,7 @@
 <span {{ $attributes->class('inline-flex items-center gap-1.5 whitespace-nowrap') }}>
     @foreach (explode('-', $stat) as $index => $key)
         @if ($index > 0)
-            <span class="text-gray-400 dark:text-gray-500">/</span>
+            <span class="text-gray-500 dark:text-gray-400">/</span>
         @endif
         <span class="inline-flex items-center gap-1"><span class="size-2 rounded-full {{ $stats[$key]['dot'] }}"></span>{{ $stats[$key][$long ? 'long' : 'label'] }}</span>
     @endforeach
