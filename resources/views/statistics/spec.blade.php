@@ -19,7 +19,7 @@
         </h1>
         <p class="mt-2 max-w-3xl text-gray-600 dark:text-gray-400">
             Raid, tier set and dungeon items this spec can use.
-            <a href="{{ route('gear.class', ['class' => $classKey, 'spec' => $specKey]) }}" class="underline underline-offset-4 hover:text-primary-500 dark:hover:text-primary-400">Browse them</a>.
+            <a href="{{ route('gear.class', ['class' => $classKey, 'spec' => $specKey]) }}" class="underline underline-offset-4 hover:text-primary-700 dark:hover:text-primary-400">Browse them</a>.
         </p>
 
         <div class="grid gap-x-12 lg:grid-cols-2">
@@ -56,7 +56,7 @@
                             <tr>
                                 <td class="px-3 py-1.5 whitespace-nowrap">
                                     {{-- season content has nothing for an empty slot, so its link opens every source instead --}}
-                                    <a href="{{ route('gear.class', ['class' => $classKey, 'spec' => $specKey, 'slot' => $slot] + ($row['items'] === 0 ? ['sources' => array_keys(GearCatalog::SOURCE_TYPES)] : [])) }}" class="hover:underline">{{ Slot::from($slot)->label() }}</a>
+                                    <a href="{{ route('gear.class', ['class' => $classKey, 'spec' => $specKey, 'slot' => $slot] + ($row['items'] === 0 ? ['sources' => array_keys(GearCatalog::SOURCE_TYPES)] : [])) }}" class="inline-flex items-center gap-2 hover:underline"><x-stats.slot-icon :for="Slot::from($slot)" />{{ Slot::from($slot)->label() }}</a>
                                 </td>
                                 @if ($row['items'] === 0)
                                     <x-stats.heat-cell tone="gap" :value="0" :title="'No season '.Slot::from($slot)->label()" />
@@ -68,7 +68,7 @@
                                 @endforeach
                                 @foreach ([...$row['pairs'], 'other' => $row['other']] as $count)
                                     @if ($count === 0)
-                                        <x-stats.heat-cell tone="none" value="·" class="text-gray-300 dark:text-gray-700" />
+                                        <x-stats.heat-cell tone="none" value="·" class="text-gray-500 dark:text-gray-400" />
                                     @else
                                         <x-stats.heat-cell :value="$count" :intensity="$count / max(1, $row['items'])" />
                                     @endif

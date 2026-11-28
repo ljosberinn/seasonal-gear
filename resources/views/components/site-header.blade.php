@@ -30,8 +30,8 @@
             <nav aria-label="Game Version" class="flex gap-1.5">
                 @foreach ($gameVersions as $version)
                     <a href="{{ $version['href'] }}" @if ($version['current']) aria-current="{{ $version['current'] }}" @endif @class([
-                        'flex items-center gap-2 rounded-md border px-2 py-1 text-sm focus-visible:outline-2 focus-visible:outline-teal-500',
-                        'border-teal-500 bg-teal-500/10 font-bold ring-1 ring-teal-500 ring-inset dark:bg-teal-950/60' => $version['current'] !== null,
+                        'flex items-center gap-2 rounded-md border px-2 py-1 text-sm focus-visible:outline-2 focus-visible:outline-accent',
+                        'border-accent bg-teal-500/10 font-bold ring-1 ring-accent ring-inset dark:bg-teal-950/60' => $version['current'] !== null,
                         'border-gray-200 bg-gray-50 text-gray-600 hover:border-gray-300 hover:text-gray-900 dark:border-gray-800 dark:bg-gray-900/40 dark:text-gray-400 dark:hover:border-gray-700 dark:hover:text-gray-100' => $version['current'] === null,
                     ])>
                         <img src="{{ asset('images/game-versions/'.$version['icon']) }}" alt="" width="24" height="24" class="size-6 shrink-0 object-contain">
@@ -46,7 +46,7 @@
             {{-- Forever's DB2 has no Encounter Journal or specs, which the statistics are built on --}}
             @if (request()->routeIs('gear.*', 'statistics.*'))
                 <nav aria-label="Main" class="flex gap-3 text-sm sm:gap-4">
-                    <a href="{{ route('statistics.index') }}" @if (request()->routeIs('statistics.*')) aria-current="page" @endif class="hover:text-primary-500 aria-[current=page]:font-semibold dark:hover:text-primary-400">Statistics</a>
+                    <a href="{{ route('statistics.index') }}" @if (request()->routeIs('statistics.*')) aria-current="page" @endif class="hover:text-primary-700 aria-[current=page]:font-semibold dark:hover:text-primary-400">Statistics</a>
                 </nav>
             @endif
 
@@ -60,13 +60,13 @@
             </div>
 
             <div data-theme-switch class="relative flex items-center">
-                <button type="button" data-theme-button aria-label="Theme Switcher" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" class="flex cursor-pointer items-center justify-center hover:text-primary-500 dark:hover:text-primary-400">
+                <button type="button" data-theme-button aria-label="Theme Switcher" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" class="flex cursor-pointer items-center justify-center hover:text-primary-700 dark:hover:text-primary-400">
                     <x-icon.sun class="size-6 dark:hidden" />
                     <x-icon.moon class="hidden size-6 dark:block" />
                 </button>
                 <div id="theme-menu" data-theme-menu role="menu" hidden class="absolute top-full right-0 z-50 mt-2 w-32 origin-top-right rounded-md bg-white p-1 shadow-lg ring-1 ring-black/5 dark:bg-gray-800">
                     @foreach ($themes as $value => $theme)
-                        <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="{{ $value }}" class="group flex w-full cursor-pointer items-center rounded-md px-2 py-2 text-sm hover:bg-primary-600 hover:text-white focus-visible:bg-primary-600 focus-visible:text-white focus-visible:outline-none aria-checked:font-semibold">
+                        <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="{{ $value }}" class="group flex w-full cursor-pointer items-center rounded-md px-2 py-2 text-sm hover:bg-primary-600 hover:text-white focus-visible:bg-primary-600 focus-visible:text-white focus-visible:outline-none aria-checked:font-semibold aria-checked:ring-1 aria-checked:ring-accent aria-checked:ring-inset">
                             <x-dynamic-component :component="$theme['icon']" class="mr-2 size-6" />
                             {{ $theme['label'] }}
                         </button>

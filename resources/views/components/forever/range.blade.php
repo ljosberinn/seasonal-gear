@@ -22,6 +22,6 @@
             <span aria-hidden="true">–</span>
         @endif
         <label class="sr-only" for="{{ $bound }}-{{ $id }}">{{ $bound === 'min' ? 'Minimum' : 'Maximum' }} {{ $legend }}</label>
-        <input id="{{ $bound }}-{{ $id }}" type="number" inputmode="numeric" name="{{ $bound }}_{{ $name }}" min="{{ $min }}" @if ($max !== null) max="{{ $max }}" @endif value="{{ $value }}" placeholder="{{ $bound === 'min' ? $min : ($max ?? 'Any') }}" class="w-16 rounded-md border border-gray-200 bg-gray-50 px-2 py-0.5 tabular-nums placeholder:font-normal placeholder:text-gray-400 focus-visible:outline-2 focus-visible:outline-teal-500 dark:border-gray-800 dark:bg-gray-900/40 dark:placeholder:text-gray-500">
+        <input id="{{ $bound }}-{{ $id }}" type="number" inputmode="numeric" name="{{ $bound }}_{{ $name }}" min="{{ $min }}" @if ($max !== null) max="{{ $max }}" @endif value="{{ $value }}" placeholder="{{ $bound === 'min' ? $min : ($max ?? 'Any') }}" class="w-16 rounded-md border border-gray-500 bg-gray-50 px-2 py-0.5 tabular-nums placeholder:font-normal placeholder:text-gray-500 focus-visible:outline-2 focus-visible:outline-accent dark:border-gray-500 dark:bg-gray-900/40 dark:placeholder:text-gray-400">
     @endforeach
 </fieldset>
