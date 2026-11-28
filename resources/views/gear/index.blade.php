@@ -177,8 +177,9 @@
         </div>
 
         <div class="mt-2 overflow-x-auto rounded-md border border-gray-200 dark:border-gray-800">
-            <table class="min-w-full divide-y divide-gray-200 text-sm dark:divide-gray-800">
-                <thead class="bg-gray-50 text-left text-xs tracking-wide text-gray-500 uppercase dark:bg-gray-900/40 dark:text-gray-400">
+            {{-- phones get one card per item: name across the top, slot and stats down the left, sources on the right --}}
+            <table class="min-w-full divide-y divide-gray-200 text-sm max-sm:block dark:divide-gray-800">
+                <thead class="bg-gray-50 text-left text-xs tracking-wide text-gray-500 uppercase max-sm:hidden dark:bg-gray-900/40 dark:text-gray-400">
                     <tr>
                         <th class="px-3 py-2">Item</th>
                         @if ($filter->slot === null)
@@ -191,10 +192,10 @@
                         <th class="px-3 py-2">Source</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-100 dark:divide-gray-800 *:even:bg-gray-50 dark:*:even:bg-gray-900/40">
+                <tbody class="divide-y divide-gray-100 max-sm:block dark:divide-gray-800 *:even:bg-gray-50 dark:*:even:bg-gray-900/40">
                     @forelse ($items as $item)
-                        <tr>
-                            <td class="px-3 py-2">
+                        <tr class="max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:gap-x-3 max-sm:gap-y-1 max-sm:px-3 max-sm:py-2">
+                            <td class="px-3 py-2 max-sm:col-span-full max-sm:p-0">
                                 @php($wowheadParams = GearCatalog::wowheadParams($item))
                                 {{--
                                     Links can't nest, so the set link is laid over the item link's grid area instead. The item link
@@ -222,12 +223,17 @@
                                 </div>
                             </td>
                             @if ($filter->slot === null)
-                                <td class="px-3 py-2 whitespace-nowrap">{{ Slot::from($item['slot'])->label() }}</td>
+                                <td class="px-3 py-2 whitespace-nowrap max-sm:p-0 max-sm:text-gray-500 max-sm:dark:text-gray-400">
+                                    {{ Slot::from($item['slot'])->label() }}
+                                    @if ($showsType && GearCatalog::typeLabel($item) !== '')
+                                        <span class="sm:hidden">· {{ GearCatalog::typeLabel($item) }}</span>
+                                    @endif
+                                </td>
                             @endif
                             @if ($showsType)
-                                <td class="px-3 py-2 whitespace-nowrap">{{ GearCatalog::typeLabel($item) }}</td>
+                                <td class="px-3 py-2 whitespace-nowrap max-sm:hidden">{{ GearCatalog::typeLabel($item) }}</td>
                             @endif
-                            <td class="px-3 py-2">
+                            <td class="px-3 py-2 max-sm:col-start-1 max-sm:p-0">
                                 <div class="flex flex-wrap gap-x-3">
                                     @if ($item['choiceStats'])
                                         <span class="text-gray-500 dark:text-gray-400">Your Choice</span>
@@ -252,9 +258,9 @@
                                     </div>
                                 @endif
                             </td>
-                            <td class="space-y-1 px-3 py-2">
+                            <td @class(['space-y-1 px-3 py-2 max-sm:col-start-2 max-sm:row-start-2 max-sm:p-0 max-sm:text-right', 'max-sm:row-span-2' => $filter->slot === null])>
                                 @foreach ($item['sources'] as $source)
-                                    <div class="whitespace-nowrap">
+                                    <div class="sm:whitespace-nowrap">
                                         {{-- without a boss, the source type (Tier Set, World, Crafted, …) is the most specific source --}}
                                         <div>{{ $source['encounter'] ?? GearCatalog::SOURCE_TYPES[$source['type']] }}</div>
                                         @if ($source['instance'])
@@ -265,8 +271,8 @@
                             </td>
                         </tr>
                     @empty
-                        <tr>
-                            <td colspan="{{ 3 + ($filter->slot === null ? 1 : 0) + ($showsType ? 1 : 0) }}" class="px-3 py-8 text-center text-gray-500 dark:text-gray-400">No items match these filters.</td>
+                        <tr class="max-sm:block">
+                            <td colspan="{{ 3 + ($filter->slot === null ? 1 : 0) + ($showsType ? 1 : 0) }}" class="px-3 py-8 text-center max-sm:block text-gray-500 dark:text-gray-400">No items match these filters.</td>
                         </tr>
                     @endforelse
                 </tbody>

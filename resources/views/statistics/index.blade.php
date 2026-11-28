@@ -69,7 +69,7 @@
         <x-stats.section title="Specs">
             <x-slot:description>Items each spec can use, and how often each secondary shows up for it compared to all season items. Armor type, primary stat and weapon restrictions drive the differences. Pick a spec for its slot-by-slot breakdown.</x-slot:description>
             <div class="overflow-x-auto rounded-md border border-gray-200 dark:border-gray-800">
-                <table class="min-w-full text-sm">
+                <table data-sticky-labels class="min-w-full text-sm">
                     <thead class="bg-gray-50 text-xs tracking-wide text-gray-500 uppercase dark:bg-gray-900/40 dark:text-gray-400">
                         <tr>
                             <th class="px-3 py-2 text-left">Spec</th>
@@ -87,13 +87,13 @@
                             <tr>
                                 <td class="px-3 py-1.5 whitespace-nowrap">
                                     <a href="{{ route('statistics.spec', ['class' => $spec['classKey'], 'spec' => $spec['specKey']]) }}" class="inline-flex items-center gap-2 hover:underline">
-                                        <img src="https://wow.zamimg.com/images/wow/icons/medium/{{ $spec['icon'] }}.jpg" alt="" width="20" height="20" class="size-5 rounded-sm">
-                                        <span>{{ $spec['specName'] }} <span class="text-gray-500 dark:text-gray-400">{{ $spec['className'] }}</span></span>
+                                        <img src="https://wow.zamimg.com/images/wow/icons/medium/{{ $spec['icon'] }}.jpg" alt="" width="20" height="20" class="size-5 shrink-0 rounded-sm">
+                                        <span class="max-sm:flex max-sm:flex-col">{{ $spec['specName'] }} <span class="text-gray-500 max-sm:text-xs dark:text-gray-400">{{ $spec['className'] }}</span></span>
                                     </a>
                                 </td>
                                 <td class="px-3 py-1.5" title="{{ $spec['profile']['items'] }} items">
                                     <div class="flex items-center gap-2">
-                                        <div class="h-2.5 w-24 shrink-0"><div class="h-full rounded-r bg-(--viz-series)" style="width: {{ $spec['profile']['items'] / $maxItems * 100 }}%"></div></div>
+                                        <div class="h-2.5 w-24 shrink-0 max-sm:hidden"><div class="h-full rounded-r bg-(--viz-series)" style="width: {{ $spec['profile']['items'] / $maxItems * 100 }}%"></div></div>
                                         <span class="tabular-nums">{{ $spec['profile']['items'] }}</span>
                                     </div>
                                 </td>
@@ -115,7 +115,7 @@
         <x-stats.section title="Slot Coverage">
             <x-slot:description>Season items per slot for each spec. Darker cells have more options than other specs get for that slot. A highlighted 0 is a slot season content leaves empty while other sources do cover it; a dash is a slot the spec can't use. Counts link to the matching gear.</x-slot:description>
             <div class="overflow-x-auto rounded-md border border-gray-200 dark:border-gray-800">
-                <table class="min-w-full text-sm">
+                <table data-sticky-labels class="min-w-full text-sm">
                     <thead class="bg-gray-50 text-xs text-gray-500 dark:bg-gray-900/40 dark:text-gray-400">
                         <tr>
                             <th class="px-3 py-2 text-left tracking-wide uppercase">Spec</th>
@@ -129,8 +129,8 @@
                             <tr>
                                 <td class="px-3 py-1 whitespace-nowrap">
                                     <a href="{{ route('statistics.spec', ['class' => $spec['classKey'], 'spec' => $spec['specKey']]) }}" class="inline-flex items-center gap-2 hover:underline">
-                                        <img src="https://wow.zamimg.com/images/wow/icons/medium/{{ $spec['icon'] }}.jpg" alt="" width="20" height="20" class="size-5 rounded-sm">
-                                        <span>{{ $spec['specName'] }} <span class="text-gray-500 dark:text-gray-400">{{ $spec['className'] }}</span></span>
+                                        <img src="https://wow.zamimg.com/images/wow/icons/medium/{{ $spec['icon'] }}.jpg" alt="" width="20" height="20" class="size-5 shrink-0 rounded-sm">
+                                        <span class="max-sm:flex max-sm:flex-col">{{ $spec['specName'] }} <span class="text-gray-500 max-sm:text-xs dark:text-gray-400">{{ $spec['className'] }}</span></span>
                                     </a>
                                 </td>
                                 @foreach ($slots as $slot)
@@ -153,7 +153,7 @@
         <x-stats.section title="Instances">
             <x-slot:description>How each instance's loot compares to all season items, colored like the spec table. Tier pieces count toward the raid. Small instances swing on a single item, so read their colors loosely.</x-slot:description>
             <div class="overflow-x-auto rounded-md border border-gray-200 dark:border-gray-800">
-                <table class="min-w-full text-sm">
+                <table data-sticky-labels class="min-w-full text-sm">
                     <thead class="bg-gray-50 text-xs tracking-wide text-gray-500 uppercase dark:bg-gray-900/40 dark:text-gray-400">
                         <tr>
                             <th class="px-3 py-2 text-left">Instance</th>

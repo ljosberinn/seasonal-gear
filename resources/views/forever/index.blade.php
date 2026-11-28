@@ -127,8 +127,9 @@
                 <h2 class="text-lg font-semibold">{{ Slot::from($slot)->label() }}</h2>
 
                 <div class="mt-2 overflow-x-auto rounded-md border border-gray-200 dark:border-gray-800">
-                    <table class="min-w-full table-fixed divide-y divide-gray-200 text-sm dark:divide-gray-800">
-                        <thead class="bg-gray-50 text-left text-xs tracking-wide text-gray-500 uppercase dark:bg-gray-900/40 dark:text-gray-400">
+                    {{-- phones get one card per item: name, then type and levels on one line, then stats --}}
+                    <table class="min-w-full table-fixed divide-y divide-gray-200 text-sm max-sm:block dark:divide-gray-800">
+                        <thead class="bg-gray-50 text-left text-xs tracking-wide text-gray-500 uppercase max-sm:hidden dark:bg-gray-900/40 dark:text-gray-400">
                             <tr>
                                 <th class="w-80 px-3 py-2">Item</th>
                                 @if ($showsType)
@@ -139,10 +140,10 @@
                                 <th class="px-3 py-2">Stats</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-gray-100 dark:divide-gray-800 *:even:bg-gray-50 dark:*:even:bg-gray-900/40">
+                        <tbody class="divide-y divide-gray-100 max-sm:block dark:divide-gray-800 *:even:bg-gray-50 dark:*:even:bg-gray-900/40">
                             @foreach ($items as $item)
-                                <tr>
-                                    <td class="px-3 py-2">
+                                <tr class="max-sm:flex max-sm:flex-wrap max-sm:gap-x-3 max-sm:gap-y-1 max-sm:px-3 max-sm:py-2">
+                                    <td class="px-3 py-2 max-sm:w-full max-sm:p-0">
                                         <a href="https://www.wowhead.com/forever/item={{ $item['id'] }}" class="group inline-flex items-center gap-2" target="_blank" rel="noopener">
                                             {{-- Wowhead's script prepends the item icon in here --}}
                                             <span @class([
@@ -155,11 +156,11 @@
                                         </a>
                                     </td>
                                     @if ($showsType)
-                                        <td class="px-3 py-2 whitespace-nowrap">{{ GearCatalog::typeLabel($item) }}</td>
+                                        <td class="px-3 py-2 whitespace-nowrap max-sm:p-0 max-sm:empty:hidden">{{ GearCatalog::typeLabel($item) }}</td>
                                     @endif
-                                    <td class="px-3 py-2 text-right tabular-nums">{{ $item['itemLevel'] }}</td>
-                                    <td class="px-3 py-2 text-right tabular-nums">{{ $item['requiredLevel'] ?: '—' }}</td>
-                                    <td class="px-3 py-2">
+                                    <td class="px-3 py-2 text-right tabular-nums max-sm:p-0"><span class="text-gray-500 sm:hidden dark:text-gray-400">Item Level</span> {{ $item['itemLevel'] }}</td>
+                                    <td class="px-3 py-2 text-right tabular-nums max-sm:p-0"><span class="text-gray-500 sm:hidden dark:text-gray-400">Req. Level</span> {{ $item['requiredLevel'] ?: '—' }}</td>
+                                    <td class="px-3 py-2 max-sm:w-full max-sm:p-0">
                                         <div class="flex flex-wrap gap-x-3">
                                             @foreach ($item['stats'] as $key => $value)
                                                 @php($isPicked = in_array($key, $filter->stats, true))

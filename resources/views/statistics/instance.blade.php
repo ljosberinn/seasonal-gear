@@ -34,7 +34,7 @@
         <x-stats.section title="Encounters">
             <x-slot:description>Items per encounter carrying each secondary. Darker cells hold a bigger part of that encounter's items.</x-slot:description>
             <div class="overflow-x-auto rounded-md border border-gray-200 dark:border-gray-800">
-                <table class="min-w-full text-sm">
+                <table data-sticky-labels class="min-w-full text-sm">
                     <thead class="bg-gray-50 text-xs tracking-wide text-gray-500 uppercase dark:bg-gray-900/40 dark:text-gray-400">
                         <tr>
                             <th class="px-3 py-2 text-left">Encounter</th>
@@ -68,7 +68,7 @@
             <x-stats.section title="Armor">
                 <x-slot:description>Armor pieces per slot and armor type. A highlighted 0 is a slot classes of that armor type can't get here.</x-slot:description>
                 <div class="overflow-x-auto rounded-md border border-gray-200 sm:max-w-xl dark:border-gray-800">
-                    <table class="min-w-full text-sm">
+                    <table data-sticky-labels class="min-w-full text-sm">
                         <thead class="bg-gray-50 text-xs tracking-wide text-gray-500 uppercase dark:bg-gray-900/40 dark:text-gray-400">
                             <tr>
                                 <th class="px-3 py-2 text-left">Slot</th>
