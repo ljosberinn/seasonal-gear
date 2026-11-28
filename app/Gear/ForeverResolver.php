@@ -5,8 +5,10 @@ namespace App\Gear;
 /**
  * Builds the WoW Forever item dataset: every Uncommon or better weapon and armor piece with stats or effects.
  *
+ * @phpstan-import-type ForeverBonus from ForeverBonusParser
+ *
  * @phpstan-type ForeverEffect array{trigger: string, text: string}
- * @phpstan-type ForeverItem array{id: int, name: string, quality: int, itemLevel: int, requiredLevel: int, inventoryType: int, slot: string, classId: int, subclassId: int, allowableClass: int, stats: array<string, int>, effects: list<ForeverEffect>, effectCategories: array<string, float|null>}
+ * @phpstan-type ForeverItem array{id: int, name: string, quality: int, itemLevel: int, requiredLevel: int, inventoryType: int, slot: string, classId: int, subclassId: int, allowableClass: int, stats: array<string, int>, effects: list<ForeverEffect>, effectCategories: array<string, float|null>, conditionalBonuses: list<ForeverBonus>}
  */
 class ForeverResolver
 {
@@ -36,7 +38,7 @@ class ForeverResolver
     {
         $itemClasses = $this->db2->keyed('Item', filter: fn (array $row): bool => in_array((int) $row['ClassID'], self::ITEM_CLASSES, true));
         $spells = new SpellDescriptions($this->db2);
-        $effects = $this->effects($itemClasses, $spells, new ForeverEffectClassifier($this->db2));
+        $effects = $this->effects($itemClasses, $spells, new ForeverEffectClassifier($this->db2), new ForeverBonusParser);
         $points = $this->db2->keyed('RandPropPoints');
         $statOrder = array_flip(array_column(ForeverStat::cases(), 'value'));
         $items = [];
@@ -106,6 +108,7 @@ class ForeverResolver
                 'stats' => array_combine(array_map(fn (int $type): string => ForeverStat::from($type)->key(), array_keys($stats)), $stats),
                 'effects' => $itemEffects,
                 'effectCategories' => $effects[$row['ID']]['categories'] ?? [],
+                'conditionalBonuses' => $effects[$row['ID']]['bonuses'] ?? [],
             ];
         }
 
@@ -123,13 +126,13 @@ class ForeverResolver
     }
 
     /**
-     * Tooltip lines of each item's use, equip and chance on hit effects in tooltip order, and their
-     * categories with the highest value an item has in each.
+     * Tooltip lines of each item's use, equip and chance on hit effects in tooltip order, their
+     * categories with the highest value an item has in each, and their conditional bonuses.
      *
      * @param  array<string, array<string, string>>  $items  by item ID
-     * @return array<string, array{lines: list<ForeverEffect>, categories: array<string, float|null>}> by item ID
+     * @return array<string, array{lines: list<ForeverEffect>, categories: array<string, float|null>, bonuses: list<ForeverBonus>}> by item ID
      */
-    private function effects(array $items, SpellDescriptions $spells, ForeverEffectClassifier $classifier): array
+    private function effects(array $items, SpellDescriptions $spells, ForeverEffectClassifier $classifier, ForeverBonusParser $bonusParser): array
     {
         $links = [];
 
@@ -159,6 +162,7 @@ class ForeverResolver
             };
 
             $categories = $classifier->classify((int) $effect['TriggerType'], $spellId);
+            $bonuses = $bonusParser->parse($text);
 
             foreach ($links[$effect['ID']] as $itemId) {
                 $result[$itemId]['lines'][] = ['trigger' => $trigger, 'text' => trim("{$text} {$cooldown}")];
@@ -168,11 +172,20 @@ class ForeverResolver
                     $previous = $result[$itemId]['categories'][$key] ?? null;
                     $result[$itemId]['categories'][$key] = $value === null ? $previous : max($previous ?? $value, $value);
                 }
+
+                $result[$itemId]['bonuses'] ??= [];
+
+                foreach ($bonuses as $bonus) {
+                    $key = "{$bonus['kind']}|{$bonus['condition']}";
+                    $previous = $result[$itemId]['bonuses'][$key]['multiplier'] ?? null;
+                    $result[$itemId]['bonuses'][$key] = [...$bonus, 'multiplier' => $bonus['multiplier'] === null ? $previous : max($previous ?? $bonus['multiplier'], $bonus['multiplier'])];
+                }
             }
         }
 
         foreach ($result as &$entry) {
             ksort($entry['categories']);
+            $entry['bonuses'] = array_values($entry['bonuses']);
         }
 
         unset($entry);

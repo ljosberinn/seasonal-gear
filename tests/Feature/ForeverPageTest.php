@@ -91,6 +91,49 @@ class ForeverPageTest extends TestCase
             ->assertDontSee('Sporid Cape');
     }
 
+    public function test_bonus_select_offers_any_condition_then_kinds_with_their_conditions(): void
+    {
+        $this->useForeverDataset($this->conditionalItems());
+
+        $this->get(route('forever.index'))
+            ->assertOk()
+            ->assertSee('<option value="">Any Conditional Bonus (13)</option>', false)
+            ->assertSeeInOrder([
+                '<optgroup label="All conditions">', 'Any condition (4)', 'Any condition ≥ 3× (2)', 'Any condition ≥ 4× (1)',
+                '<optgroup label="Against target">', 'Any target (3)', 'Any target ≥ 3× (2)', 'Any target ≥ 4× (1)', 'Murlocs (1)', 'Plants (2)', 'Plants ≥ 3× (1)',
+                '<optgroup label="In area">', 'Any area (1)', 'Marsh and Swamp (1)',
+            ], false)
+            ->assertDontSee('<optgroup label="Situational">', false);
+    }
+
+    public function test_bonus_filter_keeps_items_with_that_condition_highest_multiplier_first(): void
+    {
+        $this->useForeverDataset($this->conditionalItems());
+
+        $this->get(route('forever.index', ['bonus' => 'target-plants']))
+            ->assertOk()
+            ->assertSeeInOrder(['Weed Whacker', 'Everlook Pathcarver'])
+            ->assertDontSee('Cursed Murloc Eye')
+            ->assertDontSee('Unearthed Barrier');
+
+        $this->get(route('forever.index', ['bonus' => 'area']))
+            ->assertOk()
+            ->assertSee('Unearthed Barrier')
+            ->assertDontSee('Weed Whacker');
+    }
+
+    public function test_bonus_threshold_keeps_items_with_at_least_that_multiplier(): void
+    {
+        $this->useForeverDataset($this->conditionalItems());
+
+        $this->get(route('forever.index', ['bonus' => 'any:3']))
+            ->assertOk()
+            ->assertSee('Weed Whacker')
+            ->assertSee('Cursed Murloc Eye')
+            ->assertDontSee('Everlook Pathcarver')
+            ->assertDontSee('Unearthed Barrier');
+    }
+
     public function test_class_filter_keeps_the_best_armor_type_and_trainable_weapons(): void
     {
         $this->useForeverDataset();
@@ -296,6 +339,22 @@ class ForeverPageTest extends TestCase
         $this->get(route('forever.index', ['max_level' => 61]))->assertSessionHasErrors('max_level');
         $this->get(route('forever.index', ['effect' => 'equip-flying']))->assertSessionHasErrors('effect');
         $this->get(route('forever.index', ['effect' => 'equip-swim-speed:9']))->assertSessionHasErrors('effect');
+        $this->get(route('forever.index', ['bonus' => 'target-murlocs']))->assertSessionHasErrors('bonus');
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private function conditionalItems(): array
+    {
+        $bonus = fn (string $kind, string $condition, float $multiplier): array => ['kind' => $kind, 'condition' => $condition, 'multiplier' => $multiplier];
+
+        return [
+            $this->foreverItem(273840, 'Cursed Murloc Eye', 'trinket', 12, 4, 0, 29, 24, [], ['conditionalBonuses' => [$bonus('target', 'Murlocs', 4)]]),
+            $this->foreverItem(274270, 'Weed Whacker', 'one-hand', 13, 2, 7, 40, 35, [], ['conditionalBonuses' => [$bonus('target', 'Plants', 3)]]),
+            $this->foreverItem(274759, 'Everlook Pathcarver', 'one-hand', 13, 2, 7, 55, 50, [], ['conditionalBonuses' => [$bonus('target', 'Plants', 2)]]),
+            $this->foreverItem(286982, 'Unearthed Barrier', 'off-hand', 14, 4, 6, 32, 27, ['sta' => 8], ['conditionalBonuses' => [$bonus('area', 'Marsh and Swamp', 2)]]),
+        ];
     }
 
     /**

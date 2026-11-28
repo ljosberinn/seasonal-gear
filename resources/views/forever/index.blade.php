@@ -13,6 +13,7 @@
     ];
     $effectLabels = ['use' => 'Use', 'equip' => 'Equip', 'hit' => 'Chance on hit'];
     $selectedEffect = $filter->effect === null ? null : $filter->effect.($filter->minEffectValue === null ? '' : ':'.ForeverCatalog::formatEffectValue($filter->minEffectValue));
+    $selectedBonus = $filter->bonus === null ? null : $filter->bonus.($filter->minBonusMultiplier === null ? '' : ':'.ForeverCatalog::formatEffectValue($filter->minBonusMultiplier));
     // the rarer stat groups start collapsed unless one of their stats is picked
     $primaryGroups = ['attributes', 'defense', 'physical', 'spell'];
     $statsByGroup = collect(ForeverStat::cases())->groupBy(fn (ForeverStat $stat): string => $stat->group());
@@ -64,6 +65,17 @@
                             @foreach ($options as $option)
                                 {{-- thresholds sit indented under their category --}}
                                 <option value="{{ $option['value'] }}" @selected($selectedEffect === $option['value'])>@if (str_contains($option['value'], ':'))&nbsp;&nbsp;&nbsp;@endif{{ $option['label'] }} ({{ $counts['effects'][$option['value']] }})</option>
+                            @endforeach
+                        </optgroup>
+                    @endforeach
+                </x-filter.select>
+
+                <x-filter.select name="bonus" aria-label="Conditional Bonus" :active="$filter->bonus !== null">
+                    <option value="">Any Conditional Bonus ({{ $counts['anyBonus'] }})</option>
+                    @foreach ($bonusOptions as $kind => $options)
+                        <optgroup label="{{ $kind }}">
+                            @foreach ($options as $option)
+                                <option value="{{ $option['value'] }}" @selected($selectedBonus === $option['value'])>@if (str_contains($option['value'], ':'))&nbsp;&nbsp;&nbsp;@endif{{ $option['label'] }} ({{ $counts['bonuses'][$option['value']] }})</option>
                             @endforeach
                         </optgroup>
                     @endforeach
