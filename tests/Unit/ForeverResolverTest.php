@@ -154,6 +154,20 @@ class ForeverResolverTest extends TestCase
         $this->assertSame(['equip-run-speed' => 8.0, 'equip-swim-speed' => 15.0], $this->resolve()['items'][0]['effectCategories']);
     }
 
+    public function test_reads_conditional_bonuses_from_the_rendered_effect_text(): void
+    {
+        $this->writeExports(
+            [[273840, 'Cursed Murloc Eye', 4, 0, 3, 29, 24, 12, -1, []]],
+            [[273840, 1, 1292674, -1]],
+            [
+                ['id' => 1292674, 'description' => 'Spells and attacks deal $1292675s1 Shadow damage. Deals $s1 times as much damage to Murlocs.', 'effects' => [[4, 'aura' => 42, 'triggerSpell' => 1292675]]],
+                ['id' => 1292675, 'effects' => [[2, 'effect' => 2, 'targets' => [6, 0]]]],
+            ],
+        );
+
+        $this->assertSame([['kind' => 'target', 'condition' => 'Murlocs', 'multiplier' => 4.0]], $this->resolve()['items'][0]['conditionalBonuses']);
+    }
+
     /**
      * @return array<string, mixed>
      */

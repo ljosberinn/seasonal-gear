@@ -3,6 +3,7 @@
 namespace App\Gear;
 
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 /**
@@ -12,6 +13,9 @@ use RuntimeException;
  */
 class ForeverCatalog
 {
+    /** Bonus filter key matching every item with a conditional bonus, see {@see self::bonusKeys()}. */
+    public const string ANY_BONUS = 'any';
+
     private const int ITEM_CLASS_WEAPON = 2;
 
     private const int ARMOR_SUBCLASS_SHIELD = 6;
@@ -27,6 +31,9 @@ class ForeverCatalog
 
     /** @var array<string, list<array{value: string, label: string}>>|null */
     private ?array $effectOptions = null;
+
+    /** @var array<string, list<array{value: string, label: string}>>|null */
+    private ?array $bonusOptions = null;
 
     public function __construct(private readonly string $path) {}
 
@@ -45,7 +52,7 @@ class ForeverCatalog
 
     /**
      * @return list<ForeverItem> grouped by slot in slot order, highest item level first within a slot,
-     *                           or highest value first for a picked effect that has one
+     *                           or highest value first for a picked effect or bonus that has one
      */
     public function search(ForeverFilter $filter): array
     {
@@ -54,11 +61,13 @@ class ForeverCatalog
             && $this->matchesLevels($item, $filter)
             && $this->hasStats($item, $filter->stats)
             && $this->matchesEffect($item, $filter)
+            && $this->matchesBonus($item, $filter)
             && $this->matchesClass($item, $filter->class)));
         $effectValue = fn (array $item): float => $filter->effect === null ? 0 : (float) ($item['effectCategories'][$filter->effect] ?? 0);
+        $bonusValue = fn (array $item): float => $filter->bonus === null ? 0 : (float) ($this->bonusKeys($item)[$filter->bonus] ?? 0);
 
-        usort($results, fn (array $a, array $b): int => [$slotOrder[$a['slot']], $effectValue($b), $b['itemLevel'], $a['name']]
-            <=> [$slotOrder[$b['slot']], $effectValue($a), $a['itemLevel'], $b['name']]);
+        usort($results, fn (array $a, array $b): int => [$slotOrder[$a['slot']], $effectValue($b), $bonusValue($b), $b['itemLevel'], $a['name']]
+            <=> [$slotOrder[$b['slot']], $effectValue($a), $bonusValue($a), $a['itemLevel'], $b['name']]);
 
         return $results;
     }
@@ -95,13 +104,7 @@ class ForeverCatalog
         $this->effectOptions = [];
 
         foreach ($categories as $key => [$trigger, $outcome]) {
-            $this->effectOptions[$trigger->label()][] = ['value' => $key, 'label' => $outcome->label()];
-            asort($values[$key]);
-
-            // The lowest value would match the same items as the category itself.
-            foreach (array_slice(array_keys($values[$key]), 1) as $value) {
-                $this->effectOptions[$trigger->label()][] = ['value' => "{$key}:{$value}", 'label' => "{$outcome->label()} ≥ {$value}{$outcome->unit()}"];
-            }
+            $this->effectOptions[$trigger->label()] = [...$this->effectOptions[$trigger->label()] ?? [], ...self::withThresholds($key, $outcome->label(), $values[$key], fn (string $value): string => "{$value}{$outcome->unit()}")];
         }
 
         return $this->effectOptions;
@@ -115,9 +118,91 @@ class ForeverCatalog
         return array_column(array_merge(...array_values($this->effectOptions())), 'value');
     }
 
+    /**
+     * Conditional bonus filter choices: any bonus, then by kind its "any" choice followed by each
+     * condition alphabetically, each with "at least" choices for its higher multipliers.
+     *
+     * @return array<string, list<array{value: string, label: string}>>
+     */
+    public function bonusOptions(): array
+    {
+        if ($this->bonusOptions !== null) {
+            return $this->bonusOptions;
+        }
+
+        $values = [];
+        $conditions = array_fill_keys(array_column(ForeverBonusKind::cases(), 'value'), []);
+
+        foreach ($this->dataset()['items'] as $item) {
+            foreach ($item['conditionalBonuses'] as $bonus) {
+                $conditions[$bonus['kind']][self::bonusKey($bonus)] = $bonus['condition'];
+            }
+
+            foreach ($this->bonusKeys($item) as $key => $value) {
+                $values[$key] ??= [];
+
+                if ($value !== null) {
+                    $values[$key][self::formatEffectValue($value)] = $value;
+                }
+            }
+        }
+
+        $formatMultiplier = fn (string $value): string => "{$value}×";
+        $this->bonusOptions = [];
+
+        if (isset($values[self::ANY_BONUS])) {
+            $this->bonusOptions['All conditions'] = self::withThresholds(self::ANY_BONUS, 'Any condition', $values[self::ANY_BONUS], $formatMultiplier);
+        }
+
+        foreach (ForeverBonusKind::cases() as $kind) {
+            if ($conditions[$kind->value] === []) {
+                continue;
+            }
+
+            asort($conditions[$kind->value], SORT_NATURAL | SORT_FLAG_CASE);
+            $options = self::withThresholds($kind->value, $kind->anyLabel(), $values[$kind->value], $formatMultiplier);
+
+            foreach ($conditions[$kind->value] as $key => $condition) {
+                array_push($options, ...self::withThresholds($key, $condition, $values[$key], $formatMultiplier));
+            }
+
+            $this->bonusOptions[$kind->label()] = $options;
+        }
+
+        return $this->bonusOptions;
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function bonusOptionValues(): array
+    {
+        return array_column(array_merge(...array_values($this->bonusOptions())), 'value');
+    }
+
     public static function formatEffectValue(float $value): string
     {
         return rtrim(rtrim(number_format($value, 1, '.', ''), '0'), '.');
+    }
+
+    /**
+     * A choice followed by one "at least" choice per higher value; the lowest value would match the
+     * same items as the choice itself.
+     *
+     * @param  array<string, float>  $values  by formatted value
+     * @param  callable(string): string  $format
+     * @return list<array{value: string, label: string}>
+     */
+    private static function withThresholds(string $key, string $label, array $values, callable $format): array
+    {
+        $options = [['value' => $key, 'label' => $label]];
+        asort($values);
+
+        foreach (array_slice(array_keys($values), 1) as $value) {
+            $options[] = ['value' => "{$key}:{$value}", 'label' => "{$label} ≥ {$format((string) $value)}"];
+        }
+
+        return $options;
     }
 
     /**
@@ -125,7 +210,7 @@ class ForeverCatalog
      * previews what picking that option yields. Stats are AND-ed, so a stat counts items that also
      * have every already picked stat.
      *
-     * @return array{slots: array<string, int>, stats: array<string, int>, effects: array<string, int>, anySlot: int, anyStat: int, anyEffect: int}
+     * @return array{slots: array<string, int>, stats: array<string, int>, effects: array<string, int>, bonuses: array<string, int>, anySlot: int, anyStat: int, anyEffect: int, anyBonus: int}
      */
     public function counts(ForeverFilter $filter): array
     {
@@ -133,18 +218,14 @@ class ForeverCatalog
             'slots' => array_fill_keys(array_column(Slot::cases(), 'value'), 0),
             'stats' => array_fill_keys(ForeverStat::keys(), 0),
             'effects' => array_fill_keys($this->effectOptionValues(), 0),
+            'bonuses' => array_fill_keys($this->bonusOptionValues(), 0),
             'anySlot' => 0,
             'anyStat' => 0,
             'anyEffect' => 0,
+            'anyBonus' => 0,
         ];
-        $thresholds = [];
-
-        foreach ($this->effectOptionValues() as $option) {
-            if (str_contains($option, ':')) {
-                [$key, $value] = explode(':', $option);
-                $thresholds[$key][$option] = (float) $value;
-            }
-        }
+        $effectThresholds = self::thresholds($this->effectOptionValues());
+        $bonusThresholds = self::thresholds($this->bonusOptionValues());
 
         foreach ($this->dataset()['items'] as $item) {
             if (! $this->matchesLevels($item, $filter) || ! $this->matchesClass($item, $filter->class)) {
@@ -154,8 +235,9 @@ class ForeverCatalog
             $matchesSlot = $this->matchesSlot($item, $filter);
             $matchesStats = $this->hasStats($item, $filter->stats);
             $matchesEffect = $this->matchesEffect($item, $filter);
+            $matchesBonus = $this->matchesBonus($item, $filter);
 
-            if ($matchesStats && $matchesEffect) {
+            if ($matchesStats && $matchesEffect && $matchesBonus) {
                 $counts['anySlot']++;
                 $counts['slots'][$item['slot']]++;
             }
@@ -164,7 +246,7 @@ class ForeverCatalog
                 continue;
             }
 
-            if ($matchesEffect) {
+            if ($matchesEffect && $matchesBonus) {
                 $counts['anyStat']++;
 
                 if ($matchesStats) {
@@ -176,22 +258,54 @@ class ForeverCatalog
                 }
             }
 
-            if ($matchesStats) {
+            if ($matchesStats && $matchesBonus) {
                 $counts['anyEffect']++;
+                self::countValues($counts['effects'], $item['effectCategories'], $effectThresholds);
+            }
 
-                foreach ($item['effectCategories'] as $key => $value) {
-                    $counts['effects'][$key]++;
-
-                    foreach ($thresholds[$key] ?? [] as $option => $threshold) {
-                        if ($value >= $threshold) {
-                            $counts['effects'][$option]++;
-                        }
-                    }
-                }
+            if ($matchesStats && $matchesEffect) {
+                $counts['anyBonus']++;
+                self::countValues($counts['bonuses'], $this->bonusKeys($item), $bonusThresholds);
             }
         }
 
         return $counts;
+    }
+
+    /**
+     * @param  list<string>  $options
+     * @return array<string, array<string, float>> threshold by option, by the key it narrows
+     */
+    private static function thresholds(array $options): array
+    {
+        $thresholds = [];
+
+        foreach ($options as $option) {
+            if (str_contains($option, ':')) {
+                [$key, $value] = explode(':', $option);
+                $thresholds[$key][$option] = (float) $value;
+            }
+        }
+
+        return $thresholds;
+    }
+
+    /**
+     * @param  array<string, int>  $counts
+     * @param  array<string, float|null>  $values  by key
+     * @param  array<string, array<string, float>>  $thresholds
+     */
+    private static function countValues(array &$counts, array $values, array $thresholds): void
+    {
+        foreach ($values as $key => $value) {
+            $counts[$key]++;
+
+            foreach ($thresholds[$key] ?? [] as $option => $threshold) {
+                if ($value >= $threshold) {
+                    $counts[$option]++;
+                }
+            }
+        }
     }
 
     /**
@@ -288,6 +402,53 @@ class ForeverCatalog
         }
 
         return $filter->minEffectValue === null || ($item['effectCategories'][$filter->effect] ?? 0) >= $filter->minEffectValue;
+    }
+
+    /**
+     * @param  ForeverItem  $item
+     */
+    private function matchesBonus(array $item, ForeverFilter $filter): bool
+    {
+        if ($filter->bonus === null) {
+            return true;
+        }
+
+        $values = $this->bonusKeys($item);
+
+        if (! array_key_exists($filter->bonus, $values)) {
+            return false;
+        }
+
+        return $filter->minBonusMultiplier === null || ($values[$filter->bonus] ?? 0) >= $filter->minBonusMultiplier;
+    }
+
+    /**
+     * Bonus filter keys the item matches, with its highest multiplier for each: {@see self::ANY_BONUS},
+     * the bonus kind, and the kind with its condition, e.g. `target-earth-elementals`.
+     *
+     * @param  ForeverItem  $item
+     * @return array<string, float|null>
+     */
+    private function bonusKeys(array $item): array
+    {
+        $values = [];
+
+        foreach ($item['conditionalBonuses'] as $bonus) {
+            foreach ([self::ANY_BONUS, $bonus['kind'], self::bonusKey($bonus)] as $key) {
+                $previous = $values[$key] ?? null;
+                $values[$key] = $bonus['multiplier'] === null ? $previous : max($previous ?? $bonus['multiplier'], $bonus['multiplier']);
+            }
+        }
+
+        return $values;
+    }
+
+    /**
+     * @param  array{kind: string, condition: string}  $bonus
+     */
+    private static function bonusKey(array $bonus): string
+    {
+        return $bonus['kind'].'-'.Str::slug($bonus['condition']);
     }
 
     /**

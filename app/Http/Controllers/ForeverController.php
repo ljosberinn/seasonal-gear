@@ -29,12 +29,14 @@ class ForeverController extends Controller
             'stats' => ['array'],
             'stats.*' => [Rule::in(ForeverStat::keys())],
             'effect' => ['nullable', 'string', Rule::in($catalog->effectOptionValues())],
+            'bonus' => ['nullable', 'string', Rule::in($catalog->bonusOptionValues())],
             'page' => ['nullable', 'integer', 'min:1'],
         ]);
 
         [$minLevel, $upToLevel] = $this->range($validated, 'level');
         [$minItemLevel, $upToItemLevel] = $this->range($validated, 'item_level');
         [$effect, $minEffectValue] = array_pad(explode(':', $validated['effect'] ?? ''), 2, null);
+        [$bonus, $minBonusMultiplier] = array_pad(explode(':', $validated['bonus'] ?? ''), 2, null);
 
         $filter = new ForeverFilter(
             class: $validated['class'] ?? null,
@@ -46,6 +48,8 @@ class ForeverController extends Controller
             stats: array_values(array_unique($validated['stats'] ?? [])),
             effect: $effect ?: null,
             minEffectValue: $minEffectValue === null ? null : (float) $minEffectValue,
+            bonus: $bonus ?: null,
+            minBonusMultiplier: $minBonusMultiplier === null ? null : (float) $minBonusMultiplier,
         );
 
         $items = $catalog->search($filter);
@@ -65,6 +69,7 @@ class ForeverController extends Controller
             'slots' => collect($paginator->items())->groupBy('slot'),
             'counts' => $catalog->counts($filter),
             'effectOptions' => $catalog->effectOptions(),
+            'bonusOptions' => $catalog->bonusOptions(),
             'filter' => $filter,
             'classes' => array_intersect_key(config('classes'), config('forever.classes')),
             'maxLevel' => $maxLevel,
