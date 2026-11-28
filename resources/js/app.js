@@ -1,7 +1,11 @@
+import { inject } from '@vercel/analytics';
 import { initExport } from './export';
 import { initFlyouts } from './flyout';
 import { initRelativeTimes } from './relative-time';
 import { applyTheme, getStoredTheme, setTheme } from './theme';
+
+// Initialize Vercel Web Analytics
+inject();
 
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
     if (getStoredTheme() === 'system') {
