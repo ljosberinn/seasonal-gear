@@ -52,6 +52,17 @@
     }
 }
 
+/* wide matrix tables keep their row labels in view while the other columns scroll sideways, so those cells need opaque copies of the row stripes */
+@variant max-sm {
+    table[data-sticky-labels] :is(th, td):first-child {
+        @apply sticky left-0 z-1 bg-white shadow-[inset_-1px_0_var(--color-gray-200)] dark:bg-gray-950 dark:shadow-[inset_-1px_0_var(--color-gray-800)];
+    }
+
+    table[data-sticky-labels] :is(thead th, tbody tr:nth-child(even) > td):first-child {
+        @apply bg-gray-50 dark:bg-[color-mix(in_oklab,var(--color-gray-900)_40%,var(--color-gray-950))];
+    }
+}
+
 /* Wowhead's 44px item icons crowd the table on narrow screens; zoom keeps their border image aligned */
 span.iconmedium {
     zoom: 0.6;

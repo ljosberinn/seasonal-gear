@@ -37,7 +37,7 @@
         <x-stats.section title="Slots">
             <x-slot:description>Options per slot by source and by stat pair. Darker pair cells hold a bigger part of that slot's items. "Other" covers items with one secondary or none, which is most trinkets. A highlighted 0 is a slot season content leaves empty. Slots link to the matching gear.</x-slot:description>
             <div class="overflow-x-auto rounded-md border border-gray-200 dark:border-gray-800">
-                <table class="min-w-full text-sm">
+                <table data-sticky-labels class="min-w-full text-sm">
                     <thead class="bg-gray-50 text-xs text-gray-500 dark:bg-gray-900/40 dark:text-gray-400">
                         <tr class="tracking-wide uppercase">
                             <th class="px-3 py-2 text-left">Slot</th>
