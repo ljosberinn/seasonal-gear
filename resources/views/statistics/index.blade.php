@@ -74,7 +74,7 @@
                         <tr>
                             <th class="px-3 py-2 text-left">Spec</th>
                             <th class="px-3 py-2 text-left">Items</th>
-                            @foreach ($overall['bySource'] as $type => $count)
+                            @foreach (GearStatistics::BREAKDOWN_SOURCES as $type)
                                 <th class="px-2 py-2">{{ GearCatalog::SOURCE_TYPES[$type] }}</th>
                             @endforeach
                             @foreach (Stat::SECONDARY_KEYS as $stat)
@@ -97,8 +97,8 @@
                                         <span class="tabular-nums">{{ $spec['profile']['items'] }}</span>
                                     </div>
                                 </td>
-                                @foreach ($spec['bySource'] as $count)
-                                    <td class="px-2 py-1.5 text-center text-gray-600 tabular-nums dark:text-gray-400">{{ $count }}</td>
+                                @foreach (GearStatistics::BREAKDOWN_SOURCES as $type)
+                                    <td class="px-2 py-1.5 text-center text-gray-600 tabular-nums dark:text-gray-400">{{ $spec['bySource'][$type] }}</td>
                                 @endforeach
                                 @foreach (Stat::SECONDARY_KEYS as $stat)
                                     @php($cell = $shareCell($spec['profile'], $stat))

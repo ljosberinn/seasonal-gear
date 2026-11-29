@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Gear\GearStatistics;
+use PHPUnit\Framework\Attributes\TestWith;
 use Tests\Concerns\UsesGearDataset;
 use Tests\TestCase;
 
@@ -64,6 +65,16 @@ class StatisticsPageTest extends TestCase
             ->assertOk()
             ->assertSee('icons/medium/'.$highlights['items']['fewest']['icon'].'.jpg', false)
             ->assertSee('icons/medium/'.$highlights['items']['most']['icon'].'.jpg', false);
+    }
+
+    #[TestWith(['statistics.index', []])]
+    #[TestWith(['statistics.spec', ['class' => 'paladin', 'spec' => 'protection']])]
+    public function test_source_breakdowns_leave_out_the_tier_set_column(string $route, array $parameters): void
+    {
+        $this->get(route($route, $parameters))
+            ->assertOk()
+            ->assertSeeInOrder(['<th class="px-2 py-2">Raid</th>', '<th class="px-2 py-2">Dungeon</th>'], false)
+            ->assertDontSee('<th class="px-2 py-2">Tier Set</th>', false);
     }
 
     public function test_coverage_tells_empty_slots_from_unusable_ones(): void
