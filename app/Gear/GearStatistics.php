@@ -13,6 +13,9 @@ class GearStatistics
     /** Other sources' gear either can't reach the top upgrade track or picks its own stats, so it would blur the picture. */
     public const array SOURCES = ['raid', 'tier', 'dungeon'];
 
+    /** Every spec gets a full tier set in the same slots, so a per-source breakdown leaves tier out rather than repeat it on every row. */
+    public const array BREAKDOWN_SOURCES = ['raid', 'dungeon'];
+
     public const array STAT_NAMES = ['crit' => 'Critical Strike', 'haste' => 'Haste', 'mastery' => 'Mastery', 'vers' => 'Versatility'];
 
     /** Below this many rated items, a share swings too much on a single item to call it a lean. */

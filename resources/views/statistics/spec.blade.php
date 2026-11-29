@@ -42,7 +42,7 @@
                         <tr class="tracking-wide uppercase">
                             <th class="px-3 py-2 text-left">Slot</th>
                             <th class="px-2 py-2">Items</th>
-                            @foreach ($statistics['bySource'] as $type => $count)
+                            @foreach (GearStatistics::BREAKDOWN_SOURCES as $type)
                                 <th class="px-2 py-2">{{ GearCatalog::SOURCE_TYPES[$type] }}</th>
                             @endforeach
                             @foreach ($pairs as $pair)
@@ -63,8 +63,8 @@
                                 @else
                                     <td class="px-2 py-1.5 text-center font-semibold tabular-nums">{{ $row['items'] }}</td>
                                 @endif
-                                @foreach ($row['bySource'] as $count)
-                                    <td class="px-2 py-1.5 text-center text-gray-600 tabular-nums dark:text-gray-400">{{ $count }}</td>
+                                @foreach (GearStatistics::BREAKDOWN_SOURCES as $type)
+                                    <td class="px-2 py-1.5 text-center text-gray-600 tabular-nums dark:text-gray-400">{{ $row['bySource'][$type] }}</td>
                                 @endforeach
                                 @foreach ([...$row['pairs'], 'other' => $row['other']] as $count)
                                     @if ($count === 0)

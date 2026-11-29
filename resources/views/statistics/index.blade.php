@@ -7,8 +7,6 @@
     $profile = $overall['profile'];
     // a share this many points off the overall one gets the full diverging color
     $fullDeviation = 0.2;
-    // every spec gets a full tier set, so a tier column would just repeat the same count
-    $specSourceTypes = array_values(array_diff(array_keys($overall['bySource']), ['tier']));
     $maxItems = max(array_map(fn (array $spec): int => $spec['profile']['items'], $specs));
     $slots = array_values(array_filter(Slot::cases(), fn (Slot $slot): bool => collect($specs)->contains(fn (array $spec): bool => $spec['coverage'][$slot->value] !== null)));
     $slotMax = collect($slots)->mapWithKeys(fn (Slot $slot): array => [$slot->value => max(1, ...array_map(fn (array $spec): int => $spec['coverage'][$slot->value] ?? 0, $specs))]);
@@ -76,7 +74,7 @@
                         <tr>
                             <th class="px-3 py-2 text-left">Spec</th>
                             <th class="px-3 py-2 text-left">Items</th>
-                            @foreach ($specSourceTypes as $type)
+                            @foreach (GearStatistics::BREAKDOWN_SOURCES as $type)
                                 <th class="px-2 py-2">{{ GearCatalog::SOURCE_TYPES[$type] }}</th>
                             @endforeach
                             @foreach (Stat::SECONDARY_KEYS as $stat)
@@ -99,7 +97,7 @@
                                         <span class="tabular-nums">{{ $spec['profile']['items'] }}</span>
                                     </div>
                                 </td>
-                                @foreach ($specSourceTypes as $type)
+                                @foreach (GearStatistics::BREAKDOWN_SOURCES as $type)
                                     <td class="px-2 py-1.5 text-center text-gray-600 tabular-nums dark:text-gray-400">{{ $spec['bySource'][$type] }}</td>
                                 @endforeach
                                 @foreach (Stat::SECONDARY_KEYS as $stat)
