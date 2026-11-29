@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ForeverController;
 use App\Http\Controllers\GearController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\StatisticsController;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -28,6 +29,9 @@ Route::prefix('retail')->group(function (): void {
 });
 
 Route::get('/forever', ForeverController::class)->name('forever.index');
+
+Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
 // Retail pages lived at the root before game versions got their own prefix; shared links still point there.
 Route::get('/{path}', fn (Request $request, string $path): RedirectResponse => redirect()->to(
