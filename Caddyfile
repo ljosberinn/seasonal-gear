@@ -6,7 +6,7 @@
     @fingerprinted path /build/assets/*
     header @fingerprinted Cache-Control "public, max-age=31536000, immutable"
 
-    @static path /build/* /favicon.ico /logo.jpg /robots.txt
+    @static path /build/* /favicon.ico /logo.jpg
     header @static Vercel-CDN-Cache-Control "max-age=31536000"
     header @static ?Cache-Control "public, max-age=86400"
 
