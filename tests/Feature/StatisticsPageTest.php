@@ -66,6 +66,14 @@ class StatisticsPageTest extends TestCase
             ->assertSee('icons/medium/'.$highlights['items']['most']['icon'].'.jpg', false);
     }
 
+    public function test_specs_table_leaves_out_the_tier_set_column(): void
+    {
+        $this->get(route('statistics.index'))
+            ->assertOk()
+            ->assertSeeInOrder(['<th class="px-2 py-2">Raid</th>', '<th class="px-2 py-2">Dungeon</th>'], false)
+            ->assertDontSee('<th class="px-2 py-2">Tier Set</th>', false);
+    }
+
     public function test_coverage_tells_empty_slots_from_unusable_ones(): void
     {
         $specs = collect($this->app->make(GearStatistics::class)->specs())->keyBy(fn (array $spec): string => "{$spec['classKey']}/{$spec['specKey']}");
