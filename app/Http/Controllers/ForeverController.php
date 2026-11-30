@@ -67,7 +67,7 @@ class ForeverController extends Controller
 
         return view('forever.index', [
             'build' => $catalog->build(),
-            'preview' => PagePreview::forever($filter, $paginator->total(), $classes[$filter->class] ?? null),
+            'preview' => PagePreview::forever($filter, $paginator->total(), $filter->class === null ? null : $classes[$filter->class] ?? null),
             'ratingsPerPercent' => $catalog->ratingsPerPercent(),
             'paginator' => $paginator,
             'slots' => collect($paginator->items())->groupBy('slot'),

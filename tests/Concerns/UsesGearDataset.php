@@ -49,8 +49,8 @@ trait UsesGearDataset
         $instanceIds = ['The Venomous Abyss' => 1320, 'The Tidebound Grotto' => 1317, "The Unbinding of Kith'ix" => 1324, 'Voidscar Arena' => 1313, 'The Blinding Vale' => 1309];
         $encounterIds = ['The Lost Explorers' => 2894, 'Vashnik the Malignant' => 2882, "Ula'tek" => 2895, 'Nymrissa Wavecaller' => 2849, "Kith'ix" => 2896, "Taz'Rah" => 2791, 'Lightblossom Trinity' => 2769];
         $source = fn (int $itemId, string $type, ?string $instance = null, ?string $encounter = null): array => [
-            'itemId' => $itemId, 'type' => $type, 'instanceId' => $instanceIds[$instance] ?? null, 'instance' => $instance,
-            'encounterId' => $encounterIds[$encounter] ?? null, 'encounter' => $encounter, 'itemLevel' => 334,
+            'itemId' => $itemId, 'type' => $type, 'instanceId' => $instance === null ? null : $instanceIds[$instance], 'instance' => $instance,
+            'encounterId' => $encounter === null ? null : $encounterIds[$encounter], 'encounter' => $encounter, 'itemLevel' => 334,
         ];
 
         return [
