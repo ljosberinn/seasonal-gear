@@ -72,11 +72,20 @@ class ImportGear extends Command
             $dataset['wowheadPath'] = $ptr->wowheadPath;
         }
 
-        $this->components->task('Resolving instance icons on Wowhead', function () use ($wowhead, &$dataset): void {
-            $icons = $wowhead->achievementIcons(array_values(array_filter(array_column($dataset['instances'], 'achievementId'))));
+        $this->components->task('Resolving instance and boss icons on Wowhead', function () use ($wowhead, &$dataset): void {
+            $icons = $wowhead->achievementIcons(array_values(array_filter([
+                ...array_column($dataset['instances'], 'achievementId'),
+                ...array_column($dataset['encounters'], 'achievementId'),
+            ])));
 
             foreach ($dataset['instances'] as &$instance) {
-                $instance['icon'] = $icons[$instance['achievementId']] ?? null;
+                $instance['icon'] = $instance['achievementId'] === null ? null : $icons[$instance['achievementId']] ?? null;
+            }
+
+            unset($instance);
+
+            foreach ($dataset['encounters'] as &$encounter) {
+                $encounter['icon'] = $icons[$encounter['achievementId']] ?? null;
             }
         });
 
@@ -98,6 +107,17 @@ class ImportGear extends Command
         if ($untracedTierPieces > 0) {
             // tokens are matched by the slot named in their use spell's text, which a reword breaks
             $this->components->warn("{$untracedTierPieces} tier pieces match no token, so they name no boss.");
+        }
+
+        $iconlessBosses = collect($dataset['sources'])
+            ->where('type', 'raid')
+            ->whereNotNull('encounterId')
+            ->pluck('encounter', 'encounterId')
+            ->diffKeys(collect($dataset['encounters'])->whereNotNull('icon'));
+
+        if ($iconlessBosses->isNotEmpty()) {
+            // bosses are matched to their achievement by its "Mythic: <boss>" title, which a rename breaks
+            $this->components->warn('Raid bosses without an icon: '.$iconlessBosses->sort()->implode(', '));
         }
 
         $this->writeDataset($output, $dataset);

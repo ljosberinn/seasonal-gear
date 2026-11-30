@@ -152,7 +152,18 @@ class GearPageTest extends TestCase
     {
         $this->get(route('gear.index', ['sources' => ['tier']]))
             ->assertOk()
-            ->assertSeeInOrder(['Calamitous Echo&#039;s Sundered Peaks', 'The Lost Explorers', 'The Venomous Abyss'], false);
+            ->assertSeeInOrder(['Calamitous Echo&#039;s Sundered Peaks', 'icons/medium/inv_121_raid_achievement_tortollans.jpg', 'The Lost Explorers', 'The Venomous Abyss'], false);
+    }
+
+    public function test_sources_show_the_icon_of_the_boss_they_drop_from(): void
+    {
+        $this->get(route('gear.index', ['sources' => ['raid']]))
+            ->assertOk()
+            ->assertSeeInOrder([
+                'Vile Alchemist&#039;s Band',
+                'icons/medium/inv_121_raid_achievement_alchemist.jpg', 'Vashnik the Malignant', 'The Venomous Abyss',
+                'icons/medium/achievement_boss_elitenagamale.jpg', 'Nymrissa Wavecaller', 'The Tidebound Grotto',
+            ], false);
     }
 
     public function test_ignores_the_encounter_without_an_explicit_raid_source(): void
@@ -170,25 +181,63 @@ class GearPageTest extends TestCase
             ->assertDontSee('name="encounter"', false);
     }
 
-    public function test_raid_card_offers_every_boss_by_raid_in_journal_order(): void
+    public function test_raid_card_offers_every_boss_with_its_icon_by_raid_in_journal_order(): void
     {
         $this->get(route('gear.index', ['sources' => ['dungeon']]))
             ->assertOk()
             ->assertSeeInOrder([
                 'href="'.e(route('gear.index', ['sources' => ['raid', 'tier', 'dungeon']])).'"', 'All Encounters',
+                // the main raid leads, though it sorts last by name and journal instance ID
                 'The Venomous Abyss',
                 // a boss whose only loot here is its tier token
-                'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2894])).'"', 'The Lost Explorers',
-                'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2882])).'"', 'Vashnik the Malignant',
-                'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2895])).'"', 'Ula&#039;tek',
+                'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2894])).'"', 'icons/medium/inv_121_raid_achievement_tortollans.jpg', 'The Lost Explorers',
+                'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2882])).'"', 'icons/medium/inv_121_raid_achievement_alchemist.jpg', 'Vashnik the Malignant',
+                'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2895])).'"', 'icons/medium/inv_121_raid_achievement_ulatek.jpg', 'Ula&#039;tek',
+                'The Tidebound Grotto',
+                'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2849])).'"', 'icons/medium/achievement_boss_elitenagamale.jpg', 'Nymrissa Wavecaller',
+                'The Unbinding of Kith&#039;ix',
+                'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2896])).'"', 'icons/medium/8214194.jpg', 'Kith&#039;ix',
             ], false);
     }
 
-    public function test_raid_card_names_the_picked_boss(): void
+    public function test_raid_order_leads_with_the_raid_dropping_tier_tokens_even_with_fewer_bosses(): void
+    {
+        $dataset = $this->gearDataset();
+        $dataset['sources'] = array_map(fn (array $source): array => $source['type'] === 'tier'
+            ? [...$source, 'instanceId' => 1317, 'instance' => 'The Tidebound Grotto', 'encounterId' => 2849, 'encounter' => 'Nymrissa Wavecaller']
+            : $source, $dataset['sources']);
+        $this->useGearDataset($dataset);
+
+        $raidOrder = $this->app->make(GearCatalog::class)->raidOrder();
+
+        $this->assertSame([1317, 1320, 1324], $raidOrder);
+    }
+
+    public function test_raid_order_falls_back_to_the_most_bosses_then_journal_order_without_traced_tier_pieces(): void
+    {
+        $dataset = $this->gearDataset();
+        $dataset['sources'] = array_map(fn (array $source): array => $source['type'] === 'tier'
+            ? [...$source, 'instanceId' => null, 'instance' => null, 'encounterId' => null, 'encounter' => null]
+            : $source, $dataset['sources']);
+        $this->useGearDataset($dataset);
+
+        $raidOrder = $this->app->make(GearCatalog::class)->raidOrder();
+
+        $this->assertSame([1320, 1317, 1324], $raidOrder);
+    }
+
+    public function test_boss_icons_leave_out_bosses_wowhead_had_no_icon_for(): void
+    {
+        $icons = $this->app->make(GearCatalog::class)->encounterIcons();
+
+        $this->assertSame([2849, 2882, 2894, 2895, 2896], array_keys($icons));
+    }
+
+    public function test_raid_card_names_the_picked_boss_with_its_icon(): void
     {
         $this->get(route('gear.index', ['sources' => ['raid'], 'encounter' => 2895]))
             ->assertOk()
-            ->assertSeeInOrder(['value="raid"', 'Ula&#039;tek</span>', 'All Encounters'], false);
+            ->assertSeeInOrder(['icons/medium/inv_121_raid_achievement_ulatek.jpg', 'value="raid"', 'Ula&#039;tek</span>', 'All Encounters'], false);
     }
 
     public function test_all_sources_replaces_the_picked_boss(): void
@@ -208,7 +257,7 @@ class GearPageTest extends TestCase
         $this->assertSame(4, $counts['anyStat']);
         $this->assertSame(9, $counts['anySource']);
         $this->assertSame(4, $counts['anyEncounter']);
-        $this->assertSame([2894 => 1, 2882 => 1, 2895 => 2], array_filter($counts['encounters']));
+        $this->assertSame([2894 => 1, 2882 => 1, 2895 => 2, 2849 => 1, 2896 => 1], array_filter($counts['encounters']));
     }
 
     public function test_counts_each_option_against_the_other_groups_filters(): void

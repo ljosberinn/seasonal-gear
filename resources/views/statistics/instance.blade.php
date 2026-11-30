@@ -7,6 +7,7 @@
     $profile = $instance['profile'];
     $armorTypes = ['Cloth', 'Leather', 'Mail', 'Plate'];
     $armorSlots = array_values(array_filter(Slot::cases(), fn (Slot $slot): bool => $slot->isArmor()));
+    $hasEncounterIcons = array_filter(array_column($instance['encounters'], 'icon')) !== [];
 @endphp
 
 <x-layout :title="$instance['name'].' Statistics'" :build="$meta['build']" :preview="$preview">
@@ -14,7 +15,7 @@
         <x-stats.back-link />
 
         <h1 class="mt-4 flex items-center gap-3 text-2xl font-semibold">
-            <x-stats.instance-icon :icon="$instance['icon']" class="size-8" />
+            <x-gear.achievement-icon :icon="$instance['icon']" class="size-8" />
             {{ $instance['name'] }}
         </h1>
         <p class="mt-2 text-gray-600 dark:text-gray-400">{{ GearCatalog::SOURCE_TYPES[$instance['type']] }}</p>
@@ -47,7 +48,12 @@
                     <tbody class="divide-y divide-gray-100 dark:divide-gray-800 *:even:bg-gray-50 dark:*:even:bg-gray-900/40">
                         @foreach ($instance['encounters'] as $encounter)
                             <tr>
-                                <td class="px-3 py-1.5 whitespace-nowrap">{{ $encounter['name'] }}</td>
+                                <td class="px-3 py-1.5 whitespace-nowrap">
+                                    <span class="flex items-center gap-1.5">
+                                        <x-gear.achievement-icon :icon="$encounter['icon']" :placeholder="$hasEncounterIcons" class="size-[1em]" />
+                                        {{ $encounter['name'] }}
+                                    </span>
+                                </td>
                                 <td class="px-2 py-1.5 text-center tabular-nums">{{ $encounter['profile']['items'] }}</td>
                                 @foreach (Stat::SECONDARY_KEYS as $stat)
                                     @php($count = $encounter['profile']['presence'][$stat])
@@ -116,8 +122,11 @@
                         <tbody class="border-t border-gray-200 dark:border-gray-800">
                             <tr class="bg-gray-50 dark:bg-gray-900/40">
                                 <th scope="colgroup" colspan="4" class="px-3 py-2 text-left font-semibold">
-                                    {{ $encounter['name'] }}
-                                    <span class="ml-1 text-xs font-normal text-gray-500 dark:text-gray-400">{{ Str::plural('item', count($encounter['items']), prependCount: true) }}</span>
+                                    <span class="flex items-baseline gap-1.5">
+                                        <x-gear.achievement-icon :icon="$encounter['icon']" class="size-[1em] self-center" />
+                                        {{ $encounter['name'] }}
+                                        <span class="ml-0.5 text-xs font-normal text-gray-500 dark:text-gray-400">{{ Str::plural('item', count($encounter['items']), prependCount: true) }}</span>
+                                    </span>
                                 </th>
                             </tr>
                             @foreach ($encounter['items'] as $item)

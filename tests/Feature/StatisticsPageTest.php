@@ -35,6 +35,17 @@ class StatisticsPageTest extends TestCase
         $this->assertSame(['raid' => 3, 'tier' => 1, 'dungeon' => 2], $overall['bySource']);
     }
 
+    public function test_summary_lists_raids_by_relevance_before_dungeons_by_name(): void
+    {
+        $instances = $this->app->make(GearStatistics::class)->instances();
+
+        $this->assertSame(['The Venomous Abyss', 'The Tidebound Grotto', "The Unbinding of Kith'ix", 'The Blinding Vale', 'Voidscar Arena'], array_column($instances, 'name'));
+
+        $this->get(route('statistics.index'))
+            ->assertOk()
+            ->assertSeeInOrder(array_map(fn (int $id): string => route('statistics.instance', $id), [1320, 1317, 1324, 1309, 1313]));
+    }
+
     public function test_slot_counts_link_to_the_matching_gear(): void
     {
         $allSources = ['raid', 'tier', 'dungeon', 'delve', 'world', 'crafted'];
@@ -148,6 +159,22 @@ class StatisticsPageTest extends TestCase
             ->assertSeeInOrder(['Armor', 'Loot', 'The Lost Explorers', "Calamitous Echo's Sundered Peaks", 'Vashnik the Malignant', "Vile Alchemist's Band", "Ula'tek", 'Aqirbane Reliquary', "Voracious Heart of Ula'tek"], false)
             ->assertSee('item=268265?bonus=13987:13848&amp;ilvl=344', false)
             ->assertSee(e(route('gear.index', ['set' => 2070, 'sources' => ['raid', 'tier', 'dungeon', 'delve', 'world', 'crafted']])), false);
+    }
+
+    public function test_instance_page_shows_boss_icons_beside_encounters_and_their_loot(): void
+    {
+        $instance = $this->app->make(GearStatistics::class)->instance(1320);
+
+        // tier pieces come from several bosses, so their row has no icon of its own
+        $this->assertSame(['inv_121_raid_achievement_alchemist', 'inv_121_raid_achievement_ulatek', null], array_column($instance['encounters'], 'icon'));
+        $this->assertSame(['inv_121_raid_achievement_tortollans', 'inv_121_raid_achievement_alchemist', 'inv_121_raid_achievement_ulatek'], array_column($instance['loot'], 'icon'));
+
+        $this->get(route('statistics.instance', 1320))
+            ->assertOk()
+            ->assertSeeInOrder([
+                'Encounters', 'icons/medium/inv_121_raid_achievement_alchemist.jpg', 'Vashnik the Malignant', 'icons/medium/inv_121_raid_achievement_ulatek.jpg', 'Ula&#039;tek', 'Tier Set',
+                'Loot', 'icons/medium/inv_121_raid_achievement_tortollans.jpg', 'The Lost Explorers',
+            ], false);
     }
 
     public function test_marks_retail_as_the_game_version_of_the_statistics(): void

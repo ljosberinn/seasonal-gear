@@ -18,6 +18,7 @@
     $itemSetUrl = fn (int $id): string => $formAction.'?'.Arr::query(['set' => $id, 'sources' => $allSources] + Arr::except($query, ['set', 'sources', 'slot', 'stats', 'encounter']));
     $sourcesUrl = fn (array $sources, ?int $encounter = null): string => $formAction.'?'.Arr::query(['sources' => $sources, 'encounter' => $encounter] + Arr::except($query, ['sources', 'encounter']));
     $encounterName = $filter->encounter === null ? null : collect($raids)->pluck("encounters.{$filter->encounter}")->filter()->first();
+    $encounterIcon = fn (?int $encounterId): ?string => $encounterId === null ? null : $encounterIcons[$encounterId] ?? null;
     $specOptionsFor = fn (string $key): array => [
         ['href' => route('gear.class', ['class' => $key] + $query), 'label' => 'All Specs', 'active' => $classKey === $key && $specKey === null, 'icon' => $classes[$key]['icon'], 'color' => $classes[$key]['color']],
         ...collect($classes[$key]['specs'])->map(fn (array $spec, string $specKeyOption): array => [
@@ -98,7 +99,7 @@
                     @if ($key === 'raid' && $raids !== [])
                         {{-- picking a boss shows only its loot, tier pieces from its tokens included; the other sources can be ticked back on --}}
                         <div data-flyout class="relative">
-                            <x-filter.card data-flyout-trigger class="h-full" :active="in_array($key, $filter->sources, true)" :count="$counts['sources'][$key]">
+                            <x-filter.card data-flyout-trigger class="h-full" :active="in_array($key, $filter->sources, true)" :count="$counts['sources'][$key]" :icon="$encounterIcon($filter->encounter)">
                                 <input type="checkbox" name="sources[]" value="{{ $key }}" aria-controls="raid-encounters" aria-expanded="false" class="sr-only" @checked(in_array($key, $filter->sources, true))>
                                 {{ $encounterName ?? $label }}
                             </x-filter.card>
@@ -115,7 +116,7 @@
                                             <span id="raid-{{ $instanceId }}" class="block px-1 pt-1.5 pb-1 text-xs tracking-wide text-gray-500 uppercase dark:text-gray-400">{{ $raid['name'] }}</span>
                                             <ul aria-labelledby="raid-{{ $instanceId }}" class="grid gap-1">
                                                 @foreach ($raid['encounters'] as $encounterId => $name)
-                                                    <li><x-filter.card :href="$sourcesUrl(GearCatalog::ENCOUNTER_SOURCE_TYPES, $encounterId)" :active="$filter->encounter === $encounterId" :count="$counts['encounters'][$encounterId]">{{ $name }}</x-filter.card></li>
+                                                    <li><x-filter.card :href="$sourcesUrl(GearCatalog::ENCOUNTER_SOURCE_TYPES, $encounterId)" :active="$filter->encounter === $encounterId" :count="$counts['encounters'][$encounterId]" :icon="$encounterIcon($encounterId)">{{ $name }}</x-filter.card></li>
                                                 @endforeach
                                             </ul>
                                         </li>
@@ -253,8 +254,11 @@
                             <td @class(['space-y-1 px-3 py-2 max-sm:col-start-2 max-sm:row-start-2 max-sm:p-0 max-sm:text-right', 'max-sm:row-span-2' => $filter->slot === null])>
                                 @foreach ($item['sources'] as $source)
                                     <div class="sm:whitespace-nowrap">
-                                        {{-- without a boss, the source type (Tier Set, World, Crafted, …) is the most specific source --}}
-                                        <div>{{ $source['encounter'] ?? GearCatalog::SOURCE_TYPES[$source['type']] }}</div>
+                                        <div class="flex items-center gap-1.5 max-sm:justify-end">
+                                            <x-gear.achievement-icon :icon="$encounterIcon($source['encounterId'])" class="size-[1em]" />
+                                            {{-- without a boss, the source type (Tier Set, World, Crafted, …) is the most specific source --}}
+                                            {{ $source['encounter'] ?? GearCatalog::SOURCE_TYPES[$source['type']] }}
+                                        </div>
                                         @if ($source['instance'])
                                             <div class="text-xs text-gray-500 dark:text-gray-400">{{ $source['instance'] }}</div>
                                         @endif
