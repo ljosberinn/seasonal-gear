@@ -23,6 +23,19 @@ return [
     'data_path' => env('GEAR_DATA_PATH', resource_path('data/gear.json')),
 
     /*
+    | Written by `php artisan gear:import --ptr` from whichever PTR product is furthest ahead, keyed
+    | here by wago.tools product with the Wowhead path of its tooltips. The season and expansion
+    | overrides replace Retail's keys of the same name while the PTR runs the next season; once that
+    | season goes live they move into the Retail config and these empty again.
+    */
+    'ptr' => [
+        'data_path' => env('GEAR_PTR_DATA_PATH', resource_path('data/ptr.json')),
+        'products' => ['wowt' => 'ptr', 'wowxptr' => 'ptr-2'],
+        'season' => [],
+        'expansion' => [],
+    ],
+
+    /*
     | DB2 can't tell which season is live, so the season is pinned here.
     | See docs/dbc-current-season.md for how each value was derived.
     */
