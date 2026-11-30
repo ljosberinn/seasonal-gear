@@ -180,6 +180,21 @@ class ForeverPageTest extends TestCase
             ->assertSee('No items match these filters.');
     }
 
+    public function test_preview_describes_the_selection_and_names_the_build(): void
+    {
+        $this->useForeverDataset();
+
+        $this->get(route('forever.index', ['slot' => 'legs']))
+            ->assertOk()
+            ->assertSee('<meta property="og:description" content="2 Legs items available in WoW Forever. 1.60.1 (Build 71139)">', false)
+            ->assertSee('<meta property="og:image" content="'.asset('logo.jpg').'">', false);
+
+        $this->get(route('forever.index', ['class' => 'warrior', 'stats' => ['hit', 'block-value']]))
+            ->assertOk()
+            ->assertSee('<meta property="og:description" content="1 item available for Warriors using Hit/Block Value. 1.60.1 (Build 71139)">', false)
+            ->assertSee('icons/large/classicon_warrior.jpg', false);
+    }
+
     public function test_slot_filter_shows_only_that_slot(): void
     {
         $this->useForeverDataset();
