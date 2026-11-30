@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Gear\ForeverCatalog;
 use App\Gear\ForeverFilter;
 use App\Gear\ForeverStat;
+use App\Gear\PagePreview;
 use App\Gear\Slot;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -62,8 +63,11 @@ class ForeverController extends Controller
             ['path' => $request->url(), 'query' => $request->query()],
         );
 
+        $classes = array_intersect_key(config('classes'), config('forever.classes'));
+
         return view('forever.index', [
             'build' => $catalog->build(),
+            'preview' => PagePreview::forever($filter, $paginator->total(), $classes[$filter->class] ?? null),
             'ratingsPerPercent' => $catalog->ratingsPerPercent(),
             'paginator' => $paginator,
             'slots' => collect($paginator->items())->groupBy('slot'),
@@ -71,7 +75,7 @@ class ForeverController extends Controller
             'effectOptions' => $catalog->effectOptions(),
             'bonusOptions' => $catalog->bonusOptions(),
             'filter' => $filter,
-            'classes' => array_intersect_key(config('classes'), config('forever.classes')),
+            'classes' => $classes,
             'maxLevel' => $maxLevel,
         ]);
     }

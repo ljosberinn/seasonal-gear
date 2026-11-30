@@ -229,12 +229,12 @@ class GearPageTest extends TestCase
     {
         $this->get(route('gear.index'))
             ->assertOk()
-            ->assertSee('<meta property="og:description" content="6 items available in Test Season.">', false)
+            ->assertSee('<meta property="og:description" content="6 items available in Test Season. 12.1.5 (Build 70961)">', false)
             ->assertSee('<meta property="og:image" content="'.asset('logo.jpg').'">', false);
 
         $this->get(route('gear.class', ['class' => 'paladin', 'spec' => 'retribution', 'stats' => ['haste', 'vers'], 'sources' => ['world']]))
             ->assertOk()
-            ->assertSee('<meta property="og:description" content="1 item available for Retribution Paladin using Haste/Vers from World.">', false)
+            ->assertSee('<meta property="og:description" content="1 item available for Retribution Paladin using Haste/Vers from World. 12.1.5 (Build 70961)">', false)
             ->assertSee('<meta property="og:image" content="https://wow.zamimg.com/images/wow/icons/large/spell_holy_auraoflight.jpg">', false);
 
         $this->get(route('gear.class', ['class' => 'paladin', 'slot' => 'head', 'sources' => self::ALL_SOURCES]))

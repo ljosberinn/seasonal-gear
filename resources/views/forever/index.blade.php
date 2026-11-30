@@ -31,7 +31,7 @@
     $selectedClass = collect($classOptions)->firstWhere('active', true);
 @endphp
 
-<x-layout title="WoW Forever" :build="$build">
+<x-layout title="WoW Forever" :build="$build" :preview="$preview">
     <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <h1 class="sr-only">WoW Forever Gear</h1>
 

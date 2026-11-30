@@ -53,6 +53,24 @@ class PagePreview
     }
 
     /**
+     * e.g. "12 Legs items available for Warriors using Hit/Block Value."
+     *
+     * @param  array{name: string, icon: string}|null  $class
+     * @return Preview
+     */
+    public static function forever(ForeverFilter $filter, int $count, ?array $class): array
+    {
+        $audience = $class === null ? 'in WoW Forever' : 'for '.Str::plural($class['name']);
+        $description = $count.' '.($filter->slot === null ? '' : $filter->slot->label().' ').Str::plural('item', $count)." available {$audience}";
+
+        if ($filter->stats !== []) {
+            $description .= ' using '.implode('/', array_map(fn (string $stat): string => ForeverStat::fromKey($stat)->label(), $filter->stats));
+        }
+
+        return ['description' => $description.'.', 'image' => self::icon($class['icon'] ?? null)];
+    }
+
+    /**
      * @param  array{profile: Profile}  $overall
      * @return Preview
      */
@@ -92,6 +110,14 @@ class PagePreview
             'description' => trim("{$items} ".Str::plural('item', $items)." from {$instance['name']}. ".self::secondarySpread($instance['profile'])),
             'image' => self::icon($instance['icon']),
         ];
+    }
+
+    /**
+     * e.g. "12.1.5 (Build 70961)" for build "12.1.5.70961".
+     */
+    public static function buildLabel(string $build): string
+    {
+        return Str::beforeLast($build, '.').' (Build '.Str::afterLast($build, '.').')';
     }
 
     /**
