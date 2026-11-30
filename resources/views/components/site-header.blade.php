@@ -17,6 +17,8 @@
             'icon' => $version->icon(),
             // statistics belong to a game version, so its tab stays marked there without being the current page
             'current' => $version === $currentGameVersion ? (request()->routeIs('gear.*') ? 'page' : 'true') : null,
+            // PTR borrows Retail's logo, so only its label tells the two apart on phones
+            'iconOnlyOnPhones' => $version !== GameVersion::Ptr,
         ], app(GearCatalogs::class)->available()),
         ['label' => 'Forever', 'href' => route('forever.index'), 'icon' => 'forever.png', 'current' => request()->routeIs('forever.*') ? 'page' : null],
     ];
@@ -43,8 +45,8 @@
                         'border-gray-200 bg-gray-50 text-gray-600 hover:border-gray-300 hover:text-gray-900 dark:border-gray-800 dark:bg-gray-900/40 dark:text-gray-400 dark:hover:border-gray-700 dark:hover:text-gray-100' => $version['current'] === null,
                     ])>
                         <img src="{{ asset('images/game-versions/'.$version['icon']) }}" alt="" width="24" height="24" class="size-6 shrink-0 object-contain">
-                        {{-- phones show only the logos, next to the site name --}}
-                        <span class="sr-only sm:not-sr-only">{{ $version['label'] }}</span>
+                        {{-- phones show only the logos next to the site name, unless a logo is shared --}}
+                        <span @class(['sr-only sm:not-sr-only' => $version['iconOnlyOnPhones'] ?? true])>{{ $version['label'] }}</span>
                     </a>
                 @endforeach
             </nav>

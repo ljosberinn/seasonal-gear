@@ -41,9 +41,9 @@ class PtrPageTest extends TestCase
         $this->usePtrDataset();
 
         $this->get('/ptr/paladin/protection')->assertOk()->assertSee('Protection');
-        $this->get('/ptr/statistics')->assertOk();
-        $this->get('/ptr/statistics/paladin/protection')->assertOk()->assertSee('Protection');
-        $this->get('/ptr/statistics/instances/1320')->assertOk()->assertSee('The Venomous Abyss');
+        $this->get('/ptr/statistics')->assertOk()->assertSee('12.1.7.71087');
+        $this->get('/ptr/statistics/paladin/protection')->assertOk()->assertSee('Protection')->assertSee('12.1.7.71087');
+        $this->get('/ptr/statistics/instances/1320')->assertOk()->assertSee('The Venomous Abyss')->assertSee('12.1.7.71087');
         $this->get('/ptr/nonsense')->assertNotFound();
     }
 
@@ -106,6 +106,16 @@ class PtrPageTest extends TestCase
     private function assertTab(string $html, string $path, ?string $current): void
     {
         $this->assertMatchesRegularExpression('~<a href="'.preg_quote(url($path), '~').'"\s+'.($current === null ? '' : 'aria-current="'.$current.'"\s+').'class="flex items-center gap-2~', $html);
+    }
+
+    public function test_ptr_tab_keeps_its_label_on_phones(): void
+    {
+        $this->usePtrDataset();
+
+        $this->get('/ptr')
+            ->assertOk()
+            ->assertSee('<span class="sr-only sm:not-sr-only">Retail</span>', false)
+            ->assertSee('<span class="">PTR</span>', false);
     }
 
     public function test_ptr_tab_hidden_without_a_ptr_dataset(): void
