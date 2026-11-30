@@ -43,19 +43,19 @@ class GearCatalog
 
     private const array ARMOR_TYPES = [1 => 'Cloth', 2 => 'Leather', 3 => 'Mail', 4 => 'Plate', 6 => 'Shield'];
 
-    /** @var array{build: string, season: array{slug: string, name: string}, instances: array<string, array{name: string, achievementId: ?int, icon: ?string}>, tracks: array<string, string>, items: list<array<string, mixed>>, sources: list<array<string, mixed>>}|null */
+    /** @var array{build: string, wowheadPath?: string, season: array{slug: string, name: string}, instances: array<string, array{name: string, achievementId: ?int, icon: ?string}>, tracks: array<string, string>, items: list<array<string, mixed>>, sources: list<array<string, mixed>>}|null */
     private ?array $dataset = null;
 
     public function __construct(private readonly string $path) {}
 
     /**
-     * @return array{build: string, season: array{slug: string, name: string}}
+     * @return array{build: string, season: array{slug: string, name: string}, wowheadPath: ?string}
      */
     public function meta(): array
     {
         $dataset = $this->dataset();
 
-        return ['build' => $dataset['build'], 'season' => $dataset['season']];
+        return ['build' => $dataset['build'], 'season' => $dataset['season'], 'wowheadPath' => $dataset['wowheadPath'] ?? null];
     }
 
     /**

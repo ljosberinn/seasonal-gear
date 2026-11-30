@@ -1,9 +1,11 @@
 <?php
 
+use App\Gear\GameVersion;
 use App\Http\Controllers\ForeverController;
 use App\Http\Controllers\GearController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\StatisticsController;
+use App\Http\Middleware\ServeGameVersion;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -11,22 +13,25 @@ use Illuminate\Support\Facades\Route;
 // A temporary redirect, so "/" can later become a game version picker without browsers having cached the move.
 Route::get('/', fn (Request $request): RedirectResponse => redirect()->to(route('gear.index', $request->query())))->name('home');
 
-Route::prefix('retail')->group(function (): void {
-    Route::get('/', GearController::class)->name('gear.index');
+Route::prefix('{gameVersion}')
+    ->where(['gameVersion' => implode('|', array_column(GameVersion::cases(), 'value'))])
+    ->middleware(ServeGameVersion::class)
+    ->group(function (): void {
+        Route::get('/', GearController::class)->name('gear.index');
 
-    // registered before the class route, which would otherwise read "statistics" as a class
-    Route::get('/statistics', [StatisticsController::class, 'index'])->name('statistics.index');
-    Route::get('/statistics/instances/{instance}', [StatisticsController::class, 'instance'])
-        ->whereNumber('instance')
-        ->name('statistics.instance');
-    Route::get('/statistics/{class}/{spec}', [StatisticsController::class, 'spec'])
-        ->where(['class' => '[a-z-]+', 'spec' => '[a-z-]+'])
-        ->name('statistics.spec');
+        // registered before the class route, which would otherwise read "statistics" as a class
+        Route::get('/statistics', [StatisticsController::class, 'index'])->name('statistics.index');
+        Route::get('/statistics/instances/{instance}', [StatisticsController::class, 'instance'])
+            ->whereNumber('instance')
+            ->name('statistics.instance');
+        Route::get('/statistics/{class}/{spec}', [StatisticsController::class, 'spec'])
+            ->where(['class' => '[a-z-]+', 'spec' => '[a-z-]+'])
+            ->name('statistics.spec');
 
-    Route::get('/{class}/{spec?}', GearController::class)
-        ->where(['class' => '[a-z-]+', 'spec' => '[a-z-]+'])
-        ->name('gear.class');
-});
+        Route::get('/{class}/{spec?}', GearController::class)
+            ->where(['class' => '[a-z-]+', 'spec' => '[a-z-]+'])
+            ->name('gear.class');
+    });
 
 Route::get('/forever', ForeverController::class)->name('forever.index');
 
