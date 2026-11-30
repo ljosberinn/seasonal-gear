@@ -7,6 +7,9 @@ use App\Gear\ForeverResolver;
 use Tests\Concerns\WritesForeverExports;
 use Tests\TestCase;
 
+/**
+ * @phpstan-import-type ForeverDataset from ForeverResolver
+ */
 class ForeverResolverTest extends TestCase
 {
     use WritesForeverExports;
@@ -169,7 +172,7 @@ class ForeverResolverTest extends TestCase
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ForeverDataset
      */
     private function resolve(): array
     {

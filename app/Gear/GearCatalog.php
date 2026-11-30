@@ -8,6 +8,9 @@ use RuntimeException;
 
 /**
  * Read side of the dataset written by `gear:import`.
+ *
+ * @phpstan-type Instance array{name: string, achievementId: ?int, icon: ?string, encounters: list<int>}
+ * @phpstan-type Dataset array{build: string, wowheadPath?: string, season: array{slug: string, name: string}, instances: array<int, Instance>, encounters: array<int, array{achievementId: int, icon: ?string}>, tracks: array<string, string>, items: list<array<string, mixed>>, sources: list<array<string, mixed>>}
  */
 class GearCatalog
 {
@@ -47,7 +50,7 @@ class GearCatalog
 
     private const array ARMOR_TYPES = [1 => 'Cloth', 2 => 'Leather', 3 => 'Mail', 4 => 'Plate', 6 => 'Shield'];
 
-    /** @var array{build: string, wowheadPath?: string, season: array{slug: string, name: string}, instances: array<string, array{name: string, achievementId: ?int, icon: ?string, encounters: list<int>}>, encounters: array<string, array{achievementId: int, icon: ?string}>, tracks: array<string, string>, items: list<array<string, mixed>>, sources: list<array<string, mixed>>}|null */
+    /** @var Dataset|null */
     private ?array $dataset = null;
 
     public function __construct(private readonly string $path) {}
@@ -65,7 +68,7 @@ class GearCatalog
     /**
      * Season instances, each with its journal encounter IDs in Adventure Guide order.
      *
-     * @return array<string, array{name: string, achievementId: ?int, icon: ?string, encounters: list<int>}> by journal instance ID
+     * @return array<int, Instance> by journal instance ID
      */
     public function instances(): array
     {
@@ -513,6 +516,7 @@ class GearCatalog
      */
     public function rankFor(array $item, ?string $track): ?array
     {
+        /** @var array<string, array{bonusList: int, itemLevel: int}> $ranks by upgrade track key */
         $ranks = $item['tracks'];
 
         if ($ranks === []) {
@@ -538,7 +542,7 @@ class GearCatalog
     }
 
     /**
-     * @return array{build: string, season: array{slug: string, name: string}, items: list<array<string, mixed>>, sources: list<array<string, mixed>>}
+     * @return Dataset
      */
     private function dataset(): array
     {

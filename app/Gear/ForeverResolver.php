@@ -9,6 +9,7 @@ namespace App\Gear;
  *
  * @phpstan-type ForeverEffect array{trigger: string, text: string}
  * @phpstan-type ForeverItem array{id: int, name: string, quality: int, itemLevel: int, requiredLevel: int, inventoryType: int, slot: string, classId: int, subclassId: int, allowableClass: int, stats: array<string, int>, effects: list<ForeverEffect>, effectCategories: array<string, float|null>, conditionalBonuses: list<ForeverBonus>}
+ * @phpstan-type ForeverDataset array{build: string, hotfixes: array<string, string>, ratingsPerPercent: array<string, float>, items: list<ForeverItem>, unknownStats: array<int, int>, unresolvedSpells: list<int>}
  */
 class ForeverResolver
 {
@@ -32,7 +33,7 @@ class ForeverResolver
     public function __construct(private readonly Db2Directory $db2, private readonly int $maxLevel) {}
 
     /**
-     * @return array{build: string, hotfixes: array<string, string>, ratingsPerPercent: array<string, float>, items: list<ForeverItem>, unknownStats: array<int, int>, unresolvedSpells: list<int>}
+     * @return ForeverDataset
      */
     public function resolve(string $build): array
     {
@@ -129,7 +130,7 @@ class ForeverResolver
      * Tooltip lines of each item's use, equip and chance on hit effects in tooltip order, their
      * categories with the highest value an item has in each, and their conditional bonuses.
      *
-     * @param  array<string, array<string, string>>  $items  by item ID
+     * @param  array<array-key, array<string, string>>  $items  by item ID
      * @return array<string, array{lines: list<ForeverEffect>, categories: array<string, float|null>, bonuses: list<ForeverBonus>}> by item ID
      */
     private function effects(array $items, SpellDescriptions $spells, ForeverEffectClassifier $classifier, ForeverBonusParser $bonusParser): array
