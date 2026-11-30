@@ -117,12 +117,13 @@ class StatisticsPageTest extends TestCase
             ->assertSee('<meta property="og:image" content="https://wow.zamimg.com/images/wow/icons/large/8039569.jpg">', false);
     }
 
-    public function test_instance_page_counts_tier_pieces_toward_the_raid(): void
+    public function test_instance_page_counts_tier_pieces_toward_the_raid_in_a_stat_row_of_their_own(): void
     {
         $instance = $this->app->make(GearStatistics::class)->instance(1320);
 
         $this->assertSame('raid', $instance['type']);
         $this->assertSame(4, $instance['profile']['items']);
+        // the tier piece's boss drops nothing else here, so it gets no row
         $this->assertSame(['Vashnik the Malignant', "Ula'tek", 'Tier Set'], array_column($instance['encounters'], 'name'));
 
         $this->get(route('statistics.instance', 1320))
@@ -133,17 +134,18 @@ class StatisticsPageTest extends TestCase
         $this->get(route('statistics.instance', 999))->assertNotFound();
     }
 
-    public function test_instance_page_lists_the_loot_per_encounter(): void
+    public function test_instance_page_lists_the_loot_per_encounter_with_tier_pieces_under_their_token_boss(): void
     {
         $instance = $this->app->make(GearStatistics::class)->instance(1320);
 
+        $this->assertSame(['The Lost Explorers', 'Vashnik the Malignant', "Ula'tek"], array_column($instance['loot'], 'name'));
         // by slot within an encounter, each item with the rank its tooltip links
-        $this->assertSame([268265, 270175], array_column($instance['encounters'][1]['items'], 'id'));
-        $this->assertSame(['bonusList' => 13848, 'itemLevel' => 344], $instance['encounters'][1]['items'][0]['rank']);
+        $this->assertSame([268265, 270175], array_column($instance['loot'][2]['items'], 'id'));
+        $this->assertSame(['bonusList' => 13848, 'itemLevel' => 344], $instance['loot'][2]['items'][0]['rank']);
 
         $this->get(route('statistics.instance', 1320))
             ->assertOk()
-            ->assertSeeInOrder(['Armor', 'Loot', 'Vashnik the Malignant', "Vile Alchemist's Band", "Ula'tek", 'Aqirbane Reliquary', "Voracious Heart of Ula'tek", 'Tier Set', "Calamitous Echo's Sundered Peaks"], false)
+            ->assertSeeInOrder(['Armor', 'Loot', 'The Lost Explorers', "Calamitous Echo's Sundered Peaks", 'Vashnik the Malignant', "Vile Alchemist's Band", "Ula'tek", 'Aqirbane Reliquary', "Voracious Heart of Ula'tek"], false)
             ->assertSee('item=268265?bonus=13987:13848&amp;ilvl=344', false)
             ->assertSee(e(route('gear.index', ['set' => 2070, 'sources' => ['raid', 'tier', 'dungeon', 'delve', 'world', 'crafted']])), false);
     }

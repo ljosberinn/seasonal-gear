@@ -135,6 +135,26 @@ class GearPageTest extends TestCase
             ->assertDontSee('Vile Alchemist');
     }
 
+    public function test_picked_boss_narrows_tier_pieces_to_the_ones_its_tokens_make(): void
+    {
+        $this->get(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2894]))
+            ->assertOk()
+            ->assertSee('Calamitous Echo')
+            ->assertDontSee('Aqirbane Reliquary');
+
+        $this->get(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2895]))
+            ->assertOk()
+            ->assertSee('Aqirbane Reliquary')
+            ->assertDontSee('Calamitous Echo');
+    }
+
+    public function test_tier_pieces_name_the_boss_that_drops_their_token(): void
+    {
+        $this->get(route('gear.index', ['sources' => ['tier']]))
+            ->assertOk()
+            ->assertSeeInOrder(['Calamitous Echo&#039;s Sundered Peaks', 'The Lost Explorers', 'The Venomous Abyss'], false);
+    }
+
     public function test_ignores_the_encounter_without_an_explicit_raid_source(): void
     {
         // unticking every source falls back to the defaults
@@ -155,10 +175,12 @@ class GearPageTest extends TestCase
         $this->get(route('gear.index', ['sources' => ['dungeon']]))
             ->assertOk()
             ->assertSeeInOrder([
-                'href="'.e(route('gear.index', ['sources' => ['raid', 'dungeon']])).'"', 'All Encounters',
+                'href="'.e(route('gear.index', ['sources' => ['raid', 'tier', 'dungeon']])).'"', 'All Encounters',
                 'The Venomous Abyss',
-                'href="'.e(route('gear.index', ['sources' => ['raid'], 'encounter' => 2882])).'"', 'Vashnik the Malignant',
-                'href="'.e(route('gear.index', ['sources' => ['raid'], 'encounter' => 2895])).'"', 'Ula&#039;tek',
+                // a boss whose only loot here is its tier token
+                'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2894])).'"', 'The Lost Explorers',
+                'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2882])).'"', 'Vashnik the Malignant',
+                'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2895])).'"', 'Ula&#039;tek',
             ], false);
     }
 
@@ -177,15 +199,16 @@ class GearPageTest extends TestCase
         $this->assertMatchesRegularExpression('/href="'.preg_quote(e(route('gear.index', ['sources' => self::ALL_SOURCES])), '/').'"\s+class="[^"]*">\s*<span class="grow">All Sources</', $content);
     }
 
-    public function test_counts_raid_loot_of_the_picked_boss_and_every_boss_against_the_other_groups_filters(): void
+    public function test_counts_raid_and_tier_loot_of_the_picked_boss_and_every_boss_against_the_other_groups_filters(): void
     {
-        $counts = $this->app->make(GearCatalog::class)->counts(new GearFilter(stats: ['crit'], sources: ['raid', 'dungeon'], encounter: 2895));
+        $counts = $this->app->make(GearCatalog::class)->counts(new GearFilter(stats: ['crit'], sources: ['raid', 'tier', 'dungeon'], encounter: 2895));
 
         $this->assertSame(2, $counts['sources']['raid']);
+        $this->assertSame(0, $counts['sources']['tier']);
         $this->assertSame(4, $counts['anyStat']);
         $this->assertSame(9, $counts['anySource']);
-        $this->assertSame(3, $counts['anyEncounter']);
-        $this->assertSame([2882 => 1, 2895 => 2], array_filter($counts['encounters']));
+        $this->assertSame(4, $counts['anyEncounter']);
+        $this->assertSame([2894 => 1, 2882 => 1, 2895 => 2], array_filter($counts['encounters']));
     }
 
     public function test_counts_each_option_against_the_other_groups_filters(): void
@@ -340,6 +363,10 @@ class GearPageTest extends TestCase
         $this->get(route('gear.index', ['sources' => ['raid', 'dungeon'], 'encounter' => 2895]))
             ->assertOk()
             ->assertSee('content="4 items available in Test Season from Ula&#039;tek and Dungeon."', false);
+
+        $this->get(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2894]))
+            ->assertOk()
+            ->assertSee('content="1 item available in Test Season from The Lost Explorers."', false);
     }
 
     public function test_spec_override_limits_items_without_a_primary_stat(): void

@@ -80,6 +80,34 @@ That's an inference: every argument is a known season start/end TE.
 | 50187/50188 | TE(1552) == 1 / == 0 | S1 legacy dungeons, before/after |
 | 48764/48765, 44658/44659 | TE 600 / 574, 576 | TWW seasons |
 
+## Tier tokens
+
+Raid bosses list tier tokens in the journal, not the set pieces. Set pieces are found through the
+catalyst bonus tree (`ItemSparse.ItemSet` ≠ 0) and traced back to a token boss like this:
+
+```
+JournalEncounterItem.ItemID ─► Item (ClassID 15, SubclassID 0: junk, which also holds toys and hearthstones)
+  ├─ ItemSparse.AllowableClass = classes the token serves
+  └─ ItemXItemEffect ─► ItemEffect (TriggerType 0, on use) ─► Spell.Description_lang
+         "Create a soulbound set head item appropriate for your class."  → slot
+```
+
+A set piece drops where a token of its slot drops whose class mask contains the piece's
+`AllowableClass`. The spell's only effect is `SpellEffect` 157 with `EffectMiscValue_0` pointing at a
+server-side loot table, so the description text is the only client-side record of the slot.
+
+Midnight tokens go by armor type, one per boss and armor type:
+
+| Mask | Classes | Name (S2) |
+|---|---|---|
+| 35 | Warrior, Paladin, Death Knight | Venomforged |
+| 4164 | Hunter, Shaman, Evoker | Venomcast |
+| 3592 | Rogue, Monk, Druid, Demon Hunter | Venomcured |
+| 400 | Priest, Mage, Warlock | Venomwoven |
+
+On 12.1.5: The Twin Fangs → head, The Lost Explorers → shoulder, Vashnik the Malignant → chest,
+Entombed Sentinels → hands, Sszorak → legs. S1 tokens say "Synthesize" instead of "Create".
+
 ## Item level and stats
 
 Traced on `12.1.5.70961`. Reproduces all three reference items exactly:
