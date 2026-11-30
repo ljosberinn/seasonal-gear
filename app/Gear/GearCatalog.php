@@ -98,7 +98,8 @@ class GearCatalog
     /**
      * Raids by relevance: the one whose bosses drop tier tokens is the season's main raid, then the
      * one with the most bosses, which also leads when no tier piece could be traced to its token.
-     * Smaller raids follow in journal order.
+     * Smaller raids follow in journal order. `SeasonResolver::primaryRaid()` applies the same rule to
+     * tie lieutenant drops to the main raid.
      *
      * @return list<int> journal instance IDs
      */
@@ -284,14 +285,20 @@ class GearCatalog
 
             $sourceTypes = [];
             $encounters = [];
+            // All Encounters also lists raid loot no boss drops, such as the lieutenants' BoEs
+            $isRaidLoot = false;
 
             foreach ($sources as $source) {
                 if (self::isFromEncounter($source, $filter->encounter)) {
                     $sourceTypes[$source['type']] = true;
                 }
 
-                if (in_array($source['type'], self::ENCOUNTER_SOURCE_TYPES, true) && $source['encounterId'] !== null) {
-                    $encounters[$source['encounterId']] = true;
+                if (in_array($source['type'], self::ENCOUNTER_SOURCE_TYPES, true)) {
+                    $isRaidLoot = true;
+
+                    if ($source['encounterId'] !== null) {
+                        $encounters[$source['encounterId']] = true;
+                    }
                 }
             }
 
@@ -322,7 +329,7 @@ class GearCatalog
                     $counts['sources'][$type]++;
                 }
 
-                if ($encounters !== []) {
+                if ($isRaidLoot) {
                     $counts['anyEncounter']++;
                 }
 
@@ -432,7 +439,7 @@ class GearCatalog
      */
     private function hasStats(array $item, array $stats): bool
     {
-        // Crafted items take whichever secondaries the crafter picks.
+        // Crafted items take whichever secondaries the crafter picks, and random-stat drops can roll any.
         return $item['choiceStats'] || array_diff($stats, array_keys($item['secondaries'])) === [];
     }
 

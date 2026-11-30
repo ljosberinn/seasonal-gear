@@ -81,6 +81,8 @@ trait UsesGearDataset
                 $item(251199, 'Worldroot Canopy', 'head', 1, 4, 1, ['int'], ['mastery' => 3500, 'crit' => 3500]),
                 $item(900001, 'Hasty Helm', 'head', 1, 4, 4, ['str'], ['haste' => 4000, 'crit' => 3000], $heroOnly),
                 $item(271499, "Calamitous Echo's Sundered Peaks", 'shoulder', 3, 4, 3, ['agi', 'int'], ['crit' => 4846, 'vers' => 2154], ['allowableClass' => 4096, 'itemSet' => ['id' => 2058, 'name' => 'Echo of Calamity']]),
+                // listed after the tier piece, so only the source type order puts its loot group first
+                $item(271638, "Bound Serpent's Jade Eye", 'neck', 2, 4, 0, [], [], ['choiceStats' => true]),
                 $item(239652, "Martyr's Crown", 'head', 1, 4, 1, ['int'], [], ['choiceStats' => true, 'embellished' => true, 'itemLevel' => 331, 'tracks' => ['hero' => ['bonusList' => 13751, 'itemLevel' => 318], 'myth' => ['bonusList' => 13751, 'itemLevel' => 331]], 'defaultBonusLists' => [12497]]),
                 $item(900002, 'Greatsword of Testing', 'two-hand', 17, 2, 8, ['str'], ['haste' => 3500, 'vers' => 3500], $biteOfZuljan),
                 $item(900003, 'Staff of Testing', 'two-hand', 17, 2, 10, ['int'], ['haste' => 3500, 'vers' => 3500]),
@@ -101,6 +103,7 @@ trait UsesGearDataset
                 $source(900001, 'delve'),
                 // the boss drops only the token in this fixture
                 $source(271499, 'tier', 'The Venomous Abyss', 'The Lost Explorers'),
+                ['encounter' => 'BoE via Lieutenants'] + $source(271638, 'raid', 'The Venomous Abyss'),
                 $source(239652, 'crafted'),
                 $source(900002, 'world'),
                 $source(900003, 'world'),

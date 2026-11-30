@@ -16,7 +16,8 @@
 
 <div class="flex flex-wrap gap-x-3">
     @if ($item['choiceStats'])
-        <span class="text-gray-500 dark:text-gray-400">Your Choice</span>
+        {{-- crafters pick these secondaries through reagents, while drops roll them --}}
+        <span class="text-gray-500 dark:text-gray-400">{{ in_array('crafted', array_column($item['sources'], 'type'), true) ? 'Your Choice' : 'Random' }}</span>
     @elseif ($item['secondaries'] !== [])
         <span class="whitespace-nowrap">
             @foreach (App\Gear\GearCatalog::rankSecondaries($item['secondaries']) as $ranked)

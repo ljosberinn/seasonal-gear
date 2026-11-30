@@ -81873,6 +81873,372 @@
             "itemSet": null
         },
         {
+            "id": 271434,
+            "name": "Venom Rite Mantle",
+            "slot": "shoulder",
+            "inventoryType": 3,
+            "classId": 4,
+            "subclassId": 1,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "int"
+            ],
+            "secondaries": {},
+            "choiceStats": true,
+            "itemLevel": 334,
+            "tracks": {
+                "veteran": {
+                    "bonusList": 12830,
+                    "itemLevel": 295
+                },
+                "champion": {
+                    "bonusList": 12838,
+                    "itemLevel": 308
+                },
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                },
+                "myth": {
+                    "bonusList": 12854,
+                    "itemLevel": 334
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "primary": 141,
+                "sta": 2932
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 271435,
+            "name": "Slippers of the Hissing Cult",
+            "slot": "feet",
+            "inventoryType": 8,
+            "classId": 4,
+            "subclassId": 1,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "int"
+            ],
+            "secondaries": {},
+            "choiceStats": true,
+            "itemLevel": 334,
+            "tracks": {
+                "veteran": {
+                    "bonusList": 12830,
+                    "itemLevel": 295
+                },
+                "champion": {
+                    "bonusList": 12838,
+                    "itemLevel": 308
+                },
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                },
+                "myth": {
+                    "bonusList": 12854,
+                    "itemLevel": 334
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "primary": 141,
+                "sta": 2932
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 271436,
+            "name": "Slitherscale Girdle",
+            "slot": "waist",
+            "inventoryType": 6,
+            "classId": 4,
+            "subclassId": 2,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "agi",
+                "int"
+            ],
+            "secondaries": {},
+            "choiceStats": true,
+            "itemLevel": 334,
+            "tracks": {
+                "veteran": {
+                    "bonusList": 12830,
+                    "itemLevel": 295
+                },
+                "champion": {
+                    "bonusList": 12838,
+                    "itemLevel": 308
+                },
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                },
+                "myth": {
+                    "bonusList": 12854,
+                    "itemLevel": 334
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "primary": 141,
+                "sta": 2932
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 271438,
+            "name": "Temple Delver's Mystic Helm",
+            "slot": "head",
+            "inventoryType": 1,
+            "classId": 4,
+            "subclassId": 2,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "agi",
+                "int"
+            ],
+            "secondaries": {},
+            "choiceStats": true,
+            "itemLevel": 334,
+            "tracks": {
+                "veteran": {
+                    "bonusList": 12830,
+                    "itemLevel": 295
+                },
+                "champion": {
+                    "bonusList": 12838,
+                    "itemLevel": 308
+                },
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                },
+                "myth": {
+                    "bonusList": 12854,
+                    "itemLevel": 334
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "primary": 189,
+                "sta": 3910
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 271440,
+            "name": "Greaves of the Noxious Depths",
+            "slot": "feet",
+            "inventoryType": 8,
+            "classId": 4,
+            "subclassId": 3,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "agi",
+                "int"
+            ],
+            "secondaries": {},
+            "choiceStats": true,
+            "itemLevel": 334,
+            "tracks": {
+                "veteran": {
+                    "bonusList": 12830,
+                    "itemLevel": 295
+                },
+                "champion": {
+                    "bonusList": 12838,
+                    "itemLevel": 308
+                },
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                },
+                "myth": {
+                    "bonusList": 12854,
+                    "itemLevel": 334
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "primary": 141,
+                "sta": 2932
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 271441,
+            "name": "Crushing Coiler Coif",
+            "slot": "head",
+            "inventoryType": 1,
+            "classId": 4,
+            "subclassId": 3,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "agi",
+                "int"
+            ],
+            "secondaries": {},
+            "choiceStats": true,
+            "itemLevel": 334,
+            "tracks": {
+                "veteran": {
+                    "bonusList": 12830,
+                    "itemLevel": 295
+                },
+                "champion": {
+                    "bonusList": 12838,
+                    "itemLevel": 308
+                },
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                },
+                "myth": {
+                    "bonusList": 12854,
+                    "itemLevel": 334
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "primary": 189,
+                "sta": 3910
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 271444,
+            "name": "Pauldrons of the Forgotten Sacrifice",
+            "slot": "shoulder",
+            "inventoryType": 3,
+            "classId": 4,
+            "subclassId": 4,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "str",
+                "int"
+            ],
+            "secondaries": {},
+            "choiceStats": true,
+            "itemLevel": 334,
+            "tracks": {
+                "veteran": {
+                    "bonusList": 12830,
+                    "itemLevel": 295
+                },
+                "champion": {
+                    "bonusList": 12838,
+                    "itemLevel": 308
+                },
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                },
+                "myth": {
+                    "bonusList": 12854,
+                    "itemLevel": 334
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "primary": 141,
+                "sta": 2932
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 271445,
+            "name": "Fanged Brute's Greatbelt",
+            "slot": "waist",
+            "inventoryType": 6,
+            "classId": 4,
+            "subclassId": 4,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "str",
+                "int"
+            ],
+            "secondaries": {},
+            "choiceStats": true,
+            "itemLevel": 334,
+            "tracks": {
+                "veteran": {
+                    "bonusList": 12830,
+                    "itemLevel": 295
+                },
+                "champion": {
+                    "bonusList": 12838,
+                    "itemLevel": 308
+                },
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                },
+                "myth": {
+                    "bonusList": 12854,
+                    "itemLevel": 334
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "primary": 141,
+                "sta": 2932
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
             "id": 271451,
             "name": "Cloak of the Jade Warlord",
             "slot": "back",
@@ -88490,6 +88856,48 @@
                 "id": 2060,
                 "name": "Primal Leywarden's Attire"
             }
+        },
+        {
+            "id": 271638,
+            "name": "Bound Serpent's Jade Eye",
+            "slot": "neck",
+            "inventoryType": 2,
+            "classId": 4,
+            "subclassId": 0,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [],
+            "secondaries": {},
+            "choiceStats": true,
+            "itemLevel": 341,
+            "tracks": {
+                "veteran": {
+                    "bonusList": 12830,
+                    "itemLevel": 295
+                },
+                "champion": {
+                    "bonusList": 12838,
+                    "itemLevel": 308
+                },
+                "hero": {
+                    "bonusList": 12848,
+                    "itemLevel": 328
+                },
+                "myth": {
+                    "bonusList": 12856,
+                    "itemLevel": 341
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "sta": 2382
+            },
+            "sockets": 1,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
         },
         {
             "id": 271680,
@@ -123220,6 +123628,78 @@
             "itemLevel": 344
         },
         {
+            "itemId": 271434,
+            "type": "raid",
+            "instanceId": 1320,
+            "instance": "The Venomous Abyss",
+            "encounterId": null,
+            "encounter": "BoE via Lieutenants",
+            "itemLevel": 334
+        },
+        {
+            "itemId": 271435,
+            "type": "raid",
+            "instanceId": 1320,
+            "instance": "The Venomous Abyss",
+            "encounterId": null,
+            "encounter": "BoE via Lieutenants",
+            "itemLevel": 334
+        },
+        {
+            "itemId": 271436,
+            "type": "raid",
+            "instanceId": 1320,
+            "instance": "The Venomous Abyss",
+            "encounterId": null,
+            "encounter": "BoE via Lieutenants",
+            "itemLevel": 334
+        },
+        {
+            "itemId": 271438,
+            "type": "raid",
+            "instanceId": 1320,
+            "instance": "The Venomous Abyss",
+            "encounterId": null,
+            "encounter": "BoE via Lieutenants",
+            "itemLevel": 334
+        },
+        {
+            "itemId": 271440,
+            "type": "raid",
+            "instanceId": 1320,
+            "instance": "The Venomous Abyss",
+            "encounterId": null,
+            "encounter": "BoE via Lieutenants",
+            "itemLevel": 334
+        },
+        {
+            "itemId": 271441,
+            "type": "raid",
+            "instanceId": 1320,
+            "instance": "The Venomous Abyss",
+            "encounterId": null,
+            "encounter": "BoE via Lieutenants",
+            "itemLevel": 334
+        },
+        {
+            "itemId": 271444,
+            "type": "raid",
+            "instanceId": 1320,
+            "instance": "The Venomous Abyss",
+            "encounterId": null,
+            "encounter": "BoE via Lieutenants",
+            "itemLevel": 334
+        },
+        {
+            "itemId": 271445,
+            "type": "raid",
+            "instanceId": 1320,
+            "instance": "The Venomous Abyss",
+            "encounterId": null,
+            "encounter": "BoE via Lieutenants",
+            "itemLevel": 334
+        },
+        {
             "itemId": 271451,
             "type": "catalyst",
             "instanceId": null,
@@ -124271,6 +124751,15 @@
             "encounterId": 2882,
             "encounter": "Vashnik the Malignant",
             "itemLevel": 334
+        },
+        {
+            "itemId": 271638,
+            "type": "raid",
+            "instanceId": 1320,
+            "instance": "The Venomous Abyss",
+            "encounterId": null,
+            "encounter": "BoE via Lieutenants",
+            "itemLevel": 341
         },
         {
             "itemId": 271680,

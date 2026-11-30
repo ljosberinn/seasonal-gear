@@ -274,9 +274,10 @@ class GearStatistics
 
     /**
      * Encounters and loot follow the Adventure Guide, with items that have no encounter last under
-     * their source type. The loot lists tier pieces under the boss that drops their token, each
-     * encounter's items by slot, then name, with the rank to link. The per-encounter stat profiles
-     * rate tier pieces apart, since a boss's pieces for every class would outweigh its own loot.
+     * their source type in `SOURCES` order, so the lieutenants' BoEs come before tier pieces. The
+     * loot lists tier pieces under the boss that drops their token, each encounter's items by slot,
+     * then name, with the rank to link. The per-encounter stat profiles rate tier pieces apart, since
+     * a boss's pieces for every class would outweigh its own loot.
      *
      * @return array{name: string, type: string, icon: ?string, profile: Profile, encounters: list<array{name: string, icon: ?string, profile: Profile}>, loot: list<array{name: string, icon: ?string, items: list<array<string, mixed>>}>, armor: array<string, array<string, int>>}|null
      */
@@ -322,9 +323,10 @@ class GearStatistics
 
         $instance = $this->catalog->instances()[$instanceId] ?? [];
         $encounterOrder = array_flip($instance['encounters'] ?? []);
+        $sourceOrder = array_flip(self::SOURCES);
         $encounterIcons = $this->catalog->encounterIcons();
         $inJournalOrder = fn (array $groups): Collection => collect($groups)
-            ->sortBy(fn (array $group, int|string $key): int => $encounterOrder[$key] ?? PHP_INT_MAX);
+            ->sortBy(fn (array $group, int|string $key): int => $encounterOrder[$key] ?? count($encounterOrder) + $sourceOrder[$key]);
 
         return [
             'name' => $name,
