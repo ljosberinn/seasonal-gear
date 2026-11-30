@@ -83,7 +83,7 @@ class SeasonResolver
     ) {}
 
     /**
-     * @return array{build: string, hotfixes: array<string, string>, season: array{slug: string, name: string}, instances: array<string, array{name: string, achievementId: ?int, encounters: list<int>}>, tracks: array<string, string>, items: list<array<string, mixed>>, sources: list<Source>}
+     * @return array{build: string, hotfixes: array<string, string>, season: array{slug: string, name: string}, instances: array<string, array{name: string, achievementId: ?int, encounters: list<int>}>, encounters: array<string, array{achievementId: int}>, tracks: array<string, string>, items: list<array<string, mixed>>, sources: list<Source>}
      */
     public function resolve(string $build): array
     {
@@ -152,14 +152,16 @@ class SeasonResolver
             || in_array((int) $sparse[$itemId]['InventoryType'], [self::INVENTORY_TYPE_NECK, self::INVENTORY_TYPE_TRINKET], true);
         $sources = $this->withMinimumTrack($this->withItemLevels($sources, $itemTrees, $isAscendable));
         $encounterOrder = $this->encounterOrder($instances);
+        $achievements = $this->iconAchievements($instances);
 
         return [
             'build' => $build,
             'hotfixes' => $this->db2->hotfixes(),
             'season' => ['slug' => $this->season['slug'], 'name' => $this->season['name']],
-            'instances' => collect($this->instanceAchievements($instances))
+            'instances' => collect($this->instanceAchievements($instances, $achievements))
                 ->map(fn (array $instance, string|int $id): array => [...$instance, 'encounters' => $encounterOrder[$id] ?? []])
                 ->all(),
+            'encounters' => $this->encounterAchievements($instances, $achievements),
             'tracks' => array_column($this->tracks, 'name', 'key'),
             'items' => $this->describeItems($sources, $items, $sparse, $itemTrees),
             'sources' => $this->sortSources(array_map(fn (array $source): array => array_diff_key($source, ['tracks' => true]), $sources)),
@@ -221,19 +223,31 @@ class SeasonResolver
     }
 
     /**
-     * The achievement whose icon stands for each instance: the one named after the instance, else one
-     * with the icon most of its achievements share. Statistics are skipped since they all use one
-     * generic icon. `gear:import` resolves the icon itself through Wowhead.
+     * Achievements that can stand for an instance or boss with their icon. Statistics are skipped
+     * since they all use one generic icon. `gear:import` resolves the icons themselves through Wowhead.
      *
      * @param  array<string, array{name: string, type: string, mapId: string}>  $instances
-     * @return array<string, array{name: string, achievementId: ?int}>
+     * @return array<string, list<array<string, string>>> by map ID
      */
-    private function instanceAchievements(array $instances): array
+    private function iconAchievements(array $instances): array
     {
         $mapIds = array_fill_keys(array_column($instances, 'mapId'), true);
-        $achievements = $this->db2->grouped('Achievement', 'Instance_ID', fn (array $row): bool => isset($mapIds[$row['Instance_ID']])
+
+        return $this->db2->grouped('Achievement', 'Instance_ID', fn (array $row): bool => isset($mapIds[$row['Instance_ID']])
             && $row['IconFileID'] !== '0'
             && ((int) $row['Flags'] & self::ACHIEVEMENT_FLAG_STATISTIC) === 0);
+    }
+
+    /**
+     * The achievement whose icon stands for each instance: the one named after the instance, else one
+     * with the icon most of its achievements share.
+     *
+     * @param  array<string, array{name: string, type: string, mapId: string}>  $instances
+     * @param  array<string, list<array<string, string>>>  $achievements  from `iconAchievements()`
+     * @return array<string, array{name: string, achievementId: ?int}>
+     */
+    private function instanceAchievements(array $instances, array $achievements): array
+    {
         $normalize = fn (string $name): string => Str::of($name)->chopStart('The ')->lower()->value();
         $result = [];
 
@@ -249,6 +263,33 @@ class SeasonResolver
                 'achievementId' => $achievement === null ? null : (int) $achievement['ID'],
             ];
         }
+
+        return $result;
+    }
+
+    /**
+     * The achievement whose icon stands for each boss: its "Mythic: <boss>" one, which every raid boss
+     * gets. Dungeon bosses have none, so they're left out.
+     *
+     * @param  array<string, array{name: string, type: string, mapId: string}>  $instances
+     * @param  array<string, list<array<string, string>>>  $achievements  from `iconAchievements()`
+     * @return array<string, array{achievementId: int}> by journal encounter ID
+     */
+    private function encounterAchievements(array $instances, array $achievements): array
+    {
+        $encounters = $this->db2->keyed('JournalEncounter', filter: fn (array $row): bool => isset($instances[$row['JournalInstanceID']]));
+        $result = [];
+
+        foreach ($encounters as $id => $encounter) {
+            $byTitle = array_column($achievements[$instances[$encounter['JournalInstanceID']]['mapId']] ?? [], 'ID', 'Title_lang');
+            $achievementId = $byTitle["Mythic: {$encounter['Name_lang']}"] ?? null;
+
+            if ($achievementId !== null) {
+                $result[$id] = ['achievementId' => (int) $achievementId];
+            }
+        }
+
+        ksort($result);
 
         return $result;
     }

@@ -9,10 +9,13 @@ use Illuminate\Support\Facades\File;
  */
 trait UsesGearDataset
 {
-    protected function useGearDataset(): void
+    /**
+     * @param  array<string, mixed>|null  $dataset  in place of `gearDataset()`, for tests that need a variation of it
+     */
+    protected function useGearDataset(?array $dataset = null): void
     {
         $path = tempnam(sys_get_temp_dir(), 'gear');
-        File::put($path, json_encode($this->gearDataset()));
+        File::put($path, json_encode($dataset ?? $this->gearDataset()));
         // the committed PTR dataset would otherwise decide whether PTR pages exist
         config(['gear.data_path' => $path, 'gear.ptr.data_path' => $path.'-missing-ptr']);
         $this->beforeApplicationDestroyed(fn () => File::delete($path));
@@ -43,8 +46,8 @@ trait UsesGearDataset
             'defaultBonusLists' => [], 'stats' => ['sta' => 1000] + $secondaries, 'sockets' => 0, 'onUse' => false, 'onEquip' => false, 'embellished' => false, 'itemSet' => null,
             ...$extra,
         ];
-        $instanceIds = ['The Venomous Abyss' => 1320, 'Voidscar Arena' => 1313, 'The Blinding Vale' => 1309];
-        $encounterIds = ['The Lost Explorers' => 2894, 'Vashnik the Malignant' => 2882, "Ula'tek" => 2895];
+        $instanceIds = ['The Venomous Abyss' => 1320, 'The Tidebound Grotto' => 1317, "The Unbinding of Kith'ix" => 1324, 'Voidscar Arena' => 1313, 'The Blinding Vale' => 1309];
+        $encounterIds = ['The Lost Explorers' => 2894, 'Vashnik the Malignant' => 2882, "Ula'tek" => 2895, 'Nymrissa Wavecaller' => 2849, "Kith'ix" => 2896, "Taz'Rah" => 2791, 'Lightblossom Trinity' => 2769];
         $source = fn (int $itemId, string $type, ?string $instance = null, ?string $encounter = null): array => [
             'itemId' => $itemId, 'type' => $type, 'instanceId' => $instanceIds[$instance] ?? null, 'instance' => $instance,
             'encounterId' => $encounterIds[$encounter] ?? null, 'encounter' => $encounter, 'itemLevel' => 334,
@@ -56,8 +59,19 @@ trait UsesGearDataset
             'instances' => [
                 // the Ula'tek items come first in the item and source lists, so only the journal order puts Vashnik first
                 1320 => ['name' => 'The Venomous Abyss', 'achievementId' => 63521, 'icon' => '8039569', 'encounters' => [2888, 2874, 2894, 2882, 2871, 2887, 2883, 2895]],
-                1313 => ['name' => 'Voidscar Arena', 'achievementId' => 61508, 'icon' => 'inv_achievement_dungeon_voidscararena', 'encounters' => []],
-                1309 => ['name' => 'The Blinding Vale', 'achievementId' => null, 'icon' => null, 'encounters' => []],
+                1317 => ['name' => 'The Tidebound Grotto', 'achievementId' => 63681, 'icon' => 'achievement_boss_elitenagamale', 'encounters' => [2849]],
+                1324 => ['name' => "The Unbinding of Kith'ix", 'achievementId' => 63692, 'icon' => '8214194', 'encounters' => [2896]],
+                1313 => ['name' => 'Voidscar Arena', 'achievementId' => 61508, 'icon' => 'inv_achievement_dungeon_voidscararena', 'encounters' => [2791]],
+                1309 => ['name' => 'The Blinding Vale', 'achievementId' => null, 'icon' => null, 'encounters' => [2769]],
+            ],
+            'encounters' => [
+                2849 => ['achievementId' => 63682, 'icon' => 'achievement_boss_elitenagamale'],
+                2882 => ['achievementId' => 63526, 'icon' => 'inv_121_raid_achievement_alchemist'],
+                2894 => ['achievementId' => 63525, 'icon' => 'inv_121_raid_achievement_tortollans'],
+                2895 => ['achievementId' => 63476, 'icon' => 'inv_121_raid_achievement_ulatek'],
+                2896 => ['achievementId' => 63694, 'icon' => '8214194'],
+                // Wowhead had no icon for it
+                2888 => ['achievementId' => 63523, 'icon' => null],
             ],
             'tracks' => ['champion' => 'Champion', 'hero' => 'Hero', 'myth' => 'Myth'],
             'items' => [
@@ -79,8 +93,11 @@ trait UsesGearDataset
                 $source(268265, 'raid', 'The Venomous Abyss', "Ula'tek"),
                 $source(270175, 'raid', 'The Venomous Abyss', "Ula'tek"),
                 $source(268249, 'raid', 'The Venomous Abyss', 'Vashnik the Malignant'),
-                $source(251229, 'dungeon', 'Voidscar Arena'),
-                $source(251199, 'dungeon', 'The Blinding Vale'),
+                // the smaller raids reuse items of the main one, so item counts stay the same
+                $source(268249, 'raid', 'The Tidebound Grotto', 'Nymrissa Wavecaller'),
+                $source(270175, 'raid', "The Unbinding of Kith'ix", "Kith'ix"),
+                $source(251229, 'dungeon', 'Voidscar Arena', "Taz'Rah"),
+                $source(251199, 'dungeon', 'The Blinding Vale', 'Lightblossom Trinity'),
                 $source(900001, 'delve'),
                 // the boss drops only the token in this fixture
                 $source(271499, 'tier', 'The Venomous Abyss', 'The Lost Explorers'),

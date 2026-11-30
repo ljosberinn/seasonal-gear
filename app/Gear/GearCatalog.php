@@ -47,7 +47,7 @@ class GearCatalog
 
     private const array ARMOR_TYPES = [1 => 'Cloth', 2 => 'Leather', 3 => 'Mail', 4 => 'Plate', 6 => 'Shield'];
 
-    /** @var array{build: string, wowheadPath?: string, season: array{slug: string, name: string}, instances: array<string, array{name: string, achievementId: ?int, icon: ?string, encounters: list<int>}>, tracks: array<string, string>, items: list<array<string, mixed>>, sources: list<array<string, mixed>>}|null */
+    /** @var array{build: string, wowheadPath?: string, season: array{slug: string, name: string}, instances: array<string, array{name: string, achievementId: ?int, icon: ?string, encounters: list<int>}>, encounters: array<string, array{achievementId: int, icon: ?string}>, tracks: array<string, string>, items: list<array<string, mixed>>, sources: list<array<string, mixed>>}|null */
     private ?array $dataset = null;
 
     public function __construct(private readonly string $path) {}
@@ -73,13 +73,54 @@ class GearCatalog
     }
 
     /**
-     * Raids by name, each with its bosses that drop loot in Adventure Guide order.
+     * Each boss's own achievement icon, else its instance's. Only raid bosses have achievements of
+     * their own, so dungeon bosses show their dungeon.
+     *
+     * @return array<int, string> by journal encounter ID
+     */
+    public function encounterIcons(): array
+    {
+        $ownIcons = $this->dataset()['encounters'];
+        $icons = [];
+
+        foreach ($this->instances() as $instance) {
+            foreach ($instance['encounters'] as $encounterId) {
+                $icons[$encounterId] = $ownIcons[$encounterId]['icon'] ?? $instance['icon'];
+            }
+        }
+
+        return array_filter($icons);
+    }
+
+    /**
+     * Raids by relevance: the one whose bosses drop tier tokens is the season's main raid, then the
+     * one with the most bosses, which also leads when no tier piece could be traced to its token.
+     * Smaller raids follow in journal order.
+     *
+     * @return list<int> journal instance IDs
+     */
+    public function raidOrder(): array
+    {
+        $instances = $this->instances();
+        $sources = collect($this->dataset()['sources'])->whereIn('type', self::ENCOUNTER_SOURCE_TYPES)->whereNotNull('instanceId');
+        $tierInstances = $sources->where('type', 'tier')->pluck('instanceId')->flip();
+        $sortKey = fn (int $id): array => [! $tierInstances->has($id), -count($instances[$id]['encounters'] ?? []), $id];
+        $ids = $sources->pluck('instanceId')->unique()->values()->all();
+
+        usort($ids, fn (int $a, int $b): int => $sortKey($a) <=> $sortKey($b));
+
+        return $ids;
+    }
+
+    /**
+     * Raids in `raidOrder()`, each with its bosses that drop loot in Adventure Guide order.
      *
      * @return array<int, array{name: string, encounters: array<int, string>}> by journal instance ID, encounter names by journal encounter ID
      */
     public function raids(): array
     {
         $instances = $this->instances();
+        $raidOrder = array_flip($this->raidOrder());
 
         return collect($this->dataset()['sources'])
             ->filter(fn (array $source): bool => in_array($source['type'], self::ENCOUNTER_SOURCE_TYPES, true) && $source['encounterId'] !== null)
@@ -95,7 +136,7 @@ class GearCatalog
                         ->all(),
                 ];
             })
-            ->sortBy('name')
+            ->sortBy(fn (array $raid, int $instanceId): int => $raidOrder[$instanceId])
             ->all();
     }
 

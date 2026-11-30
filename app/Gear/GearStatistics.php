@@ -230,7 +230,8 @@ class GearStatistics
     }
 
     /**
-     * Raids first, then dungeons. Tier pieces count toward the raid whose tokens they come from.
+     * Raids first in `GearCatalog::raidOrder()`, then dungeons by name. Tier pieces count toward the
+     * raid whose tokens they come from.
      *
      * @return list<array{id: int, name: string, type: string, icon: ?string, profile: Profile}>
      */
@@ -263,7 +264,9 @@ class GearStatistics
             ];
         }
 
-        usort($rows, fn (array $a, array $b): int => [$a['type'] === 'dungeon', $a['name']] <=> [$b['type'] === 'dungeon', $b['name']]);
+        $raidOrder = array_flip($this->catalog->raidOrder());
+        $sortKey = fn (array $row): array => [$row['type'] === 'dungeon', $raidOrder[$row['id']] ?? PHP_INT_MAX, $row['name']];
+        usort($rows, fn (array $a, array $b): int => $sortKey($a) <=> $sortKey($b));
 
         return $rows;
     }
@@ -274,7 +277,7 @@ class GearStatistics
      * encounter's items by slot, then name, with the rank to link. The per-encounter stat profiles
      * rate tier pieces apart, since a boss's pieces for every class would outweigh its own loot.
      *
-     * @return array{name: string, type: string, icon: ?string, profile: Profile, encounters: list<array{name: string, profile: Profile}>, loot: list<array{name: string, items: list<array<string, mixed>>}>, armor: array<string, array<string, int>>}|null
+     * @return array{name: string, type: string, icon: ?string, profile: Profile, encounters: list<array{name: string, icon: ?string, profile: Profile}>, loot: list<array{name: string, icon: ?string, items: list<array<string, mixed>>}>, armor: array<string, array<string, int>>}|null
      */
     public function instance(int $instanceId): ?array
     {
@@ -318,9 +321,9 @@ class GearStatistics
 
         $instance = $this->catalog->instances()[$instanceId] ?? [];
         $encounterOrder = array_flip($instance['encounters'] ?? []);
+        $encounterIcons = $this->catalog->encounterIcons();
         $inJournalOrder = fn (array $groups): Collection => collect($groups)
-            ->sortBy(fn (array $group, int|string $key): int => $encounterOrder[$key] ?? PHP_INT_MAX)
-            ->values();
+            ->sortBy(fn (array $group, int|string $key): int => $encounterOrder[$key] ?? PHP_INT_MAX);
         $slotOrder = array_flip(array_column(Slot::cases(), 'value'));
 
         return [
@@ -329,16 +332,23 @@ class GearStatistics
             'icon' => $instance['icon'] ?? null,
             'profile' => self::profile(array_values($items)),
             'encounters' => $inJournalOrder($encounters)
-                ->map(fn (array $encounter): array => ['name' => $encounter['name'], 'profile' => self::profile(array_values($encounter['items']))])
+                ->map(fn (array $encounter, int|string $group): array => [
+                    'name' => $encounter['name'],
+                    'icon' => $encounterIcons[$group] ?? null,
+                    'profile' => self::profile(array_values($encounter['items'])),
+                ])
+                ->values()
                 ->all(),
             'loot' => $inJournalOrder($loot)
-                ->map(fn (array $encounter): array => [
+                ->map(fn (array $encounter, int|string $group): array => [
                     'name' => $encounter['name'],
+                    'icon' => $encounterIcons[$group] ?? null,
                     'items' => collect($encounter['items'])
                         ->sortBy([fn (array $a, array $b): int => [$slotOrder[$a['slot']], $a['name']] <=> [$slotOrder[$b['slot']], $b['name']]])
                         ->values()
                         ->all(),
                 ])
+                ->values()
                 ->all(),
             'armor' => $armor,
         ];

@@ -131,6 +131,48 @@
             "icon": "8214194"
         }
     },
+    "encounters": {
+        "2849": {
+            "achievementId": 63682,
+            "icon": "achievement_boss_elitenagamale"
+        },
+        "2871": {
+            "achievementId": 63527,
+            "icon": "inv_121_raid_achievement_brute"
+        },
+        "2874": {
+            "achievementId": 63524,
+            "icon": "inv_121_raid_achievement_golems"
+        },
+        "2882": {
+            "achievementId": 63526,
+            "icon": "inv_121_raid_achievement_alchemist"
+        },
+        "2883": {
+            "achievementId": 63529,
+            "icon": "inv_121_raid_achievement_zuljinmalacrass"
+        },
+        "2887": {
+            "achievementId": 63528,
+            "icon": "inv_121_raid_achievement_twins"
+        },
+        "2888": {
+            "achievementId": 63523,
+            "icon": "inv_121_raid_achievement_priestess"
+        },
+        "2894": {
+            "achievementId": 63525,
+            "icon": "inv_121_raid_achievement_tortollans"
+        },
+        "2895": {
+            "achievementId": 63476,
+            "icon": "inv_121_raid_achievement_ulatek"
+        },
+        "2896": {
+            "achievementId": 63694,
+            "icon": "8214194"
+        }
+    },
     "tracks": {
         "adventurer": "Adventurer",
         "veteran": "Veteran",

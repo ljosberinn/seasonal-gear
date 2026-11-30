@@ -62,6 +62,7 @@ class GearController extends Controller
             'itemSets' => $catalog->itemSets(),
             'classSetIds' => $catalog->classSetIds(),
             'raids' => $catalog->raids(),
+            'encounterIcons' => $catalog->encounterIcons(),
             'filter' => $filter,
             'classes' => $classes,
             'classKey' => $class,
