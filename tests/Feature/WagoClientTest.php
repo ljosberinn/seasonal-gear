@@ -28,6 +28,13 @@ class WagoClientTest extends TestCase
         $this->assertSame('1.60.1.71139', $this->app->make(WagoClient::class)->latestBuild('wowf'));
     }
 
+    public function test_reads_every_products_latest_build(): void
+    {
+        Http::fake(['*/api/builds/latest' => Http::response(['wow' => ['version' => '12.1.5.70961'], 'wowt' => ['version' => '12.1.7.71087']])]);
+
+        $this->assertSame(['wow' => '12.1.5.70961', 'wowt' => '12.1.7.71087'], $this->app->make(WagoClient::class)->latestBuilds());
+    }
+
     public function test_records_the_hotfix_times_of_downloaded_tables(): void
     {
         $directory = sys_get_temp_dir().DIRECTORY_SEPARATOR.'wago-'.Str::random(8);
