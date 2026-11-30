@@ -27,6 +27,9 @@ class GearCatalog
     /** Picked when the request names no sources. */
     public const array DEFAULT_SOURCE_TYPES = ['raid', 'tier', 'dungeon'];
 
+    /** Source types a raid boss drops, tier pieces through its tokens; picking a boss narrows both. */
+    public const array ENCOUNTER_SOURCE_TYPES = ['raid', 'tier'];
+
     /** Secondaries at least this share of the next higher one read as roughly equal. */
     private const float NEAR_EQUAL_RATIO = 0.9;
 
@@ -79,7 +82,7 @@ class GearCatalog
         $instances = $this->instances();
 
         return collect($this->dataset()['sources'])
-            ->filter(fn (array $source): bool => $source['type'] === 'raid' && $source['encounterId'] !== null)
+            ->filter(fn (array $source): bool => in_array($source['type'], self::ENCOUNTER_SOURCE_TYPES, true) && $source['encounterId'] !== null)
             ->groupBy('instanceId')
             ->map(function (Collection $sources, int $instanceId) use ($instances): array {
                 $journalOrder = array_flip($instances[$instanceId]['encounters'] ?? []);
@@ -166,7 +169,7 @@ class GearCatalog
      * Unsorted and unfiltered apart from the sources, for callers that aggregate rather than list.
      *
      * @param  list<string>  $sources  source types to include; empty means all
-     * @param  int|null  $encounter  journal encounter ID that raid sources must drop from; null means any boss
+     * @param  int|null  $encounter  journal encounter ID that raid and tier sources must drop from; null means any boss
      * @return list<array<string, mixed>> items with their `sources` of those types
      */
     public function fromSources(array $sources, ?int $encounter = null): array
@@ -198,8 +201,8 @@ class GearCatalog
     /**
      * Result count per filter option, each counted against the other groups' active filters so it
      * previews what picking that option yields. Stats are AND-ed, so a stat counts items that also
-     * have every already picked stat. The picked boss narrows the raid count, but not the boss
-     * options or all sources, which replace it.
+     * have every already picked stat. The picked boss narrows the raid and tier counts, but not the
+     * boss options or all sources, which replace it.
      *
      * @return array{slots: array<string, int>, stats: array<string, int>, sources: array<string, int>, itemSets: array<int, int>, encounters: array<int, int>, anySlot: int, anyStat: int, anySource: int, anyItemSet: int, hasItemSet: int, anyEncounter: int}
      */
@@ -243,7 +246,7 @@ class GearCatalog
                     $sourceTypes[$source['type']] = true;
                 }
 
-                if ($source['type'] === 'raid' && $source['encounterId'] !== null) {
+                if (in_array($source['type'], self::ENCOUNTER_SOURCE_TYPES, true) && $source['encounterId'] !== null) {
                     $encounters[$source['encounterId']] = true;
                 }
             }
@@ -394,7 +397,7 @@ class GearCatalog
      */
     private static function isFromEncounter(array $source, ?int $encounter): bool
     {
-        return $encounter === null || $source['type'] !== 'raid' || $source['encounterId'] === $encounter;
+        return $encounter === null || ! in_array($source['type'], self::ENCOUNTER_SOURCE_TYPES, true) || $source['encounterId'] === $encounter;
     }
 
     /**

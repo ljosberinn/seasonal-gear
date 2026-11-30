@@ -47,7 +47,8 @@ class PagePreview
         $sourceNames = collect(GearCatalog::SOURCE_TYPES)->only($filter->sources);
 
         if ($filter->encounter !== null) {
-            $sourceNames['raid'] = $encounters[$filter->encounter];
+            // the boss stands for its tier pieces too
+            $sourceNames = $sourceNames->put('raid', $encounters[$filter->encounter])->except('tier');
         }
 
         if ($filter->encounter === null && array_diff(array_keys(GearCatalog::SOURCE_TYPES), $filter->sources) === []) {
