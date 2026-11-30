@@ -20,9 +20,10 @@ class PagePreview
      *
      * @param  array{name: string, icon: string, specs: array<string, array{name: string, icon: string}>}|null  $class
      * @param  array<int, string>  $itemSets  item set ID => name
+     * @param  array<int, string>  $encounters  raid journal encounter ID => name
      * @return Preview
      */
-    public static function gear(GearFilter $filter, int $count, ?array $class, ?string $specKey, string $season, array $itemSets): array
+    public static function gear(GearFilter $filter, int $count, ?array $class, ?string $specKey, string $season, array $itemSets, array $encounters): array
     {
         $spec = $specKey === null ? null : $class['specs'][$specKey];
         $audience = match (true) {
@@ -43,10 +44,16 @@ class PagePreview
             $description .= ' using '.implode('/', array_map(fn (string $stat): string => self::SHORT_STAT_NAMES[$stat], $filter->stats));
         }
 
-        if (array_diff(array_keys(GearCatalog::SOURCE_TYPES), $filter->sources) === []) {
+        $sourceNames = collect(GearCatalog::SOURCE_TYPES)->only($filter->sources);
+
+        if ($filter->encounter !== null) {
+            $sourceNames['raid'] = $encounters[$filter->encounter];
+        }
+
+        if ($filter->encounter === null && array_diff(array_keys(GearCatalog::SOURCE_TYPES), $filter->sources) === []) {
             $description .= ' from all sources';
-        } elseif (! self::isDefaultSources($filter->sources)) {
-            $description .= ' from '.collect(GearCatalog::SOURCE_TYPES)->only($filter->sources)->join(', ', ' and ');
+        } elseif ($filter->encounter !== null || ! self::isDefaultSources($filter->sources)) {
+            $description .= ' from '.$sourceNames->join(', ', ' and ');
         }
 
         return ['description' => $description.'.', 'image' => self::icon($spec['icon'] ?? $class['icon'] ?? null)];

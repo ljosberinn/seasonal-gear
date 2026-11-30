@@ -54,7 +54,7 @@ trait UsesGearDataset
             'build' => '12.1.5.70961',
             'season' => ['slug' => 'test', 'name' => 'Test Season'],
             'instances' => [
-                // the Ula'tek items come first in the item list, so only the journal order puts Vashnik first
+                // the Ula'tek items come first in the item and source lists, so only the journal order puts Vashnik first
                 1320 => ['name' => 'The Venomous Abyss', 'achievementId' => 63521, 'icon' => '8039569', 'encounters' => [2888, 2874, 2894, 2882, 2871, 2887, 2883, 2895]],
                 1313 => ['name' => 'Voidscar Arena', 'achievementId' => 61508, 'icon' => 'inv_achievement_dungeon_voidscararena', 'encounters' => []],
                 1309 => ['name' => 'The Blinding Vale', 'achievementId' => null, 'icon' => null, 'encounters' => []],
@@ -76,9 +76,9 @@ trait UsesGearDataset
                 $item(900005, 'Catalyzed Cowl', 'head', 1, 4, 4, ['str'], ['haste' => 3500, 'crit' => 3500], ['itemSet' => ['id' => 9999, 'name' => 'Catalyzed Regalia']]),
             ],
             'sources' => [
-                $source(268249, 'raid', 'The Venomous Abyss', 'Vashnik the Malignant'),
                 $source(268265, 'raid', 'The Venomous Abyss', "Ula'tek"),
                 $source(270175, 'raid', 'The Venomous Abyss', "Ula'tek"),
+                $source(268249, 'raid', 'The Venomous Abyss', 'Vashnik the Malignant'),
                 $source(251229, 'dungeon', 'Voidscar Arena'),
                 $source(251199, 'dungeon', 'The Blinding Vale'),
                 $source(900001, 'delve'),
