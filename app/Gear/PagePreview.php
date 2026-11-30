@@ -95,6 +95,14 @@ class PagePreview
     }
 
     /**
+     * e.g. "12.1.5 (Build 70961)" for build "12.1.5.70961".
+     */
+    public static function buildLabel(string $build): string
+    {
+        return Str::beforeLast($build, '.').' (Build '.Str::afterLast($build, '.').')';
+    }
+
+    /**
      * @param  list<string>  $sources
      */
     private static function isDefaultSources(array $sources): bool

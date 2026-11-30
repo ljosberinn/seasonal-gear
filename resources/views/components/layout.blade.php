@@ -23,7 +23,7 @@
             <meta property="og:type" content="website">
             <meta property="og:site_name" content="{{ config('app.name') }}">
             <meta property="og:title" content="{{ $title ?? config('app.name') }}">
-            <meta property="og:description" content="{{ $preview['description'] }}">
+            <meta property="og:description" content="{{ $preview['description'] }}{{ isset($build) ? ' '.App\Gear\PagePreview::buildLabel($build) : '' }}">
             <meta property="og:url" content="{{ url()->full() }}">
             <meta property="og:image" content="{{ $preview['image'] }}">
             <meta name="twitter:card" content="summary">
