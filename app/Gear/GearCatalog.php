@@ -43,7 +43,7 @@ class GearCatalog
 
     private const array ARMOR_TYPES = [1 => 'Cloth', 2 => 'Leather', 3 => 'Mail', 4 => 'Plate', 6 => 'Shield'];
 
-    /** @var array{build: string, wowheadPath?: string, season: array{slug: string, name: string}, instances: array<string, array{name: string, achievementId: ?int, icon: ?string}>, tracks: array<string, string>, items: list<array<string, mixed>>, sources: list<array<string, mixed>>}|null */
+    /** @var array{build: string, wowheadPath?: string, season: array{slug: string, name: string}, instances: array<string, array{name: string, achievementId: ?int, icon: ?string, encounters: list<int>}>, tracks: array<string, string>, items: list<array<string, mixed>>, sources: list<array<string, mixed>>}|null */
     private ?array $dataset = null;
 
     public function __construct(private readonly string $path) {}
@@ -59,7 +59,9 @@ class GearCatalog
     }
 
     /**
-     * @return array<string, array{name: string, achievementId: ?int, icon: ?string}> by journal instance ID
+     * Season instances, each with its journal encounter IDs in Adventure Guide order.
+     *
+     * @return array<string, array{name: string, achievementId: ?int, icon: ?string, encounters: list<int>}> by journal instance ID
      */
     public function instances(): array
     {
@@ -383,7 +385,7 @@ class GearCatalog
      * @param  array<string, mixed>  $item
      * @return array{bonusList: int, itemLevel: int}|null
      */
-    private function rankFor(array $item, ?string $track): ?array
+    public function rankFor(array $item, ?string $track): ?array
     {
         $ranks = $item['tracks'];
 

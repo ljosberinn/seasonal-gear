@@ -267,7 +267,10 @@ class GearStatistics
     }
 
     /**
-     * @return array{name: string, type: string, icon: ?string, profile: Profile, encounters: list<array{name: string, profile: Profile}>, armor: array<string, array<string, int>>}|null
+     * Encounters follow the Adventure Guide; items without one (tier pieces) come last under their
+     * source type. Each encounter's items are listed by slot, then name, with the rank to link.
+     *
+     * @return array{name: string, type: string, icon: ?string, profile: Profile, encounters: list<array{name: string, profile: Profile, items: list<array<string, mixed>>}>, armor: array<string, array<string, int>>}|null
      */
     public function instance(int $instanceId): ?array
     {
@@ -285,7 +288,9 @@ class GearStatistics
                 $name = $source['instance'];
                 $type = $source['type'] === 'dungeon' ? 'dungeon' : $type;
                 $items[$item['id']] = $item;
-                $encounters[$source['encounter'] ?? GearCatalog::SOURCE_TYPES[$source['type']]][$item['id']] = $item;
+                $group = $source['encounterId'] ?? $source['type'];
+                $encounters[$group]['name'] = $source['encounter'] ?? GearCatalog::SOURCE_TYPES[$source['type']];
+                $encounters[$group]['items'][$item['id']] = [...$item, 'rank' => $this->catalog->rankFor($item, null)];
             }
         }
 
@@ -302,13 +307,25 @@ class GearStatistics
             }
         }
 
+        $instance = $this->catalog->instances()[$instanceId] ?? [];
+        $encounterOrder = array_flip($instance['encounters'] ?? []);
+        $slotOrder = array_flip(array_column(Slot::cases(), 'value'));
+
         return [
             'name' => $name,
             'type' => $type,
-            'icon' => $this->catalog->instances()[$instanceId]['icon'] ?? null,
+            'icon' => $instance['icon'] ?? null,
             'profile' => self::profile(array_values($items)),
             'encounters' => collect($encounters)
-                ->map(fn (array $items, string $encounter): array => ['name' => $encounter, 'profile' => self::profile(array_values($items))])
+                ->sortBy(fn (array $encounter, int|string $group): int => $encounterOrder[$group] ?? PHP_INT_MAX)
+                ->map(fn (array $encounter): array => [
+                    'name' => $encounter['name'],
+                    'profile' => self::profile(array_values($encounter['items'])),
+                    'items' => collect($encounter['items'])
+                        ->sortBy([fn (array $a, array $b): int => [$slotOrder[$a['slot']], $a['name']] <=> [$slotOrder[$b['slot']], $b['name']]])
+                        ->values()
+                        ->all(),
+                ])
                 ->values()
                 ->all(),
             'armor' => $armor,
