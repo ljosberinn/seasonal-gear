@@ -46,6 +46,21 @@ enum Slot: string
         };
     }
 
+    /**
+     * The slot a tier token makes a set piece for, read from its use spell, e.g. "Create a soulbound set
+     * head item appropriate for your class."
+     */
+    public static function fromSetTokenDescription(string $description): ?self
+    {
+        if (preg_match('/\bset (\w+) item\b/i', $description, $match) !== 1) {
+            return null;
+        }
+
+        $word = strtolower($match[1]);
+
+        return self::tryFrom($word) ?? self::tryFrom("{$word}s");
+    }
+
     public function label(): string
     {
         return match ($this) {

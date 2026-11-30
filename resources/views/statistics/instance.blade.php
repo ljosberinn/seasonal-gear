@@ -32,7 +32,7 @@
         </div>
 
         <x-stats.section title="Encounters">
-            <x-slot:description>Items per encounter carrying each secondary. Darker cells hold a bigger part of that encounter's items.</x-slot:description>
+            <x-slot:description>Items per encounter carrying each secondary, with tier pieces in a row of their own. Darker cells hold a bigger part of that encounter's items.</x-slot:description>
             <div class="overflow-x-auto rounded-md border border-gray-200 dark:border-gray-800">
                 <table data-sticky-labels class="min-w-full text-sm">
                     <thead class="bg-gray-50 text-xs tracking-wide text-gray-500 uppercase dark:bg-gray-900/40 dark:text-gray-400">
@@ -101,7 +101,7 @@
         @endif
 
         <x-stats.section title="Loot">
-            <x-slot:description>Every item per encounter, in Adventure Guide order. Tooltips show the highest upgrade track.</x-slot:description>
+            <x-slot:description>Every item per encounter, in Adventure Guide order. Tier pieces are listed under the boss that drops their token. Tooltips show the highest upgrade track.</x-slot:description>
             <div class="overflow-x-auto rounded-md border border-gray-200 dark:border-gray-800">
                 <table class="min-w-full text-sm">
                     <thead class="bg-gray-50 text-left text-xs tracking-wide text-gray-500 uppercase dark:bg-gray-900/40 dark:text-gray-400">
@@ -112,7 +112,7 @@
                             <th class="px-3 py-2">Stats</th>
                         </tr>
                     </thead>
-                    @foreach ($instance['encounters'] as $encounter)
+                    @foreach ($instance['loot'] as $encounter)
                         <tbody class="border-t border-gray-200 dark:border-gray-800">
                             <tr class="bg-gray-50 dark:bg-gray-900/40">
                                 <th scope="colgroup" colspan="4" class="px-3 py-2 text-left font-semibold">

@@ -93,6 +93,13 @@ class ImportGear extends Command
             return self::FAILURE;
         }
 
+        $untracedTierPieces = collect($dataset['sources'])->where('type', 'tier')->whereNull('encounterId')->count();
+
+        if ($untracedTierPieces > 0) {
+            // tokens are matched by the slot named in their use spell's text, which a reword breaks
+            $this->components->warn("{$untracedTierPieces} tier pieces match no token, so they name no boss.");
+        }
+
         $this->writeDataset($output, $dataset);
 
         if (! $this->option('from')) {

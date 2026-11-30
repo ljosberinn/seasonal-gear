@@ -52,6 +52,12 @@ class SeasonResolver
 
     private const int ACHIEVEMENT_FLAG_STATISTIC = 0x1;
 
+    private const string ITEM_EFFECT_ON_USE = '0';
+
+    private const string ITEM_EFFECT_ON_EQUIP = '1';
+
+    private const array NO_DROP = ['instanceId' => null, 'instance' => null, 'encounterId' => null, 'encounter' => null];
+
     /** @var array<string, list<array<string, string>>> */
     private array $treeNodes = [];
 
@@ -99,20 +105,21 @@ class SeasonResolver
         $itemTrees = $this->db2->grouped('ItemXBonusTree', 'ItemID', fn (array $row): bool => isset($candidateIds[$row['ItemID']]));
 
         $sources = [];
-        $tierInstance = null;
+        $junk = [];
 
         foreach ($journal as $source) {
             $item = $items[$source['itemId']] ?? null;
 
             if ($item !== null && (int) $item['ClassID'] === self::ITEM_CLASS_MISC && (int) $item['SubclassID'] === 0) {
-                // Tier tokens: the set pieces are listed directly, attributed to the raid that drops tokens.
-                $tierInstance ??= ['id' => $source['instanceId'], 'name' => $source['instance']];
+                $junk[] = $source;
 
                 continue;
             }
 
             $sources[] = $source;
         }
+
+        $tierTokens = $this->tierTokens($junk, $sparse);
 
         foreach ($treeItems as $itemId => $types) {
             $isExpansionItem = (int) ($sparse[$itemId]['ExpansionID'] ?? -1) === $this->season['expansion_id'];
@@ -123,23 +130,20 @@ class SeasonResolver
 
             foreach ($types as $type) {
                 if ($type === 'catalyst' && (int) $sparse[$itemId]['ItemSet'] !== 0) {
-                    $type = 'tier';
+                    foreach ($this->tokenDrops($sparse[$itemId], $tierTokens) ?: [self::NO_DROP] as $drop) {
+                        $sources[] = ['itemId' => (int) $itemId, 'type' => 'tier', ...$drop];
+                    }
+
+                    continue;
                 }
 
-                $sources[] = [
-                    'itemId' => (int) $itemId,
-                    'type' => $type,
-                    'instanceId' => $type === 'tier' ? $tierInstance['id'] ?? null : null,
-                    'instance' => $type === 'tier' ? $tierInstance['name'] ?? null : null,
-                    'encounterId' => null,
-                    'encounter' => null,
-                ];
+                $sources[] = ['itemId' => (int) $itemId, 'type' => $type, ...self::NO_DROP];
             }
         }
 
         foreach ($crafted as $itemId) {
             if ((int) ($sparse[$itemId]['ExpansionID'] ?? -1) === $this->season['expansion_id']) {
-                $sources[] = ['itemId' => (int) $itemId, 'type' => 'crafted', 'instanceId' => null, 'instance' => null, 'encounterId' => null, 'encounter' => null];
+                $sources[] = ['itemId' => (int) $itemId, 'type' => 'crafted', ...self::NO_DROP];
             }
         }
 
@@ -310,6 +314,62 @@ class SeasonResolver
         }
 
         return $result;
+    }
+
+    /**
+     * Tier tokens among the journal's junk-class items, each with the classes and slot it makes a set
+     * piece for. The token's use spell creates the piece from a server-side loot table (SpellEffect 157),
+     * so the spell's description is the only client-side record of the slot.
+     *
+     * @param  list<Source>  $junk  journal sources of junk-class items, which also include toys and hearthstones
+     * @param  array<string, array<string, string>>  $sparse
+     * @return list<array{classMask: int, slot: Slot, drop: array{instanceId: int, instance: string, encounterId: int, encounter: string}}>
+     */
+    private function tierTokens(array $junk, array $sparse): array
+    {
+        $itemIds = array_fill_keys(array_column($junk, 'itemId'), true);
+        $links = $this->db2->grouped('ItemXItemEffect', 'ItemID', fn (array $row): bool => isset($itemIds[$row['ItemID']]));
+        $effectIds = array_fill_keys(array_column(array_merge([], ...array_values($links)), 'ItemEffectID'), true);
+        $effects = $this->db2->keyed('ItemEffect', filter: fn (array $row): bool => isset($effectIds[$row['ID']]) && $row['TriggerType'] === self::ITEM_EFFECT_ON_USE);
+        $spellIds = array_fill_keys(array_column($effects, 'SpellID'), true);
+        $spells = $this->db2->keyed('Spell', filter: fn (array $row): bool => isset($spellIds[$row['ID']]));
+        $tokens = [];
+
+        foreach ($junk as $source) {
+            $classMask = (int) ($sparse[$source['itemId']]['AllowableClass'] ?? -1);
+            $slot = collect($links[$source['itemId']] ?? [])
+                ->map(fn (array $link): ?Slot => Slot::fromSetTokenDescription($spells[$effects[$link['ItemEffectID']]['SpellID'] ?? '']['Description_lang'] ?? ''))
+                ->filter()
+                ->first();
+
+            if ($classMask > 0 && $slot !== null) {
+                $tokens[] = ['classMask' => $classMask, 'slot' => $slot, 'drop' => array_intersect_key($source, self::NO_DROP)];
+            }
+        }
+
+        return $tokens;
+    }
+
+    /**
+     * Where a set piece drops: wherever a token of its slot for its class does.
+     *
+     * @param  array<string, string>  $piece  the piece's ItemSparse row
+     * @param  list<array{classMask: int, slot: Slot, drop: array{instanceId: int, instance: string, encounterId: int, encounter: string}}>  $tierTokens
+     * @return list<array{instanceId: int, instance: string, encounterId: int, encounter: string}>
+     */
+    private function tokenDrops(array $piece, array $tierTokens): array
+    {
+        $classMask = (int) $piece['AllowableClass'];
+        $slot = Slot::fromInventoryType((int) $piece['InventoryType']);
+        $drops = [];
+
+        foreach ($tierTokens as $token) {
+            if ($classMask > 0 && ($token['classMask'] & $classMask) === $classMask && $token['slot'] === $slot) {
+                $drops[] = $token['drop'];
+            }
+        }
+
+        return $drops;
     }
 
     /**
@@ -775,8 +835,8 @@ class SeasonResolver
 
             foreach ($links[$effect['ID']] as $itemId) {
                 $result[$itemId] ??= ['onUse' => false, 'onEquip' => false];
-                $result[$itemId]['onUse'] = $result[$itemId]['onUse'] || $effect['TriggerType'] === '0';
-                $result[$itemId]['onEquip'] = $result[$itemId]['onEquip'] || $effect['TriggerType'] === '1';
+                $result[$itemId]['onUse'] = $result[$itemId]['onUse'] || $effect['TriggerType'] === self::ITEM_EFFECT_ON_USE;
+                $result[$itemId]['onEquip'] = $result[$itemId]['onEquip'] || $effect['TriggerType'] === self::ITEM_EFFECT_ON_EQUIP;
             }
         }
 

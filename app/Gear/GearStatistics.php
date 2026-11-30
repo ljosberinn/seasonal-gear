@@ -2,6 +2,8 @@
 
 namespace App\Gear;
 
+use Illuminate\Support\Collection;
+
 /**
  * Aggregates season content (raid, tier set, dungeon) for the statistics pages: how many items each
  * spec can use, which secondary stats they carry, and where a spec or instance comes up short.
@@ -267,15 +269,18 @@ class GearStatistics
     }
 
     /**
-     * Encounters follow the Adventure Guide; items without one (tier pieces) come last under their
-     * source type. Each encounter's items are listed by slot, then name, with the rank to link.
+     * Encounters and loot follow the Adventure Guide, with items that have no encounter last under
+     * their source type. The loot lists tier pieces under the boss that drops their token, each
+     * encounter's items by slot, then name, with the rank to link. The per-encounter stat profiles
+     * rate tier pieces apart, since a boss's pieces for every class would outweigh its own loot.
      *
-     * @return array{name: string, type: string, icon: ?string, profile: Profile, encounters: list<array{name: string, profile: Profile, items: list<array<string, mixed>>}>, armor: array<string, array<string, int>>}|null
+     * @return array{name: string, type: string, icon: ?string, profile: Profile, encounters: list<array{name: string, profile: Profile}>, loot: list<array{name: string, items: list<array<string, mixed>>}>, armor: array<string, array<string, int>>}|null
      */
     public function instance(int $instanceId): ?array
     {
         $items = [];
         $encounters = [];
+        $loot = [];
         $name = null;
         $type = 'raid';
 
@@ -288,9 +293,13 @@ class GearStatistics
                 $name = $source['instance'];
                 $type = $source['type'] === 'dungeon' ? 'dungeon' : $type;
                 $items[$item['id']] = $item;
-                $group = $source['encounterId'] ?? $source['type'];
-                $encounters[$group]['name'] = $source['encounter'] ?? GearCatalog::SOURCE_TYPES[$source['type']];
-                $encounters[$group]['items'][$item['id']] = [...$item, 'rank' => $this->catalog->rankFor($item, null)];
+                $typeName = GearCatalog::SOURCE_TYPES[$source['type']];
+                $lootGroup = $source['encounterId'] ?? $source['type'];
+                $loot[$lootGroup]['name'] = $source['encounter'] ?? $typeName;
+                $loot[$lootGroup]['items'][$item['id']] = [...$item, 'rank' => $this->catalog->rankFor($item, null)];
+                $encounterGroup = $source['type'] === 'tier' ? 'tier' : $lootGroup;
+                $encounters[$encounterGroup]['name'] = $source['type'] === 'tier' ? $typeName : $loot[$lootGroup]['name'];
+                $encounters[$encounterGroup]['items'][$item['id']] = $item;
             }
         }
 
@@ -309,6 +318,9 @@ class GearStatistics
 
         $instance = $this->catalog->instances()[$instanceId] ?? [];
         $encounterOrder = array_flip($instance['encounters'] ?? []);
+        $inJournalOrder = fn (array $groups): Collection => collect($groups)
+            ->sortBy(fn (array $group, int|string $key): int => $encounterOrder[$key] ?? PHP_INT_MAX)
+            ->values();
         $slotOrder = array_flip(array_column(Slot::cases(), 'value'));
 
         return [
@@ -316,17 +328,17 @@ class GearStatistics
             'type' => $type,
             'icon' => $instance['icon'] ?? null,
             'profile' => self::profile(array_values($items)),
-            'encounters' => collect($encounters)
-                ->sortBy(fn (array $encounter, int|string $group): int => $encounterOrder[$group] ?? PHP_INT_MAX)
+            'encounters' => $inJournalOrder($encounters)
+                ->map(fn (array $encounter): array => ['name' => $encounter['name'], 'profile' => self::profile(array_values($encounter['items']))])
+                ->all(),
+            'loot' => $inJournalOrder($loot)
                 ->map(fn (array $encounter): array => [
                     'name' => $encounter['name'],
-                    'profile' => self::profile(array_values($encounter['items'])),
                     'items' => collect($encounter['items'])
                         ->sortBy([fn (array $a, array $b): int => [$slotOrder[$a['slot']], $a['name']] <=> [$slotOrder[$b['slot']], $b['name']]])
                         ->values()
                         ->all(),
                 ])
-                ->values()
                 ->all(),
             'armor' => $armor,
         ];

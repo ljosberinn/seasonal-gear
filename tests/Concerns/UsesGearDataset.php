@@ -44,7 +44,7 @@ trait UsesGearDataset
             ...$extra,
         ];
         $instanceIds = ['The Venomous Abyss' => 1320, 'Voidscar Arena' => 1313, 'The Blinding Vale' => 1309];
-        $encounterIds = ['Vashnik the Malignant' => 2882, "Ula'tek" => 2895];
+        $encounterIds = ['The Lost Explorers' => 2894, 'Vashnik the Malignant' => 2882, "Ula'tek" => 2895];
         $source = fn (int $itemId, string $type, ?string $instance = null, ?string $encounter = null): array => [
             'itemId' => $itemId, 'type' => $type, 'instanceId' => $instanceIds[$instance] ?? null, 'instance' => $instance,
             'encounterId' => $encounterIds[$encounter] ?? null, 'encounter' => $encounter, 'itemLevel' => 334,
@@ -82,7 +82,8 @@ trait UsesGearDataset
                 $source(251229, 'dungeon', 'Voidscar Arena'),
                 $source(251199, 'dungeon', 'The Blinding Vale'),
                 $source(900001, 'delve'),
-                $source(271499, 'tier', 'The Venomous Abyss'),
+                // the boss drops only the token in this fixture
+                $source(271499, 'tier', 'The Venomous Abyss', 'The Lost Explorers'),
                 $source(239652, 'crafted'),
                 $source(900002, 'world'),
                 $source(900003, 'world'),
