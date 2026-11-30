@@ -1,15 +1,23 @@
 @props(['build' => null])
 
 @php
+    use App\Gear\GameVersion;
+    use App\Gear\GearCatalogs;
     use Illuminate\Support\Carbon;
     use Illuminate\Support\Facades\File;
 
     // assets are built during every deploy, so the manifest dates the running site
     $manifest = public_path('build/manifest.json');
     $builtAt = File::exists($manifest) ? Carbon::createFromTimestamp(File::lastModified($manifest)) : null;
+    $currentGameVersion = $gameVersion ?? null;
     $gameVersions = [
-        // statistics are retail-only, so Retail stays marked there without being the current page
-        ['label' => 'Retail', 'href' => route('gear.index'), 'icon' => 'retail.webp', 'current' => request()->routeIs('gear.*') ? 'page' : (request()->routeIs('statistics.*') ? 'true' : null)],
+        ...array_map(fn (GameVersion $version): array => [
+            'label' => $version->label(),
+            'href' => route('gear.index', ['gameVersion' => $version->value]),
+            'icon' => $version->icon(),
+            // statistics belong to a game version, so its tab stays marked there without being the current page
+            'current' => $version === $currentGameVersion ? (request()->routeIs('gear.*') ? 'page' : 'true') : null,
+        ], app(GearCatalogs::class)->available()),
         ['label' => 'Forever', 'href' => route('forever.index'), 'icon' => 'forever.png', 'current' => request()->routeIs('forever.*') ? 'page' : null],
     ];
     $themes = [
@@ -22,7 +30,7 @@
 <header class="border-b border-b-(--pattern-fg) bg-white dark:bg-gray-950">
     <div class="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-y-4 px-4 py-10 xl:max-w-7xl">
         <div class="flex items-center gap-4 sm:gap-6">
-            <a href="{{ route('gear.index') }}" class="flex items-center">
+            <a href="{{ route('gear.index', ['gameVersion' => GameVersion::Retail->value]) }}" class="flex items-center">
                 <img src="{{ asset('logo.jpg') }}" width="32" height="32" class="mr-3 size-8 rounded-sm" alt="">
                 <span class="text-2xl font-semibold">Seasonal Gear</span>
             </a>
@@ -44,7 +52,7 @@
 
         <div class="flex items-center gap-4 sm:gap-6">
             {{-- Forever's DB2 has no Encounter Journal or specs, which the statistics are built on --}}
-            @if (request()->routeIs('gear.*', 'statistics.*'))
+            @if ($currentGameVersion)
                 <nav aria-label="Main" class="flex gap-3 text-sm sm:gap-4">
                     <a href="{{ route('statistics.index') }}" @if (request()->routeIs('statistics.*')) aria-current="page" @endif class="hover:text-primary-700 aria-[current=page]:font-semibold dark:hover:text-primary-400">Statistics</a>
                 </nav>
