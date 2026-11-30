@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Gear\GearCatalogs;
 use App\Gear\GearStatistics;
 use Illuminate\Http\Response;
 
@@ -10,21 +11,27 @@ class SitemapController extends Controller
     /**
      * Filtered gear views are query-string variants of these pages, so only the paths are listed.
      */
-    public function sitemap(GearStatistics $statistics): Response
+    public function sitemap(GearCatalogs $catalogs): Response
     {
-        $urls = [route('gear.index'), route('statistics.index')];
+        $urls = [];
 
-        foreach (config('classes') as $classKey => $class) {
-            $urls[] = route('gear.class', ['class' => $classKey]);
+        foreach ($catalogs->available() as $version) {
+            $gameVersion = ['gameVersion' => $version->value];
+            $urls[] = route('gear.index', $gameVersion);
+            $urls[] = route('statistics.index', $gameVersion);
 
-            foreach (array_keys($class['specs']) as $specKey) {
-                $urls[] = route('gear.class', ['class' => $classKey, 'spec' => $specKey]);
-                $urls[] = route('statistics.spec', ['class' => $classKey, 'spec' => $specKey]);
+            foreach (config('classes') as $classKey => $class) {
+                $urls[] = route('gear.class', ['class' => $classKey] + $gameVersion);
+
+                foreach (array_keys($class['specs']) as $specKey) {
+                    $urls[] = route('gear.class', ['class' => $classKey, 'spec' => $specKey] + $gameVersion);
+                    $urls[] = route('statistics.spec', ['class' => $classKey, 'spec' => $specKey] + $gameVersion);
+                }
             }
-        }
 
-        foreach ($statistics->instances() as $instance) {
-            $urls[] = route('statistics.instance', $instance['id']);
+            foreach ((new GearStatistics($catalogs->for($version)))->instances() as $instance) {
+                $urls[] = route('statistics.instance', ['instance' => $instance['id']] + $gameVersion);
+            }
         }
 
         $urls[] = route('forever.index');
