@@ -160,6 +160,19 @@ class GearPageTest extends TestCase
             ->assertDontSee('Echo of Calamity (0)</option>', false);
     }
 
+    public function test_set_filter_lists_class_restricted_sets_after_the_other_sets(): void
+    {
+        $this->get(route('gear.index'))
+            ->assertOk()
+            ->assertSeeInOrder(['<optgroup label="Sets">', 'Bite of Zul&#039;jan (2)', '<optgroup label="Class Sets">', 'Echo of Calamity (1)'], false);
+
+        // the only class set is the Evokers'
+        $this->get(route('gear.class', ['class' => 'hunter']))
+            ->assertOk()
+            ->assertSee('<optgroup label="Sets">', false)
+            ->assertDontSee('<optgroup label="Class Sets">', false);
+    }
+
     public function test_set_name_links_to_every_piece_of_the_set(): void
     {
         $setUrl = route('gear.index', ['set' => 2070, 'sources' => self::ALL_SOURCES, 'track' => 'hero']);

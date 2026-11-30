@@ -56,6 +56,7 @@ class GearController extends Controller
             'counts' => $catalog->counts($filter),
             'tracks' => $catalog->tracks(),
             'itemSets' => $catalog->itemSets(),
+            'classSetIds' => $catalog->classSetIds(),
             'filter' => $filter,
             'classes' => $classes,
             'classKey' => $class,

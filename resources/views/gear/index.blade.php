@@ -41,6 +41,10 @@
         ])->values(),
     ];
     $specOptions = $classKey === null ? [] : $specOptionsFor($classKey);
+    // most sets are another class's tier, which only clutters the list; the rest lead so they stay in view
+    [$classItemSets, $otherItemSets] = collect($itemSets)
+        ->filter(fn (string $name, int $id): bool => $counts['itemSets'][$id] > 0 || $filter->itemSet === $id)
+        ->partition(fn (string $name, int $id): bool => in_array($id, $classSetIds, true));
     // a picked slot already implies the type, and slots like neck or back have none
     $showsType = $filter->slot === null && collect($items)->contains(fn (array $item): bool => GearCatalog::typeLabel($item) !== '');
     $exportRows = collect($items)->map(fn (array $item): array => [
@@ -137,14 +141,15 @@
                 <x-filter.select name="set" aria-label="Item Set" :active="$filter->itemSet !== null">
                     <option value="">With or Without Set ({{ $counts['anyItemSet'] }})</option>
                     <option value="any" @selected($filter->itemSet === true)>Has Set ({{ $counts['hasItemSet'] }})</option>
-                    <optgroup label="Sets">
-                        @foreach ($itemSets as $id => $name)
-                            {{-- most sets are another class's tier, which only clutters the list --}}
-                            @if ($counts['itemSets'][$id] > 0 || $filter->itemSet === $id)
-                                <option value="{{ $id }}" @selected($filter->itemSet === $id)>{{ $name }} ({{ $counts['itemSets'][$id] }})</option>
-                            @endif
-                        @endforeach
-                    </optgroup>
+                    @foreach (['Sets' => $otherItemSets, 'Class Sets' => $classItemSets] as $groupLabel => $groupSets)
+                        @if ($groupSets->isNotEmpty())
+                            <optgroup label="{{ $groupLabel }}">
+                                @foreach ($groupSets as $id => $name)
+                                    <option value="{{ $id }}" @selected($filter->itemSet === $id)>{{ $name }} ({{ $counts['itemSets'][$id] }})</option>
+                                @endforeach
+                            </optgroup>
+                        @endif
+                    @endforeach
                 </x-filter.select>
             </div>
         </form>

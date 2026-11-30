@@ -92,6 +92,21 @@ class GearCatalog
     }
 
     /**
+     * Item sets whose pieces only some classes can use, i.e. tier sets.
+     *
+     * @return list<int> item set IDs
+     */
+    public function classSetIds(): array
+    {
+        return collect($this->fromSources([]))
+            ->filter(fn (array $item): bool => $item['itemSet'] !== null && $item['allowableClass'] > 0)
+            ->pluck('itemSet.id')
+            ->unique()
+            ->values()
+            ->all();
+    }
+
+    /**
      * @return list<array<string, mixed>> items with their `sources` and the `rank` to link, highest
      *                                    potential item level first
      */
