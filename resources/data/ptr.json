@@ -9,61 +9,125 @@
         "1030": {
             "name": "Temple of Sethraliss",
             "achievementId": 12504,
+            "encounters": [
+                2142,
+                2143,
+                2144,
+                2145
+            ],
             "icon": "achievement_dungeon_templeofsethraliss"
         },
         "1041": {
             "name": "Kings' Rest",
             "achievementId": 12848,
+            "encounters": [
+                2165,
+                2171,
+                2170,
+                2172
+            ],
             "icon": "achievement_dungeon_kingsrest"
         },
         "1202": {
             "name": "Ruby Life Pools",
             "achievementId": 16266,
+            "encounters": [
+                2488,
+                2485,
+                2503
+            ],
             "icon": "achievement_dungeon_lifepools"
         },
         "1304": {
             "name": "Murder Row",
             "achievementId": 41960,
+            "encounters": [
+                2679,
+                2680,
+                2681,
+                2682
+            ],
             "icon": "inv_achievement_dungeon_murderrow"
         },
         "1309": {
             "name": "The Blinding Vale",
             "achievementId": 61641,
+            "encounters": [
+                2769,
+                2770,
+                2771,
+                2772
+            ],
             "icon": "inv_achievement_dungeon_lightbloom"
         },
         "1311": {
             "name": "Den of Nalorakk",
             "achievementId": 61638,
+            "encounters": [
+                2776,
+                2777,
+                2778
+            ],
             "icon": "inv_achievement_dungeon_proveyourworth"
         },
         "1313": {
             "name": "Voidscar Arena",
             "achievementId": 61508,
+            "encounters": [
+                2791,
+                2792,
+                2793
+            ],
             "icon": "inv_achievement_dungeon_voidscararena"
         },
         "1317": {
             "name": "The Tidebound Grotto",
             "achievementId": 63681,
+            "encounters": [
+                2849
+            ],
             "icon": "achievement_boss_elitenagamale"
         },
         "1319": {
             "name": "Keystone Dungeons",
             "achievementId": null,
+            "encounters": [
+                2869,
+                2870
+            ],
             "icon": null
         },
         "1320": {
             "name": "The Venomous Abyss",
             "achievementId": 63521,
+            "encounters": [
+                2888,
+                2874,
+                2894,
+                2882,
+                2871,
+                2887,
+                2883,
+                2895
+            ],
             "icon": "8039569"
         },
         "1322": {
             "name": "Altar of Fangs",
             "achievementId": 62282,
+            "encounters": [
+                2878,
+                2879,
+                2880
+            ],
             "icon": "inv_achievement_dungeon_altaroffangs"
         },
         "1324": {
             "name": "The Unbinding of Kith'ix",
             "achievementId": 63692,
+            "encounters": [
+                2896
+            ],
             "icon": "8214194"
         }
     },

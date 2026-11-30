@@ -99,5 +99,47 @@
                 </div>
             </x-stats.section>
         @endif
+
+        <x-stats.section title="Loot">
+            <x-slot:description>Every item per encounter, in Adventure Guide order. Tooltips show the highest upgrade track.</x-slot:description>
+            <div class="overflow-x-auto rounded-md border border-gray-200 dark:border-gray-800">
+                <table class="min-w-full text-sm">
+                    <thead class="bg-gray-50 text-left text-xs tracking-wide text-gray-500 uppercase dark:bg-gray-900/40 dark:text-gray-400">
+                        <tr>
+                            <th class="px-3 py-2">Item</th>
+                            <th class="px-3 py-2">Slot</th>
+                            <th class="px-3 py-2 max-sm:hidden">Type</th>
+                            <th class="px-3 py-2">Stats</th>
+                        </tr>
+                    </thead>
+                    @foreach ($instance['encounters'] as $encounter)
+                        <tbody class="border-t border-gray-200 dark:border-gray-800">
+                            <tr class="bg-gray-50 dark:bg-gray-900/40">
+                                <th scope="colgroup" colspan="4" class="px-3 py-2 text-left font-semibold">
+                                    {{ $encounter['name'] }}
+                                    <span class="ml-1 text-xs font-normal text-gray-500 dark:text-gray-400">{{ Str::plural('item', count($encounter['items']), prependCount: true) }}</span>
+                                </th>
+                            </tr>
+                            @foreach ($encounter['items'] as $item)
+                                @php($typeLabel = GearCatalog::typeLabel($item))
+                                <tr class="border-t border-gray-100 dark:border-gray-800">
+                                    <td class="px-3 py-2">
+                                        <x-gear.item-link :item="$item" :wowhead-path="$meta['wowheadPath']" :set-href="$item['itemSet'] ? route('gear.index', ['set' => $item['itemSet']['id'], 'sources' => array_keys(GearCatalog::SOURCE_TYPES)]) : null" />
+                                    </td>
+                                    <td class="px-3 py-2 whitespace-nowrap">
+                                        {{ Slot::from($item['slot'])->label() }}
+                                        @if ($typeLabel !== '')
+                                            <span class="text-gray-500 sm:hidden dark:text-gray-400">· {{ $typeLabel }}</span>
+                                        @endif
+                                    </td>
+                                    <td class="px-3 py-2 whitespace-nowrap max-sm:hidden">{{ $typeLabel }}</td>
+                                    <td class="px-3 py-2"><x-gear.item-stats :item="$item" /></td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    @endforeach
+                </table>
+            </div>
+        </x-stats.section>
     </div>
 </x-layout>

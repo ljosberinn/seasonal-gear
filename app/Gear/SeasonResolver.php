@@ -77,7 +77,7 @@ class SeasonResolver
     ) {}
 
     /**
-     * @return array{build: string, hotfixes: array<string, string>, season: array{slug: string, name: string}, instances: array<string, array{name: string, achievementId: ?int}>, tracks: array<string, string>, items: list<array<string, mixed>>, sources: list<Source>}
+     * @return array{build: string, hotfixes: array<string, string>, season: array{slug: string, name: string}, instances: array<string, array{name: string, achievementId: ?int, encounters: list<int>}>, tracks: array<string, string>, items: list<array<string, mixed>>, sources: list<Source>}
      */
     public function resolve(string $build): array
     {
@@ -147,12 +147,15 @@ class SeasonResolver
         $isAscendable = fn (int $itemId): bool => (int) $items[$itemId]['ClassID'] === self::ITEM_CLASS_WEAPON
             || in_array((int) $sparse[$itemId]['InventoryType'], [self::INVENTORY_TYPE_NECK, self::INVENTORY_TYPE_TRINKET], true);
         $sources = $this->withMinimumTrack($this->withItemLevels($sources, $itemTrees, $isAscendable));
+        $encounterOrder = $this->encounterOrder($instances);
 
         return [
             'build' => $build,
             'hotfixes' => $this->db2->hotfixes(),
             'season' => ['slug' => $this->season['slug'], 'name' => $this->season['name']],
-            'instances' => $this->instanceAchievements($instances),
+            'instances' => collect($this->instanceAchievements($instances))
+                ->map(fn (array $instance, string|int $id): array => [...$instance, 'encounters' => $encounterOrder[$id] ?? []])
+                ->all(),
             'tracks' => array_column($this->tracks, 'name', 'key'),
             'items' => $this->describeItems($sources, $items, $sparse, $itemTrees),
             'sources' => $this->sortSources(array_map(fn (array $source): array => array_diff_key($source, ['tracks' => true]), $sources)),
@@ -241,6 +244,25 @@ class SeasonResolver
                 'name' => $instance['name'],
                 'achievementId' => $achievement === null ? null : (int) $achievement['ID'],
             ];
+        }
+
+        return $result;
+    }
+
+    /**
+     * Journal encounter IDs per instance, in the order the Adventure Guide lists them.
+     *
+     * @param  array<string, array{name: string, type: string, mapId: string}>  $instances
+     * @return array<string, list<int>>
+     */
+    private function encounterOrder(array $instances): array
+    {
+        $encounters = array_values($this->db2->keyed('JournalEncounter', filter: fn (array $row): bool => isset($instances[$row['JournalInstanceID']])));
+        usort($encounters, fn (array $a, array $b): int => [(int) $a['OrderIndex'], (int) $a['ID']] <=> [(int) $b['OrderIndex'], (int) $b['ID']]);
+        $result = [];
+
+        foreach ($encounters as $encounter) {
+            $result[$encounter['JournalInstanceID']][] = (int) $encounter['ID'];
         }
 
         return $result;

@@ -4,10 +4,10 @@
 
     // full class strings so Tailwind picks them up
     $statChips = [
-        'crit' => ['label' => 'Critical Strike', 'short' => 'Crit', 'text' => 'text-red-600 dark:text-red-400', 'dot' => 'bg-red-500', 'active' => 'border-red-600 bg-red-500/10 ring-red-600 dark:border-red-500 dark:bg-red-950/60 dark:ring-red-500'],
-        'haste' => ['label' => 'Haste', 'short' => 'Haste', 'text' => 'text-amber-700 dark:text-amber-400', 'dot' => 'bg-amber-500', 'active' => 'border-amber-600 bg-amber-500/10 ring-amber-600 dark:border-amber-500 dark:bg-amber-950/60 dark:ring-amber-500'],
-        'mastery' => ['label' => 'Mastery', 'short' => 'Mastery', 'text' => 'text-purple-600 dark:text-purple-400', 'dot' => 'bg-purple-500', 'active' => 'border-purple-600 bg-purple-500/10 ring-purple-600 dark:border-purple-500 dark:bg-purple-950/60 dark:ring-purple-500'],
-        'vers' => ['label' => 'Versatility', 'short' => 'Vers', 'text' => 'text-green-700 dark:text-green-400', 'dot' => 'bg-green-500', 'active' => 'border-green-600 bg-green-500/10 ring-green-600 dark:border-green-500 dark:bg-green-950/60 dark:ring-green-500'],
+        'crit' => ['label' => 'Critical Strike', 'dot' => 'bg-red-500', 'active' => 'border-red-600 bg-red-500/10 ring-red-600 dark:border-red-500 dark:bg-red-950/60 dark:ring-red-500'],
+        'haste' => ['label' => 'Haste', 'dot' => 'bg-amber-500', 'active' => 'border-amber-600 bg-amber-500/10 ring-amber-600 dark:border-amber-500 dark:bg-amber-950/60 dark:ring-amber-500'],
+        'mastery' => ['label' => 'Mastery', 'dot' => 'bg-purple-500', 'active' => 'border-purple-600 bg-purple-500/10 ring-purple-600 dark:border-purple-500 dark:bg-purple-950/60 dark:ring-purple-500'],
+        'vers' => ['label' => 'Versatility', 'dot' => 'bg-green-500', 'active' => 'border-green-600 bg-green-500/10 ring-green-600 dark:border-green-500 dark:bg-green-950/60 dark:ring-green-500'],
     ];
     $query = request()->query();
     $formAction = $classKey === null ? route('gear.index') : route('gear.class', array_filter(['class' => $classKey, 'spec' => $specKey]));
@@ -196,31 +196,7 @@
                     @forelse ($items as $item)
                         <tr class="max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:gap-x-3 max-sm:gap-y-1 max-sm:px-3 max-sm:py-2">
                             <td class="px-3 py-2 max-sm:col-span-full max-sm:p-0">
-                                @php($wowheadParams = GearCatalog::wowheadParams($item))
-                                {{--
-                                    Links can't nest, so the set link is laid over the item link's grid area instead. The item link
-                                    keeps a box of its own, which Wowhead's tooltips need, and subgrids into the rows its icon spans.
-                                --}}
-                                <div class="grid grid-cols-[auto_1fr] gap-x-2">
-                                    <a href="https://www.wowhead.com/{{ $meta['wowheadPath'] ? $meta['wowheadPath'].'/' : '' }}item={{ $item['id'] }}{{ $wowheadParams ? '?'.$wowheadParams : '' }}" @if ($wowheadParams) data-wowhead="{{ $wowheadParams }}" @endif @class([
-                                        'group col-span-full row-start-1 grid grid-cols-subgrid grid-rows-subgrid items-center [&_.iconmedium]:row-span-full',
-                                        ['row-span-1', 'row-span-2', 'row-span-3'][($item['itemSet'] ? 1 : 0) + ($item['embellished'] ? 1 : 0)],
-                                    ]) target="_blank" rel="noopener">
-                                        {{-- Wowhead's script prepends the item icon in here --}}
-                                        <span @class([
-                                            'col-start-2 justify-self-start font-medium group-hover:underline',
-                                            'text-purple-700 dark:text-purple-400' => $item['quality'] === 4,
-                                            'text-blue-700 dark:text-blue-400' => $item['quality'] === 3,
-                                            'text-green-700 dark:text-green-400' => $item['quality'] === 2,
-                                        ])>{{ $item['name'] }}</span>
-                                        @if ($item['embellished'])
-                                            <span @class(['col-start-2 text-xs text-gray-500 dark:text-gray-400', 'row-start-3' => $item['itemSet']])>Embellished</span>
-                                        @endif
-                                    </a>
-                                    @if ($item['itemSet'])
-                                        <a href="{{ $itemSetUrl($item['itemSet']['id']) }}" title="Show only this set" class="col-start-2 row-start-2 justify-self-start text-xs text-gray-500 hover:text-primary-700 hover:underline dark:text-gray-400 dark:hover:text-primary-400">{{ $item['itemSet']['name'] }}</a>
-                                    @endif
-                                </div>
+                                <x-gear.item-link :item="$item" :wowhead-path="$meta['wowheadPath']" :set-href="$item['itemSet'] ? $itemSetUrl($item['itemSet']['id']) : null" />
                             </td>
                             @if ($filter->slot === null)
                                 <td class="px-3 py-2 whitespace-nowrap max-sm:p-0 max-sm:text-gray-500 max-sm:dark:text-gray-400">
@@ -234,29 +210,7 @@
                                 <td class="px-3 py-2 whitespace-nowrap max-sm:hidden">{{ GearCatalog::typeLabel($item) }}</td>
                             @endif
                             <td class="px-3 py-2 max-sm:col-start-1 max-sm:p-0">
-                                <div class="flex flex-wrap gap-x-3">
-                                    @if ($item['choiceStats'])
-                                        <span class="text-gray-500 dark:text-gray-400">Your Choice</span>
-                                    @elseif ($item['secondaries'] !== [])
-                                        <span class="whitespace-nowrap">
-                                            @foreach (GearCatalog::rankSecondaries($item['secondaries']) as $ranked)
-                                                @if ($ranked['relation'])
-                                                    <span class="text-gray-500 dark:text-gray-400">{{ $ranked['relation'] }}</span>
-                                                @endif
-                                                <span @class([$statChips[$ranked['stat']]['text'], 'font-semibold' => in_array($ranked['stat'], $filter->stats, true)])>{{ $statChips[$ranked['stat']]['short'] }}</span>
-                                            @endforeach
-                                        </span>
-                                    @endif
-                                </div>
-                                @if ($item['sockets'] || $item['onUse'] || $item['onEquip'])
-                                    <div class="text-xs text-gray-500 dark:text-gray-400">
-                                        {{ collect([
-                                            $item['sockets'] ? Str::plural('Socket', $item['sockets'], prependCount: true) : null,
-                                            $item['onUse'] ? 'On Use' : null,
-                                            $item['onEquip'] ? 'On Equip' : null,
-                                        ])->filter()->implode(' | ') }}
-                                    </div>
-                                @endif
+                                <x-gear.item-stats :item="$item" :highlighted="$filter->stats" />
                             </td>
                             <td @class(['space-y-1 px-3 py-2 max-sm:col-start-2 max-sm:row-start-2 max-sm:p-0 max-sm:text-right', 'max-sm:row-span-2' => $filter->slot === null])>
                                 @foreach ($item['sources'] as $source)

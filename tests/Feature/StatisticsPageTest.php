@@ -123,7 +123,7 @@ class StatisticsPageTest extends TestCase
 
         $this->assertSame('raid', $instance['type']);
         $this->assertSame(4, $instance['profile']['items']);
-        $this->assertEqualsCanonicalizing(['Vashnik the Malignant', "Ula'tek", 'Tier Set'], array_column($instance['encounters'], 'name'));
+        $this->assertSame(['Vashnik the Malignant', "Ula'tek", 'Tier Set'], array_column($instance['encounters'], 'name'));
 
         $this->get(route('statistics.instance', 1320))
             ->assertOk()
@@ -131,6 +131,21 @@ class StatisticsPageTest extends TestCase
             ->assertSee('icons/medium/8039569.jpg', false);
 
         $this->get(route('statistics.instance', 999))->assertNotFound();
+    }
+
+    public function test_instance_page_lists_the_loot_per_encounter(): void
+    {
+        $instance = $this->app->make(GearStatistics::class)->instance(1320);
+
+        // by slot within an encounter, each item with the rank its tooltip links
+        $this->assertSame([268265, 270175], array_column($instance['encounters'][1]['items'], 'id'));
+        $this->assertSame(['bonusList' => 13848, 'itemLevel' => 344], $instance['encounters'][1]['items'][0]['rank']);
+
+        $this->get(route('statistics.instance', 1320))
+            ->assertOk()
+            ->assertSeeInOrder(['Armor', 'Loot', 'Vashnik the Malignant', "Vile Alchemist's Band", "Ula'tek", 'Aqirbane Reliquary', "Voracious Heart of Ula'tek", 'Tier Set', "Calamitous Echo's Sundered Peaks"], false)
+            ->assertSee('item=268265?bonus=13987:13848&amp;ilvl=344', false)
+            ->assertSee(e(route('gear.index', ['set' => 2070, 'sources' => ['raid', 'tier', 'dungeon', 'delve', 'world', 'crafted']])), false);
     }
 
     public function test_marks_retail_as_the_game_version_of_the_statistics(): void

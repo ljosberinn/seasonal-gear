@@ -44,18 +44,20 @@ trait UsesGearDataset
             ...$extra,
         ];
         $instanceIds = ['The Venomous Abyss' => 1320, 'Voidscar Arena' => 1313, 'The Blinding Vale' => 1309];
+        $encounterIds = ['Vashnik the Malignant' => 2882, "Ula'tek" => 2895];
         $source = fn (int $itemId, string $type, ?string $instance = null, ?string $encounter = null): array => [
             'itemId' => $itemId, 'type' => $type, 'instanceId' => $instanceIds[$instance] ?? null, 'instance' => $instance,
-            'encounterId' => $encounter ? 1 : null, 'encounter' => $encounter, 'itemLevel' => 334,
+            'encounterId' => $encounterIds[$encounter] ?? null, 'encounter' => $encounter, 'itemLevel' => 334,
         ];
 
         return [
             'build' => '12.1.5.70961',
             'season' => ['slug' => 'test', 'name' => 'Test Season'],
             'instances' => [
-                1320 => ['name' => 'The Venomous Abyss', 'achievementId' => 63521, 'icon' => '8039569'],
-                1313 => ['name' => 'Voidscar Arena', 'achievementId' => 61508, 'icon' => 'inv_achievement_dungeon_voidscararena'],
-                1309 => ['name' => 'The Blinding Vale', 'achievementId' => null, 'icon' => null],
+                // the Ula'tek items come first in the item list, so only the journal order puts Vashnik first
+                1320 => ['name' => 'The Venomous Abyss', 'achievementId' => 63521, 'icon' => '8039569', 'encounters' => [2888, 2874, 2894, 2882, 2871, 2887, 2883, 2895]],
+                1313 => ['name' => 'Voidscar Arena', 'achievementId' => 61508, 'icon' => 'inv_achievement_dungeon_voidscararena', 'encounters' => []],
+                1309 => ['name' => 'The Blinding Vale', 'achievementId' => null, 'icon' => null, 'encounters' => []],
             ],
             'tracks' => ['champion' => 'Champion', 'hero' => 'Hero', 'myth' => 'Myth'],
             'items' => [
