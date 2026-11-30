@@ -47,7 +47,7 @@ trait UsesGearDataset
             ...$extra,
         ];
         $instanceIds = ['The Venomous Abyss' => 1320, 'The Tidebound Grotto' => 1317, "The Unbinding of Kith'ix" => 1324, 'Voidscar Arena' => 1313, 'The Blinding Vale' => 1309];
-        $encounterIds = ['The Lost Explorers' => 2894, 'Vashnik the Malignant' => 2882, "Ula'tek" => 2895, 'Nymrissa Wavecaller' => 2849, "Kith'ix" => 2896];
+        $encounterIds = ['The Lost Explorers' => 2894, 'Vashnik the Malignant' => 2882, "Ula'tek" => 2895, 'Nymrissa Wavecaller' => 2849, "Kith'ix" => 2896, "Taz'Rah" => 2791, 'Lightblossom Trinity' => 2769];
         $source = fn (int $itemId, string $type, ?string $instance = null, ?string $encounter = null): array => [
             'itemId' => $itemId, 'type' => $type, 'instanceId' => $instanceIds[$instance] ?? null, 'instance' => $instance,
             'encounterId' => $encounterIds[$encounter] ?? null, 'encounter' => $encounter, 'itemLevel' => 334,
@@ -61,8 +61,8 @@ trait UsesGearDataset
                 1320 => ['name' => 'The Venomous Abyss', 'achievementId' => 63521, 'icon' => '8039569', 'encounters' => [2888, 2874, 2894, 2882, 2871, 2887, 2883, 2895]],
                 1317 => ['name' => 'The Tidebound Grotto', 'achievementId' => 63681, 'icon' => 'achievement_boss_elitenagamale', 'encounters' => [2849]],
                 1324 => ['name' => "The Unbinding of Kith'ix", 'achievementId' => 63692, 'icon' => '8214194', 'encounters' => [2896]],
-                1313 => ['name' => 'Voidscar Arena', 'achievementId' => 61508, 'icon' => 'inv_achievement_dungeon_voidscararena', 'encounters' => []],
-                1309 => ['name' => 'The Blinding Vale', 'achievementId' => null, 'icon' => null, 'encounters' => []],
+                1313 => ['name' => 'Voidscar Arena', 'achievementId' => 61508, 'icon' => 'inv_achievement_dungeon_voidscararena', 'encounters' => [2791]],
+                1309 => ['name' => 'The Blinding Vale', 'achievementId' => null, 'icon' => null, 'encounters' => [2769]],
             ],
             'encounters' => [
                 2849 => ['achievementId' => 63682, 'icon' => 'achievement_boss_elitenagamale'],
@@ -96,8 +96,8 @@ trait UsesGearDataset
                 // the smaller raids reuse items of the main one, so item counts stay the same
                 $source(268249, 'raid', 'The Tidebound Grotto', 'Nymrissa Wavecaller'),
                 $source(270175, 'raid', "The Unbinding of Kith'ix", "Kith'ix"),
-                $source(251229, 'dungeon', 'Voidscar Arena'),
-                $source(251199, 'dungeon', 'The Blinding Vale'),
+                $source(251229, 'dungeon', 'Voidscar Arena', "Taz'Rah"),
+                $source(251199, 'dungeon', 'The Blinding Vale', 'Lightblossom Trinity'),
                 $source(900001, 'delve'),
                 // the boss drops only the token in this fixture
                 $source(271499, 'tier', 'The Venomous Abyss', 'The Lost Explorers'),

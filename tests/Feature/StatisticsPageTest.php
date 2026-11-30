@@ -177,6 +177,18 @@ class StatisticsPageTest extends TestCase
             ], false);
     }
 
+    public function test_dungeon_page_shows_the_dungeon_icon_beside_its_bosses(): void
+    {
+        $instance = $this->app->make(GearStatistics::class)->instance(1313);
+
+        $this->assertSame(['inv_achievement_dungeon_voidscararena'], array_column($instance['encounters'], 'icon'));
+        $this->assertSame(['inv_achievement_dungeon_voidscararena'], array_column($instance['loot'], 'icon'));
+
+        $this->get(route('statistics.instance', 1313))
+            ->assertOk()
+            ->assertSeeInOrder(['Encounters', 'icons/medium/inv_achievement_dungeon_voidscararena.jpg', 'Taz&#039;Rah', 'Loot', 'icons/medium/inv_achievement_dungeon_voidscararena.jpg', 'Taz&#039;Rah'], false);
+    }
+
     public function test_marks_retail_as_the_game_version_of_the_statistics(): void
     {
         $content = $this->get(route('statistics.index'))->assertOk()->getContent();

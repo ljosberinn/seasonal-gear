@@ -73,13 +73,23 @@ class GearCatalog
     }
 
     /**
-     * Icons of the bosses that have one: raid bosses whose achievement icon Wowhead knows.
+     * Each boss's own achievement icon, else its instance's. Only raid bosses have achievements of
+     * their own, so dungeon bosses show their dungeon.
      *
      * @return array<int, string> by journal encounter ID
      */
     public function encounterIcons(): array
     {
-        return array_filter(array_map(fn (array $encounter): ?string => $encounter['icon'], $this->dataset()['encounters']));
+        $ownIcons = $this->dataset()['encounters'];
+        $icons = [];
+
+        foreach ($this->instances() as $instance) {
+            foreach ($instance['encounters'] as $encounterId) {
+                $icons[$encounterId] = $ownIcons[$encounterId]['icon'] ?? $instance['icon'];
+            }
+        }
+
+        return array_filter($icons);
     }
 
     /**

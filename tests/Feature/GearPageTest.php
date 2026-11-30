@@ -166,6 +166,13 @@ class GearPageTest extends TestCase
             ], false);
     }
 
+    public function test_dungeon_sources_show_the_dungeon_icon(): void
+    {
+        $this->get(route('gear.index', ['sources' => ['dungeon']]))
+            ->assertOk()
+            ->assertSeeInOrder(['Visor of the Predator', 'icons/medium/inv_achievement_dungeon_voidscararena.jpg', 'Taz&#039;Rah', 'Voidscar Arena'], false);
+    }
+
     public function test_ignores_the_encounter_without_an_explicit_raid_source(): void
     {
         // unticking every source falls back to the defaults
@@ -226,11 +233,16 @@ class GearPageTest extends TestCase
         $this->assertSame([1320, 1317, 1324], $raidOrder);
     }
 
-    public function test_boss_icons_leave_out_bosses_wowhead_had_no_icon_for(): void
+    public function test_bosses_without_an_icon_of_their_own_show_their_instance_icon(): void
     {
         $icons = $this->app->make(GearCatalog::class)->encounterIcons();
 
-        $this->assertSame([2849, 2882, 2894, 2895, 2896], array_keys($icons));
+        $this->assertSame('inv_121_raid_achievement_ulatek', $icons[2895]);
+        $this->assertSame('inv_achievement_dungeon_voidscararena', $icons[2791]);
+        // Wowhead had no icon for the boss's own achievement
+        $this->assertSame('8039569', $icons[2888]);
+        // neither the boss nor its dungeon has one
+        $this->assertArrayNotHasKey(2769, $icons);
     }
 
     public function test_raid_card_names_the_picked_boss_with_its_icon(): void
