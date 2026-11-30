@@ -95,13 +95,24 @@ class WagoClient
      */
     public function latestBuild(string $product): string
     {
-        $version = $this->request()->get('/api/builds/latest')->throw()->json("{$product}.version");
+        $version = $this->latestBuilds()[$product] ?? null;
 
-        if (! is_string($version) || $version === '') {
+        if ($version === null) {
             throw new RuntimeException("wago.tools did not return a {$product} build version.");
         }
 
         return $version;
+    }
+
+    /**
+     * @return array<string, string> wago.tools product key => its latest build version
+     */
+    public function latestBuilds(): array
+    {
+        $products = $this->request()->get('/api/builds/latest')->throw()->json();
+        $versions = array_map(fn (mixed $product): mixed => is_array($product) ? ($product['version'] ?? null) : null, is_array($products) ? $products : []);
+
+        return array_filter($versions, fn (mixed $version): bool => is_string($version) && $version !== '');
     }
 
     /**

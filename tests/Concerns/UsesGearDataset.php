@@ -13,7 +13,17 @@ trait UsesGearDataset
     {
         $path = tempnam(sys_get_temp_dir(), 'gear');
         File::put($path, json_encode($this->gearDataset()));
-        config(['gear.data_path' => $path]);
+        // the committed PTR dataset would otherwise decide whether PTR pages exist
+        config(['gear.data_path' => $path, 'gear.ptr.data_path' => $path.'-missing-ptr']);
+        $this->beforeApplicationDestroyed(fn () => File::delete($path));
+    }
+
+    protected function usePtrDataset(string $build = '12.1.7.71087', string $wowheadPath = 'ptr'): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'ptr');
+        $dataset = ['build' => $build, 'wowheadPath' => $wowheadPath, 'season' => ['slug' => 'ptr-test', 'name' => 'PTR Test Season']] + $this->gearDataset();
+        File::put($path, json_encode($dataset));
+        config(['gear.ptr.data_path' => $path]);
         $this->beforeApplicationDestroyed(fn () => File::delete($path));
     }
 

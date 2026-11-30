@@ -39,6 +39,35 @@ class SitemapTest extends TestCase
         $this->assertSame(array_unique($urls), $urls);
     }
 
+    public function test_sitemap_lists_ptr_pages_while_ptr_is_ahead(): void
+    {
+        $this->usePtrDataset();
+
+        $urls = $this->sitemapUrls();
+
+        $this->assertContains(url('/ptr'), $urls);
+        $this->assertContains(url('/ptr/paladin/protection'), $urls);
+        $this->assertContains(url('/ptr/statistics/paladin/protection'), $urls);
+        $this->assertContains(url('/ptr/statistics/instances/1320'), $urls);
+        $this->assertContains(url('/retail/paladin/protection'), $urls);
+        $this->assertSame(array_unique($urls), $urls);
+    }
+
+    public function test_sitemap_omits_ptr_without_a_ptr_dataset(): void
+    {
+        $this->assertEmpty(array_filter($this->sitemapUrls(), fn (string $url): bool => str_contains($url, '/ptr')));
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function sitemapUrls(): array
+    {
+        $sitemap = simplexml_load_string($this->get(route('sitemap'))->assertOk()->getContent());
+
+        return array_map(strval(...), $sitemap->xpath('//*[local-name()="loc"]'));
+    }
+
     public function test_sitemap_urls_are_pages(): void
     {
         $sitemap = simplexml_load_string($this->get(route('sitemap'))->getContent());

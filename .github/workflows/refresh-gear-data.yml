@@ -52,6 +52,34 @@ jobs:
             resources/data/forever.json
           retention-days: 7
 
+  # Its own job so a PTR that the season config doesn't cover yet can't hold back the Retail refresh.
+  import-ptr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+          ini-values: memory_limit=1G
+
+      - uses: ramsey/composer-install@v4
+
+      # Removes resources/data/ptr.json when no PTR build is ahead of live.
+      - name: Import PTR
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
+        run: php artisan gear:import --ptr --no-interaction $FORCE
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ptr-data
+          path: resources/data/ptr.json
+          if-no-files-found: ignore
+          retention-days: 7
+
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -69,7 +97,9 @@ jobs:
         run: php artisan test --compact
 
   publish:
-    needs: [import, test]
+    needs: [import, import-ptr, test]
+    # A failed PTR import keeps the committed PTR dataset; the Retail refresh still goes out.
+    if: ${{ !cancelled() && needs.import.result == 'success' && needs.test.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -82,15 +112,36 @@ jobs:
           name: gear-data
           path: resources/data
 
-      # Vercel's Git integration deploys the pushed commit.
+      # Absent when the import removed the dataset.
+      - if: needs.import-ptr.result == 'success'
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: ptr-data
+          path: ptr-data
+
+      - name: Sync PTR dataset
+        if: needs.import-ptr.result == 'success'
+        run: |
+          if [ -f ptr-data/ptr.json ]; then
+            mv ptr-data/ptr.json resources/data/ptr.json
+          else
+            git rm --quiet --ignore-unmatch resources/data/ptr.json
+          fi
+
+      # Vercel's Git integration deploys the pushed commit. Staged first, so a first PTR dataset counts as a change.
       - name: Commit if changed
         run: |
-          if git diff --quiet -- resources/data; then
+          git add resources/data
+          if git diff --cached --quiet -- resources/data; then
             echo "Dataset unchanged."
             exit 0
           fi
+          message="Refresh gear data for builds $(jq -r .build resources/data/gear.json) and $(jq -r .build resources/data/forever.json)"
+          if [ -f resources/data/ptr.json ]; then
+            message="$message, PTR $(jq -r .build resources/data/ptr.json)"
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add resources/data
-          git commit -m "Refresh gear data for builds $(jq -r .build resources/data/gear.json) and $(jq -r .build resources/data/forever.json)"
+          git commit -m "$message"
           git push

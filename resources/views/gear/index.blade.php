@@ -202,7 +202,7 @@
                                     keeps a box of its own, which Wowhead's tooltips need, and subgrids into the rows its icon spans.
                                 --}}
                                 <div class="grid grid-cols-[auto_1fr] gap-x-2">
-                                    <a href="https://www.wowhead.com/item={{ $item['id'] }}{{ $wowheadParams ? '?'.$wowheadParams : '' }}" @if ($wowheadParams) data-wowhead="{{ $wowheadParams }}" @endif @class([
+                                    <a href="https://www.wowhead.com/{{ $meta['wowheadPath'] ? $meta['wowheadPath'].'/' : '' }}item={{ $item['id'] }}{{ $wowheadParams ? '?'.$wowheadParams : '' }}" @if ($wowheadParams) data-wowhead="{{ $wowheadParams }}" @endif @class([
                                         'group col-span-full row-start-1 grid grid-cols-subgrid grid-rows-subgrid items-center [&_.iconmedium]:row-span-full',
                                         ['row-span-1', 'row-span-2', 'row-span-3'][($item['itemSet'] ? 1 : 0) + ($item['embellished'] ? 1 : 0)],
                                     ]) target="_blank" rel="noopener">
