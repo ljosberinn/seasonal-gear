@@ -22,6 +22,7 @@ class GearController extends Controller
             abort(404);
         }
 
+        $raidEncounters = $catalog->raidEncounters();
         $validated = $request->validate([
             'slot' => ['nullable', Rule::enum(Slot::class)],
             'stats' => ['array'],
@@ -30,6 +31,7 @@ class GearController extends Controller
             'sources.*' => [Rule::in(array_keys(GearCatalog::SOURCE_TYPES))],
             'track' => ['nullable', Rule::in(array_keys($catalog->tracks()))],
             'set' => ['nullable', Rule::in(['any', ...array_keys($catalog->itemSets())])],
+            'encounter' => ['nullable', Rule::in(array_keys($raidEncounters))],
         ]);
 
         $filter = new GearFilter(
@@ -44,6 +46,8 @@ class GearController extends Controller
                 'any' => true,
                 default => (int) $validated['set'],
             },
+            // only with an explicit raid source: unticking Raid leaves the boss in the form, and unticking every source falls back to the defaults
+            encounter: isset($validated['encounter']) && in_array('raid', $validated['sources'] ?? [], true) ? (int) $validated['encounter'] : null,
         );
 
         $items = $catalog->search($filter);
@@ -51,12 +55,13 @@ class GearController extends Controller
 
         return view('gear.index', [
             'meta' => $meta,
-            'preview' => PagePreview::gear($filter, count($items), $selectedClass, $spec, $meta['season']['name'], $catalog->itemSets()),
+            'preview' => PagePreview::gear($filter, count($items), $selectedClass, $spec, $meta['season']['name'], $catalog->itemSets(), $raidEncounters),
             'items' => $items,
             'counts' => $catalog->counts($filter),
             'tracks' => $catalog->tracks(),
             'itemSets' => $catalog->itemSets(),
             'classSetIds' => $catalog->classSetIds(),
+            'raids' => $catalog->raids(),
             'filter' => $filter,
             'classes' => $classes,
             'classKey' => $class,

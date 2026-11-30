@@ -5,6 +5,13 @@ const closeDelay = 150;
 let open = null;
 let closeTimer;
 
+// a label trigger hands its expanded state and focus to the control it labels
+function controlOf(flyout) {
+    const trigger = flyout.querySelector('[data-flyout-trigger]');
+
+    return trigger.control ?? trigger;
+}
+
 function show(flyout) {
     window.clearTimeout(closeTimer);
 
@@ -24,7 +31,7 @@ function show(flyout) {
     panel.classList.toggle('right-0', overflows);
 
     flyout.classList.add('z-20');
-    flyout.querySelector('[data-flyout-trigger]').setAttribute('aria-expanded', 'true');
+    controlOf(flyout).setAttribute('aria-expanded', 'true');
     open = flyout;
 }
 
@@ -37,7 +44,7 @@ function hide() {
 
     open.querySelector('[data-flyout-panel]').hidden = true;
     open.classList.remove('z-20');
-    open.querySelector('[data-flyout-trigger]').setAttribute('aria-expanded', 'false');
+    controlOf(open).setAttribute('aria-expanded', 'false');
     open = null;
 }
 
@@ -96,7 +103,7 @@ export function initFlyouts() {
 
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && open !== null) {
-            const trigger = open.querySelector('[data-flyout-trigger]');
+            const trigger = controlOf(open);
             const hadFocus = open.contains(document.activeElement);
 
             hide();

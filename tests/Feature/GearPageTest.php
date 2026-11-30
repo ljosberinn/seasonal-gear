@@ -119,6 +119,75 @@ class GearPageTest extends TestCase
             ->assertDontSee('Martyr');
     }
 
+    public function test_filters_raid_loot_by_encounter_and_leaves_other_sources_alone(): void
+    {
+        $this->get(route('gear.index', ['sources' => ['raid'], 'encounter' => 2895]))
+            ->assertOk()
+            ->assertSee('Aqirbane Reliquary')
+            ->assertSee('Voracious Heart')
+            ->assertDontSee('Vile Alchemist')
+            ->assertSee('<input type="hidden" name="encounter" value="2895">', false);
+
+        $this->get(route('gear.index', ['sources' => ['raid', 'dungeon'], 'encounter' => 2895]))
+            ->assertOk()
+            ->assertSee('Aqirbane Reliquary')
+            ->assertSee('Visor of the Predator')
+            ->assertDontSee('Vile Alchemist');
+    }
+
+    public function test_ignores_the_encounter_without_an_explicit_raid_source(): void
+    {
+        // unticking every source falls back to the defaults
+        $this->get(route('gear.index', ['encounter' => 2895]))
+            ->assertOk()
+            ->assertSee('Vile Alchemist')
+            ->assertDontSee('name="encounter"', false);
+
+        // unticking Raid leaves the boss in the form
+        $this->get(route('gear.index', ['sources' => ['dungeon', 'world'], 'encounter' => 2895]))
+            ->assertOk()
+            ->assertSee('Greatsword of Testing')
+            ->assertDontSee('name="encounter"', false);
+    }
+
+    public function test_raid_card_offers_every_boss_by_raid_in_journal_order(): void
+    {
+        $this->get(route('gear.index', ['sources' => ['dungeon']]))
+            ->assertOk()
+            ->assertSeeInOrder([
+                'href="'.e(route('gear.index', ['sources' => ['raid', 'dungeon']])).'"', 'All Encounters',
+                'The Venomous Abyss',
+                'href="'.e(route('gear.index', ['sources' => ['raid'], 'encounter' => 2882])).'"', 'Vashnik the Malignant',
+                'href="'.e(route('gear.index', ['sources' => ['raid'], 'encounter' => 2895])).'"', 'Ula&#039;tek',
+            ], false);
+    }
+
+    public function test_raid_card_names_the_picked_boss(): void
+    {
+        $this->get(route('gear.index', ['sources' => ['raid'], 'encounter' => 2895]))
+            ->assertOk()
+            ->assertSeeInOrder(['value="raid"', 'Ula&#039;tek</span>', 'All Encounters'], false);
+    }
+
+    public function test_all_sources_replaces_the_picked_boss(): void
+    {
+        $content = $this->get(route('gear.index', ['sources' => self::ALL_SOURCES, 'encounter' => 2895]))->assertOk()->getContent();
+
+        // an active card would carry aria-current between its href and class
+        $this->assertMatchesRegularExpression('/href="'.preg_quote(e(route('gear.index', ['sources' => self::ALL_SOURCES])), '/').'"\s+class="[^"]*">\s*<span class="grow">All Sources</', $content);
+    }
+
+    public function test_counts_raid_loot_of_the_picked_boss_and_every_boss_against_the_other_groups_filters(): void
+    {
+        $counts = $this->app->make(GearCatalog::class)->counts(new GearFilter(stats: ['crit'], sources: ['raid', 'dungeon'], encounter: 2895));
+
+        $this->assertSame(2, $counts['sources']['raid']);
+        $this->assertSame(4, $counts['anyStat']);
+        $this->assertSame(9, $counts['anySource']);
+        $this->assertSame(3, $counts['anyEncounter']);
+        $this->assertSame([2882 => 1, 2895 => 2], array_filter($counts['encounters']));
+    }
+
     public function test_counts_each_option_against_the_other_groups_filters(): void
     {
         $counts = $this->app->make(GearCatalog::class)->counts(new GearFilter(slot: Slot::Head, stats: ['crit'], sources: ['dungeon']));
@@ -178,6 +247,11 @@ class GearPageTest extends TestCase
         $setUrl = route('gear.index', ['set' => 2070, 'sources' => self::ALL_SOURCES, 'track' => 'hero']);
 
         $this->get(route('gear.index', ['slot' => 'neck', 'stats' => ['crit'], 'track' => 'hero']))
+            ->assertOk()
+            ->assertSee('href="'.e($setUrl).'"', false);
+
+        // the other pieces drop from other bosses
+        $this->get(route('gear.index', ['track' => 'hero', 'sources' => ['raid'], 'encounter' => 2895]))
             ->assertOk()
             ->assertSee('href="'.e($setUrl).'"', false);
 
@@ -262,6 +336,10 @@ class GearPageTest extends TestCase
         $this->get(route('gear.index', ['set' => 'any']))
             ->assertOk()
             ->assertSee('content="3 items with a set bonus available in Test Season."', false);
+
+        $this->get(route('gear.index', ['sources' => ['raid', 'dungeon'], 'encounter' => 2895]))
+            ->assertOk()
+            ->assertSee('content="4 items available in Test Season from Ula&#039;tek and Dungeon."', false);
     }
 
     public function test_spec_override_limits_items_without_a_primary_stat(): void
@@ -381,6 +459,7 @@ class GearPageTest extends TestCase
         $this->get(route('gear.index', ['slot' => 'tabard']))->assertSessionHasErrors('slot');
         $this->get(route('gear.index', ['track' => 'explorer']))->assertSessionHasErrors('track');
         $this->get(route('gear.index', ['set' => 9999]))->assertSessionHasErrors('set');
+        $this->get(route('gear.index', ['sources' => ['raid'], 'encounter' => 1]))->assertSessionHasErrors('encounter');
     }
 
     /**

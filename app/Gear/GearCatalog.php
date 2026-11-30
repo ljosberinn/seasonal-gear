@@ -2,6 +2,7 @@
 
 namespace App\Gear;
 
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
 use RuntimeException;
 
@@ -69,6 +70,41 @@ class GearCatalog
     }
 
     /**
+     * Raids by name, each with its bosses that drop loot in Adventure Guide order.
+     *
+     * @return array<int, array{name: string, encounters: array<int, string>}> by journal instance ID, encounter names by journal encounter ID
+     */
+    public function raids(): array
+    {
+        $instances = $this->instances();
+
+        return collect($this->dataset()['sources'])
+            ->filter(fn (array $source): bool => $source['type'] === 'raid' && $source['encounterId'] !== null)
+            ->groupBy('instanceId')
+            ->map(function (Collection $sources, int $instanceId) use ($instances): array {
+                $journalOrder = array_flip($instances[$instanceId]['encounters'] ?? []);
+
+                return [
+                    'name' => $sources->first()['instance'],
+                    'encounters' => $sources
+                        ->pluck('encounter', 'encounterId')
+                        ->sortBy(fn (string $name, int $id): int => $journalOrder[$id] ?? PHP_INT_MAX)
+                        ->all(),
+                ];
+            })
+            ->sortBy('name')
+            ->all();
+    }
+
+    /**
+     * @return array<int, string> journal encounter ID => name of every raid boss in `raids()`
+     */
+    public function raidEncounters(): array
+    {
+        return array_replace([], ...array_column($this->raids(), 'encounters'));
+    }
+
+    /**
      * @return array<string, string> upgrade track key => name, lowest first
      */
     public function tracks(): array
@@ -114,7 +150,7 @@ class GearCatalog
     {
         $results = [];
 
-        foreach ($this->fromSources($filter->sources) as $item) {
+        foreach ($this->fromSources($filter->sources, $filter->encounter) as $item) {
             if ($this->matches($item, $filter)) {
                 $results[] = [...$item, 'rank' => $this->rankFor($item, $filter->track)];
             }
@@ -130,15 +166,16 @@ class GearCatalog
      * Unsorted and unfiltered apart from the sources, for callers that aggregate rather than list.
      *
      * @param  list<string>  $sources  source types to include; empty means all
+     * @param  int|null  $encounter  journal encounter ID that raid sources must drop from; null means any boss
      * @return list<array<string, mixed>> items with their `sources` of those types
      */
-    public function fromSources(array $sources): array
+    public function fromSources(array $sources, ?int $encounter = null): array
     {
         $dataset = $this->dataset();
         $sourcesByItem = [];
 
         foreach ($dataset['sources'] as $source) {
-            if (! isset(self::SOURCE_TYPES[$source['type']])) {
+            if (! isset(self::SOURCE_TYPES[$source['type']]) || ! self::isFromEncounter($source, $encounter)) {
                 continue;
             }
 
@@ -161,21 +198,20 @@ class GearCatalog
     /**
      * Result count per filter option, each counted against the other groups' active filters so it
      * previews what picking that option yields. Stats are AND-ed, so a stat counts items that also
-     * have every already picked stat.
+     * have every already picked stat. The picked boss narrows the raid count, but not the boss
+     * options or all sources, which replace it.
      *
-     * @return array{slots: array<string, int>, stats: array<string, int>, sources: array<string, int>, itemSets: array<int, int>, anySlot: int, anyStat: int, anySource: int, anyItemSet: int, hasItemSet: int}
+     * @return array{slots: array<string, int>, stats: array<string, int>, sources: array<string, int>, itemSets: array<int, int>, encounters: array<int, int>, anySlot: int, anyStat: int, anySource: int, anyItemSet: int, hasItemSet: int, anyEncounter: int}
      */
     public function counts(GearFilter $filter): array
     {
         $dataset = $this->dataset();
-        $sourceTypesByItem = [];
+        $sourcesByItem = [];
 
         foreach ($dataset['sources'] as $source) {
-            if (! isset(self::SOURCE_TYPES[$source['type']])) {
-                continue;
+            if (isset(self::SOURCE_TYPES[$source['type']])) {
+                $sourcesByItem[$source['itemId']][] = $source;
             }
-
-            $sourceTypesByItem[$source['itemId']][$source['type']] = true;
         }
 
         $counts = [
@@ -183,18 +219,33 @@ class GearCatalog
             'stats' => array_fill_keys(Stat::SECONDARY_KEYS, 0),
             'sources' => array_fill_keys(array_keys(self::SOURCE_TYPES), 0),
             'itemSets' => array_fill_keys(array_keys($this->itemSets()), 0),
+            'encounters' => array_fill_keys(array_keys($this->raidEncounters()), 0),
             'anySlot' => 0,
             'anyStat' => 0,
             'anySource' => 0,
             'anyItemSet' => 0,
             'hasItemSet' => 0,
+            'anyEncounter' => 0,
         ];
 
         foreach ($dataset['items'] as $item) {
-            $sourceTypes = $sourceTypesByItem[$item['id']] ?? [];
+            $sources = $sourcesByItem[$item['id']] ?? [];
 
-            if ($sourceTypes === [] || ($filter->class !== null && ! $this->isUsableBy($item, $filter->class, $filter->specs))) {
+            if ($sources === [] || ($filter->class !== null && ! $this->isUsableBy($item, $filter->class, $filter->specs))) {
                 continue;
+            }
+
+            $sourceTypes = [];
+            $encounters = [];
+
+            foreach ($sources as $source) {
+                if (self::isFromEncounter($source, $filter->encounter)) {
+                    $sourceTypes[$source['type']] = true;
+                }
+
+                if ($source['type'] === 'raid' && $source['encounterId'] !== null) {
+                    $encounters[$source['encounterId']] = true;
+                }
             }
 
             $matchesSlot = $filter->slot === null || $item['slot'] === $filter->slot->value;
@@ -222,6 +273,14 @@ class GearCatalog
 
                 foreach (array_keys($sourceTypes) as $type) {
                     $counts['sources'][$type]++;
+                }
+
+                if ($encounters !== []) {
+                    $counts['anyEncounter']++;
+                }
+
+                foreach (array_keys($encounters) as $encounter) {
+                    $counts['encounters'][$encounter]++;
                 }
             }
 
@@ -328,6 +387,14 @@ class GearCatalog
     {
         // Crafted items take whichever secondaries the crafter picks.
         return $item['choiceStats'] || array_diff($stats, array_keys($item['secondaries'])) === [];
+    }
+
+    /**
+     * @param  array<string, mixed>  $source
+     */
+    private static function isFromEncounter(array $source, ?int $encounter): bool
+    {
+        return $encounter === null || $source['type'] !== 'raid' || $source['encounterId'] === $encounter;
     }
 
     /**

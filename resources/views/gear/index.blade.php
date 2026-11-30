@@ -12,10 +12,12 @@
     $query = request()->query();
     $formAction = $classKey === null ? route('gear.index') : route('gear.class', array_filter(['class' => $classKey, 'spec' => $specKey]));
     $allSources = array_keys(GearCatalog::SOURCE_TYPES);
-    $showsAllSources = array_diff($allSources, $filter->sources) === [];
-    $hasFilters = $filter->slot !== null || $filter->track !== null || $filter->itemSet !== null || $filter->stats !== [] || collect($filter->sources)->sort()->values()->all() !== collect(GearCatalog::DEFAULT_SOURCE_TYPES)->sort()->values()->all();
-    // slot, stats and other sources would hide pieces of the set
-    $itemSetUrl = fn (int $id): string => $formAction.'?'.Arr::query(['set' => $id, 'sources' => $allSources] + Arr::except($query, ['set', 'sources', 'slot', 'stats']));
+    $showsAllSources = $filter->encounter === null && array_diff($allSources, $filter->sources) === [];
+    $hasFilters = $filter->slot !== null || $filter->track !== null || $filter->itemSet !== null || $filter->encounter !== null || $filter->stats !== [] || collect($filter->sources)->sort()->values()->all() !== collect(GearCatalog::DEFAULT_SOURCE_TYPES)->sort()->values()->all();
+    // slot, stats, other sources and a boss would hide pieces of the set
+    $itemSetUrl = fn (int $id): string => $formAction.'?'.Arr::query(['set' => $id, 'sources' => $allSources] + Arr::except($query, ['set', 'sources', 'slot', 'stats', 'encounter']));
+    $sourcesUrl = fn (array $sources, ?int $encounter = null): string => $formAction.'?'.Arr::query(['sources' => $sources, 'encounter' => $encounter] + Arr::except($query, ['sources', 'encounter']));
+    $encounterName = $filter->encounter === null ? null : collect($raids)->pluck("encounters.{$filter->encounter}")->filter()->first();
     $specOptionsFor = fn (string $key): array => [
         ['href' => route('gear.class', ['class' => $key] + $query), 'label' => 'All Specs', 'active' => $classKey === $key && $specKey === null, 'icon' => $classes[$key]['icon'], 'color' => $classes[$key]['color']],
         ...collect($classes[$key]['specs'])->map(fn (array $spec, string $specKeyOption): array => [
@@ -88,14 +90,45 @@
             </ul>
         </nav>
 
-        <form method="get" action="{{ $formAction }}" data-auto-submit class="z-10 mt-6 flex flex-col gap-3 rounded-md border border-gray-200 bg-white/90 p-3 shadow-sm backdrop-blur lg:sticky lg:top-0 dark:border-gray-800 dark:bg-gray-950/90">
-            <div role="group" aria-label="Source" class="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-7">
-                <x-filter.card :href="request()->fullUrlWithQuery(['sources' => $allSources])" :active="$showsAllSources" :count="$counts['anySource']">All Sources</x-filter.card>
+        {{-- positioned at every width so the encounter flyout stays above the content below --}}
+        <form method="get" action="{{ $formAction }}" data-auto-submit class="relative z-10 mt-6 flex flex-col gap-3 rounded-md border border-gray-200 bg-white/90 p-3 shadow-sm backdrop-blur lg:sticky lg:top-0 dark:border-gray-800 dark:bg-gray-950/90">
+            <div role="group" aria-label="Source" data-flyout-container class="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-7">
+                <x-filter.card :href="$sourcesUrl($allSources)" :active="$showsAllSources" :count="$counts['anySource']">All Sources</x-filter.card>
                 @foreach (GearCatalog::SOURCE_TYPES as $key => $label)
-                    <x-filter.card :active="in_array($key, $filter->sources, true)" :count="$counts['sources'][$key]">
-                        <input type="checkbox" name="sources[]" value="{{ $key }}" class="sr-only" @checked(in_array($key, $filter->sources, true))>
-                        {{ $label }}
-                    </x-filter.card>
+                    @if ($key === 'raid' && $raids !== [])
+                        {{-- picking a boss shows only its loot; the other sources can be ticked back on --}}
+                        <div data-flyout class="relative">
+                            <x-filter.card data-flyout-trigger class="h-full" :active="in_array($key, $filter->sources, true)" :count="$counts['sources'][$key]">
+                                <input type="checkbox" name="sources[]" value="{{ $key }}" aria-controls="raid-encounters" aria-expanded="false" class="sr-only" @checked(in_array($key, $filter->sources, true))>
+                                {{ $encounterName ?? $label }}
+                            </x-filter.card>
+                            @if ($filter->encounter !== null)
+                                <input type="hidden" name="encounter" value="{{ $filter->encounter }}">
+                            @endif
+                            <div id="raid-encounters" data-flyout-panel hidden class="absolute top-full left-0 z-20 w-64 pt-1.5">
+                                <ul class="grid gap-1 rounded-md border border-gray-200 bg-white p-1.5 shadow-lg dark:border-gray-800 dark:bg-gray-950">
+                                    <li>
+                                        <x-filter.card :href="$sourcesUrl(array_values(array_intersect($allSources, [...$filter->sources, 'raid'])))" :active="$filter->encounter === null && in_array('raid', $filter->sources, true)" :count="$counts['anyEncounter']">All Encounters</x-filter.card>
+                                    </li>
+                                    @foreach ($raids as $instanceId => $raid)
+                                        <li>
+                                            <span id="raid-{{ $instanceId }}" class="block px-1 pt-1.5 pb-1 text-xs tracking-wide text-gray-500 uppercase dark:text-gray-400">{{ $raid['name'] }}</span>
+                                            <ul aria-labelledby="raid-{{ $instanceId }}" class="grid gap-1">
+                                                @foreach ($raid['encounters'] as $encounterId => $name)
+                                                    <li><x-filter.card :href="$sourcesUrl(['raid'], $encounterId)" :active="$filter->encounter === $encounterId" :count="$counts['encounters'][$encounterId]">{{ $name }}</x-filter.card></li>
+                                                @endforeach
+                                            </ul>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </div>
+                    @else
+                        <x-filter.card :active="in_array($key, $filter->sources, true)" :count="$counts['sources'][$key]">
+                            <input type="checkbox" name="sources[]" value="{{ $key }}" class="sr-only" @checked(in_array($key, $filter->sources, true))>
+                            {{ $label }}
+                        </x-filter.card>
+                    @endif
                 @endforeach
             </div>
 
