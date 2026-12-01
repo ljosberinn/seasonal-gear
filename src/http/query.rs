@@ -45,6 +45,32 @@ impl Query {
         )
     }
 
+    /// Without the parameters that have no value, which Laravel reads as null and leaves out of the
+    /// links it builds from a query.
+    #[must_use]
+    pub fn without_empty(&self) -> Self {
+        Self(self.0.iter().filter(|(_, value)| !value.is_empty()).cloned().collect())
+    }
+
+    /// With `name` set to `value`, in its place if the query has it, like PHP's `array_merge`.
+    #[must_use]
+    pub fn with(mut self, name: &str, value: impl ToString) -> Self {
+        let value = value.to_string();
+
+        match self.0.iter().position(|(key, _)| key == name) {
+            Some(index) => {
+                self.0[index].1 = value;
+                let mut seen = 0;
+                self.0.retain(|(key, _)| {
+                    seen += usize::from(key == name);
+                    key != name || seen == 1
+                });
+                self
+            }
+            None => self.push(name, value),
+        }
+    }
+
     #[must_use]
     pub fn push(mut self, name: &str, value: impl ToString) -> Self {
         self.0.push((name.to_owned(), value.to_string()));
@@ -125,6 +151,24 @@ mod tests {
                 ("sources[]".to_owned(), "tier".to_owned()),
                 ("encounter".to_owned(), "2".to_owned()),
                 ("slot".to_owned(), "head".to_owned()),
+            ]
+        );
+    }
+
+    #[test]
+    fn set_parameters_keep_their_place() {
+        let query = Query::parse(Some("class=mage&slot=&page=2&class=rogue"))
+            .without_empty()
+            .with("class", "warrior")
+            .with("page", 3)
+            .with("bonus", "any");
+
+        assert_eq!(
+            query.0,
+            [
+                ("class".to_owned(), "warrior".to_owned()),
+                ("page".to_owned(), "3".to_owned()),
+                ("bonus".to_owned(), "any".to_owned()),
             ]
         );
     }

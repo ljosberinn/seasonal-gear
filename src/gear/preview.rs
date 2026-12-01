@@ -3,6 +3,7 @@ use serde::Serialize;
 
 use super::classes::{Class, Spec};
 use super::filter::{GearFilter, ItemSetFilter, SourceType};
+use super::forever::ForeverFilter;
 use super::statistics::{Profile, stat_name};
 
 /// Link preview text and image for chat and social embeds, describing what the shared page shows.
@@ -68,6 +69,27 @@ impl Preview {
 }
 
 impl Preview {
+    /// e.g. "12 Legs items available for Warriors using Hit/Block Value."
+    pub fn forever(filter: &ForeverFilter, count: usize) -> Self {
+        let class = filter.class.map(|class| class.class());
+        let audience = class.map_or_else(|| "in WoW Forever".to_owned(), |class| format!("for {}s", class.name));
+        let slot = filter.slot.map(|slot| format!("{} ", slot.label())).unwrap_or_default();
+        let items = if count == 1 { "item" } else { "items" };
+        let mut description = format!("{count} {slot}{items} available {audience}");
+
+        if !filter.stats.is_empty() {
+            let stats: Vec<&str> = filter.stats.iter().map(|stat| stat.label).collect();
+            description.push_str(&format!(" using {}", stats.join("/")));
+        }
+
+        description.push('.');
+
+        Self {
+            description,
+            image: icon(class.map(|class| class.icon)),
+        }
+    }
+
     pub fn statistics(overall: &Profile, spec_count: usize, season: &str) -> Self {
         Self {
             description: format!(

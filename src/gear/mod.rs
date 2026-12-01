@@ -2,6 +2,7 @@ mod catalog;
 mod catalogs;
 pub mod classes;
 mod filter;
+pub mod forever;
 mod game_version;
 mod preview;
 mod ptr_build;

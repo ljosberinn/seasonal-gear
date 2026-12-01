@@ -1,7 +1,7 @@
 use laravel::prelude::*;
 
 use crate::gear::GameVersion;
-use crate::http::handlers::{gear, home, legacy, sitemap, statistics};
+use crate::http::handlers::{forever, gear, home, legacy, sitemap, statistics};
 use crate::http::middleware::{self, serve_game_version, share_layout};
 
 pub fn routes(route: &mut Router) {
@@ -23,6 +23,8 @@ pub fn routes(route: &mut Router) {
                         route.get("/{class?}/{spec?}", gear::index);
                     });
             }
+
+            route.get("/forever", forever::index);
         });
 
         route.fallback(legacy::redirect_to_retail);

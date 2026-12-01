@@ -498,43 +498,7 @@ impl Item {
     }
 
     pub fn type_label(&self) -> &'static str {
-        if self.class_id == ITEM_CLASS_WEAPON {
-            return match self.subclass_id {
-                0 | 1 => "Axe",
-                2 => "Bow",
-                3 => "Gun",
-                4 | 5 => "Mace",
-                6 => "Polearm",
-                7 | 8 => "Sword",
-                9 => "Warglaive",
-                10 => "Staff",
-                13 => "Fist Weapon",
-                15 => "Dagger",
-                16 => "Thrown",
-                18 => "Crossbow",
-                19 => "Wand",
-                20 => "Fishing Pole",
-                _ => "Weapon",
-            };
-        }
-
-        // Cloaks are cloth for every class, so the armor type would only suggest otherwise.
-        if self.slot == Slot::Back {
-            return "";
-        }
-
-        if self.inventory_type == INVENTORY_TYPE_HELD_IN_OFF_HAND {
-            return "Off-Hand";
-        }
-
-        match self.subclass_id {
-            1 => "Cloth",
-            2 => "Leather",
-            3 => "Mail",
-            4 => "Plate",
-            6 => "Shield",
-            _ => "",
-        }
+        type_label(self.class_id, self.subclass_id, self.slot, self.inventory_type)
     }
 
     /// Secondary stats from highest to lowest, each with how it compares to the one before it.
@@ -605,8 +569,48 @@ fn stat_weight(item: &Item, filter: &GearFilter) -> u32 {
     filter.stats.iter().filter_map(|stat| item.secondaries.get(*stat)).sum()
 }
 
+pub(super) fn type_label(class_id: u32, subclass_id: u32, slot: Slot, inventory_type: u32) -> &'static str {
+    if class_id == ITEM_CLASS_WEAPON {
+        return match subclass_id {
+            0 | 1 => "Axe",
+            2 => "Bow",
+            3 => "Gun",
+            4 | 5 => "Mace",
+            6 => "Polearm",
+            7 | 8 => "Sword",
+            9 => "Warglaive",
+            10 => "Staff",
+            13 => "Fist Weapon",
+            15 => "Dagger",
+            16 => "Thrown",
+            18 => "Crossbow",
+            19 => "Wand",
+            20 => "Fishing Pole",
+            _ => "Weapon",
+        };
+    }
+
+    // Cloaks are cloth for every class, so the armor type would only suggest otherwise.
+    if slot == Slot::Back {
+        return "";
+    }
+
+    if inventory_type == INVENTORY_TYPE_HELD_IN_OFF_HAND {
+        return "Off-Hand";
+    }
+
+    match subclass_id {
+        1 => "Cloth",
+        2 => "Leather",
+        3 => "Mail",
+        4 => "Plate",
+        6 => "Shield",
+        _ => "",
+    }
+}
+
 /// PHP's `json_encode` writes an empty array as `[]`, whatever it stands for.
-fn map_or_empty_list<'de, D, M>(deserializer: D) -> Result<M, D::Error>
+pub(super) fn map_or_empty_list<'de, D, M>(deserializer: D) -> Result<M, D::Error>
 where
     D: Deserializer<'de>,
     M: Deserialize<'de> + Default,

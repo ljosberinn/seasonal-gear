@@ -83,7 +83,7 @@ fn filter(
     }
 }
 
-fn unique<T: PartialEq>(values: impl IntoIterator<Item = T>) -> Vec<T> {
+pub(super) fn unique<T: PartialEq>(values: impl IntoIterator<Item = T>) -> Vec<T> {
     let mut unique = Vec::new();
 
     for value in values {
