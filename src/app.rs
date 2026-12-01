@@ -8,6 +8,12 @@ pub fn configure() -> ApplicationBuilder {
     Application::configure()
         // Nothing reads a session or the cache, so neither may depend on a store or a database.
         .with_envs([("SESSION_DRIVER", "memory"), ("CACHE_STORE", "memory")])
+        .with_config(|config, env| {
+            // Deployments don't set APP_NAME, so the framework's "Laravel" would title every page.
+            if env.get::<String>("APP_NAME").is_none() {
+                config.app.name = "Seasonal Gear".to_owned();
+            }
+        })
         .with_routing(|routing, _| {
             // Outside the `web` group: nothing reads a session and there are no forms, and Vercel's CDN
             // won't cache a response that sets a cookie.
