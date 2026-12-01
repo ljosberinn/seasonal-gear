@@ -31,7 +31,7 @@ async fn whitespace_between_tags_is_collapsed(app: Application) {
     app.get("/retail")
         .await
         .assert_ok()
-        .assert_see("</title>\n<script>")
+        .assert_see_html("<head>\n<meta charset=\"utf-8\">")
         .assert_dont_see(">\n        <");
 }
 

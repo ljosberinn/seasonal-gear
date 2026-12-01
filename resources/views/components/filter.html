@@ -1,0 +1,69 @@
+{%- import "components.icon" as icon -%}
+
+{#- A filter option: a link with `href`, else a label around the checkbox the caller renders.
+    `color` is any CSS color, which tints text, border and background instead of the gray/teal
+    scheme. `trigger` and `controls` make it open a flyout. -#}
+{%- macro card(href=none, active=false, count=none, image=none, color=none, class="", trigger=false, controls=none) -%}
+{%- set tag = "label" if href is none else "a" -%}
+{%- set inactive = "border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-900/40" -%}
+{%- set classes = ["group flex cursor-pointer items-center gap-2 rounded-md border px-2.5 py-1.5 text-left text-sm leading-tight focus-visible:outline-2 focus-visible:outline-accent has-focus-visible:outline-2 has-focus-visible:outline-accent"] -%}
+{%- if active -%}{%- set classes = classes + ["font-bold ring-1 ring-inset"] -%}{%- endif -%}
+{%- if color is none -%}
+    {%- set classes = classes + (["border-accent bg-teal-500/10 text-gray-950 ring-accent dark:bg-teal-950/60 dark:text-white"] if active else [inactive ~ " text-gray-600 hover:border-gray-300 hover:text-gray-900 dark:text-gray-400 dark:hover:border-gray-700 dark:hover:text-gray-100"]) -%}
+{%- else -%}
+    {#- class colors range from white to deep red, so light mode darkens them for contrast -#}
+    {%- set classes = classes + ["text-[color-mix(in_oklab,var(--card-color)_55%,black)] dark:text-(--card-color)"] + (["border-(--card-color) bg-(--card-color)/15 ring-(--card-color)"] if active else [inactive ~ " hover:border-(--card-color)"]) -%}
+{%- endif -%}
+{%- if class -%}{%- set classes = classes + [class] -%}{%- endif -%}
+<{{ tag }}{% if href is not none %} href="{{ href }}"{% if active %} aria-current="true"{% endif %}{% endif %}{% if color is not none %} style="--card-color: {{ color }}"{% endif %}{% if trigger %} data-flyout-trigger{% endif %}{% if controls %} aria-controls="{{ controls }}" aria-expanded="false"{% endif %} class="{{ classes|join(' ') }}">
+    {% if image %}
+        <img src="https://wow.zamimg.com/images/wow/icons/medium/{{ image }}.jpg" alt="" width="24" height="24" class="size-6 shrink-0 rounded-sm transition{% if not active %} opacity-75 grayscale-60 group-hover:opacity-100 group-hover:grayscale-0{% endif %}">
+    {% endif %}
+    <span class="grow">{{ caller() }}</span>
+    {% if count is not none %}
+        <span class="font-normal tabular-nums dark:text-gray-400 {{ 'text-gray-600' if active else 'text-gray-500' }}">{{ count }}</span>
+    {% endif %}
+</{{ tag }}>
+{%- endmacro -%}
+
+{%- macro chip(href=none, active=false, count=none, dot=none, active_color="border-accent bg-teal-500/10 ring-accent dark:bg-teal-950/60") -%}
+{%- set tag = "label" if href is none else "a" -%}
+<{{ tag }}{% if href is not none %} href="{{ href }}"{% if active %} aria-current="true"{% endif %}{% endif %} class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-3 py-0.5 text-sm focus-visible:outline-2 focus-visible:outline-accent has-focus-visible:outline-2 has-focus-visible:outline-accent {% if active %}font-bold text-gray-950 ring-1 ring-inset dark:text-white {{ active_color }}{% else %}border-gray-200 bg-gray-50 text-gray-600 hover:border-gray-300 hover:text-gray-900 dark:border-gray-800 dark:bg-gray-900/40 dark:text-gray-400 dark:hover:border-gray-700 dark:hover:text-gray-100{% endif %}">
+    {% if dot %}
+        <span class="size-2 rounded-full {{ dot }}"></span>
+    {% endif %}
+    {{ caller() }}
+    {% if count is not none %}
+        <span class="font-normal tabular-nums dark:text-gray-400 {{ 'text-gray-600' if active else 'text-gray-500' }}">{{ count }}</span>
+    {% endif %}
+</{{ tag }}>
+{%- endmacro -%}
+
+{#- A form select whose options the caller renders. -#}
+{%- macro select(name, label, active=false) -%}
+<div class="relative">
+    <select name="{{ name }}" aria-label="{{ label }}" class="cursor-pointer appearance-none rounded-md border py-0.5 pr-8 pl-3 text-sm focus-visible:outline-2 focus-visible:outline-accent {% if active %}border-accent bg-teal-500/10 font-bold text-gray-950 ring-1 ring-accent ring-inset dark:bg-teal-950/60 dark:text-white{% else %}border-gray-200 bg-gray-50 text-gray-600 hover:border-gray-300 hover:text-gray-900 dark:border-gray-800 dark:bg-gray-900/40 dark:text-gray-400 dark:hover:border-gray-700 dark:hover:text-gray-100{% endif %}">
+        {{ caller() }}
+    </select>
+    {{ icon.chevron_down("pointer-events-none absolute top-1/2 right-2 size-4 -translate-y-1/2 text-gray-500 dark:text-gray-400") }}
+</div>
+{%- endmacro -%}
+
+{#- Small-screen stand-in for a card grid of links; resources/js/app.js navigates on change. -#}
+{%- macro nav_select(options, label, image=none, color=none, class="") -%}
+<div{% if color is not none %} style="--card-color: {{ color }}"{% endif %} class="relative{{ ' ' ~ class if class }}">
+    {% if image %}
+        <img src="https://wow.zamimg.com/images/wow/icons/medium/{{ image }}.jpg" alt="" width="32" height="32" class="pointer-events-none absolute top-1/2 left-2 size-8 -translate-y-1/2 rounded-sm">
+    {% endif %}
+    <select data-navigate aria-label="{{ label }}" class="w-full cursor-pointer appearance-none rounded-md border py-2 pr-10 text-base leading-tight font-bold ring-1 ring-inset focus-visible:outline-2 focus-visible:outline-accent {{ 'pl-12' if image else 'pl-3' }} {% if color is none %}border-accent bg-teal-500/10 text-gray-950 ring-accent dark:bg-teal-950/60 dark:text-white{% else %}border-(--card-color) bg-(--card-color)/15 text-[color-mix(in_oklab,var(--card-color)_55%,black)] ring-(--card-color) dark:text-(--card-color){% endif %}">
+        {% for option in options %}
+            <option value="{{ option.href }}"{% if option.active %} selected{% endif %}>{{ option.label }}</option>
+        {% endfor %}
+    </select>
+    {{ icon.chevron_down("pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-gray-600 dark:text-gray-300") }}
+</div>
+{%- endmacro -%}
+
+{%- macro divider() -%}
+<span aria-hidden="true" class="h-5 w-px bg-gray-300 dark:bg-gray-700"></span>
+{%- endmacro -%}

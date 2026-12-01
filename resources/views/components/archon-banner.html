@@ -1,0 +1,24 @@
+{%- import "components.icon" as icon -%}
+
+{%- macro archon_banner(archon, class="") -%}
+<a href="{{ archon.href }}" target="_blank" rel="noopener" class="group relative flex items-center gap-4 overflow-hidden rounded-md border border-gray-800 bg-gray-950 px-4 py-3 text-white{{ ' ' ~ class if class }}">
+    <span aria-hidden="true" class="absolute inset-y-0 left-0 w-40 bg-cover bg-center mask-r-from-30% sm:w-56" style="background-image: url('{{ archon.art }}')"></span>
+    <span aria-hidden="true" class="absolute inset-y-0 right-0 hidden w-96 bg-cover bg-left opacity-40 mask-l-from-20% lg:block" style="background-image: url('https://assets.rpglogs.com/img/warcraft/builds/crosslink-gear.png')"></span>
+
+    <span class="relative flex-1 pl-24 sm:pl-44">
+        <span class="block text-sm font-bold tracking-wide uppercase"><span style="color: {{ archon.color }}">{{ archon.spec_name }}</span> Meta Build</span>
+        <span class="block text-sm text-gray-300">See what <span style="color: {{ archon.color }}">{{ archon.spec_name }}</span> players currently use.</span>
+        <span class="mt-0.5 inline-flex items-center gap-1 text-sm font-semibold text-sky-400 group-hover:underline">Open Archon {{ icon.external_link("size-4") }}</span>
+    </span>
+
+    <span class="relative hidden flex-col items-center md:flex">
+        <img src="https://assets.rpglogs.com/img/archon/logo.svg" alt="" class="size-8">
+        <span class="bg-linear-to-r from-[#c0f] to-[#5200ff] bg-clip-text font-[Avenir,Arial,sans-serif]! text-lg font-bold tracking-wider text-transparent uppercase italic">Archon</span>
+    </span>
+
+    <span class="relative hidden flex-1 text-right lg:block">
+        <span class="block text-sm font-bold tracking-wide uppercase">Data-Driven Meta Builds</span>
+        <span class="block text-sm text-gray-300">Discover the most popular builds for <span style="color: {{ archon.color }}">{{ archon.spec_name }}</span>.</span>
+    </span>
+</a>
+{%- endmacro -%}

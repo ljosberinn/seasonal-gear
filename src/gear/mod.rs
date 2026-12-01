@@ -1,7 +1,16 @@
+mod catalog;
 mod catalogs;
+pub mod classes;
+mod filter;
 mod game_version;
+mod preview;
 mod ptr_build;
+mod slot;
 
+pub use catalog::{Counts, Found, GearCatalog, Item, Raid, Relation};
 pub use catalogs::GearCatalogs;
+pub use filter::{GearFilter, ItemSetFilter, SECONDARY_STATS, SourceType};
 pub use game_version::GameVersion;
+pub use preview::Preview;
 pub use ptr_build::is_patch_ahead;
+pub use slot::Slot;

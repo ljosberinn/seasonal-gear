@@ -1,1 +1,809 @@
-{"build": "12.1.5.70961"}
+{
+    "build": "12.1.5.70961",
+    "season": {
+        "slug": "test",
+        "name": "Test Season"
+    },
+    "instances": {
+        "1320": {
+            "name": "The Venomous Abyss",
+            "achievementId": 63521,
+            "icon": "8039569",
+            "encounters": [
+                2888,
+                2874,
+                2894,
+                2882,
+                2871,
+                2887,
+                2883,
+                2895,
+                -1320
+            ]
+        },
+        "1317": {
+            "name": "The Tidebound Grotto",
+            "achievementId": 63681,
+            "icon": "achievement_boss_elitenagamale",
+            "encounters": [
+                2849
+            ]
+        },
+        "1324": {
+            "name": "The Unbinding of Kith'ix",
+            "achievementId": 63692,
+            "icon": "8214194",
+            "encounters": [
+                2896
+            ]
+        },
+        "1313": {
+            "name": "Voidscar Arena",
+            "achievementId": 61508,
+            "icon": "inv_achievement_dungeon_voidscararena",
+            "encounters": [
+                2791
+            ]
+        },
+        "1309": {
+            "name": "The Blinding Vale",
+            "achievementId": null,
+            "icon": null,
+            "encounters": [
+                2769
+            ]
+        }
+    },
+    "encounters": {
+        "2849": {
+            "achievementId": 63682,
+            "icon": "achievement_boss_elitenagamale"
+        },
+        "2882": {
+            "achievementId": 63526,
+            "icon": "inv_121_raid_achievement_alchemist"
+        },
+        "2894": {
+            "achievementId": 63525,
+            "icon": "inv_121_raid_achievement_tortollans"
+        },
+        "2895": {
+            "achievementId": 63476,
+            "icon": "inv_121_raid_achievement_ulatek"
+        },
+        "2896": {
+            "achievementId": 63694,
+            "icon": "8214194"
+        },
+        "2888": {
+            "achievementId": 63523,
+            "icon": null
+        }
+    },
+    "tracks": {
+        "champion": "Champion",
+        "hero": "Hero",
+        "myth": "Myth"
+    },
+    "items": [
+        {
+            "id": 268265,
+            "name": "Aqirbane Reliquary",
+            "slot": "neck",
+            "inventoryType": 2,
+            "classId": 4,
+            "subclassId": 0,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [],
+            "secondaries": {
+                "crit": 3000,
+                "haste": 3000
+            },
+            "choiceStats": false,
+            "itemLevel": 344,
+            "tracks": {
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                },
+                "myth": {
+                    "bonusList": 13848,
+                    "itemLevel": 344
+                }
+            },
+            "defaultBonusLists": [
+                13987
+            ],
+            "stats": {
+                "sta": 1000,
+                "crit": 3000,
+                "haste": 3000
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": {
+                "id": 2070,
+                "name": "Bite of Zul'jan"
+            }
+        },
+        {
+            "id": 268249,
+            "name": "Vile Alchemist's Band",
+            "slot": "finger",
+            "inventoryType": 11,
+            "classId": 4,
+            "subclassId": 0,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [],
+            "secondaries": {
+                "mastery": 14350,
+                "crit": 3150
+            },
+            "choiceStats": false,
+            "itemLevel": 334,
+            "tracks": {
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                },
+                "myth": {
+                    "bonusList": 12854,
+                    "itemLevel": 334
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "sta": 1000,
+                "mastery": 14350,
+                "crit": 3150
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 251229,
+            "name": "Visor of the Predator",
+            "slot": "head",
+            "inventoryType": 1,
+            "classId": 4,
+            "subclassId": 4,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "str",
+                "int"
+            ],
+            "secondaries": {
+                "crit": 4550,
+                "mastery": 2450
+            },
+            "choiceStats": false,
+            "itemLevel": 334,
+            "tracks": {
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                },
+                "myth": {
+                    "bonusList": 12854,
+                    "itemLevel": 334
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "sta": 1000,
+                "crit": 4550,
+                "mastery": 2450
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 251199,
+            "name": "Worldroot Canopy",
+            "slot": "head",
+            "inventoryType": 1,
+            "classId": 4,
+            "subclassId": 1,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "int"
+            ],
+            "secondaries": {
+                "mastery": 3500,
+                "crit": 3500
+            },
+            "choiceStats": false,
+            "itemLevel": 334,
+            "tracks": {
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                },
+                "myth": {
+                    "bonusList": 12854,
+                    "itemLevel": 334
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "sta": 1000,
+                "mastery": 3500,
+                "crit": 3500
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 900001,
+            "name": "Hasty Helm",
+            "slot": "head",
+            "inventoryType": 1,
+            "classId": 4,
+            "subclassId": 4,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "str"
+            ],
+            "secondaries": {
+                "haste": 4000,
+                "crit": 3000
+            },
+            "choiceStats": false,
+            "itemLevel": 321,
+            "tracks": {
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "sta": 1000,
+                "haste": 4000,
+                "crit": 3000
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 271499,
+            "name": "Calamitous Echo's Sundered Peaks",
+            "slot": "shoulder",
+            "inventoryType": 3,
+            "classId": 4,
+            "subclassId": 3,
+            "quality": 4,
+            "allowableClass": 4096,
+            "specs": [],
+            "primaries": [
+                "agi",
+                "int"
+            ],
+            "secondaries": {
+                "crit": 4846,
+                "vers": 2154
+            },
+            "choiceStats": false,
+            "itemLevel": 334,
+            "tracks": {
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                },
+                "myth": {
+                    "bonusList": 12854,
+                    "itemLevel": 334
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "sta": 1000,
+                "crit": 4846,
+                "vers": 2154
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": {
+                "id": 2058,
+                "name": "Echo of Calamity"
+            }
+        },
+        {
+            "id": 271638,
+            "name": "Bound Serpent's Jade Eye",
+            "slot": "neck",
+            "inventoryType": 2,
+            "classId": 4,
+            "subclassId": 0,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [],
+            "secondaries": [],
+            "choiceStats": true,
+            "itemLevel": 334,
+            "tracks": {
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                },
+                "myth": {
+                    "bonusList": 12854,
+                    "itemLevel": 334
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "sta": 1000
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 239652,
+            "name": "Martyr's Crown",
+            "slot": "head",
+            "inventoryType": 1,
+            "classId": 4,
+            "subclassId": 1,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "int"
+            ],
+            "secondaries": [],
+            "choiceStats": true,
+            "itemLevel": 331,
+            "tracks": {
+                "hero": {
+                    "bonusList": 13751,
+                    "itemLevel": 318
+                },
+                "myth": {
+                    "bonusList": 13751,
+                    "itemLevel": 331
+                }
+            },
+            "defaultBonusLists": [
+                12497
+            ],
+            "stats": {
+                "sta": 1000
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": true,
+            "itemSet": null
+        },
+        {
+            "id": 900002,
+            "name": "Greatsword of Testing",
+            "slot": "two-hand",
+            "inventoryType": 17,
+            "classId": 2,
+            "subclassId": 8,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "str"
+            ],
+            "secondaries": {
+                "haste": 3500,
+                "vers": 3500
+            },
+            "choiceStats": false,
+            "itemLevel": 334,
+            "tracks": {
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                },
+                "myth": {
+                    "bonusList": 12854,
+                    "itemLevel": 334
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "sta": 1000,
+                "haste": 3500,
+                "vers": 3500
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": {
+                "id": 2070,
+                "name": "Bite of Zul'jan"
+            }
+        },
+        {
+            "id": 900003,
+            "name": "Staff of Testing",
+            "slot": "two-hand",
+            "inventoryType": 17,
+            "classId": 2,
+            "subclassId": 10,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "int"
+            ],
+            "secondaries": {
+                "haste": 3500,
+                "vers": 3500
+            },
+            "choiceStats": false,
+            "itemLevel": 334,
+            "tracks": {
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                },
+                "myth": {
+                    "bonusList": 12854,
+                    "itemLevel": 334
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "sta": 1000,
+                "haste": 3500,
+                "vers": 3500
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 900006,
+            "name": "Maul of Testing",
+            "slot": "two-hand",
+            "inventoryType": 17,
+            "classId": 2,
+            "subclassId": 5,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "int"
+            ],
+            "secondaries": {
+                "crit": 3500,
+                "vers": 3500
+            },
+            "choiceStats": false,
+            "itemLevel": 334,
+            "tracks": {
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                },
+                "myth": {
+                    "bonusList": 12854,
+                    "itemLevel": 334
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "sta": 1000,
+                "crit": 3500,
+                "vers": 3500
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 900004,
+            "name": "Bulwark of Testing",
+            "slot": "off-hand",
+            "inventoryType": 14,
+            "classId": 4,
+            "subclassId": 6,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "str"
+            ],
+            "secondaries": {
+                "haste": 3500,
+                "vers": 3500
+            },
+            "choiceStats": false,
+            "itemLevel": 321,
+            "tracks": {
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "sta": 1000,
+                "haste": 3500,
+                "vers": 3500
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 270175,
+            "name": "Voracious Heart of Ula'tek",
+            "slot": "trinket",
+            "inventoryType": 12,
+            "classId": 4,
+            "subclassId": 0,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [
+                71,
+                72,
+                73,
+                103,
+                577
+            ],
+            "primaries": [],
+            "secondaries": {
+                "crit": 6666
+            },
+            "choiceStats": false,
+            "itemLevel": 334,
+            "tracks": {
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                },
+                "myth": {
+                    "bonusList": 12854,
+                    "itemLevel": 334
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "sta": 1000,
+                "crit": 6666
+            },
+            "sockets": 1,
+            "onUse": true,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": {
+                "id": 2070,
+                "name": "Bite of Zul'jan"
+            }
+        },
+        {
+            "id": 900005,
+            "name": "Catalyzed Cowl",
+            "slot": "head",
+            "inventoryType": 1,
+            "classId": 4,
+            "subclassId": 4,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "str"
+            ],
+            "secondaries": {
+                "haste": 3500,
+                "crit": 3500
+            },
+            "choiceStats": false,
+            "itemLevel": 334,
+            "tracks": {
+                "hero": {
+                    "bonusList": 12846,
+                    "itemLevel": 321
+                },
+                "myth": {
+                    "bonusList": 12854,
+                    "itemLevel": 334
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "sta": 1000,
+                "haste": 3500,
+                "crit": 3500
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": {
+                "id": 9999,
+                "name": "Catalyzed Regalia"
+            }
+        }
+    ],
+    "sources": [
+        {
+            "itemId": 268265,
+            "type": "raid",
+            "instanceId": 1320,
+            "instance": "The Venomous Abyss",
+            "encounterId": 2895,
+            "encounter": "Ula'tek",
+            "itemLevel": 334
+        },
+        {
+            "itemId": 270175,
+            "type": "raid",
+            "instanceId": 1320,
+            "instance": "The Venomous Abyss",
+            "encounterId": 2895,
+            "encounter": "Ula'tek",
+            "itemLevel": 334
+        },
+        {
+            "itemId": 268249,
+            "type": "raid",
+            "instanceId": 1320,
+            "instance": "The Venomous Abyss",
+            "encounterId": 2882,
+            "encounter": "Vashnik the Malignant",
+            "itemLevel": 334
+        },
+        {
+            "itemId": 268249,
+            "type": "raid",
+            "instanceId": 1317,
+            "instance": "The Tidebound Grotto",
+            "encounterId": 2849,
+            "encounter": "Nymrissa Wavecaller",
+            "itemLevel": 334
+        },
+        {
+            "itemId": 270175,
+            "type": "raid",
+            "instanceId": 1324,
+            "instance": "The Unbinding of Kith'ix",
+            "encounterId": 2896,
+            "encounter": "Kith'ix",
+            "itemLevel": 334
+        },
+        {
+            "itemId": 251229,
+            "type": "dungeon",
+            "instanceId": 1313,
+            "instance": "Voidscar Arena",
+            "encounterId": 2791,
+            "encounter": "Taz'Rah",
+            "itemLevel": 334
+        },
+        {
+            "itemId": 251199,
+            "type": "dungeon",
+            "instanceId": 1309,
+            "instance": "The Blinding Vale",
+            "encounterId": 2769,
+            "encounter": "Lightblossom Trinity",
+            "itemLevel": 334
+        },
+        {
+            "itemId": 900001,
+            "type": "delve",
+            "instanceId": null,
+            "instance": null,
+            "encounterId": null,
+            "encounter": null,
+            "itemLevel": 334
+        },
+        {
+            "itemId": 271499,
+            "type": "tier",
+            "instanceId": 1320,
+            "instance": "The Venomous Abyss",
+            "encounterId": 2894,
+            "encounter": "The Lost Explorers",
+            "itemLevel": 334
+        },
+        {
+            "itemId": 271638,
+            "type": "raid",
+            "instanceId": 1320,
+            "instance": "The Venomous Abyss",
+            "encounterId": -1320,
+            "encounter": "BoEs via Lieutenants",
+            "itemLevel": 334
+        },
+        {
+            "itemId": 239652,
+            "type": "crafted",
+            "instanceId": null,
+            "instance": null,
+            "encounterId": null,
+            "encounter": null,
+            "itemLevel": 334
+        },
+        {
+            "itemId": 900002,
+            "type": "world",
+            "instanceId": null,
+            "instance": null,
+            "encounterId": null,
+            "encounter": null,
+            "itemLevel": 334
+        },
+        {
+            "itemId": 900003,
+            "type": "world",
+            "instanceId": null,
+            "instance": null,
+            "encounterId": null,
+            "encounter": null,
+            "itemLevel": 334
+        },
+        {
+            "itemId": 900006,
+            "type": "world",
+            "instanceId": null,
+            "instance": null,
+            "encounterId": null,
+            "encounter": null,
+            "itemLevel": 334
+        },
+        {
+            "itemId": 900004,
+            "type": "delve",
+            "instanceId": null,
+            "instance": null,
+            "encounterId": null,
+            "encounter": null,
+            "itemLevel": 334
+        },
+        {
+            "itemId": 900005,
+            "type": "catalyst",
+            "instanceId": 1320,
+            "instance": "The Venomous Abyss",
+            "encounterId": null,
+            "encounter": null,
+            "itemLevel": 334
+        }
+    ]
+}

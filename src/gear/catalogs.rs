@@ -1,24 +1,17 @@
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
+use super::{GameVersion, GearCatalog, is_patch_ahead};
+use crate::config::Gear;
 use laravel::config::Section;
 use laravel::config::app::App;
 use laravel::container::singleton;
-use serde::Deserialize;
-
-use super::{GameVersion, is_patch_ahead};
-use crate::config::Gear;
 
 /// The datasets of each game version, read once since they only change with a deployment.
 #[derive(Debug)]
 pub struct GearCatalogs {
-    retail: Catalog,
-    ptr: Option<Catalog>,
-}
-
-#[derive(Debug, Deserialize)]
-struct Catalog {
-    build: String,
+    retail: GearCatalog,
+    ptr: Option<GearCatalog>,
 }
 
 impl GearCatalogs {
@@ -34,11 +27,6 @@ impl GearCatalogs {
             retail: serde_json::from_slice(&tokio::fs::read(retail).await?)?,
             ptr,
         })
-    }
-
-    /// The game build the version's dataset was imported from, such as `12.1.5.70961`.
-    pub fn build(&self, version: GameVersion) -> Option<&str> {
-        self.catalog(version).map(|catalog| catalog.build.as_str())
     }
 
     /// PTR stays hidden unless its dataset is a patch ahead of Retail's, which also covers a stale
@@ -60,7 +48,7 @@ impl GearCatalogs {
             .collect()
     }
 
-    fn catalog(&self, version: GameVersion) -> Option<&Catalog> {
+    pub const fn get(&self, version: GameVersion) -> Option<&GearCatalog> {
         match version {
             GameVersion::Retail => Some(&self.retail),
             GameVersion::Ptr => self.ptr.as_ref(),
