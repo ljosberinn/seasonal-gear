@@ -15,8 +15,9 @@
 {{--
     Links can't nest, so the set link is laid over the item link's grid area instead. The item link
     keeps a box of its own, which Wowhead's tooltips need, and subgrids into the rows its icon spans.
+    The grid fits its content so that box, which is also the tooltip's hover area, ends with the text.
 --}}
-<div {{ $attributes->class('grid grid-cols-[auto_1fr] gap-x-2') }}>
+<div {{ $attributes->class('grid w-fit grid-cols-[auto_1fr] gap-x-2') }}>
     <a href="https://www.wowhead.com/{{ $wowheadPath ? $wowheadPath.'/' : '' }}item={{ $item['id'] }}{{ $wowheadParams ? '?'.$wowheadParams : '' }}" @if ($wowheadParams) data-wowhead="{{ $wowheadParams }}" @endif @class([
         'group col-span-full row-start-1 grid grid-cols-subgrid grid-rows-subgrid items-center [&_.iconmedium]:row-span-full',
         ['row-span-1', 'row-span-2', 'row-span-3'][($item['itemSet'] ? 1 : 0) + ($item['embellished'] ? 1 : 0)],
