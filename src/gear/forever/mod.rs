@@ -9,6 +9,8 @@ mod stat;
 
 use std::cmp::Ordering;
 
+use crate::support::slug;
+
 pub use catalog::{ANY_BONUS, FilterOption, ForeverCatalog, ForeverCounts, Item, OptionGroup};
 pub use classes::{FOREVER_CLASSES, ForeverClass};
 pub use filter::{ForeverFilter, MAX_LEVEL, Threshold};
@@ -22,20 +24,6 @@ pub fn decimal(value: f64) -> String {
 /// An effect value or multiplier as the filter options name it, e.g. `8` or `2.5`.
 pub fn format_value(value: f64) -> String {
     decimal(value).trim_end_matches('0').trim_end_matches('.').to_owned()
-}
-
-/// Laravel's `Str::slug`, short of its transliteration: the dataset's conditions are ASCII.
-fn slug(text: &str) -> String {
-    let text = text.replace('_', "-").replace('@', "-at-").to_lowercase();
-    let kept: String = text
-        .chars()
-        .filter(|char| *char == '-' || char.is_alphanumeric() || char.is_whitespace())
-        .collect();
-
-    kept.split(|char: char| char == '-' || char.is_whitespace())
-        .filter(|part| !part.is_empty())
-        .collect::<Vec<_>>()
-        .join("-")
 }
 
 /// PHP's `strnatcasecmp`: case-insensitive, with digit runs compared by their number.
@@ -88,17 +76,6 @@ mod tests {
         assert_eq!(format_value(2.5), "2.5");
         assert_eq!(format_value(100.0), "100");
         assert_eq!(decimal(0.25), "0.3");
-    }
-
-    #[test]
-    fn slugs_match_laravel() {
-        assert_eq!(slug("Marsh and Swamp"), "marsh-and-swamp");
-        assert_eq!(slug("Titan-forged"), "titan-forged");
-        assert_eq!(
-            slug("If applied while behind the target"),
-            "if-applied-while-behind-the-target"
-        );
-        assert_eq!(slug("Ragnaros's  Minions_x"), "ragnaross-minions-x");
     }
 
     #[test]

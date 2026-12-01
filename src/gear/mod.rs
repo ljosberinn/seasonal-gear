@@ -14,5 +14,5 @@ pub use catalogs::GearCatalogs;
 pub use filter::{GearFilter, ItemSetFilter, SECONDARY_STATS, SourceType};
 pub use game_version::GameVersion;
 pub use preview::{Preview, plural};
-pub use ptr_build::is_patch_ahead;
+pub use ptr_build::{PtrBuild, is_patch_ahead};
 pub use slot::Slot;

@@ -1,5 +1,5 @@
 use std::io::ErrorKind;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use super::{GameVersion, GearCatalog, is_patch_ahead};
 use crate::config::Gear;
@@ -58,15 +58,9 @@ impl GearCatalogs {
 
 #[singleton]
 async fn gear_catalogs(gear: Section<Gear>, app: Section<App>) -> laravel::Result<GearCatalogs> {
-    let path = |configured: &Option<String>, default: &str| -> PathBuf {
-        configured
-            .as_ref()
-            .map_or_else(|| app.resource_path(default), |path| app.base_path.join(path))
-    };
-
     GearCatalogs::load(
-        &path(&gear.data_path, "data/gear.json"),
-        &path(&gear.ptr_data_path, "data/ptr.json"),
+        &gear.dataset_path(&app, GameVersion::Retail),
+        &gear.dataset_path(&app, GameVersion::Ptr),
     )
     .await
 }

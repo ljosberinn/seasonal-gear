@@ -12,6 +12,7 @@ name = "app"
 [dependencies]
 # Default features pull in Inertia; the site has no database and renders MiniJinja views only.
 laravel-rust = { version = "0.1.3", default-features = false, features = ["minijinja"] }
+csv = "1"
 form_urlencoded = "1"
 indexmap = { version = "2", features = ["serde"] }
 mimalloc = "0.1"
