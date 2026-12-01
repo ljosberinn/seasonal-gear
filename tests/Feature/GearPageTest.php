@@ -173,6 +173,31 @@ class GearPageTest extends TestCase
             ->assertSeeInOrder(['Visor of the Predator', 'icons/medium/inv_achievement_dungeon_voidscararena.jpg', 'Taz&#039;Rah', 'Voidscar Arena'], false);
     }
 
+    public function test_lieutenant_drops_are_filtered_like_loot_of_a_boss_of_their_raid(): void
+    {
+        $this->get(route('gear.index', ['sources' => ['raid']]))
+            ->assertOk()
+            ->assertSeeInOrder(['Bound Serpent&#039;s Jade Eye', 'Random', 'icons/medium/8039569.jpg', 'BoEs via Lieutenants', 'The Venomous Abyss'], false);
+
+        $this->get(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => -1320]))
+            ->assertOk()
+            ->assertSee('Bound Serpent')
+            ->assertDontSee('Aqirbane Reliquary')
+            ->assertDontSee('Calamitous Echo');
+
+        $this->get(route('gear.index', ['sources' => ['raid'], 'encounter' => 2895]))
+            ->assertOk()
+            ->assertDontSee('Bound Serpent');
+    }
+
+    public function test_only_crafted_items_let_the_player_choose_their_secondaries(): void
+    {
+        $this->get(route('gear.index', ['sources' => ['crafted']]))
+            ->assertOk()
+            ->assertSee('Your Choice')
+            ->assertDontSee('Random');
+    }
+
     public function test_ignores_the_encounter_without_an_explicit_raid_source(): void
     {
         // unticking every source falls back to the defaults
@@ -200,6 +225,8 @@ class GearPageTest extends TestCase
                 'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2894])).'"', 'icons/medium/inv_121_raid_achievement_tortollans.jpg', 'The Lost Explorers',
                 'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2882])).'"', 'icons/medium/inv_121_raid_achievement_alchemist.jpg', 'Vashnik the Malignant',
                 'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2895])).'"', 'icons/medium/inv_121_raid_achievement_ulatek.jpg', 'Ula&#039;tek',
+                // the lieutenants have no achievement, so they show the raid's icon
+                'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => -1320])).'"', 'icons/medium/8039569.jpg', 'BoEs via Lieutenants',
                 'The Tidebound Grotto',
                 'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2849])).'"', 'icons/medium/achievement_boss_elitenagamale.jpg', 'Nymrissa Wavecaller',
                 'The Unbinding of Kith&#039;ix',
@@ -267,9 +294,9 @@ class GearPageTest extends TestCase
         $this->assertSame(2, $counts['sources']['raid']);
         $this->assertSame(0, $counts['sources']['tier']);
         $this->assertSame(4, $counts['anyStat']);
-        $this->assertSame(9, $counts['anySource']);
-        $this->assertSame(4, $counts['anyEncounter']);
-        $this->assertSame([2894 => 1, 2882 => 1, 2895 => 2, 2849 => 1, 2896 => 1], array_filter($counts['encounters']));
+        $this->assertSame(10, $counts['anySource']);
+        $this->assertSame(5, $counts['anyEncounter']);
+        $this->assertSame([2894 => 1, 2882 => 1, 2895 => 2, -1320 => 1, 2849 => 1, 2896 => 1], array_filter($counts['encounters']));
     }
 
     public function test_counts_each_option_against_the_other_groups_filters(): void
@@ -348,7 +375,7 @@ class GearPageTest extends TestCase
     {
         $counts = $this->app->make(GearCatalog::class)->counts(new GearFilter(sources: ['raid', 'world'], itemSet: 2070));
 
-        $this->assertSame(6, $counts['anyItemSet']);
+        $this->assertSame(7, $counts['anyItemSet']);
         $this->assertSame(3, $counts['hasItemSet']);
         $this->assertSame([2070 => 3], array_filter($counts['itemSets']));
         $this->assertSame(['raid' => 2, 'world' => 1], array_filter($counts['sources']));
@@ -400,7 +427,7 @@ class GearPageTest extends TestCase
     {
         $this->get(route('gear.index'))
             ->assertOk()
-            ->assertSee('<meta property="og:description" content="6 items available in Test Season. 12.1.5 (Build 70961)">', false)
+            ->assertSee('<meta property="og:description" content="7 items available in Test Season. 12.1.5 (Build 70961)">', false)
             ->assertSee('<meta property="og:image" content="'.asset('logo.jpg').'">', false);
 
         $this->get(route('gear.class', ['class' => 'paladin', 'spec' => 'retribution', 'stats' => ['haste', 'vers'], 'sources' => ['world']]))
@@ -428,6 +455,10 @@ class GearPageTest extends TestCase
         $this->get(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2894]))
             ->assertOk()
             ->assertSee('content="1 item available in Test Season from The Lost Explorers."', false);
+
+        $this->get(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => -1320]))
+            ->assertOk()
+            ->assertSee('content="1 item available in Test Season from BoEs via Lieutenants."', false);
     }
 
     public function test_spec_override_limits_items_without_a_primary_stat(): void
@@ -502,6 +533,7 @@ class GearPageTest extends TestCase
     {
         $this->assertSame([
             ['id' => 268265, 'name' => 'Aqirbane Reliquary', 'slot' => 'neck', 'max_itemlevel' => 344],
+            ['id' => 271638, 'name' => "Bound Serpent's Jade Eye", 'slot' => 'neck', 'max_itemlevel' => 334],
             ['id' => 268249, 'name' => "Vile Alchemist's Band", 'slot' => 'finger', 'max_itemlevel' => 334],
             ['id' => 270175, 'name' => "Voracious Heart of Ula'tek", 'slot' => 'trinket', 'max_itemlevel' => 334],
         ], $this->exportRows(route('gear.index', ['sources' => ['raid']])));

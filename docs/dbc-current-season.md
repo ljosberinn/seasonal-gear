@@ -108,6 +108,32 @@ Midnight tokens go by armor type, one per boss and armor type:
 On 12.1.5: The Twin Fangs → head, The Lost Explorers → shoulder, Vashnik the Malignant → chest,
 Entombed Sentinels → hands, Sszorak → legs. S1 tokens say "Synthesize" instead of "Create".
 
+## Lieutenant drops
+
+Raid lieutenants (named trash) drop gear the journal doesn't list. The client has no loot tables, so
+these items are found through their bonus trees instead:
+
+```
+season raid JournalEncounterItem.ItemID ─► ItemXBonusTree ─► tree reaching a season upgrade track (5996)
+item missing from the journal ─► ItemXBonusTree ─┬─► one of those trees                  → raid tracks
+                                                 └─► tree with a node whose bonus list has
+                                                     ItemBonus Type 16, Value_0 2 (5994) → binds on equip
+```
+
+On 12.1.5 that's 9 items: 271434–271445 (8 armor pieces) and 271638 (neck). Tree 5994 adds list
+10844 in LFR, Normal and Heroic (`ItemContext` 4, 3, 5) only, so Mythic copies bind on pickup. S1 has
+the same 9-item pattern on raid tree 5725 and binding tree 5751. Their secondaries are `ItemModType`
+24/25, the same mods crafted gear uses (Wowhead's "Random Stat 1/2"), so they roll when the item drops.
+
+DB2 can't tell which raid drops them. Tree 5996 is shared by The Venomous Abyss, The Tidebound Grotto
+and The Unbinding of Kith'ix, the items' `Item`/`ItemSparse` columns look like boss loot, no `Criteria`
+references them, and the class transmog sets that include them borrow appearances from several raids.
+They're tied to the season's main raid instead: the one whose bosses drop tier tokens. The dataset lists
+them under a pseudo-encounter of that raid, "BoEs via Lieutenants", whose ID is the raid's journal
+instance ID negated. Wowhead agrees with the raid:
+`https://www.wowhead.com/item=271638&xml` gives `"sourcemore":[{"z":16915}]`, and `AreaTable` 16915
+has `ContinentID` 3004, the `MapID` of The Venomous Abyss. Wowhead has no source data for the S1 items.
+
 ## Item level and stats
 
 Traced on `12.1.5.70961`. Reproduces all three reference items exactly:
@@ -130,6 +156,7 @@ Traced on `12.1.5.70961`. Reproduces all three reference items exactly:
 | 6 | add sockets | V0 count, V1 socket type (7 = prismatic) |
 | 7 | appearance modifier | – |
 | 10 | repair cost multiplier | – |
+| 16 | binding | V0 2 = binds on equip |
 | 23 | item effect | `ItemEffect` ID |
 | 34 | upgrade track membership | V0 `ItemBonusListGroup` ID, V1 `SharedString` ID of the track name |
 | 49 | **item level** | `ItemScalingConfig` ID, whose `ItemLevel` column is the absolute ilvl |

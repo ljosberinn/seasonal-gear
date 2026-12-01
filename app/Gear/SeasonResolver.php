@@ -42,6 +42,10 @@ class SeasonResolver
     // Tertiary stats and chance sockets carry this type; it marks a random roll, not a guaranteed bonus.
     private const int BONUS_RANDOM_ROLL_TOAST = 9;
 
+    private const int BONUS_BONDING = 16;
+
+    private const int BIND_ON_EQUIP = 2;
+
     private const int BONUS_ITEM_EFFECT = 23;
 
     private const int BONUS_UPGRADE_TRACK = 34;
@@ -59,6 +63,12 @@ class SeasonResolver
     private const string ITEM_EFFECT_ON_EQUIP = '1';
 
     private const array NO_DROP = ['instanceId' => null, 'instance' => null, 'encounterId' => null, 'encounter' => null];
+
+    /**
+     * Pseudo-encounter of the main raid for the gear its lieutenants drop, which the journal lists under
+     * no encounter. Its ID is the raid's journal instance ID negated, so it can't clash with a journal one.
+     */
+    private const string LIEUTENANT_ENCOUNTER = 'BoEs via Lieutenants';
 
     /** @var array<array-key, list<array<string, string>>> */
     private array $treeNodes = [];
@@ -93,17 +103,19 @@ class SeasonResolver
         $journal = $this->journalSources($instances);
         $treeItems = $this->bonusTreeItems();
         $crafted = $this->craftedItems();
+        $this->loadBonusTrees();
+        $lieutenantDrops = $this->lieutenantDrops($journal);
 
         $candidateIds = array_fill_keys(array_merge(
             array_column($journal, 'itemId'),
             array_keys($treeItems),
             $crafted,
+            $lieutenantDrops,
         ), true);
 
         $items = $this->db2->keyed('Item', filter: fn (array $row): bool => isset($candidateIds[$row['ID']]));
         $sparse = $this->db2->keyed('ItemSparse', filter: fn (array $row): bool => isset($candidateIds[$row['ID']]));
 
-        $this->loadBonusTrees();
         $itemTrees = $this->db2->grouped('ItemXBonusTree', 'ItemID', fn (array $row): bool => isset($candidateIds[$row['ItemID']]));
 
         $sources = [];
@@ -122,6 +134,18 @@ class SeasonResolver
         }
 
         $tierTokens = $this->tierTokens($junk, $sparse);
+        $encounterOrder = $this->encounterOrder($instances);
+
+        if ($lieutenantDrops !== []) {
+            $primaryRaid = $this->primaryRaid($journal, $tierTokens, $encounterOrder);
+            $lieutenantDrop = [...$primaryRaid, 'encounterId' => -$primaryRaid['instanceId'], 'encounter' => self::LIEUTENANT_ENCOUNTER];
+            // after the bosses, wherever the raid's encounters are listed
+            $encounterOrder[$primaryRaid['instanceId']][] = -$primaryRaid['instanceId'];
+
+            foreach ($lieutenantDrops as $itemId) {
+                $sources[] = ['itemId' => (int) $itemId, 'type' => 'raid', ...$lieutenantDrop];
+            }
+        }
 
         foreach ($treeItems as $itemId => $types) {
             $isExpansionItem = (int) ($sparse[$itemId]['ExpansionID'] ?? -1) === $this->season['expansion_id'];
@@ -153,7 +177,6 @@ class SeasonResolver
         $isAscendable = fn (int $itemId): bool => (int) $items[$itemId]['ClassID'] === self::ITEM_CLASS_WEAPON
             || in_array((int) $sparse[$itemId]['InventoryType'], [self::INVENTORY_TYPE_NECK, self::INVENTORY_TYPE_TRINKET], true);
         $sources = $this->withMinimumTrack($this->withItemLevels($sources, $itemTrees, $isAscendable));
-        $encounterOrder = $this->encounterOrder($instances);
         $achievements = $this->iconAchievements($instances);
 
         return [
@@ -304,7 +327,7 @@ class SeasonResolver
      * Journal encounter IDs per instance, in the order the Adventure Guide lists them.
      *
      * @param  array<string, array{name: string, type: string, mapId: string}>  $instances
-     * @return array<string, list<int>>
+     * @return array<array-key, list<int>> by journal instance ID
      */
     private function encounterOrder(array $instances): array
     {
@@ -417,6 +440,82 @@ class SeasonResolver
         }
 
         return $drops;
+    }
+
+    /**
+     * Raid gear the journal leaves out because trash such as the raid's lieutenants drops it. It shares
+     * a bonus tree with the raids' journal loot, which gives it the same upgrade tracks, and has another
+     * that binds it on equip.
+     *
+     * @param  list<JournalSource>  $journal
+     * @return list<string> item IDs
+     */
+    private function lieutenantDrops(array $journal): array
+    {
+        $journalItems = array_fill_keys(array_column($journal, 'itemId'), true);
+        $raidItems = array_fill_keys(array_column(array_filter($journal, fn (array $source): bool => $source['type'] === 'raid'), 'itemId'), true);
+        $bindsOnEquip = $this->db2->keyed('ItemBonus', 'ParentItemBonusListID', fn (array $row): bool => (int) $row['Type'] === self::BONUS_BONDING
+            && (int) $row['Value_0'] === self::BIND_ON_EQUIP);
+        $bindingTrees = [];
+
+        foreach ($this->treeNodes as $tree => $nodes) {
+            if (collect($nodes)->contains(fn (array $node): bool => isset($bindsOnEquip[$node['ChildItemBonusListID']]))) {
+                $bindingTrees[$tree] = true;
+            }
+        }
+
+        $raidTrees = [];
+        $boundItems = [];
+
+        foreach ($this->db2->rows('ItemXBonusTree') as $row) {
+            $tree = $row['ItemBonusTreeID'];
+
+            if (isset($bindingTrees[$tree])) {
+                if (! isset($journalItems[$row['ItemID']])) {
+                    $boundItems[$row['ItemID']] = true;
+                }
+            } elseif (isset($raidItems[$row['ItemID']]) && $this->reachableGroups($tree) !== []) {
+                $raidTrees[$tree] = true;
+            }
+        }
+
+        $result = [];
+
+        foreach ($this->db2->rows('ItemXBonusTree') as $row) {
+            if (isset($boundItems[$row['ItemID']], $raidTrees[$row['ItemBonusTreeID']])) {
+                $result[$row['ItemID']] = $row['ItemID'];
+            }
+        }
+
+        return array_values($result);
+    }
+
+    /**
+     * The season's main raid by the rule `GearCatalog::raidOrder()` leads with: the one whose bosses
+     * drop tier tokens, else the one with the most bosses. Asked only when the season has raid loot.
+     *
+     * @param  list<JournalSource>  $journal
+     * @param  list<array{classMask: int, slot: Slot, drop: array{instanceId: int, instance: string, encounterId: int, encounter: string}}>  $tierTokens
+     * @param  array<array-key, list<int>>  $encounterOrder  from `encounterOrder()`
+     * @return array{instanceId: int, instance: string}
+     */
+    private function primaryRaid(array $journal, array $tierTokens, array $encounterOrder): array
+    {
+        $tokenRaids = array_fill_keys(array_column(array_column($tierTokens, 'drop'), 'instanceId'), true);
+        $raids = [];
+
+        foreach ($journal as $source) {
+            if ($source['type'] === 'raid') {
+                $raids[$source['instanceId']] = $source['instance'];
+            }
+        }
+
+        $ids = array_keys($raids);
+        $sortKey = fn (int $id): array => [! isset($tokenRaids[$id]), -count($encounterOrder[$id] ?? []), $id];
+
+        usort($ids, fn (int $a, int $b): int => $sortKey($a) <=> $sortKey($b));
+
+        return ['instanceId' => $ids[0], 'instance' => $raids[$ids[0]]];
     }
 
     /**

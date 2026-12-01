@@ -20,7 +20,7 @@ enum Stat: int
     case AgilityIntellect = 73;
     case StrengthIntellect = 74;
 
-    // Crafted gear: the player picks these two secondaries via reagents.
+    // Crafted gear takes these two secondaries from reagents; random-stat drops such as raid BoEs roll them.
     case CraftedChoiceOne = 24;
     case CraftedChoiceTwo = 25;
 

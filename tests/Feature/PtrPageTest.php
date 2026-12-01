@@ -165,7 +165,7 @@ class PtrPageTest extends TestCase
 
         $this->get('/ptr')
             ->assertOk()
-            ->assertSee('<meta property="og:description" content="6 items available in PTR Test Season. 12.1.7 (Build 71087)">', false);
+            ->assertSee('<meta property="og:description" content="7 items available in PTR Test Season. 12.1.7 (Build 71087)">', false);
     }
 
     public function test_unknown_game_versions_are_not_found(): void

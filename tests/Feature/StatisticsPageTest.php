@@ -31,8 +31,8 @@ class StatisticsPageTest extends TestCase
         $overall = $this->app->make(GearStatistics::class)->overall();
 
         // the delve, world, crafted and catalyst items stay out
-        $this->assertSame(6, $overall['profile']['items']);
-        $this->assertSame(['raid' => 3, 'tier' => 1, 'dungeon' => 2], $overall['bySource']);
+        $this->assertSame(7, $overall['profile']['items']);
+        $this->assertSame(['raid' => 4, 'tier' => 1, 'dungeon' => 2], $overall['bySource']);
     }
 
     public function test_summary_lists_raids_by_relevance_before_dungeons_by_name(): void
@@ -122,12 +122,12 @@ class StatisticsPageTest extends TestCase
 
         $this->get(route('statistics.spec', ['class' => 'paladin', 'spec' => 'protection']))
             ->assertOk()
-            ->assertSee('content="3 raid, tier set and dungeon items for Protection Paladin.', false)
+            ->assertSee('content="4 raid, tier set and dungeon items for Protection Paladin.', false)
             ->assertSee('icons/large/ability_paladin_shieldofthetemplar.jpg', false);
 
         $this->get(route('statistics.instance', 1320))
             ->assertOk()
-            ->assertSee('content="4 items from The Venomous Abyss.', false)
+            ->assertSee('content="5 items from The Venomous Abyss.', false)
             ->assertSee('<meta property="og:image" content="https://wow.zamimg.com/images/wow/icons/large/8039569.jpg">', false);
     }
 
@@ -136,9 +136,9 @@ class StatisticsPageTest extends TestCase
         $instance = $this->app->make(GearStatistics::class)->instance(1320);
 
         $this->assertSame('raid', $instance['type']);
-        $this->assertSame(4, $instance['profile']['items']);
+        $this->assertSame(5, $instance['profile']['items']);
         // the tier piece's boss drops nothing else here, so it gets no row
-        $this->assertSame(['Vashnik the Malignant', "Ula'tek", 'Tier Set'], array_column($instance['encounters'], 'name'));
+        $this->assertSame(['Vashnik the Malignant', "Ula'tek", 'BoEs via Lieutenants', 'Tier Set'], array_column($instance['encounters'], 'name'));
 
         $this->get(route('statistics.instance', 1320))
             ->assertOk()
@@ -152,14 +152,14 @@ class StatisticsPageTest extends TestCase
     {
         $instance = $this->app->make(GearStatistics::class)->instance(1320);
 
-        $this->assertSame(['The Lost Explorers', 'Vashnik the Malignant', "Ula'tek"], array_column($instance['loot'], 'name'));
+        $this->assertSame(['The Lost Explorers', 'Vashnik the Malignant', "Ula'tek", 'BoEs via Lieutenants'], array_column($instance['loot'], 'name'));
         // by slot within an encounter, each item with the rank its tooltip links
         $this->assertSame([268265, 270175], array_column($instance['loot'][2]['items'], 'id'));
         $this->assertSame(['bonusList' => 13848, 'itemLevel' => 344], $instance['loot'][2]['items'][0]['rank']);
 
         $this->get(route('statistics.instance', 1320))
             ->assertOk()
-            ->assertSeeInOrder(['Armor', 'Loot', 'The Lost Explorers', "Calamitous Echo's Sundered Peaks", 'Vashnik the Malignant', "Vile Alchemist's Band", "Ula'tek", 'Aqirbane Reliquary', "Voracious Heart of Ula'tek"], false)
+            ->assertSeeInOrder(['Armor', 'Loot', 'The Lost Explorers', "Calamitous Echo's Sundered Peaks", 'Vashnik the Malignant', "Vile Alchemist's Band", "Ula'tek", 'Aqirbane Reliquary', "Voracious Heart of Ula'tek", 'BoEs via Lieutenants', "Bound Serpent's Jade Eye"], false)
             ->assertSee('item=268265?bonus=13987:13848&amp;ilvl=344', false)
             ->assertSee(e(route('gear.index', ['set' => 2070, 'sources' => ['raid', 'tier', 'dungeon', 'delve', 'world', 'crafted']])), false);
     }
@@ -168,9 +168,9 @@ class StatisticsPageTest extends TestCase
     {
         $instance = $this->app->make(GearStatistics::class)->instance(1320);
 
-        // tier pieces come from several bosses, so their row has no icon of its own
-        $this->assertSame(['inv_121_raid_achievement_alchemist', 'inv_121_raid_achievement_ulatek', null], array_column($instance['encounters'], 'icon'));
-        $this->assertSame(['inv_121_raid_achievement_tortollans', 'inv_121_raid_achievement_alchemist', 'inv_121_raid_achievement_ulatek'], array_column($instance['loot'], 'icon'));
+        // tier pieces come from several bosses, so their row has no icon of its own; the lieutenants show their raid's
+        $this->assertSame(['inv_121_raid_achievement_alchemist', 'inv_121_raid_achievement_ulatek', '8039569', null], array_column($instance['encounters'], 'icon'));
+        $this->assertSame(['inv_121_raid_achievement_tortollans', 'inv_121_raid_achievement_alchemist', 'inv_121_raid_achievement_ulatek', '8039569'], array_column($instance['loot'], 'icon'));
 
         $this->get(route('statistics.instance', 1320))
             ->assertOk()
