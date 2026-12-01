@@ -319,7 +319,7 @@ async fn paginates_a_hundred_items_per_page_and_keeps_the_filters(app: Applicati
         .assert_see("Filler Cloak 100")
         .assert_dont_see("Zarmok")
         .assert_see("Page 1 of 2")
-        .assert_see("· showing 1–100")
+        .assert_see("| showing 1–100")
         .assert_see_html(r#"href="http://localhost/forever?stats%5B%5D=sta&amp;page=2" rel="next""#);
 
     app.get("/forever?stats[]=sta&page=2")

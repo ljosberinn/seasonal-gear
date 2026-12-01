@@ -54,7 +54,7 @@ async fn ptr_pages_are_marked_as_ptr(app: Application) {
     app.get("/ptr")
         .await
         .assert_ok()
-        .assert_see("<title>PTR · Seasonal Gear</title>")
+        .assert_see("<title>PTR | Seasonal Gear</title>")
         .assert_see("Build 12.1.7.71087")
         .assert_see(r#"<a href="http://localhost/ptr" aria-current="page""#)
         .assert_see(r#"<a href="http://localhost/ptr/statistics" class="#);

@@ -390,7 +390,7 @@ fn bars(rows: impl IntoIterator<Item = (&'static str, u32, f64, f64)>, reference
             .map(|(key, count, share, reference)| Bar {
                 stats: key.split('-').collect(),
                 title: format!(
-                    "{}% ({count} items) · {reference_label}: {}%",
+                    "{}% ({count} items) | {reference_label}: {}%",
                     number(round_to_tenth(share * 100.0)),
                     number(round_to_tenth(reference * 100.0))
                 ),

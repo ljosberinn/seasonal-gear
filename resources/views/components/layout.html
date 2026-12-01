@@ -14,7 +14,7 @@
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
         <link rel="icon" type="image/jpeg" href="{{ url('/logo.jpg') }}">
 
-        <title>{% if title is defined and title %}{{ title }} · {% endif %}{{ app_name }}</title>
+        <title>{% if title is defined and title %}{{ title }} | {% endif %}{{ app_name }}</title>
 
         {% if preview is defined and preview %}
             <meta name="description" content="{{ preview.description }}">
