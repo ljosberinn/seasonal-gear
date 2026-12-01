@@ -13,12 +13,13 @@ use crate::support::slug;
 
 pub use catalog::{ANY_BONUS, FilterOption, ForeverCatalog, ForeverCounts, Item, OptionGroup};
 pub use classes::{FOREVER_CLASSES, ForeverClass};
+pub use effect::OUTCOMES;
 pub use filter::{ForeverFilter, MAX_LEVEL, Threshold};
 pub use stat::{ForeverStat, GROUPS, PRIMARY_GROUPS};
 
-/// PHP's `number_format($value, 1)`, which rounds halves away from zero.
+/// PHP's `number_format($value, 1)`.
 pub fn decimal(value: f64) -> String {
-    format!("{:.1}", (value * 10.0).round() / 10.0)
+    crate::support::number_format(value, 1)
 }
 
 /// An effect value or multiplier as the filter options name it, e.g. `8` or `2.5`.

@@ -48,6 +48,27 @@ pub const TABLES: [&str; 30] = [
 /// CASC file data IDs of the game tables the stat formula needs.
 pub const GAME_TABLES: [(&str, u32); 2] = [("stamina", 1_980_632), ("combat_ratings", 1_391_670)];
 
+pub const FOREVER_TABLES: [&str; 15] = [
+    "Item",
+    "ItemEffect",
+    "ItemSparse",
+    "ItemXItemEffect",
+    "RandPropPoints",
+    "Spell",
+    "SpellAuraOptions",
+    "SpellDescriptionVariables",
+    "SpellDuration",
+    "SpellEffect",
+    "SpellMisc",
+    "SpellRadius",
+    "SpellRange",
+    "SpellTargetRestrictions",
+    "SpellXDescriptionVariables",
+];
+
+/// Forever's ratings convert by character level rather than item level.
+pub const FOREVER_GAME_TABLES: [(&str, u32); 1] = [("combat_ratings_by_level", 1_391_669)];
+
 /// Sent only for tables that have hotfixes, with the time of the newest one.
 const HOTFIX_HEADER: &str = "x-hotfix-modified-at";
 

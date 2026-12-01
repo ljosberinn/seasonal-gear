@@ -52,17 +52,66 @@ where
     K: Serialize,
     V: Serialize,
 {
-    if map.is_empty() {
+    entries(map.iter(), serializer)
+}
+
+/// [`map_or_empty_list`] with float values as PHP's `json_encode` writes them.
+pub fn float_map<S, K>(map: &IndexMap<K, f64>, serializer: S) -> Result<S::Ok, S::Error>
+where
+    S: Serializer,
+    K: Serialize,
+{
+    entries(map.iter().map(|(key, value)| (key, Float(*value))), serializer)
+}
+
+/// [`float_map`] with values that may be null.
+pub fn optional_float_map<S, K>(map: &IndexMap<K, Option<f64>>, serializer: S) -> Result<S::Ok, S::Error>
+where
+    S: Serializer,
+    K: Serialize,
+{
+    entries(map.iter().map(|(key, value)| (key, value.map(Float))), serializer)
+}
+
+#[allow(clippy::ref_option)]
+pub fn float_or_int<S: Serializer>(value: &Option<f64>, serializer: S) -> Result<S::Ok, S::Error> {
+    match value {
+        Some(value) => Float(*value).serialize(serializer),
+        None => serializer.serialize_none(),
+    }
+}
+
+fn entries<S, K, V>(entries: impl ExactSizeIterator<Item = (K, V)>, serializer: S) -> Result<S::Ok, S::Error>
+where
+    S: Serializer,
+    K: Serialize,
+    V: Serialize,
+{
+    if entries.len() == 0 {
         return serializer.serialize_seq(Some(0))?.end();
     }
 
-    let mut entries = serializer.serialize_map(Some(map.len()))?;
+    let mut map = serializer.serialize_map(Some(entries.len()))?;
 
-    for (key, value) in map {
-        entries.serialize_entry(key, value)?;
+    for (key, value) in entries {
+        map.serialize_entry(&key, &value)?;
     }
 
-    entries.end()
+    map.end()
+}
+
+/// A float as PHP's `json_encode` writes it: whole numbers without a fraction.
+struct Float(f64);
+
+impl Serialize for Float {
+    #[allow(clippy::cast_possible_truncation)]
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        if self.0.fract() == 0.0 && self.0.abs() < 1e15 {
+            serializer.serialize_i64(self.0 as i64)
+        } else {
+            serializer.serialize_f64(self.0)
+        }
+    }
 }
 
 #[cfg(test)]

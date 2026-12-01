@@ -1,6 +1,5 @@
 use std::cmp::Ordering;
 use std::collections::HashMap;
-use std::path::PathBuf;
 
 use indexmap::IndexMap;
 use laravel::config::Section;
@@ -485,12 +484,9 @@ fn has_option(groups: &[OptionGroup], value: &str) -> bool {
 
 #[singleton]
 async fn forever_catalog(forever: Section<Forever>, app: Section<App>) -> laravel::Result<ForeverCatalog> {
-    let path: PathBuf = forever.data_path.as_ref().map_or_else(
-        || app.resource_path("data/forever.json"),
-        |path| app.base_path.join(path),
-    );
-
-    Ok(serde_json::from_slice(&tokio::fs::read(path).await?)?)
+    Ok(serde_json::from_slice(
+        &tokio::fs::read(forever.dataset_path(&app)).await?,
+    )?)
 }
 
 #[cfg(test)]

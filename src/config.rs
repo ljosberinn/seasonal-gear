@@ -50,3 +50,15 @@ pub struct Forever {
     #[env("FOREVER_DATA_PATH")]
     pub data_path: Option<String>,
 }
+
+impl Forever {
+    /// wago.tools product.
+    pub const PRODUCT: &str = "wowf";
+
+    pub fn dataset_path(&self, app: &App) -> PathBuf {
+        self.data_path.as_ref().map_or_else(
+            || app.resource_path("data/forever.json"),
+            |path| app.base_path.join(path),
+        )
+    }
+}
