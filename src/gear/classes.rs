@@ -1,5 +1,3 @@
-//! Port of `config/classes.php`.
-//!
 //! `id` is the ChrClasses ID; `ItemSparse.AllowableClass` uses bit (id - 1). Spec `id` is the
 //! ChrSpecialization ID that `ItemSpecOverride` lists, and specs keep the in-game order, which
 //! rpglogs numbers its spec art by. `color` is the in-game class color; `icon` names a

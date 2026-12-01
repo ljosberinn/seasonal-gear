@@ -1,5 +1,5 @@
-//! Port of `config/forever.php`'s classes. Names, colors and icons come from the retail class under
-//! the same key; armor and weapon values are Item subclass IDs.
+//! WoW Forever's classes. Names, colors and icons come from the retail class under the same key;
+//! armor and weapon values are Item subclass IDs.
 
 use crate::gear::classes::Class;
 

@@ -1,6 +1,6 @@
-//! Port of `app/Gear/ForeverEffectClassifier.php`: sorts item effects into categories such as
-//! "When struck: Damage" by what their spells do (`SpellEffect.Effect` and `EffectAura`) and what
-//! triggers their procs (`SpellAuraOptions.ProcTypeMask_0`), rather than by tooltip wording.
+//! Sorts item effects into categories such as "When struck: Damage" by what their spells do
+//! (`SpellEffect.Effect` and `EffectAura`) and what triggers their procs
+//! (`SpellAuraOptions.ProcTypeMask_0`), rather than by tooltip wording.
 
 use std::collections::HashMap;
 

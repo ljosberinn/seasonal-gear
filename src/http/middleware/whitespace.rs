@@ -28,7 +28,7 @@ pub async fn collapse_html_whitespace(request: Request, next: Next) -> laravel::
     )))
 }
 
-/// What `preg_replace('/>\s+</', ">\n<", $html)` did in the PHP app.
+/// `preg_replace('/>\s+</', ">\n<", $html)`: whitespace between tags becomes one newline.
 fn collapse(html: &str) -> String {
     let mut collapsed = String::with_capacity(html.len());
     let mut rest = html;

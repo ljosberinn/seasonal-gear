@@ -1,5 +1,4 @@
-//! Port of the `season` and `expansion` keys of `config/gear.php`, which keeps the PHP app's copy
-//! until the cutover. See docs/dbc-current-season.md for how each value was derived.
+//! The pinned season and expansion. See docs/dbc-current-season.md for how each value was derived.
 
 use crate::gear::GameVersion;
 

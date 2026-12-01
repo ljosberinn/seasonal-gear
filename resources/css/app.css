@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+/* handlers pick some classes, e.g. the Forever page's stat colors */
+@source '../../src/http';
 
 /* theme is a class on <html> so the switch can override the system preference, see resources/js/theme.js */
 @custom-variant dark (&:is(.dark *));

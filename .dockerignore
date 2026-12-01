@@ -6,10 +6,6 @@
 node_modules
 public/build
 public/hot
-storage/logs/*
-storage/framework/cache/data/*
-storage/framework/sessions/*
-storage/framework/views/*
+storage
 tests
-vendor
 target

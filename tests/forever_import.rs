@@ -758,7 +758,7 @@ async fn lists_tables_with_new_hotfixes_before_importing(app: Application) {
     let _http = fake_wago(&exports, "2026-11-26 04:47:19");
 
     let result = app.command_args(download(&output, HOTFIXED_BUILD)).await;
-    // a failed import keeps its exports for a look, as the PHP command did
+    // a failed import keeps its exports for a look
     let _ = std::fs::remove_dir_all(downloads(HOTFIXED_BUILD));
 
     result

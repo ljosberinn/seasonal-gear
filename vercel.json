@@ -3,7 +3,7 @@
     "services": {
         "app": {
             "root": ".",
-            "entrypoint": "Dockerfile.rust",
+            "entrypoint": "Dockerfile",
             "runtime": "container"
         }
     },

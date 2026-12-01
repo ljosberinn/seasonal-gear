@@ -2,8 +2,7 @@ use std::collections::HashMap;
 
 use super::decimal;
 
-/// Stats on WoW Forever items, keyed as the dataset keys them, in filter order. Port of
-/// `app/Gear/ForeverStat.php`.
+/// Stats on WoW Forever items, keyed as the dataset keys them, in filter order.
 #[derive(Debug, PartialEq, Eq)]
 pub struct ForeverStat {
     /// `ItemSparse.StatModifier_bonusStat` value (ItemModType).

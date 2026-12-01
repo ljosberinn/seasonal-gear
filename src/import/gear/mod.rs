@@ -1,5 +1,5 @@
-//! Port of `app/Gear/SeasonResolver.php`: every item obtainable in the configured season, resolved
-//! from DB2 exports. The chain is documented in docs/dbc-current-season.md.
+//! Every item obtainable in the configured season, resolved from DB2 exports. The chain is
+//! documented in docs/dbc-current-season.md.
 
 pub mod season;
 pub mod stats;

@@ -1,7 +1,7 @@
-//! Port of `app/Gear/ForeverBonusParser.php`: reads conditional multipliers such as "Deals 4 times
-//! as much damage to Murlocs" or "This effect is doubled in Strongholds and Cities" from tooltip
-//! text. Unlike effect categories, this goes by wording: the conditions are handled server-side, so
-//! the client data only ever has them in the description.
+//! Reads conditional multipliers such as "Deals 4 times as much damage to Murlocs" or "This effect
+//! is doubled in Strongholds and Cities" from tooltip text. Unlike effect categories, this goes by
+//! wording: the conditions are handled server-side, so the client data only ever has them in the
+//! description.
 
 use std::sync::LazyLock;
 

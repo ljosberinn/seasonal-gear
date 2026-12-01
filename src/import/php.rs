@@ -1,4 +1,5 @@
-//! PHP's conversions and JSON encoding, so the imports write the datasets the PHP app wrote.
+//! PHP's conversions and JSON encoding, which the datasets' format comes from, since the PHP app
+//! wrote them first.
 
 use indexmap::IndexMap;
 use serde::ser::{SerializeMap, SerializeSeq};

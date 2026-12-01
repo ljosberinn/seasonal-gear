@@ -1,5 +1,5 @@
-//! Port of `app/Gear/ForeverResolver.php`: the WoW Forever item dataset, every Uncommon or better
-//! weapon and armor piece with stats or effects.
+//! The WoW Forever item dataset, every Uncommon or better weapon and armor piece with stats or
+//! effects.
 
 pub mod bonuses;
 pub mod classifier;

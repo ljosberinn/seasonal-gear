@@ -1,6 +1,5 @@
-//! Port of `app/Gear/SpellDescriptions.php`: fills in the `$` variables of spell descriptions
-//! (`Spell.Description_lang`) the way the game's tooltips do, e.g. `$s1`, `$17351d`, `${$h/3}.1` or
-//! `$?s2060[Greater Heal][Healing Wave]`.
+//! Fills in the `$` variables of spell descriptions (`Spell.Description_lang`) the way the game's
+//! tooltips do, e.g. `$s1`, `$17351d`, `${$h/3}.1` or `$?s2060[Greater Heal][Healing Wave]`.
 //!
 //! The patterns spell PCRE's ASCII `\w`, `\d` and `\s` out, since the regex crate's are Unicode.
 
