@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "style": { "file": "assets/fonts.css" },
+  "preloads": [
+    { "alias": "grotesk", "file": "assets/grotesk-400.woff2", "as": "font", "type": "font/woff2", "crossorigin": "anonymous" }
+  ]
+}

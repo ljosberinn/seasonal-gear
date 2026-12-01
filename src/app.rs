@@ -1,8 +1,8 @@
 use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
 
-use crate::http::middleware::cache_static_files;
-use crate::routes;
+use crate::http::middleware::{cache_static_files, collapse_html_whitespace};
+use crate::{routes, view};
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
@@ -19,7 +19,9 @@ pub fn configure() -> ApplicationBuilder {
             // Preview deployments get their own hosts, and Vercel only routes hosts it serves anyway.
             middleware.trust_hosts(["*"]);
             middleware.append(cache_static_files);
+            middleware.append(collapse_html_whitespace);
         })
+        .with_views(view::configure)
 }
 
 pub fn create() -> Application {
