@@ -1,0 +1,23 @@
+use laravel::Application;
+use laravel::foundation::ApplicationBuilder;
+
+use crate::routes;
+
+pub fn configure() -> ApplicationBuilder {
+    Application::configure()
+        // Nothing reads a session or the cache, so neither may depend on a store or a database.
+        .with_envs([("SESSION_DRIVER", "memory"), ("CACHE_STORE", "memory")])
+        .with_routing(|routing, _| {
+            // Outside the `web` group: nothing reads a session and there are no forms, and Vercel's CDN
+            // won't cache a response that sets a cookie.
+            routing.routes(routes::web::routes).health("/up");
+        })
+        .with_middleware(|middleware, _| {
+            // Vercel terminates TLS in front of the container; without this, generated URLs use http://.
+            middleware.trust_proxies(["*"]);
+        })
+}
+
+pub fn create() -> Application {
+    configure().create()
+}

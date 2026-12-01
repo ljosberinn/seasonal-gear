@@ -14,3 +14,4 @@ storage/framework/views/*
 bootstrap/cache/*.php
 tests
 vendor
+target
