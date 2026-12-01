@@ -7,6 +7,7 @@ use crate::http::middleware::{self, serve_game_version, share_layout};
 pub fn routes(route: &mut Router) {
     route.middleware(middleware::cache_on_cdn()).group(|route| {
         route.get("/", home::show);
+        route.get("/sitemap.xml", sitemap::sitemap);
         route.get("/robots.txt", sitemap::robots);
 
         route.middleware(share_layout).group(|route| {
