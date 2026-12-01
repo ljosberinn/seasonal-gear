@@ -71,7 +71,7 @@ class Db2Directory
 
     /**
      * @param  (callable(array<string, string>): bool)|null  $filter
-     * @return array<string, array<string, string>>
+     * @return array<array-key, array<string, string>>
      */
     public function keyed(string $table, string $key = 'ID', ?callable $filter = null): array
     {
@@ -88,7 +88,7 @@ class Db2Directory
 
     /**
      * @param  (callable(array<string, string>): bool)|null  $filter
-     * @return array<string, list<array<string, string>>>
+     * @return array<array-key, list<array<string, string>>>
      */
     public function grouped(string $table, string $key, ?callable $filter = null): array
     {

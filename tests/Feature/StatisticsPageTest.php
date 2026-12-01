@@ -78,6 +78,9 @@ class StatisticsPageTest extends TestCase
             ->assertSee('icons/medium/'.$highlights['items']['most']['icon'].'.jpg', false);
     }
 
+    /**
+     * @param  array<string, string>  $parameters
+     */
     #[TestWith(['statistics.index', []])]
     #[TestWith(['statistics.spec', ['class' => 'paladin', 'spec' => 'protection']])]
     public function test_source_breakdowns_leave_out_the_tier_set_column(string $route, array $parameters): void

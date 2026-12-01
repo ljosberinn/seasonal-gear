@@ -131,11 +131,17 @@ class WorldStateExpression
         }
     }
 
+    /**
+     * @phpstan-impure
+     */
     private function u8(): int
     {
         return ord($this->bytes[$this->offset++] ?? "\0");
     }
 
+    /**
+     * @phpstan-impure
+     */
     private function i32(): int
     {
         $value = (int) unpack('V', substr($this->bytes, $this->offset, 4))[1];

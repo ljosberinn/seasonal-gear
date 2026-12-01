@@ -10,8 +10,10 @@ use RuntimeException;
  * Resolves every item obtainable in the configured season from DB2 exports.
  * The chain is documented in docs/dbc-current-season.md.
  *
+ * @phpstan-type JournalSource array{itemId: int, type: string, instanceId: int, instance: string, encounterId: int, encounter: string}
  * @phpstan-type Source array{itemId: int, type: string, instanceId: ?int, instance: ?string, encounterId: ?int, encounter: ?string, itemLevel: ?int}
  * @phpstan-type Rank array{bonusList: int, itemLevel: int}
+ * @phpstan-type TrackedSource array{itemId: int, type: string, instanceId: ?int, instance: ?string, encounterId: ?int, encounter: ?string, itemLevel: ?int, tracks: array<string, Rank>}
  */
 class SeasonResolver
 {
@@ -58,10 +60,10 @@ class SeasonResolver
 
     private const array NO_DROP = ['instanceId' => null, 'instance' => null, 'encounterId' => null, 'encounter' => null];
 
-    /** @var array<string, list<array<string, string>>> */
+    /** @var array<array-key, list<array<string, string>>> */
     private array $treeNodes = [];
 
-    /** @var array<string, list<array<string, string>>> */
+    /** @var array<array-key, list<array<string, string>>> */
     private array $challengeModeOverrides = [];
 
     /** @var array<int, array{key: string, name: string, top: Rank, aboveCap: Rank, ascendant?: Rank}> season group ID => track, lowest first */
@@ -164,7 +166,11 @@ class SeasonResolver
             'encounters' => $this->encounterAchievements($instances, $achievements),
             'tracks' => array_column($this->tracks, 'name', 'key'),
             'items' => $this->describeItems($sources, $items, $sparse, $itemTrees),
-            'sources' => $this->sortSources(array_map(fn (array $source): array => array_diff_key($source, ['tracks' => true]), $sources)),
+            'sources' => $this->sortSources(array_map(function (array $source): array {
+                unset($source['tracks']);
+
+                return $source;
+            }, $sources)),
         ];
     }
 
@@ -227,7 +233,7 @@ class SeasonResolver
      * since they all use one generic icon. `gear:import` resolves the icons themselves through Wowhead.
      *
      * @param  array<string, array{name: string, type: string, mapId: string}>  $instances
-     * @return array<string, list<array<string, string>>> by map ID
+     * @return array<array-key, list<array<string, string>>> by map ID
      */
     private function iconAchievements(array $instances): array
     {
@@ -243,7 +249,7 @@ class SeasonResolver
      * with the icon most of its achievements share.
      *
      * @param  array<string, array{name: string, type: string, mapId: string}>  $instances
-     * @param  array<string, list<array<string, string>>>  $achievements  from `iconAchievements()`
+     * @param  array<array-key, list<array<string, string>>>  $achievements  from `iconAchievements()`
      * @return array<string, array{name: string, achievementId: ?int}>
      */
     private function instanceAchievements(array $instances, array $achievements): array
@@ -272,7 +278,7 @@ class SeasonResolver
      * gets. Dungeon bosses have none, so they're left out.
      *
      * @param  array<string, array{name: string, type: string, mapId: string}>  $instances
-     * @param  array<string, list<array<string, string>>>  $achievements  from `iconAchievements()`
+     * @param  array<array-key, list<array<string, string>>>  $achievements  from `iconAchievements()`
      * @return array<string, array{achievementId: int}> by journal encounter ID
      */
     private function encounterAchievements(array $instances, array $achievements): array
@@ -315,7 +321,7 @@ class SeasonResolver
 
     /**
      * @param  array<string, array{name: string, type: string, mapId: string}>  $instances
-     * @return list<array{itemId: int, type: string, instanceId: int, instance: string, encounterId: int, encounter: string}>
+     * @return list<JournalSource>
      */
     private function journalSources(array $instances): array
     {
@@ -362,8 +368,8 @@ class SeasonResolver
      * piece for. The token's use spell creates the piece from a server-side loot table (SpellEffect 157),
      * so the spell's description is the only client-side record of the slot.
      *
-     * @param  list<Source>  $junk  journal sources of junk-class items, which also include toys and hearthstones
-     * @param  array<string, array<string, string>>  $sparse
+     * @param  list<JournalSource>  $junk  journal sources of junk-class items, which also include toys and hearthstones
+     * @param  array<array-key, array<string, string>>  $sparse
      * @return list<array{classMask: int, slot: Slot, drop: array{instanceId: int, instance: string, encounterId: int, encounter: string}}>
      */
     private function tierTokens(array $junk, array $sparse): array
@@ -571,7 +577,7 @@ class SeasonResolver
      * Season upgrade groups a bonus tree can award in any context, each flagged when some context
      * drops it straight at the group's highest above-cap rank.
      *
-     * @return array<string, bool>
+     * @return array<int, bool> by season group ID
      */
     private function reachableGroups(string $tree): array
     {
@@ -605,10 +611,10 @@ class SeasonResolver
     }
 
     /**
-     * @param  list<array<string, mixed>>  $sources
-     * @param  array<string, list<array<string, string>>>  $itemTrees
+     * @param  list<array{itemId: int, type: string, instanceId: ?int, instance: ?string, encounterId: ?int, encounter: ?string}>  $sources
+     * @param  array<array-key, list<array<string, string>>>  $itemTrees
      * @param  Closure(int): bool  $isAscendable
-     * @return list<Source&array{tracks: array<string, Rank>}>
+     * @return list<TrackedSource>
      */
     private function withItemLevels(array $sources, array $itemTrees, Closure $isAscendable): array
     {
@@ -679,8 +685,8 @@ class SeasonResolver
      * Drops sources without an upgrade track or whose best track is below the configured minimum.
      * Crafted items are exempt since they reach every track through reagents.
      *
-     * @param  list<Source&array{tracks: array<string, Rank>}>  $sources
-     * @return list<Source&array{tracks: array<string, Rank>}>
+     * @param  list<TrackedSource>  $sources
+     * @return list<TrackedSource>
      */
     private function withMinimumTrack(array $sources): array
     {
@@ -698,10 +704,10 @@ class SeasonResolver
     }
 
     /**
-     * @param  list<Source&array{tracks: array<string, Rank>}>  $sources
-     * @param  array<string, array<string, string>>  $items
-     * @param  array<string, array<string, string>>  $sparse
-     * @param  array<string, list<array<string, string>>>  $itemTrees
+     * @param  list<TrackedSource>  $sources
+     * @param  array<array-key, array<string, string>>  $items
+     * @param  array<array-key, array<string, string>>  $sparse
+     * @param  array<array-key, list<array<string, string>>>  $itemTrees
      * @return list<array<string, mixed>>
      */
     private function describeItems(array $sources, array $items, array $sparse, array $itemTrees): array
@@ -889,8 +895,8 @@ class SeasonResolver
      * limited by each subtree's `InventoryTypeSlotMask`.
      *
      * @param  array<int, mixed>  $itemIds
-     * @param  array<string, array<string, string>>  $sparse
-     * @param  array<string, list<array<string, string>>>  $itemTrees
+     * @param  array<array-key, array<string, string>>  $sparse
+     * @param  array<array-key, list<array<string, string>>>  $itemTrees
      * @return array<int, array{sockets: int, limitCategory: ?string}>
      */
     private function guaranteedBonuses(array $itemIds, array $sparse, array $itemTrees): array

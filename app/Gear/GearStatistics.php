@@ -3,6 +3,7 @@
 namespace App\Gear;
 
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Config;
 
 /**
  * Aggregates season content (raid, tier set, dungeon) for the statistics pages: how many items each
@@ -178,7 +179,7 @@ class GearStatistics
     {
         $rows = [];
 
-        foreach (collect(config('classes'))->sortBy('name') as $classKey => $class) {
+        foreach (collect(Config::array('classes'))->sortBy('name') as $classKey => $class) {
             foreach ($class['specs'] as $specKey => $spec) {
                 $usable = $this->usableItems($classKey, $specKey);
                 $seasonal = $this->seasonal($usable);
@@ -324,7 +325,6 @@ class GearStatistics
         $encounterIcons = $this->catalog->encounterIcons();
         $inJournalOrder = fn (array $groups): Collection => collect($groups)
             ->sortBy(fn (array $group, int|string $key): int => $encounterOrder[$key] ?? PHP_INT_MAX);
-        $slotOrder = array_flip(array_column(Slot::cases(), 'value'));
 
         return [
             'name' => $name,
@@ -343,15 +343,25 @@ class GearStatistics
                 ->map(fn (array $encounter, int|string $group): array => [
                     'name' => $encounter['name'],
                     'icon' => $encounterIcons[$group] ?? null,
-                    'items' => collect($encounter['items'])
-                        ->sortBy([fn (array $a, array $b): int => [$slotOrder[$a['slot']], $a['name']] <=> [$slotOrder[$b['slot']], $b['name']]])
-                        ->values()
-                        ->all(),
+                    'items' => self::bySlotThenName($encounter['items']),
                 ])
                 ->values()
                 ->all(),
             'armor' => $armor,
         ];
+    }
+
+    /**
+     * @param  array<array-key, array<string, mixed>>  $items
+     * @return list<array<string, mixed>>
+     */
+    private static function bySlotThenName(array $items): array
+    {
+        $slotOrder = array_flip(array_column(Slot::cases(), 'value'));
+
+        usort($items, fn (array $a, array $b): int => [$slotOrder[$a['slot']], $a['name']] <=> [$slotOrder[$b['slot']], $b['name']]);
+
+        return $items;
     }
 
     /**

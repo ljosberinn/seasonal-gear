@@ -146,7 +146,7 @@ class WagoClient
 
         foreach ($responses as $name => $response) {
             if (! $response instanceof Response) {
-                throw new RuntimeException("Downloading {$name} failed.", previous: $response instanceof Throwable ? $response : null);
+                throw new RuntimeException("Downloading {$name} failed.", previous: $response);
             }
 
             $response->throw();
