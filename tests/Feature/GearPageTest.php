@@ -173,11 +173,17 @@ class GearPageTest extends TestCase
             ->assertSeeInOrder(['Visor of the Predator', 'icons/medium/inv_achievement_dungeon_voidscararena.jpg', 'Taz&#039;Rah', 'Voidscar Arena'], false);
     }
 
-    public function test_lieutenant_drops_name_their_raid_and_leave_with_a_picked_boss(): void
+    public function test_lieutenant_drops_are_filtered_like_loot_of_a_boss_of_their_raid(): void
     {
         $this->get(route('gear.index', ['sources' => ['raid']]))
             ->assertOk()
-            ->assertSeeInOrder(['Bound Serpent&#039;s Jade Eye', 'Random', 'BoE via Lieutenants', 'The Venomous Abyss'], false);
+            ->assertSeeInOrder(['Bound Serpent&#039;s Jade Eye', 'Random', 'icons/medium/8039569.jpg', 'BoEs via Lieutenants', 'The Venomous Abyss'], false);
+
+        $this->get(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => -1320]))
+            ->assertOk()
+            ->assertSee('Bound Serpent')
+            ->assertDontSee('Aqirbane Reliquary')
+            ->assertDontSee('Calamitous Echo');
 
         $this->get(route('gear.index', ['sources' => ['raid'], 'encounter' => 2895]))
             ->assertOk()
@@ -219,6 +225,8 @@ class GearPageTest extends TestCase
                 'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2894])).'"', 'icons/medium/inv_121_raid_achievement_tortollans.jpg', 'The Lost Explorers',
                 'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2882])).'"', 'icons/medium/inv_121_raid_achievement_alchemist.jpg', 'Vashnik the Malignant',
                 'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2895])).'"', 'icons/medium/inv_121_raid_achievement_ulatek.jpg', 'Ula&#039;tek',
+                // the lieutenants have no achievement, so they show the raid's icon
+                'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => -1320])).'"', 'icons/medium/8039569.jpg', 'BoEs via Lieutenants',
                 'The Tidebound Grotto',
                 'href="'.e(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2849])).'"', 'icons/medium/achievement_boss_elitenagamale.jpg', 'Nymrissa Wavecaller',
                 'The Unbinding of Kith&#039;ix',
@@ -287,9 +295,8 @@ class GearPageTest extends TestCase
         $this->assertSame(0, $counts['sources']['tier']);
         $this->assertSame(4, $counts['anyStat']);
         $this->assertSame(10, $counts['anySource']);
-        // the lieutenants' BoE counts toward every boss, though toward no boss in particular
         $this->assertSame(5, $counts['anyEncounter']);
-        $this->assertSame([2894 => 1, 2882 => 1, 2895 => 2, 2849 => 1, 2896 => 1], array_filter($counts['encounters']));
+        $this->assertSame([2894 => 1, 2882 => 1, 2895 => 2, -1320 => 1, 2849 => 1, 2896 => 1], array_filter($counts['encounters']));
     }
 
     public function test_counts_each_option_against_the_other_groups_filters(): void
@@ -448,6 +455,10 @@ class GearPageTest extends TestCase
         $this->get(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => 2894]))
             ->assertOk()
             ->assertSee('content="1 item available in Test Season from The Lost Explorers."', false);
+
+        $this->get(route('gear.index', ['sources' => ['raid', 'tier'], 'encounter' => -1320]))
+            ->assertOk()
+            ->assertSee('content="1 item available in Test Season from BoEs via Lieutenants."', false);
     }
 
     public function test_spec_override_limits_items_without_a_primary_stat(): void

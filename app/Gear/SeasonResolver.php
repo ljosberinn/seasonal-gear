@@ -64,8 +64,11 @@ class SeasonResolver
 
     private const array NO_DROP = ['instanceId' => null, 'instance' => null, 'encounterId' => null, 'encounter' => null];
 
-    /** Takes the boss's place on gear the raid's lieutenants drop, since the journal lists them under no encounter. */
-    private const string LIEUTENANT_DROP = 'BoE via Lieutenants';
+    /**
+     * Pseudo-encounter of the main raid for the gear its lieutenants drop, which the journal lists under
+     * no encounter. Its ID is the raid's journal instance ID negated, so it can't clash with a journal one.
+     */
+    private const string LIEUTENANT_ENCOUNTER = 'BoEs via Lieutenants';
 
     /** @var array<array-key, list<array<string, string>>> */
     private array $treeNodes = [];
@@ -134,7 +137,10 @@ class SeasonResolver
         $encounterOrder = $this->encounterOrder($instances);
 
         if ($lieutenantDrops !== []) {
-            $lieutenantDrop = [...$this->primaryRaid($journal, $tierTokens, $encounterOrder), 'encounterId' => null, 'encounter' => self::LIEUTENANT_DROP];
+            $primaryRaid = $this->primaryRaid($journal, $tierTokens, $encounterOrder);
+            $lieutenantDrop = [...$primaryRaid, 'encounterId' => -$primaryRaid['instanceId'], 'encounter' => self::LIEUTENANT_ENCOUNTER];
+            // after the bosses, wherever the raid's encounters are listed
+            $encounterOrder[$primaryRaid['instanceId']][] = -$primaryRaid['instanceId'];
 
             foreach ($lieutenantDrops as $itemId) {
                 $sources[] = ['itemId' => (int) $itemId, 'type' => 'raid', ...$lieutenantDrop];

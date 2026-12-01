@@ -108,7 +108,8 @@
                 2871,
                 2887,
                 2883,
-                2895
+                2895,
+                -1320
             ],
             "icon": "8039569"
         },
@@ -123619,8 +123620,8 @@
             "type": "raid",
             "instanceId": 1320,
             "instance": "The Venomous Abyss",
-            "encounterId": null,
-            "encounter": "BoE via Lieutenants",
+            "encounterId": -1320,
+            "encounter": "BoEs via Lieutenants",
             "itemLevel": 334
         },
         {
@@ -123628,8 +123629,8 @@
             "type": "raid",
             "instanceId": 1320,
             "instance": "The Venomous Abyss",
-            "encounterId": null,
-            "encounter": "BoE via Lieutenants",
+            "encounterId": -1320,
+            "encounter": "BoEs via Lieutenants",
             "itemLevel": 334
         },
         {
@@ -123637,8 +123638,8 @@
             "type": "raid",
             "instanceId": 1320,
             "instance": "The Venomous Abyss",
-            "encounterId": null,
-            "encounter": "BoE via Lieutenants",
+            "encounterId": -1320,
+            "encounter": "BoEs via Lieutenants",
             "itemLevel": 334
         },
         {
@@ -123646,8 +123647,8 @@
             "type": "raid",
             "instanceId": 1320,
             "instance": "The Venomous Abyss",
-            "encounterId": null,
-            "encounter": "BoE via Lieutenants",
+            "encounterId": -1320,
+            "encounter": "BoEs via Lieutenants",
             "itemLevel": 334
         },
         {
@@ -123655,8 +123656,8 @@
             "type": "raid",
             "instanceId": 1320,
             "instance": "The Venomous Abyss",
-            "encounterId": null,
-            "encounter": "BoE via Lieutenants",
+            "encounterId": -1320,
+            "encounter": "BoEs via Lieutenants",
             "itemLevel": 334
         },
         {
@@ -123664,8 +123665,8 @@
             "type": "raid",
             "instanceId": 1320,
             "instance": "The Venomous Abyss",
-            "encounterId": null,
-            "encounter": "BoE via Lieutenants",
+            "encounterId": -1320,
+            "encounter": "BoEs via Lieutenants",
             "itemLevel": 334
         },
         {
@@ -123673,8 +123674,8 @@
             "type": "raid",
             "instanceId": 1320,
             "instance": "The Venomous Abyss",
-            "encounterId": null,
-            "encounter": "BoE via Lieutenants",
+            "encounterId": -1320,
+            "encounter": "BoEs via Lieutenants",
             "itemLevel": 334
         },
         {
@@ -123682,8 +123683,8 @@
             "type": "raid",
             "instanceId": 1320,
             "instance": "The Venomous Abyss",
-            "encounterId": null,
-            "encounter": "BoE via Lieutenants",
+            "encounterId": -1320,
+            "encounter": "BoEs via Lieutenants",
             "itemLevel": 334
         },
         {
@@ -124744,8 +124745,8 @@
             "type": "raid",
             "instanceId": 1320,
             "instance": "The Venomous Abyss",
-            "encounterId": null,
-            "encounter": "BoE via Lieutenants",
+            "encounterId": -1320,
+            "encounter": "BoEs via Lieutenants",
             "itemLevel": 341
         },
         {

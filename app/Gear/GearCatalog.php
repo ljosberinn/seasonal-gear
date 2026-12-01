@@ -66,7 +66,8 @@ class GearCatalog
     }
 
     /**
-     * Season instances, each with its journal encounter IDs in Adventure Guide order.
+     * Season instances, each with its journal encounter IDs in Adventure Guide order. The main raid's
+     * end with the pseudo-encounter of its lieutenants' BoEs, whose ID is the raid's negated.
      *
      * @return array<int, Instance> by journal instance ID
      */
@@ -77,7 +78,7 @@ class GearCatalog
 
     /**
      * Each boss's own achievement icon, else its instance's. Only raid bosses have achievements of
-     * their own, so dungeon bosses show their dungeon.
+     * their own, so dungeon bosses show their dungeon and the lieutenants' BoEs their raid.
      *
      * @return array<int, string> by journal encounter ID
      */
@@ -285,20 +286,14 @@ class GearCatalog
 
             $sourceTypes = [];
             $encounters = [];
-            // All Encounters also lists raid loot no boss drops, such as the lieutenants' BoEs
-            $isRaidLoot = false;
 
             foreach ($sources as $source) {
                 if (self::isFromEncounter($source, $filter->encounter)) {
                     $sourceTypes[$source['type']] = true;
                 }
 
-                if (in_array($source['type'], self::ENCOUNTER_SOURCE_TYPES, true)) {
-                    $isRaidLoot = true;
-
-                    if ($source['encounterId'] !== null) {
-                        $encounters[$source['encounterId']] = true;
-                    }
+                if (in_array($source['type'], self::ENCOUNTER_SOURCE_TYPES, true) && $source['encounterId'] !== null) {
+                    $encounters[$source['encounterId']] = true;
                 }
             }
 
@@ -329,7 +324,7 @@ class GearCatalog
                     $counts['sources'][$type]++;
                 }
 
-                if ($isRaidLoot) {
+                if ($encounters !== []) {
                     $counts['anyEncounter']++;
                 }
 

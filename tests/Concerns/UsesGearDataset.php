@@ -47,7 +47,7 @@ trait UsesGearDataset
             ...$extra,
         ];
         $instanceIds = ['The Venomous Abyss' => 1320, 'The Tidebound Grotto' => 1317, "The Unbinding of Kith'ix" => 1324, 'Voidscar Arena' => 1313, 'The Blinding Vale' => 1309];
-        $encounterIds = ['The Lost Explorers' => 2894, 'Vashnik the Malignant' => 2882, "Ula'tek" => 2895, 'Nymrissa Wavecaller' => 2849, "Kith'ix" => 2896, "Taz'Rah" => 2791, 'Lightblossom Trinity' => 2769];
+        $encounterIds = ['The Lost Explorers' => 2894, 'Vashnik the Malignant' => 2882, "Ula'tek" => 2895, 'Nymrissa Wavecaller' => 2849, "Kith'ix" => 2896, 'BoEs via Lieutenants' => -1320, "Taz'Rah" => 2791, 'Lightblossom Trinity' => 2769];
         $source = fn (int $itemId, string $type, ?string $instance = null, ?string $encounter = null): array => [
             'itemId' => $itemId, 'type' => $type, 'instanceId' => $instance === null ? null : $instanceIds[$instance], 'instance' => $instance,
             'encounterId' => $encounter === null ? null : $encounterIds[$encounter], 'encounter' => $encounter, 'itemLevel' => 334,
@@ -58,7 +58,7 @@ trait UsesGearDataset
             'season' => ['slug' => 'test', 'name' => 'Test Season'],
             'instances' => [
                 // the Ula'tek items come first in the item and source lists, so only the journal order puts Vashnik first
-                1320 => ['name' => 'The Venomous Abyss', 'achievementId' => 63521, 'icon' => '8039569', 'encounters' => [2888, 2874, 2894, 2882, 2871, 2887, 2883, 2895]],
+                1320 => ['name' => 'The Venomous Abyss', 'achievementId' => 63521, 'icon' => '8039569', 'encounters' => [2888, 2874, 2894, 2882, 2871, 2887, 2883, 2895, -1320]],
                 1317 => ['name' => 'The Tidebound Grotto', 'achievementId' => 63681, 'icon' => 'achievement_boss_elitenagamale', 'encounters' => [2849]],
                 1324 => ['name' => "The Unbinding of Kith'ix", 'achievementId' => 63692, 'icon' => '8214194', 'encounters' => [2896]],
                 1313 => ['name' => 'Voidscar Arena', 'achievementId' => 61508, 'icon' => 'inv_achievement_dungeon_voidscararena', 'encounters' => [2791]],
@@ -81,7 +81,7 @@ trait UsesGearDataset
                 $item(251199, 'Worldroot Canopy', 'head', 1, 4, 1, ['int'], ['mastery' => 3500, 'crit' => 3500]),
                 $item(900001, 'Hasty Helm', 'head', 1, 4, 4, ['str'], ['haste' => 4000, 'crit' => 3000], $heroOnly),
                 $item(271499, "Calamitous Echo's Sundered Peaks", 'shoulder', 3, 4, 3, ['agi', 'int'], ['crit' => 4846, 'vers' => 2154], ['allowableClass' => 4096, 'itemSet' => ['id' => 2058, 'name' => 'Echo of Calamity']]),
-                // listed after the tier piece, so only the source type order puts its loot group first
+                // listed after the tier piece, so only the raid's encounter order puts its loot group first
                 $item(271638, "Bound Serpent's Jade Eye", 'neck', 2, 4, 0, [], [], ['choiceStats' => true]),
                 $item(239652, "Martyr's Crown", 'head', 1, 4, 1, ['int'], [], ['choiceStats' => true, 'embellished' => true, 'itemLevel' => 331, 'tracks' => ['hero' => ['bonusList' => 13751, 'itemLevel' => 318], 'myth' => ['bonusList' => 13751, 'itemLevel' => 331]], 'defaultBonusLists' => [12497]]),
                 $item(900002, 'Greatsword of Testing', 'two-hand', 17, 2, 8, ['str'], ['haste' => 3500, 'vers' => 3500], $biteOfZuljan),
@@ -103,7 +103,7 @@ trait UsesGearDataset
                 $source(900001, 'delve'),
                 // the boss drops only the token in this fixture
                 $source(271499, 'tier', 'The Venomous Abyss', 'The Lost Explorers'),
-                ['encounter' => 'BoE via Lieutenants'] + $source(271638, 'raid', 'The Venomous Abyss'),
+                $source(271638, 'raid', 'The Venomous Abyss', 'BoEs via Lieutenants'),
                 $source(239652, 'crafted'),
                 $source(900002, 'world'),
                 $source(900003, 'world'),

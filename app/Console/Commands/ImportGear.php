@@ -111,7 +111,8 @@ class ImportGear extends Command
 
         $iconlessBosses = collect($dataset['sources'])
             ->where('type', 'raid')
-            ->whereNotNull('encounterId')
+            // the lieutenants' pseudo-encounter has a negative ID and no achievement
+            ->where('encounterId', '>', 0)
             ->pluck('encounter', 'encounterId')
             ->diffKeys(collect($dataset['encounters'])->whereNotNull('icon'));
 

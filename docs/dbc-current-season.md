@@ -128,7 +128,9 @@ the same 9-item pattern on raid tree 5725 and binding tree 5751. Their secondari
 DB2 can't tell which raid drops them. Tree 5996 is shared by The Venomous Abyss, The Tidebound Grotto
 and The Unbinding of Kith'ix, the items' `Item`/`ItemSparse` columns look like boss loot, no `Criteria`
 references them, and the class transmog sets that include them borrow appearances from several raids.
-They're tied to the season's main raid instead: the one whose bosses drop tier tokens. Wowhead agrees:
+They're tied to the season's main raid instead: the one whose bosses drop tier tokens. The dataset lists
+them under a pseudo-encounter of that raid, "BoEs via Lieutenants", whose ID is the raid's journal
+instance ID negated. Wowhead agrees with the raid:
 `https://www.wowhead.com/item=271638&xml` gives `"sourcemore":[{"z":16915}]`, and `AreaTable` 16915
 has `ContinentID` 3004, the `MapID` of The Venomous Abyss. Wowhead has no source data for the S1 items.
 
