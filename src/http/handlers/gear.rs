@@ -212,7 +212,7 @@ struct ExportRow {
 }
 
 #[derive(Serialize)]
-struct Row {
+pub(super) struct Row {
     href: String,
     wowhead: Option<String>,
     name: String,
@@ -229,20 +229,20 @@ struct Row {
 }
 
 #[derive(Serialize)]
-struct ItemSetLink {
+pub(super) struct ItemSetLink {
     name: String,
     href: String,
 }
 
 #[derive(Serialize)]
-struct RankedStat {
+pub(super) struct RankedStat {
     stat: String,
     relation: Option<&'static str>,
     highlighted: bool,
 }
 
 #[derive(Serialize)]
-struct SourceCell {
+pub(super) struct SourceCell {
     icon: Option<String>,
     label: String,
     instance: Option<String>,
@@ -588,7 +588,7 @@ fn archon(class: &Class, spec: &Spec) -> Archon {
     }
 }
 
-fn row(
+pub(super) fn row(
     found: &Found<'_>,
     wowhead_path: Option<&str>,
     highlighted: &[&str],

@@ -1,7 +1,7 @@
 use laravel::prelude::*;
 
 use crate::gear::GameVersion;
-use crate::http::handlers::{gear, home, legacy, sitemap};
+use crate::http::handlers::{gear, home, legacy, sitemap, statistics};
 use crate::http::middleware::{self, serve_game_version, share_layout};
 
 pub fn routes(route: &mut Router) {
@@ -17,6 +17,9 @@ pub fn routes(route: &mut Router) {
                     .prefix(&format!("/{}", version.value()))
                     .middleware(serve_game_version(version))
                     .group(|route| {
+                        route.get("/statistics", statistics::index);
+                        route.get("/statistics/instances/{instance}", statistics::instance);
+                        route.get("/statistics/{class}/{spec}", statistics::spec);
                         route.get("/{class?}/{spec?}", gear::index);
                     });
             }

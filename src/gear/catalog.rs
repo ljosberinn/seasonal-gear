@@ -45,9 +45,10 @@ pub struct Season {
 }
 
 #[derive(Debug, Deserialize)]
-struct Instance {
-    icon: Option<String>,
-    encounters: Vec<i64>,
+pub struct Instance {
+    pub icon: Option<String>,
+    /// Journal encounter IDs in Adventure Guide order.
+    pub encounters: Vec<i64>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -108,7 +109,7 @@ pub struct Source {
     /// `None` for source types the site doesn't show.
     #[serde(rename = "type", deserialize_with = "source_type")]
     pub kind: Option<SourceType>,
-    instance_id: Option<i64>,
+    pub instance_id: Option<i64>,
     pub instance: Option<String>,
     pub encounter_id: Option<i64>,
     pub encounter: Option<String>,
@@ -268,6 +269,10 @@ impl GearCatalog {
     /// Every raid boss in `raids()`, by journal encounter ID.
     pub fn raid_encounters(&self) -> IndexMap<i64, String> {
         self.raids().into_iter().flat_map(|raid| raid.encounters).collect()
+    }
+
+    pub fn instance(&self, id: i64) -> Option<&Instance> {
+        self.instances.get(&id)
     }
 
     pub const fn tracks(&self) -> &IndexMap<String, String> {

@@ -1,0 +1,114 @@
+{%- import "components.gear" as gear -%}
+
+{%- macro back_link(href) -%}
+<a href="{{ href }}" class="text-sm text-gray-500 underline underline-offset-4 hover:text-primary-700 dark:text-gray-400 dark:hover:text-primary-400">← Statistics</a>
+{%- endmacro -%}
+
+{%- macro section(title, description=none, class="") -%}
+<section class="mt-10{{ ' ' ~ class if class }}">
+    <h2 class="text-lg font-semibold">{{ title }}</h2>
+    {% if description %}
+        <p class="mt-1 max-w-3xl text-sm text-gray-600 dark:text-gray-400">{{ description }}</p>
+    {% endif %}
+    <div class="mt-4">{{ caller() }}</div>
+</section>
+{%- endmacro -%}
+
+{#- `stats` is a secondary, or the two of a pair. -#}
+{%- macro stat_label(stats, long=false, class="") -%}
+{#- same identity colors as the stat filter chips on the gear page -#}
+{%- set labels = {
+    "crit": {"label": "Crit", "long": "Critical Strike", "dot": "bg-red-500"},
+    "haste": {"label": "Haste", "long": "Haste", "dot": "bg-amber-500"},
+    "mastery": {"label": "Mastery", "long": "Mastery", "dot": "bg-purple-500"},
+    "vers": {"label": "Vers", "long": "Versatility", "dot": "bg-green-500"},
+} -%}
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap{{ ' ' ~ class if class }}">
+    {% for key in stats %}
+        {% if not loop.first %}
+            <span class="text-gray-500 dark:text-gray-400">/</span>
+        {% endif %}
+        <span class="inline-flex items-center gap-1"><span class="size-2 rounded-full {{ labels[key].dot }}"></span>{{ labels[key].long if long else labels[key].label }}</span>
+    {% endfor %}
+</span>
+{%- endmacro -%}
+
+{#- Horizontal share bars, each with a tick at its reference share. -#}
+{%- macro bars(bars) -%}
+<div class="max-w-2xl space-y-2">
+    {% for row in bars.rows %}
+        <div class="grid grid-cols-[8.5rem_1fr_4.5rem] items-center gap-3 text-sm" title="{{ row.title }}">
+            {{ stat_label(row.stats) }}
+            <div class="relative h-3">
+                <div class="absolute inset-y-0 left-0 rounded-r bg-(--viz-series)" style="width: {{ row.width }}%"></div>
+                <div class="absolute -inset-y-1 w-0.5 bg-gray-950 dark:bg-white" style="left: {{ row.reference_left }}%"></div>
+            </div>
+            <span class="text-right tabular-nums">{{ row.percent }}%</span>
+        </div>
+    {% endfor %}
+    <p class="flex items-center gap-2 pt-1 text-xs text-gray-500 dark:text-gray-400"><span class="inline-block h-3 w-0.5 bg-gray-950 dark:bg-white"></span>{{ bars.reference_label }}</p>
+</div>
+{%- endmacro -%}
+
+{%- macro diverging_legend() -%}
+<p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
+    <span class="inline-flex items-center gap-1.5"><span class="size-3 rounded-sm" style="background-color: color-mix(in oklab, var(--viz-below) 55%, transparent)"></span>less often than overall</span>
+    <span class="inline-flex items-center gap-1.5"><span class="size-3 rounded-sm border border-gray-300 dark:border-gray-700"></span>about the same</span>
+    <span class="inline-flex items-center gap-1.5"><span class="size-3 rounded-sm" style="background-color: color-mix(in oklab, var(--viz-above) 55%, transparent)"></span>more often than overall</span>
+</p>
+{%- endmacro -%}
+
+{%- macro heat_cell(cell) -%}
+<td{% if cell.color %} style="background-color: {{ cell.color }}"{% endif %}{% if cell.title %} title="{{ cell.title }}"{% endif %} class="px-2 py-1.5 text-center tabular-nums{% if cell.bold %} font-bold{% endif %}{% if cell.muted %} text-gray-500 dark:text-gray-400{% endif %}">
+    {% if cell.href %}
+        <a href="{{ cell.href }}" class="hover:underline">{{ cell.value }}</a>
+    {% else %}
+        {{ cell.value }}
+    {% endif %}
+</td>
+{%- endmacro -%}
+
+{%- macro spec_chip(chip) -%}
+<a href="{{ chip.href }}" class="inline-flex items-center gap-1.5 align-middle font-medium hover:underline">
+    <img src="https://wow.zamimg.com/images/wow/icons/medium/{{ chip.icon }}.jpg" alt="" width="20" height="20" class="size-5 rounded-sm">
+    {{ chip.spec_name }} {{ chip.class_name }}
+</a>
+{%- endmacro -%}
+
+{%- macro instance_chip(chip) -%}
+<a href="{{ chip.href }}" class="inline-flex items-center gap-1.5 align-middle font-medium hover:underline">
+    {{ gear.achievement_icon(chip.icon) }}
+    {{ chip.name }}
+</a>
+{%- endmacro -%}
+
+{#- Generic item art per slot; chest reuses the site logo, which is itself a chest piece. -#}
+{%- macro slot_icon(slot, class="") -%}
+{%- set icons = {
+    "head": "inv_helmet_03",
+    "neck": "inv_jewelry_amulet_03",
+    "shoulder": "inv_shoulder_02",
+    "back": "inv_misc_cape_18",
+    "wrist": "inv_bracer_07",
+    "hands": "inv_gauntlets_04",
+    "waist": "inv_belt_03",
+    "legs": "inv_pants_02",
+    "feet": "inv_boots_05",
+    "finger": "inv_jewelry_ring_03",
+    "trinket": "inv_jewelry_talisman_07",
+    "one-hand": "inv_sword_04",
+    "two-hand": "inv_axe_09",
+    "main-hand": "inv_mace_01",
+    "off-hand": "inv_shield_06",
+    "ranged": "inv_weapon_bow_07",
+} -%}
+<img src="{{ 'https://wow.zamimg.com/images/wow/icons/medium/' ~ icons[slot] ~ '.jpg' if slot in icons else url('/logo.jpg') }}" alt="" width="20" height="20" class="size-5 shrink-0 rounded-sm{{ ' ' ~ class if class }}">
+{%- endmacro -%}
+
+{#- A spec's icon and name, linking to its statistics. -#}
+{%- macro spec_link(chip) -%}
+<a href="{{ chip.href }}" class="inline-flex items-center gap-2 hover:underline">
+    <img src="https://wow.zamimg.com/images/wow/icons/medium/{{ chip.icon }}.jpg" alt="" width="20" height="20" class="size-5 shrink-0 rounded-sm">
+    <span class="max-sm:flex max-sm:flex-col">{{ chip.spec_name }} <span class="text-gray-500 max-sm:text-xs dark:text-gray-400">{{ chip.class_name }}</span></span>
+</a>
+{%- endmacro -%}

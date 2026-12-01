@@ -3,6 +3,7 @@ use serde::Serialize;
 
 use super::classes::{Class, Spec};
 use super::filter::{GearFilter, ItemSetFilter, SourceType};
+use super::statistics::{Profile, stat_name};
 
 /// Link preview text and image for chat and social embeds, describing what the shared page shows.
 #[derive(Debug, Serialize)]
@@ -63,6 +64,76 @@ impl Preview {
             description,
             image: icon(spec.map(|spec| spec.icon).or(class.map(|class: &Class| class.icon))),
         }
+    }
+}
+
+impl Preview {
+    pub fn statistics(overall: &Profile, spec_count: usize, season: &str) -> Self {
+        Self {
+            description: format!(
+                "How {season} raid, tier set and dungeon loot is spread across {spec_count} specs, slots and secondary stats. {}",
+                secondary_spread(overall)
+            )
+            .trim()
+            .to_owned(),
+            image: icon(None),
+        }
+    }
+
+    pub fn spec_statistics(profile: &Profile, class: &Class, spec: &Spec) -> Self {
+        Self {
+            description: format!(
+                "{} raid, tier set and dungeon {} for {} {}. {}",
+                profile.items,
+                plural("item", profile.items),
+                spec.name,
+                class.name,
+                secondary_spread(profile)
+            )
+            .trim()
+            .to_owned(),
+            image: icon(Some(spec.icon)),
+        }
+    }
+
+    pub fn instance_statistics(profile: &Profile, name: &str, instance_icon: Option<&str>) -> Self {
+        Self {
+            description: format!(
+                "{} {} from {name}. {}",
+                profile.items,
+                plural("item", profile.items),
+                secondary_spread(profile)
+            )
+            .trim()
+            .to_owned(),
+            image: icon(instance_icon),
+        }
+    }
+}
+
+fn secondary_spread(profile: &Profile) -> String {
+    if profile.rated == 0 {
+        return String::new();
+    }
+
+    let shares = profile.by_share();
+    let (rarest, rarest_share) = shares[0];
+    let (commonest, commonest_share) = shares[shares.len() - 1];
+
+    format!(
+        "{} is the most common secondary at {}%, {} the rarest at {}%.",
+        stat_name(commonest),
+        (commonest_share * 100.0).round(),
+        stat_name(rarest),
+        (rarest_share * 100.0).round()
+    )
+}
+
+pub fn plural(word: &str, count: u32) -> String {
+    if count == 1 {
+        word.to_owned()
+    } else {
+        format!("{word}s")
     }
 }
 

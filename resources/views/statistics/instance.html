@@ -1,0 +1,128 @@
+{% extends "components.layout" %}
+{% import "components.stats" as stats %}
+{% import "components.gear" as gear %}
+{% set section = "statistics" %}
+
+{% block content %}
+<div class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    {{ stats.back_link(url('/' ~ game_version.value ~ '/statistics')) }}
+
+    <h1 class="mt-4 flex items-center gap-3 text-2xl font-semibold">
+        {{ gear.achievement_icon(instance_icon, "size-8") }}
+        {{ name }}
+    </h1>
+    <p class="mt-2 text-gray-600 dark:text-gray-400">{{ kind }}</p>
+
+    <div class="grid gap-x-12 lg:grid-cols-2">
+        {% call stats.section("Secondary Stats", "Share of this instance's items with fixed secondaries that carry each stat. The tick marks the share across all season items.") %}
+            {{ stats.bars(stat_bars) }}
+        {% endcall %}
+
+        {% call stats.section("Stat Pairs", "Which two secondaries this instance's items combine, against the share across all season items.") %}
+            {{ stats.bars(pair_bars) }}
+        {% endcall %}
+    </div>
+
+    {% call stats.section("Encounters", "Items per encounter carrying each secondary, with tier pieces in a row of their own. Darker cells hold a bigger part of that encounter's items.") %}
+        <div class="overflow-x-auto rounded-md border border-gray-200 dark:border-gray-800">
+            <table data-sticky-labels class="min-w-full text-sm">
+                <thead class="bg-gray-50 text-xs tracking-wide text-gray-500 uppercase dark:bg-gray-900/40 dark:text-gray-400">
+                    <tr>
+                        <th class="px-3 py-2 text-left">Encounter</th>
+                        <th class="px-2 py-2">Items</th>
+                        {% for stat in ["crit", "haste", "mastery", "vers"] %}
+                            <th class="px-2 py-2">{{ stats.stat_label([stat], false, "normal-case") }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 dark:divide-gray-800 *:even:bg-gray-50 dark:*:even:bg-gray-900/40">
+                    {% for encounter in encounters %}
+                        <tr>
+                            <td class="px-3 py-1.5 whitespace-nowrap">
+                                <span class="flex items-center gap-1.5">
+                                    {{ gear.achievement_icon(encounter.icon, "size-[1em]", encounter.placeholder) }}
+                                    {{ encounter.name }}
+                                </span>
+                            </td>
+                            <td class="px-2 py-1.5 text-center tabular-nums">{{ encounter.items }}</td>
+                            {% for cell in encounter.cells %}
+                                {{ stats.heat_cell(cell) }}
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endcall %}
+
+    {% if armor %}
+        {% call stats.section("Armor", "Armor pieces per slot and armor type. A highlighted 0 is a slot classes of that armor type can't get here.") %}
+            <div class="overflow-x-auto rounded-md border border-gray-200 sm:max-w-xl dark:border-gray-800">
+                <table data-sticky-labels class="min-w-full text-sm">
+                    <thead class="bg-gray-50 text-xs tracking-wide text-gray-500 uppercase dark:bg-gray-900/40 dark:text-gray-400">
+                        <tr>
+                            <th class="px-3 py-2 text-left">Slot</th>
+                            {% for armor_type in armor_types %}
+                                <th class="px-2 py-2">{{ armor_type }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100 dark:divide-gray-800 *:even:bg-gray-50 dark:*:even:bg-gray-900/40">
+                        {% for row in armor %}
+                            <tr>
+                                <td class="px-3 py-1.5 whitespace-nowrap">
+                                    <span class="inline-flex items-center gap-2">{{ stats.slot_icon(row.slot) }}{{ row.label }}</span>
+                                </td>
+                                {% for cell in row.cells %}
+                                    {{ stats.heat_cell(cell) }}
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endcall %}
+    {% endif %}
+
+    {% call stats.section("Loot", "Every item per encounter, in Adventure Guide order. Tier pieces are listed under the boss that drops their token. Tooltips show the highest upgrade track.") %}
+        <div class="overflow-x-auto rounded-md border border-gray-200 dark:border-gray-800">
+            <table class="min-w-full text-sm">
+                <thead class="bg-gray-50 text-left text-xs tracking-wide text-gray-500 uppercase dark:bg-gray-900/40 dark:text-gray-400">
+                    <tr>
+                        <th class="px-3 py-2">Item</th>
+                        <th class="px-3 py-2">Slot</th>
+                        <th class="px-3 py-2 max-sm:hidden">Type</th>
+                        <th class="px-3 py-2">Stats</th>
+                    </tr>
+                </thead>
+                {% for group in loot %}
+                    <tbody class="border-t border-gray-200 dark:border-gray-800">
+                        <tr class="bg-gray-50 dark:bg-gray-900/40">
+                            <th scope="colgroup" colspan="4" class="px-3 py-2 text-left font-semibold">
+                                <span class="flex items-baseline gap-1.5">
+                                    {{ gear.achievement_icon(group.icon, "size-[1em] self-center") }}
+                                    {{ group.name }}
+                                    <span class="ml-0.5 text-xs font-normal text-gray-500 dark:text-gray-400">{{ group.count }}</span>
+                                </span>
+                            </th>
+                        </tr>
+                        {% for row in group.rows %}
+                            <tr class="border-t border-gray-100 dark:border-gray-800">
+                                <td class="px-3 py-2">{{ gear.item_link(row) }}</td>
+                                <td class="px-3 py-2 whitespace-nowrap">
+                                    {{ row.slot }}
+                                    {% if row.type %}
+                                        <span class="text-gray-500 sm:hidden dark:text-gray-400">· {{ row.type }}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="px-3 py-2 whitespace-nowrap max-sm:hidden">{{ row.type }}</td>
+                                <td class="px-3 py-2">{{ gear.item_stats(row) }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                {% endfor %}
+            </table>
+        </div>
+    {% endcall %}
+</div>
+{% endblock %}
