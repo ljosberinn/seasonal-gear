@@ -15,6 +15,8 @@ pub fn configure() -> ApplicationBuilder {
         .with_middleware(|middleware, _| {
             // Vercel terminates TLS in front of the container; without this, generated URLs use http://.
             middleware.trust_proxies(["*"]);
+            // Preview deployments get their own hosts, and Vercel only routes hosts it serves anyway.
+            middleware.trust_hosts(["*"]);
         })
 }
 
