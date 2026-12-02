@@ -1,0 +1,265 @@
+{
+    "build": "1.60.1.71139",
+    "ratingsPerPercent": {
+        "dodge": 12,
+        "parry": 15,
+        "block": 5,
+        "hit": 10,
+        "crit": 14,
+        "haste": 10,
+        "expertise": 10
+    },
+    "items": [
+        {
+            "id": 275000,
+            "name": "Zarmok's Plated Signet",
+            "quality": 3,
+            "itemLevel": 45,
+            "requiredLevel": 40,
+            "inventoryType": 11,
+            "slot": "finger",
+            "classId": 4,
+            "subclassId": 0,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 9,
+                "block-value": 11,
+                "hit": 5
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 19431,
+            "name": "Styleen's Impeding Scarab",
+            "quality": 4,
+            "itemLevel": 75,
+            "requiredLevel": 60,
+            "inventoryType": 12,
+            "slot": "trinket",
+            "classId": 4,
+            "subclassId": 0,
+            "allowableClass": -1,
+            "stats": {
+                "defense": 13,
+                "block": 25,
+                "block-value": 24
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 22417,
+            "name": "Dreadnaught Legplates",
+            "quality": 4,
+            "itemLevel": 88,
+            "requiredLevel": 60,
+            "inventoryType": 7,
+            "slot": "legs",
+            "classId": 4,
+            "subclassId": 4,
+            "allowableClass": -1,
+            "stats": {
+                "str": 23,
+                "sta": 37,
+                "defense": 13,
+                "dodge": 12,
+                "block-value": 32
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 14141,
+            "name": "Ghostweave Leggings",
+            "quality": 3,
+            "itemLevel": 55,
+            "requiredLevel": 50,
+            "inventoryType": 7,
+            "slot": "legs",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "int": 12,
+                "spell-power": 9
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 18499,
+            "name": "Barrier Shield",
+            "quality": 3,
+            "itemLevel": 62,
+            "requiredLevel": 57,
+            "inventoryType": 14,
+            "slot": "off-hand",
+            "classId": 4,
+            "subclassId": 6,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 10,
+                "block-value": 23
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 11263,
+            "name": "Nether Force Wand",
+            "quality": 3,
+            "itemLevel": 40,
+            "requiredLevel": 35,
+            "inventoryType": 26,
+            "slot": "ranged",
+            "classId": 2,
+            "subclassId": 19,
+            "allowableClass": 128,
+            "stats": {
+                "int": 3,
+                "arcane-damage": 9
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 240035,
+            "name": "Inquisition Crown",
+            "quality": 4,
+            "itemLevel": 98,
+            "requiredLevel": 60,
+            "inventoryType": 1,
+            "slot": "head",
+            "classId": 4,
+            "subclassId": 4,
+            "allowableClass": 2,
+            "stats": {
+                "str": 20,
+                "block-value": 23
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 7348,
+            "name": "Fletcher's Gloves",
+            "quality": 2,
+            "itemLevel": 25,
+            "requiredLevel": 20,
+            "inventoryType": 10,
+            "slot": "hands",
+            "classId": 4,
+            "subclassId": 2,
+            "allowableClass": -1,
+            "stats": {
+                "parry": -15,
+                "crit": 14
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 1449,
+            "name": "Minor Channeling Ring",
+            "quality": 3,
+            "itemLevel": 24,
+            "requiredLevel": 0,
+            "inventoryType": 11,
+            "slot": "finger",
+            "classId": 4,
+            "subclassId": 0,
+            "allowableClass": -1,
+            "stats": {
+                "int": 2,
+                "spell-power": 5
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 900001,
+            "name": "Slightly Wet Boots",
+            "quality": 3,
+            "itemLevel": 40,
+            "requiredLevel": 35,
+            "inventoryType": 8,
+            "slot": "feet",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": [],
+            "effects": [],
+            "effectCategories": {
+                "equip-swim-speed": 5
+            },
+            "conditionalBonuses": []
+        },
+        {
+            "id": 900002,
+            "name": "Damp Boots",
+            "quality": 3,
+            "itemLevel": 50,
+            "requiredLevel": 45,
+            "inventoryType": 8,
+            "slot": "feet",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": [],
+            "effects": [],
+            "effectCategories": {
+                "equip-run-speed": 8,
+                "equip-swim-speed": 8
+            },
+            "conditionalBonuses": []
+        },
+        {
+            "id": 900003,
+            "name": "Fishy Boots",
+            "quality": 3,
+            "itemLevel": 30,
+            "requiredLevel": 25,
+            "inventoryType": 8,
+            "slot": "feet",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": [],
+            "effects": [],
+            "effectCategories": {
+                "equip-swim-speed": 15
+            },
+            "conditionalBonuses": []
+        },
+        {
+            "id": 6629,
+            "name": "Sporid Cape",
+            "quality": 3,
+            "itemLevel": 22,
+            "requiredLevel": 17,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 6
+            },
+            "effects": [],
+            "effectCategories": {
+                "struck-damage": null
+            },
+            "conditionalBonuses": []
+        }
+    ]
+}

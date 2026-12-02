@@ -17,32 +17,51 @@ permissions:
   contents: read
 
 jobs:
+  # Compiled once for both imports. The cache keeps the dependencies, so a warm build only compiles
+  # the app itself.
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      # rustup installs the toolchain that rust-toolchain.toml pins on first use.
+      - uses: Swatinem/rust-cache@v2
+
+      - run: cargo build --release --locked
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: binary
+          path: target/release/seasonal-gear
+          retention-days: 1
+
   import:
+    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
 
-      - uses: shivammathur/setup-php@v2
+      - uses: actions/download-artifact@v8
         with:
-          php-version: '8.5'
-          coverage: none
-          ini-values: memory_limit=1G
+          name: binary
 
-      - uses: ramsey/composer-install@v4
+      # Artifacts drop the executable bit.
+      - run: chmod +x seasonal-gear
 
-      # Table downloads run concurrently inside the command (Http::pool). Scheduled runs keep the
-      # committed dataset while it has the latest build and hotfixes; manual runs rewrite it.
+      # Scheduled runs keep the committed dataset while it has the latest build and hotfixes; manual
+      # runs rewrite it.
       - name: Import
         env:
           BUILD: ${{ inputs.build }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
-        run: php artisan gear:import --no-interaction ${BUILD:+"--build=$BUILD"} $FORCE
+        run: ./seasonal-gear gear:import --no-interaction ${BUILD:+"--build=$BUILD"} $FORCE
 
       - name: Import Forever
         env:
           FORCE: ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
-        run: php artisan forever:import --no-interaction $FORCE
+        run: ./seasonal-gear forever:import --no-interaction $FORCE
 
       - uses: actions/upload-artifact@v7
         with:
@@ -54,24 +73,23 @@ jobs:
 
   # Its own job so a PTR that the season config doesn't cover yet can't hold back the Retail refresh.
   import-ptr:
+    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
 
-      - uses: shivammathur/setup-php@v2
+      - uses: actions/download-artifact@v8
         with:
-          php-version: '8.5'
-          coverage: none
-          ini-values: memory_limit=1G
+          name: binary
 
-      - uses: ramsey/composer-install@v4
+      - run: chmod +x seasonal-gear
 
       # Removes resources/data/ptr.json when no PTR build is ahead of live.
       - name: Import PTR
         env:
           FORCE: ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
-        run: php artisan gear:import --ptr --no-interaction $FORCE
+        run: ./seasonal-gear gear:import --ptr --no-interaction $FORCE
 
       - uses: actions/upload-artifact@v7
         with:
@@ -82,19 +100,13 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
 
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.5'
-          coverage: none
+      - uses: Swatinem/rust-cache@v2
 
-      - uses: ramsey/composer-install@v4
-
-      - name: Test
-        run: php artisan test --compact
+      - run: cargo test --locked
 
   publish:
     needs: [import, import-ptr, test]

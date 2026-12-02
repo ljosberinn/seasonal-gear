@@ -13,50 +13,18 @@ permissions:
   contents: read
 
 jobs:
-  lint:
-    name: Pint
+  rust:
+    name: Rust
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
 
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.5'
-          coverage: none
+      # rustup installs the toolchain and components that rust-toolchain.toml pins on first use.
+      - uses: Swatinem/rust-cache@v2
 
-      - uses: ramsey/composer-install@v4
+      - run: cargo fmt --check
 
-      - run: composer lint
+      - run: cargo clippy --all-targets --locked -- -D warnings
 
-  analyse:
-    name: Larastan
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.5'
-          coverage: none
-
-      - uses: ramsey/composer-install@v4
-
-      - run: composer analyse -- --error-format=github
-
-  test:
-    name: Tests
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.5'
-          coverage: none
-
-      - uses: ramsey/composer-install@v4
-
-      - run: composer test -- --compact
+      - run: cargo test --locked

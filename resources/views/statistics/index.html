@@ -1,0 +1,154 @@
+{% extends "components.layout" %}
+{% import "components.stats" as stats %}
+{% import "components.gear" as gear %}
+{% set section = "statistics" %}
+
+{% block content %}
+<div class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <h1 class="text-2xl font-semibold">Statistics</h1>
+    <p class="mt-2 max-w-3xl text-gray-600 dark:text-gray-400">
+        How {{ season }} raid, tier set and dungeon loot is spread across specs, slots and secondary stats.
+        Other sources are left out, since their gear either can't reach the highest upgrade track or lets you pick the stats.
+    </p>
+
+    {% if highlights.items or highlights.stats or highlights.gaps or highlights.lean %}
+        <ul class="mt-6 max-w-3xl list-disc space-y-2 pl-5 text-sm">
+            {% if highlights.items %}
+                <li>
+                    {{ stats.spec_chip(highlights.items.fewest) }} has the fewest items ({{ highlights.items.fewest_items }}),
+                    {{ stats.spec_chip(highlights.items.most) }} the most ({{ highlights.items.most_items }}).
+                </li>
+            {% endif %}
+            {% if highlights.stats %}
+                <li>
+                    {{ stats.stat_label([highlights.stats.rarest], true, "align-middle font-medium") }} is the rarest secondary at {{ highlights.stats.rarest_percent }}% of items,
+                    {{ stats.stat_label([highlights.stats.commonest], true, "align-middle font-medium") }} the most common at {{ highlights.stats.commonest_percent }}%.
+                </li>
+            {% endif %}
+            {% if highlights.gaps %}
+                <li>
+                    {{ highlights.gaps.specs }} of {{ highlights.gaps.of }} can't fill every slot from season content.
+                    The most common gap is <span class="inline-flex items-center gap-1.5 align-middle font-medium">{{ stats.slot_icon(highlights.gaps.slot) }}{{ highlights.gaps.slot_label }}</span> ({{ highlights.gaps.slot_specs }}).
+                </li>
+            {% endif %}
+            {% if highlights.lean %}
+                <li>
+                    {{ stats.instance_chip(highlights.lean.instance) }} leans furthest {{ highlights.lean.direction }}
+                    {{ stats.stat_label([highlights.lean.stat], true, "align-middle font-medium") }} with {{ highlights.lean.percent }}% of its items vs. {{ highlights.lean.overall_percent }}% overall.
+                </li>
+            {% endif %}
+        </ul>
+    {% endif %}
+
+    <div class="grid gap-x-12 lg:grid-cols-2">
+        {% call stats.section("Secondary Stats", "Share of items with fixed secondaries that carry each stat. Items have two secondaries, so an even pool puts every stat at 50%.") %}
+            {{ stats.bars(stat_bars) }}
+        {% endcall %}
+
+        {% call stats.section("Stat Pairs", "Which two secondaries appear together. There are six pairs, so an even pool gives each about 17%.") %}
+            {{ stats.bars(pair_bars) }}
+        {% endcall %}
+    </div>
+
+    {% call stats.section("Specs", "Items each spec can use, and how often each secondary shows up for it compared to all season items. Armor type, primary stat and weapon restrictions drive the differences. Pick a spec for its slot-by-slot breakdown.") %}
+        <div class="overflow-x-auto rounded-md border border-gray-200 dark:border-gray-800">
+            <table data-sticky-labels class="min-w-full text-sm">
+                <thead class="bg-gray-50 text-xs tracking-wide text-gray-500 uppercase dark:bg-gray-900/40 dark:text-gray-400">
+                    <tr>
+                        <th class="px-3 py-2 text-left">Spec</th>
+                        <th class="px-3 py-2 text-left">Items</th>
+                        {% for label in breakdown_labels %}
+                            <th class="px-2 py-2">{{ label }}</th>
+                        {% endfor %}
+                        {% for stat in ["crit", "haste", "mastery", "vers"] %}
+                            <th class="px-2 py-2">{{ stats.stat_label([stat], false, "normal-case") }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 dark:divide-gray-800 *:even:bg-gray-50 dark:*:even:bg-gray-900/40">
+                    {% for row in spec_rows %}
+                        <tr>
+                            <td class="px-3 py-1.5 whitespace-nowrap">{{ stats.spec_link(row.chip) }}</td>
+                            <td class="px-3 py-1.5" title="{{ row.items }} items">
+                                <div class="flex items-center gap-2">
+                                    <div class="h-2.5 w-24 shrink-0 max-sm:hidden"><div class="h-full rounded-r bg-(--viz-series)" style="width: {{ row.items_width }}%"></div></div>
+                                    <span class="tabular-nums">{{ row.items }}</span>
+                                </div>
+                            </td>
+                            {% for count in row.by_source %}
+                                <td class="px-2 py-1.5 text-center text-gray-600 tabular-nums dark:text-gray-400">{{ count }}</td>
+                            {% endfor %}
+                            {% for cell in row.cells %}
+                                {{ stats.heat_cell(cell) }}
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {{ stats.diverging_legend() }}
+    {% endcall %}
+
+    {% call stats.section("Slot Coverage", "Season items per slot for each spec. Darker cells have more options than other specs get for that slot. A highlighted 0 is a slot season content leaves empty while other sources do cover it; a dash is a slot the spec can't use. Counts link to the matching gear.") %}
+        <div class="overflow-x-auto rounded-md border border-gray-200 dark:border-gray-800">
+            <table data-sticky-labels class="min-w-full text-sm">
+                <thead class="bg-gray-50 text-xs text-gray-500 dark:bg-gray-900/40 dark:text-gray-400">
+                    <tr>
+                        <th class="px-3 py-2 text-left tracking-wide uppercase">Spec</th>
+                        {% for slot in coverage_slots %}
+                            <th class="px-2 py-2 font-medium whitespace-nowrap">
+                                <span class="flex flex-col items-center gap-1">{{ stats.slot_icon(slot.value) }}{{ slot.label }}</span>
+                            </th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 dark:divide-gray-800 *:even:bg-gray-50 dark:*:even:bg-gray-900/40">
+                    {% for row in coverage_rows %}
+                        <tr>
+                            <td class="px-3 py-1 whitespace-nowrap">{{ stats.spec_link(row.chip) }}</td>
+                            {% for cell in row.cells %}
+                                {{ stats.heat_cell(cell) }}
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endcall %}
+
+    {% call stats.section("Instances", "How each instance's loot compares to all season items, colored like the spec table. Tier pieces count toward the raid. Small instances swing on a single item, so read their colors loosely.") %}
+        <div class="overflow-x-auto rounded-md border border-gray-200 dark:border-gray-800">
+            <table data-sticky-labels class="min-w-full text-sm">
+                <thead class="bg-gray-50 text-xs tracking-wide text-gray-500 uppercase dark:bg-gray-900/40 dark:text-gray-400">
+                    <tr>
+                        <th class="px-3 py-2 text-left">Instance</th>
+                        <th class="px-3 py-2 text-left">Type</th>
+                        <th class="px-2 py-2">Items</th>
+                        {% for stat in ["crit", "haste", "mastery", "vers"] %}
+                            <th class="px-2 py-2">{{ stats.stat_label([stat], false, "normal-case") }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 dark:divide-gray-800 *:even:bg-gray-50 dark:*:even:bg-gray-900/40">
+                    {% for row in instance_rows %}
+                        <tr>
+                            <td class="px-3 py-1.5 whitespace-nowrap">
+                                <a href="{{ row.chip.href }}" class="inline-flex items-center gap-2 hover:underline">
+                                    {{ gear.achievement_icon(row.chip.icon) }}
+                                    {{ row.chip.name }}
+                                </a>
+                            </td>
+                            <td class="px-3 py-1.5 text-gray-600 dark:text-gray-400">{{ row.kind }}</td>
+                            <td class="px-2 py-1.5 text-center tabular-nums">{{ row.items }}</td>
+                            {% for cell in row.cells %}
+                                {{ stats.heat_cell(cell) }}
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {{ stats.diverging_legend() }}
+    {% endcall %}
+</div>
+{% endblock %}

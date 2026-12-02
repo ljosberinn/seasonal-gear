@@ -1,0 +1,61 @@
+{#- Pages extend this and fill `content`. They may set `title`, `section` ("gear", "statistics" or
+    "forever", marking the header's links), `preview` ({description, image}) and `build`. -#}
+{%- if game_version is defined and game_version.value == "ptr" -%}
+    {#- shared links and search results would otherwise pass PTR pages off as live -#}
+    {%- set title = title ~ " (PTR)" if title is defined and title else "PTR" -%}
+{%- endif -%}
+{%- set rail_class = "row-span-full row-start-1 hidden border-x border-x-(--pattern-fg) bg-[image:repeating-linear-gradient(315deg,_var(--pattern-fg)_0,_var(--pattern-fg)_1px,_transparent_0,_transparent_50%)] bg-[size:10px_10px] bg-fixed 2xl:block" -%}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff">
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
+        <link rel="icon" type="image/jpeg" href="{{ url('/logo.jpg') }}">
+
+        <title>{% if title is defined and title %}{{ title }} | {% endif %}{{ app_name }}</title>
+
+        {% if preview is defined and preview %}
+            <meta name="description" content="{{ preview.description }}">
+            <meta property="og:type" content="website">
+            <meta property="og:site_name" content="{{ app_name }}">
+            <meta property="og:title" content="{{ title if title is defined and title else app_name }}">
+            <meta property="og:description" content="{{ preview.description }}{% if build is defined and build %} {{ build|build_label }}{% endif %}">
+            <meta property="og:url" content="{{ current_url }}">
+            <meta property="og:image" content="{{ preview.image }}">
+            <meta name="twitter:card" content="summary">
+        {% endif %}
+
+        {# inline so the stored theme applies before first paint; mirrors resources/js/theme.js #}
+        <script>
+            (() => {
+                let theme = 'system';
+                try { theme = localStorage.getItem('theme') ?? 'system'; } catch {}
+                const dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+                document.documentElement.classList.toggle('dark', dark);
+            })();
+        </script>
+
+        {{ fonts() }}
+        {{ vite('resources/css/app.css', 'resources/js/app.js') }}
+
+        {# Item names are already quality-colored server-side, so Wowhead only adds icons and tooltips. #}
+        {# Wowhead reads the size once, so it always renders medium icons and resources/css/app.css scales them per breakpoint #}
+        <script>const whTooltips = { colorLinks: false, iconizeLinks: true, iconSize: 'medium', renameLinks: false };</script>
+        <script src="https://wow.zamimg.com/js/tooltips.js" async></script>
+    </head>
+    <body class="bg-white font-sans text-black antialiased dark:bg-gray-950 dark:text-white">
+        <div class="flex min-h-screen flex-col justify-between [--pattern-fg:var(--color-gray-950)]/5 dark:[--pattern-fg:var(--color-white)]/10">
+            {% include "components.site-header" %}
+            <div class="grid flex-1 grid-cols-1 grid-rows-[1fr] md:grid-cols-[1fr_min(96rem,100%)_1fr]">
+                <div aria-hidden="true" class="{{ rail_class }} col-start-1"></div>
+                <main class="col-start-1 row-start-1 min-w-0 md:col-start-2">
+                    {% block content %}{% endblock %}
+                </main>
+                <div aria-hidden="true" class="{{ rail_class }} col-start-3"></div>
+            </div>
+            {% include "components.site-footer" %}
+        </div>
+    </body>
+</html>

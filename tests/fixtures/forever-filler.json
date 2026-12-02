@@ -1,0 +1,1990 @@
+{
+    "build": "1.60.1.71139",
+    "ratingsPerPercent": {
+        "dodge": 12,
+        "parry": 15,
+        "block": 5,
+        "hit": 10,
+        "crit": 14,
+        "haste": 10,
+        "expertise": 10
+    },
+    "items": [
+        {
+            "id": 275000,
+            "name": "Zarmok's Plated Signet",
+            "quality": 3,
+            "itemLevel": 45,
+            "requiredLevel": 40,
+            "inventoryType": 11,
+            "slot": "finger",
+            "classId": 4,
+            "subclassId": 0,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 9,
+                "block-value": 11,
+                "hit": 5
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 19431,
+            "name": "Styleen's Impeding Scarab",
+            "quality": 4,
+            "itemLevel": 75,
+            "requiredLevel": 60,
+            "inventoryType": 12,
+            "slot": "trinket",
+            "classId": 4,
+            "subclassId": 0,
+            "allowableClass": -1,
+            "stats": {
+                "defense": 13,
+                "block": 25,
+                "block-value": 24
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 22417,
+            "name": "Dreadnaught Legplates",
+            "quality": 4,
+            "itemLevel": 88,
+            "requiredLevel": 60,
+            "inventoryType": 7,
+            "slot": "legs",
+            "classId": 4,
+            "subclassId": 4,
+            "allowableClass": -1,
+            "stats": {
+                "str": 23,
+                "sta": 37,
+                "defense": 13,
+                "dodge": 12,
+                "block-value": 32
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 14141,
+            "name": "Ghostweave Leggings",
+            "quality": 3,
+            "itemLevel": 55,
+            "requiredLevel": 50,
+            "inventoryType": 7,
+            "slot": "legs",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "int": 12,
+                "spell-power": 9
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 18499,
+            "name": "Barrier Shield",
+            "quality": 3,
+            "itemLevel": 62,
+            "requiredLevel": 57,
+            "inventoryType": 14,
+            "slot": "off-hand",
+            "classId": 4,
+            "subclassId": 6,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 10,
+                "block-value": 23
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 11263,
+            "name": "Nether Force Wand",
+            "quality": 3,
+            "itemLevel": 40,
+            "requiredLevel": 35,
+            "inventoryType": 26,
+            "slot": "ranged",
+            "classId": 2,
+            "subclassId": 19,
+            "allowableClass": 128,
+            "stats": {
+                "int": 3,
+                "arcane-damage": 9
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 240035,
+            "name": "Inquisition Crown",
+            "quality": 4,
+            "itemLevel": 98,
+            "requiredLevel": 60,
+            "inventoryType": 1,
+            "slot": "head",
+            "classId": 4,
+            "subclassId": 4,
+            "allowableClass": 2,
+            "stats": {
+                "str": 20,
+                "block-value": 23
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 7348,
+            "name": "Fletcher's Gloves",
+            "quality": 2,
+            "itemLevel": 25,
+            "requiredLevel": 20,
+            "inventoryType": 10,
+            "slot": "hands",
+            "classId": 4,
+            "subclassId": 2,
+            "allowableClass": -1,
+            "stats": {
+                "parry": -15,
+                "crit": 14
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 1449,
+            "name": "Minor Channeling Ring",
+            "quality": 3,
+            "itemLevel": 24,
+            "requiredLevel": 0,
+            "inventoryType": 11,
+            "slot": "finger",
+            "classId": 4,
+            "subclassId": 0,
+            "allowableClass": -1,
+            "stats": {
+                "int": 2,
+                "spell-power": 5
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800001,
+            "name": "Filler Cloak 001",
+            "quality": 3,
+            "itemLevel": 199,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800002,
+            "name": "Filler Cloak 002",
+            "quality": 3,
+            "itemLevel": 198,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800003,
+            "name": "Filler Cloak 003",
+            "quality": 3,
+            "itemLevel": 197,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800004,
+            "name": "Filler Cloak 004",
+            "quality": 3,
+            "itemLevel": 196,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800005,
+            "name": "Filler Cloak 005",
+            "quality": 3,
+            "itemLevel": 195,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800006,
+            "name": "Filler Cloak 006",
+            "quality": 3,
+            "itemLevel": 194,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800007,
+            "name": "Filler Cloak 007",
+            "quality": 3,
+            "itemLevel": 193,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800008,
+            "name": "Filler Cloak 008",
+            "quality": 3,
+            "itemLevel": 192,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800009,
+            "name": "Filler Cloak 009",
+            "quality": 3,
+            "itemLevel": 191,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800010,
+            "name": "Filler Cloak 010",
+            "quality": 3,
+            "itemLevel": 190,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800011,
+            "name": "Filler Cloak 011",
+            "quality": 3,
+            "itemLevel": 189,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800012,
+            "name": "Filler Cloak 012",
+            "quality": 3,
+            "itemLevel": 188,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800013,
+            "name": "Filler Cloak 013",
+            "quality": 3,
+            "itemLevel": 187,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800014,
+            "name": "Filler Cloak 014",
+            "quality": 3,
+            "itemLevel": 186,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800015,
+            "name": "Filler Cloak 015",
+            "quality": 3,
+            "itemLevel": 185,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800016,
+            "name": "Filler Cloak 016",
+            "quality": 3,
+            "itemLevel": 184,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800017,
+            "name": "Filler Cloak 017",
+            "quality": 3,
+            "itemLevel": 183,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800018,
+            "name": "Filler Cloak 018",
+            "quality": 3,
+            "itemLevel": 182,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800019,
+            "name": "Filler Cloak 019",
+            "quality": 3,
+            "itemLevel": 181,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800020,
+            "name": "Filler Cloak 020",
+            "quality": 3,
+            "itemLevel": 180,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800021,
+            "name": "Filler Cloak 021",
+            "quality": 3,
+            "itemLevel": 179,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800022,
+            "name": "Filler Cloak 022",
+            "quality": 3,
+            "itemLevel": 178,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800023,
+            "name": "Filler Cloak 023",
+            "quality": 3,
+            "itemLevel": 177,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800024,
+            "name": "Filler Cloak 024",
+            "quality": 3,
+            "itemLevel": 176,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800025,
+            "name": "Filler Cloak 025",
+            "quality": 3,
+            "itemLevel": 175,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800026,
+            "name": "Filler Cloak 026",
+            "quality": 3,
+            "itemLevel": 174,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800027,
+            "name": "Filler Cloak 027",
+            "quality": 3,
+            "itemLevel": 173,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800028,
+            "name": "Filler Cloak 028",
+            "quality": 3,
+            "itemLevel": 172,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800029,
+            "name": "Filler Cloak 029",
+            "quality": 3,
+            "itemLevel": 171,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800030,
+            "name": "Filler Cloak 030",
+            "quality": 3,
+            "itemLevel": 170,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800031,
+            "name": "Filler Cloak 031",
+            "quality": 3,
+            "itemLevel": 169,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800032,
+            "name": "Filler Cloak 032",
+            "quality": 3,
+            "itemLevel": 168,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800033,
+            "name": "Filler Cloak 033",
+            "quality": 3,
+            "itemLevel": 167,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800034,
+            "name": "Filler Cloak 034",
+            "quality": 3,
+            "itemLevel": 166,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800035,
+            "name": "Filler Cloak 035",
+            "quality": 3,
+            "itemLevel": 165,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800036,
+            "name": "Filler Cloak 036",
+            "quality": 3,
+            "itemLevel": 164,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800037,
+            "name": "Filler Cloak 037",
+            "quality": 3,
+            "itemLevel": 163,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800038,
+            "name": "Filler Cloak 038",
+            "quality": 3,
+            "itemLevel": 162,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800039,
+            "name": "Filler Cloak 039",
+            "quality": 3,
+            "itemLevel": 161,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800040,
+            "name": "Filler Cloak 040",
+            "quality": 3,
+            "itemLevel": 160,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800041,
+            "name": "Filler Cloak 041",
+            "quality": 3,
+            "itemLevel": 159,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800042,
+            "name": "Filler Cloak 042",
+            "quality": 3,
+            "itemLevel": 158,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800043,
+            "name": "Filler Cloak 043",
+            "quality": 3,
+            "itemLevel": 157,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800044,
+            "name": "Filler Cloak 044",
+            "quality": 3,
+            "itemLevel": 156,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800045,
+            "name": "Filler Cloak 045",
+            "quality": 3,
+            "itemLevel": 155,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800046,
+            "name": "Filler Cloak 046",
+            "quality": 3,
+            "itemLevel": 154,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800047,
+            "name": "Filler Cloak 047",
+            "quality": 3,
+            "itemLevel": 153,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800048,
+            "name": "Filler Cloak 048",
+            "quality": 3,
+            "itemLevel": 152,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800049,
+            "name": "Filler Cloak 049",
+            "quality": 3,
+            "itemLevel": 151,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800050,
+            "name": "Filler Cloak 050",
+            "quality": 3,
+            "itemLevel": 150,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800051,
+            "name": "Filler Cloak 051",
+            "quality": 3,
+            "itemLevel": 149,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800052,
+            "name": "Filler Cloak 052",
+            "quality": 3,
+            "itemLevel": 148,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800053,
+            "name": "Filler Cloak 053",
+            "quality": 3,
+            "itemLevel": 147,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800054,
+            "name": "Filler Cloak 054",
+            "quality": 3,
+            "itemLevel": 146,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800055,
+            "name": "Filler Cloak 055",
+            "quality": 3,
+            "itemLevel": 145,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800056,
+            "name": "Filler Cloak 056",
+            "quality": 3,
+            "itemLevel": 144,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800057,
+            "name": "Filler Cloak 057",
+            "quality": 3,
+            "itemLevel": 143,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800058,
+            "name": "Filler Cloak 058",
+            "quality": 3,
+            "itemLevel": 142,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800059,
+            "name": "Filler Cloak 059",
+            "quality": 3,
+            "itemLevel": 141,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800060,
+            "name": "Filler Cloak 060",
+            "quality": 3,
+            "itemLevel": 140,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800061,
+            "name": "Filler Cloak 061",
+            "quality": 3,
+            "itemLevel": 139,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800062,
+            "name": "Filler Cloak 062",
+            "quality": 3,
+            "itemLevel": 138,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800063,
+            "name": "Filler Cloak 063",
+            "quality": 3,
+            "itemLevel": 137,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800064,
+            "name": "Filler Cloak 064",
+            "quality": 3,
+            "itemLevel": 136,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800065,
+            "name": "Filler Cloak 065",
+            "quality": 3,
+            "itemLevel": 135,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800066,
+            "name": "Filler Cloak 066",
+            "quality": 3,
+            "itemLevel": 134,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800067,
+            "name": "Filler Cloak 067",
+            "quality": 3,
+            "itemLevel": 133,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800068,
+            "name": "Filler Cloak 068",
+            "quality": 3,
+            "itemLevel": 132,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800069,
+            "name": "Filler Cloak 069",
+            "quality": 3,
+            "itemLevel": 131,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800070,
+            "name": "Filler Cloak 070",
+            "quality": 3,
+            "itemLevel": 130,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800071,
+            "name": "Filler Cloak 071",
+            "quality": 3,
+            "itemLevel": 129,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800072,
+            "name": "Filler Cloak 072",
+            "quality": 3,
+            "itemLevel": 128,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800073,
+            "name": "Filler Cloak 073",
+            "quality": 3,
+            "itemLevel": 127,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800074,
+            "name": "Filler Cloak 074",
+            "quality": 3,
+            "itemLevel": 126,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800075,
+            "name": "Filler Cloak 075",
+            "quality": 3,
+            "itemLevel": 125,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800076,
+            "name": "Filler Cloak 076",
+            "quality": 3,
+            "itemLevel": 124,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800077,
+            "name": "Filler Cloak 077",
+            "quality": 3,
+            "itemLevel": 123,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800078,
+            "name": "Filler Cloak 078",
+            "quality": 3,
+            "itemLevel": 122,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800079,
+            "name": "Filler Cloak 079",
+            "quality": 3,
+            "itemLevel": 121,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800080,
+            "name": "Filler Cloak 080",
+            "quality": 3,
+            "itemLevel": 120,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800081,
+            "name": "Filler Cloak 081",
+            "quality": 3,
+            "itemLevel": 119,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800082,
+            "name": "Filler Cloak 082",
+            "quality": 3,
+            "itemLevel": 118,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800083,
+            "name": "Filler Cloak 083",
+            "quality": 3,
+            "itemLevel": 117,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800084,
+            "name": "Filler Cloak 084",
+            "quality": 3,
+            "itemLevel": 116,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800085,
+            "name": "Filler Cloak 085",
+            "quality": 3,
+            "itemLevel": 115,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800086,
+            "name": "Filler Cloak 086",
+            "quality": 3,
+            "itemLevel": 114,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800087,
+            "name": "Filler Cloak 087",
+            "quality": 3,
+            "itemLevel": 113,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800088,
+            "name": "Filler Cloak 088",
+            "quality": 3,
+            "itemLevel": 112,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800089,
+            "name": "Filler Cloak 089",
+            "quality": 3,
+            "itemLevel": 111,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800090,
+            "name": "Filler Cloak 090",
+            "quality": 3,
+            "itemLevel": 110,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800091,
+            "name": "Filler Cloak 091",
+            "quality": 3,
+            "itemLevel": 109,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800092,
+            "name": "Filler Cloak 092",
+            "quality": 3,
+            "itemLevel": 108,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800093,
+            "name": "Filler Cloak 093",
+            "quality": 3,
+            "itemLevel": 107,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800094,
+            "name": "Filler Cloak 094",
+            "quality": 3,
+            "itemLevel": 106,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800095,
+            "name": "Filler Cloak 095",
+            "quality": 3,
+            "itemLevel": 105,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800096,
+            "name": "Filler Cloak 096",
+            "quality": 3,
+            "itemLevel": 104,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800097,
+            "name": "Filler Cloak 097",
+            "quality": 3,
+            "itemLevel": 103,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800098,
+            "name": "Filler Cloak 098",
+            "quality": 3,
+            "itemLevel": 102,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800099,
+            "name": "Filler Cloak 099",
+            "quality": 3,
+            "itemLevel": 101,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        },
+        {
+            "id": 800100,
+            "name": "Filler Cloak 100",
+            "quality": 3,
+            "itemLevel": 100,
+            "requiredLevel": 10,
+            "inventoryType": 16,
+            "slot": "back",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 1
+            },
+            "effects": [],
+            "effectCategories": [],
+            "conditionalBonuses": []
+        }
+    ]
+}

@@ -1,0 +1,68 @@
+{% extends "components.layout" %}
+{% import "components.stats" as stats %}
+{% set section = "statistics" %}
+
+{% block content %}
+<div class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    {{ stats.back_link(url('/' ~ game_version.value ~ '/statistics')) }}
+
+    <h1 class="mt-4 flex items-center gap-3 text-2xl font-semibold">
+        <img src="https://wow.zamimg.com/images/wow/icons/medium/{{ spec_icon }}.jpg" alt="" width="32" height="32" class="size-8 rounded-sm">
+        {{ name }}
+    </h1>
+    <p class="mt-2 max-w-3xl text-gray-600 dark:text-gray-400">
+        Raid, tier set and dungeon items this spec can use.
+        <a href="{{ browse_href }}" class="underline underline-offset-4 hover:text-primary-700 dark:hover:text-primary-400">Browse them</a>.
+    </p>
+
+    <div class="grid gap-x-12 lg:grid-cols-2">
+        {% call stats.section("Secondary Stats", "Share of this spec's items with fixed secondaries that carry each stat. The tick marks the share across all season items.") %}
+            {{ stats.bars(stat_bars) }}
+        {% endcall %}
+
+        {% call stats.section("Stat Pairs", "Which two secondaries this spec's items combine, against the share across all season items.") %}
+            {{ stats.bars(pair_bars) }}
+        {% endcall %}
+    </div>
+
+    {% call stats.section("Slots", "Options per slot by source and by stat pair. Darker pair cells hold a bigger part of that slot's items. \"Other\" covers items with one secondary or none, which is most trinkets. A highlighted 0 is a slot season content leaves empty. Slots link to the matching gear.") %}
+        <div class="overflow-x-auto rounded-md border border-gray-200 dark:border-gray-800">
+            <table data-sticky-labels class="min-w-full text-sm">
+                <thead class="bg-gray-50 text-xs text-gray-500 dark:bg-gray-900/40 dark:text-gray-400">
+                    <tr class="tracking-wide uppercase">
+                        <th class="px-3 py-2 text-left">Slot</th>
+                        <th class="px-2 py-2">Items</th>
+                        {% for label in breakdown_labels %}
+                            <th class="px-2 py-2">{{ label }}</th>
+                        {% endfor %}
+                        {% for pair in pairs %}
+                            <th class="px-2 py-2 normal-case">{{ stats.stat_label(pair, false, "font-normal") }}</th>
+                        {% endfor %}
+                        <th class="px-2 py-2">Other</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 dark:divide-gray-800 *:even:bg-gray-50 dark:*:even:bg-gray-900/40">
+                    {% for row in slot_rows %}
+                        <tr>
+                            <td class="px-3 py-1.5 whitespace-nowrap">
+                                <a href="{{ row.href }}" class="inline-flex items-center gap-2 hover:underline">{{ stats.slot_icon(row.slot) }}{{ row.label }}</a>
+                            </td>
+                            {% if row.gap %}
+                                {{ stats.heat_cell(row.gap) }}
+                            {% else %}
+                                <td class="px-2 py-1.5 text-center font-semibold tabular-nums">{{ row.items }}</td>
+                            {% endif %}
+                            {% for count in row.by_source %}
+                                <td class="px-2 py-1.5 text-center text-gray-600 tabular-nums dark:text-gray-400">{{ count }}</td>
+                            {% endfor %}
+                            {% for cell in row.cells %}
+                                {{ stats.heat_cell(cell) }}
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endcall %}
+</div>
+{% endblock %}

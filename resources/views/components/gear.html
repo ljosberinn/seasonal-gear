@@ -1,0 +1,55 @@
+{#- `placeholder` keeps the space of a missing icon, so names in a column line up. -#}
+{%- macro achievement_icon(image, class="", placeholder=false) -%}
+{%- if image -%}
+<img src="https://wow.zamimg.com/images/wow/icons/medium/{{ image }}.jpg" alt="" width="20" height="20" class="size-5 shrink-0 rounded-sm{{ ' ' ~ class if class }}">
+{%- elif placeholder -%}
+<span class="size-5 shrink-0{{ ' ' ~ class if class }}"></span>
+{%- endif -%}
+{%- endmacro -%}
+
+{#- Links can't nest, so the set link is laid over the item link's grid area instead. The item link
+    keeps a box of its own, which Wowhead's tooltips need, and subgrids into the rows its icon spans.
+    The grid fits its content so that box, which is also the tooltip's hover area, ends with the text. -#}
+{%- macro item_link(row) -%}
+{%- set quality_classes = {4: "text-purple-700 dark:text-purple-400", 3: "text-blue-700 dark:text-blue-400", 2: "text-green-700 dark:text-green-400"} -%}
+<div class="grid w-fit grid-cols-[auto_1fr] gap-x-2">
+    <a href="{{ row.href }}"{% if row.wowhead %} data-wowhead="{{ row.wowhead }}"{% endif %} class="group col-span-full row-start-1 grid grid-cols-subgrid grid-rows-subgrid items-center [&_.iconmedium]:row-span-full {{ ['row-span-1', 'row-span-2', 'row-span-3'][(1 if row.item_set else 0) + (1 if row.embellished else 0)] }}" target="_blank" rel="noopener">
+        {# Wowhead's script prepends the item icon in here #}
+        <span class="col-start-2 justify-self-start font-medium group-hover:underline{% if row.quality in quality_classes %} {{ quality_classes[row.quality] }}{% endif %}">{{ row.name }}</span>
+        {% if row.embellished %}
+            <span class="col-start-2 text-xs text-gray-500 dark:text-gray-400{% if row.item_set %} row-start-3{% endif %}">Embellished</span>
+        {% endif %}
+    </a>
+    {% if row.item_set %}
+        <a href="{{ row.item_set.href }}" title="Show only this set" class="col-start-2 row-start-2 justify-self-start text-xs text-gray-500 hover:text-primary-700 hover:underline dark:text-gray-400 dark:hover:text-primary-400">{{ row.item_set.name }}</a>
+    {% endif %}
+</div>
+{%- endmacro -%}
+
+{%- macro item_stats(row) -%}
+{#- same identity colors as the stat filter chips on the gear page -#}
+{%- set stats = {
+    "crit": {"label": "Crit", "text": "text-red-600 dark:text-red-400"},
+    "haste": {"label": "Haste", "text": "text-amber-700 dark:text-amber-400"},
+    "mastery": {"label": "Mastery", "text": "text-purple-600 dark:text-purple-400"},
+    "vers": {"label": "Vers", "text": "text-green-700 dark:text-green-400"},
+} -%}
+<div class="flex flex-wrap gap-x-3">
+    {% if row.choice %}
+        {# crafters pick these secondaries through reagents, while drops roll them #}
+        <span class="text-gray-500 dark:text-gray-400">{{ row.choice }}</span>
+    {% elif row.secondaries %}
+        <span class="whitespace-nowrap">
+            {% for ranked in row.secondaries %}
+                {% if ranked.relation %}
+                    <span class="text-gray-500 dark:text-gray-400">{{ ranked.relation }}</span>
+                {% endif %}
+                <span class="{{ stats[ranked.stat].text }}{% if ranked.highlighted %} font-semibold{% endif %}">{{ stats[ranked.stat].label }}</span>
+            {% endfor %}
+        </span>
+    {% endif %}
+</div>
+{% if row.extras %}
+    <div class="text-xs text-gray-500 dark:text-gray-400">{{ row.extras }}</div>
+{% endif %}
+{%- endmacro -%}
