@@ -121,6 +121,18 @@ fn fills_in_description_variables() {
             "Restores 1345 mana over 27 sec. Must remain seated while drinking.",
         ),
         (
+            "the total of a regeneration aura without a period",
+            vec![Spell {
+                duration: Some(30000),
+                ..spell(
+                    1135,
+                    "Restores $o1 mana over $d.  Must remain seated while drinking.",
+                    vec![aura(415.0, 85)],
+                )
+            }],
+            "Restores 2490 mana over 30 sec. Must remain seated while drinking.",
+        ),
+        (
             "a divided negative value",
             vec![spell(
                 24429,
@@ -201,6 +213,20 @@ fn reports_variables_it_cannot_fill_in() {
 
     assert_eq!(descriptions.render(419_417).as_deref(), Some("Returns you to ?."));
     assert_eq!(descriptions.unresolved_spells(), [419_417]);
+}
+
+#[test]
+fn reports_only_variables_of_items_it_keeps() {
+    let exports = Exports::new();
+    exports.write(
+        &[(900_001, "Poor Ring", 4, 0, 0, 45, 40, 11, -1, &[(7, 6428)])],
+        &[(900_001, 0, 419_417, -1)],
+        &[spell(419_417, "Returns you to $z.", vec![])],
+    );
+    let dataset = ForeverResolver::new(&exports.db2(), 60).resolve(BUILD).unwrap();
+
+    assert!(dataset.items.is_empty());
+    assert!(dataset.unresolved_spells.is_empty());
 }
 
 const USE: i64 = 0;
