@@ -8,7 +8,7 @@ WORKDIR /app
 COPY Cargo.toml Cargo.lock ./
 RUN mkdir src \
     && echo 'use mimalloc as _; fn main() {}' > src/main.rs \
-    && echo 'use laravel as _;' > src/lib.rs \
+    && echo 'use csv as _; use laravel as _;' > src/lib.rs \
     && cargo build --release --locked \
     && rm -rf src
 
