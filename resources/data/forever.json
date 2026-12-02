@@ -15342,7 +15342,7 @@
             "effects": [
                 {
                     "trigger": "use",
-                    "text": "Restores ? mana over 30 sec. Must remain seated while drinking. (10 Min Cooldown)"
+                    "text": "Restores 2490 mana over 30 sec. Must remain seated while drinking. (10 Min Cooldown)"
                 }
             ],
             "effectCategories": {
