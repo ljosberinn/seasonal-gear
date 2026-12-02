@@ -1,18 +1,18 @@
 {
     "build": "1.60.1.71139",
     "hotfixes": {
-        "Item": "2026-11-26 04:47:19",
-        "ItemEffect": "2026-11-25 21:19:13",
-        "ItemSparse": "2026-11-26 04:47:19",
+        "Item": "2026-12-01 21:52:16",
+        "ItemEffect": "2026-12-01 17:14:14",
+        "ItemSparse": "2026-12-01 21:52:16",
         "ItemXItemEffect": "2026-11-25 21:19:13",
-        "Spell": "2026-12-01 01:33:14",
-        "SpellAuraOptions": "2026-11-26 00:19:16",
+        "Spell": "2026-12-01 21:56:15",
+        "SpellAuraOptions": "2026-12-01 21:56:15",
         "SpellDescriptionVariables": "2026-11-25 21:19:13",
         "SpellDuration": "2026-11-25 21:19:13",
-        "SpellEffect": "2026-11-30 22:44:16",
-        "SpellMisc": "2026-12-01 01:33:14",
+        "SpellEffect": "2026-12-01 21:56:15",
+        "SpellMisc": "2026-12-01 21:52:16",
         "SpellRadius": "2026-11-25 21:19:13",
-        "SpellTargetRestrictions": "2026-11-26 00:19:16",
+        "SpellTargetRestrictions": "2026-12-01 21:56:15",
         "SpellXDescriptionVariables": "2026-11-25 21:19:13"
     },
     "ratingsPerPercent": {
@@ -160033,7 +160033,7 @@
             "effects": [
                 {
                     "trigger": "use",
-                    "text": "Restores 835 mana over 24 sec. Must remain seated while drinking. (10 Min Cooldown)"
+                    "text": "Restores 1046 mana over 24 sec. Must remain seated while drinking. (10 Min Cooldown)"
                 }
             ],
             "effectCategories": {
@@ -162800,7 +162800,7 @@
             "inventoryType": 1,
             "slot": "head",
             "classId": 4,
-            "subclassId": 1,
+            "subclassId": 0,
             "allowableClass": -1,
             "stats": [],
             "effects": [
@@ -163459,10 +163459,11 @@
             "subclassId": 2,
             "allowableClass": 1024,
             "stats": {
-                "agi": 8,
-                "str": 15,
-                "int": 12,
-                "sta": 18,
+                "agi": 12,
+                "str": 11,
+                "int": 11,
+                "sta": 14,
+                "expertise": 9,
                 "nature-resistance": 7
             },
             "effects": [],
@@ -163527,10 +163528,10 @@
             "subclassId": 2,
             "allowableClass": 1024,
             "stats": {
-                "str": 13,
-                "sta": 16,
+                "str": 15,
+                "sta": 18,
                 "defense": 7,
-                "dodge": 12,
+                "hit": 7,
                 "nature-resistance": 7
             },
             "effects": [],
@@ -163799,10 +163800,11 @@
             "subclassId": 3,
             "allowableClass": 64,
             "stats": {
-                "str": 14,
-                "int": 12,
-                "sta": 15,
-                "spell-power": 13,
+                "agi": 11,
+                "str": 12,
+                "int": 11,
+                "sta": 14,
+                "hit": 9,
                 "nature-resistance": 7
             },
             "effects": [],
@@ -185618,7 +185620,7 @@
             "effects": [
                 {
                     "trigger": "use",
-                    "text": "Restores 1345 mana over 27 sec. Must remain seated while drinking. (10 Min Cooldown)"
+                    "text": "Restores 1679 mana over 27 sec. Must remain seated while drinking. (10 Min Cooldown)"
                 }
             ],
             "effectCategories": {
