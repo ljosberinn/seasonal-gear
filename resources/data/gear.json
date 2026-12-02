@@ -1,6 +1,14 @@
 {
     "build": "12.1.7.71263",
-    "hotfixes": [],
+    "hotfixes": {
+        "Achievement": "2026-12-02 23:42:17",
+        "Item": "2026-12-02 23:42:17",
+        "ItemSparse": "2026-12-02 23:42:17",
+        "ModifierTree": "2026-12-02 23:42:17",
+        "PlayerCondition": "2026-12-02 23:42:17",
+        "Spell": "2026-12-02 23:42:17",
+        "WorldStateExpression": "2026-12-02 23:42:17"
+    },
     "season": {
         "slug": "midnight-season-2",
         "name": "Midnight Season 2"
