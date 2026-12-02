@@ -4,7 +4,3 @@
 *.html diff=html
 *.md diff=markdown
 *.rs diff=rust
-
-/.github export-ignore
-CHANGELOG.md export-ignore
-.styleci.yml export-ignore

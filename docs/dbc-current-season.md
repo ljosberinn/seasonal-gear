@@ -317,11 +317,10 @@ Curve 92181 maps pre-squish ilvls (e.g. 571 → 80, 730 → 170). It only matter
 ## Caveats
 
 1. **DB2 can't tell which season is active right now.** Season dates live on the server.
-   `TimeEventData` exists but only has 5 rows for an unrelated event (901). The prototype
-   picks the condition group with the highest start TE. That breaks when next season's rows
-   ship to live before the season starts. Recommendation: pin the season in project config
-   by start TimeEvent (or MythicPlusSeason ID) next to region start dates, and derive
-   everything else from DB2.
+   `TimeEventData` exists but only has 5 rows for an unrelated event (901). Picking the
+   condition group with the highest start TE breaks when next season's rows ship to live
+   before the season starts, so `src/import/gear/season.rs` pins the season by start
+   TimeEvent and everything else is derived from DB2.
 2. **Evaluating WSE in a window** needs "has TE x passed?" for other TEs. The heuristic is
    `passed(x) = x < seasonEndTE`, assuming TimeEvent IDs grow over time. That holds for every
    ID seen (574 < 576 < 600 < 1525 < 1550 < 1552 < 1867 < 2771), but it isn't guaranteed.
@@ -329,7 +328,7 @@ Curve 92181 maps pre-squish ilvls (e.g. 571 → 80, 730 → 170). It only matter
    under the closed window. To reproduce a past season, extract from a build pinned to that
    season (the old Remix app pinned builds per season).
 4. **Difficulty filtering matters.** Temple of Sethraliss has the old helm 159374 limited to
-   Normal (1), and the current version 239035 on Heroic/Mythic (2, 23). The prototype keeps
+   Normal (1), and the current version 239035 on Heroic/Mythic (2, 23). The import keeps
    a row if it has no JIXD rows, or if its difficulties overlap {23} for dungeons or
    {14, 15, 16, 17} for raids. Timewalking is 24.
 5. **Item filter:** `Item.ClassID` 2 (weapon) or 4 (armor), plus 15/0 tier tokens (e.g. Venom*
@@ -337,26 +336,12 @@ Curve 92181 maps pre-squish ilvls (e.g. 571 → 80, 730 → 170). It only matter
 6. `JournalEncounterItem.Flags` meaning is unconfirmed. Seen: 0x2 on legacy dungeon rows and
    some special drops, 0x4 on decor/recipes, 0x8 on very rare weapons.
    `FactionMask` is -1 everywhere checked.
-7. Tier tokens → class set items isn't covered here. Old app used `ItemSet` IDs per season.
 
-## Suggested PHP shape
+## Implementation
 
-Per build: download JournalTier, JournalTierXInstance, JournalInstance, JournalEncounter,
-JournalEncounterItem, JournalItemXDifficulty, PlayerCondition, ModifierTree,
-WorldStateExpression, MythicPlusSeason, Map, Item, ItemSparse. Optionally add
-MythicPlusSeasonTrackedMap, MapChallengeMode and DisplaySeason for cross-checks.
-For ilvl/stats, also download:
-
-- DB2: ItemXBonusTree, ItemBonusTreeNode, ItemBonus, ItemBonusListGroup, ItemBonusListGroupEntry, ItemScalingConfig, RandPropPoints, ChallengeModeItemBonusOverride.
-- Game tables from CASC: StaminaMultByILvl, CombatRatingsMultByILvl. Optional: ItemSocketCostPerLevel, SharedString, ItemExtendedCost.
-
-1. Config: season slug → start TimeEvent (e.g. 1552), plus region dates.
-2. Find tier with `Expansion = 9000`. Keep JTXI rows whose condition's ModifierTree has a
-   Type 289 / Operator 2 child with Asset = configured start TE. Read the end TE from the
-   Operator 3 sibling.
-3. Instances → encounters → JEI. Filter by WSE (small decoder, ~30 lines), JIXD difficulty,
-   and item class.
-4. Optionally assert that the resulting dungeon maps equal MythicPlusSeasonTrackedMap for the
-   matching DisplaySeason. This catches Blizzard reshuffling the tier.
-
-A JS prototype of steps 2–3 lives in the session scratchpad (`resolve.cjs`, `wse.cjs`, `lib.cjs`).
+- `src/import/wago.rs`: the DB2 tables (`TABLES`) and CASC game tables (`GAME_TABLES`) each build downloads.
+- `src/import/gear/season.rs`: the pinned season, by start TimeEvent, plus the values DB2 doesn't hold.
+- `src/import/gear/mod.rs`: `SeasonResolver` walks the chain above, filtering by WSE, JIXD difficulty and
+  item class, and traces tier tokens and lieutenant drops.
+- `src/import/gear/world_state.rs`: the WSE decoder.
+- `src/import/gear/stats.rs`: item level and stat scaling.
