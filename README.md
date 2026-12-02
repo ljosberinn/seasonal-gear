@@ -21,7 +21,7 @@ cargo test
 
 ## Data
 
-The item datasets in `resources/data/` are generated from the game's client data on [wago.tools](https://wago.tools). A scheduled workflow (`.github/workflows/refresh-gear-data.yml`) refreshes them every six hours and commits any change, which deploys it.
+The item datasets in `resources/data/` are generated from the game's client data on [wago.tools](https://wago.tools). A scheduled workflow (`.github/workflows/refresh-gear-data.yml`) refreshes them every ten minutes and commits any change, which deploys it.
 
 ```shell
 cargo run --release -- gear:import
