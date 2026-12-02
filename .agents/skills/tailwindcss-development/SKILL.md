@@ -1,6 +1,6 @@
 ---
 name: tailwindcss-development
-description: "Always invoke when the user's message includes 'tailwind' in any form. Also invoke for: building responsive grid layouts (multi-column card grids, product grids), flex/grid page structures (dashboards with sidebars, fixed topbars, mobile-toggle navs), styling UI components (cards, tables, navbars, pricing sections, forms, inputs, badges), adding dark mode variants, fixing spacing or typography, and Tailwind v3/v4 work. The core use case: writing or fixing Tailwind utility classes in HTML templates (Blade, JSX, Vue). Skip for backend PHP logic, database queries, API routes, JavaScript with no HTML/CSS component, CSS file audits, build tool configuration, and vanilla CSS."
+description: "Always invoke when the user's message includes 'tailwind' in any form. Also invoke for: building responsive grid layouts (multi-column card grids, product grids), flex/grid page structures (dashboards with sidebars, fixed topbars, mobile-toggle navs), styling UI components (cards, tables, navbars, pricing sections, forms, inputs, badges), adding dark mode variants, fixing spacing or typography, and Tailwind v3/v4 work. The core use case: writing or fixing Tailwind utility classes in the MiniJinja templates under resources/views and in class names that handlers build. Skip for backend Rust logic, routes, JavaScript with no HTML/CSS component, CSS file audits, build tool configuration, and vanilla CSS."
 license: MIT
 metadata:
   author: laravel
@@ -8,14 +8,11 @@ metadata:
 
 # Tailwind CSS development
 
-## Documentation
-
-Use `search-docs` for detailed Tailwind CSS v4 patterns and documentation.
-
 ## Basic usage
 
 - Use Tailwind CSS classes to style HTML. Before introducing new patterns, check and follow the project's existing Tailwind conventions.
-- Offer to extract repeated patterns into components that match the project's conventions, such as Blade, JSX, or Vue components.
+- Offer to extract repeated patterns into MiniJinja macros in `resources/views/components/`.
+- Tailwind scans `resources/` and `src/http/` (`@source` in `resources/css/app.css`), so write class names built in handlers out in full; never assemble them from fragments.
 - Consider class placement, order, priority, and defaults. Remove redundant classes, add classes to parent or child elements carefully to reduce repetition, and group elements logically.
 
 ## Tailwind CSS v4 specifics
@@ -78,7 +75,7 @@ Use `gap` utilities instead of margins for spacing between siblings:
 
 ## Dark mode
 
-If existing pages and components support dark mode, new pages and components must support it the same way, typically using the `dark:` variant:
+If existing pages and components support dark mode, new pages and components must support it the same way, using the `dark:` variant, which `resources/css/app.css` binds to an `html.dark` class:
 
 <!-- Dark Mode -->
 ```html
