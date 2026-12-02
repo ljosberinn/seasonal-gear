@@ -117,7 +117,10 @@ jobs:
     permissions:
       contents: write
     steps:
+      # Full history, so the commit can be rebased onto commits pushed during the run.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: actions/download-artifact@v8
         with:
@@ -156,4 +159,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "$message"
+          git pull --rebase --quiet
           git push
