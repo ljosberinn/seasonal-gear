@@ -17,6 +17,12 @@ use crate::support::{number_format, round};
 /// `$@spelldesc` can nest; Wowhead stops at a few levels too.
 const MAX_DEPTH: u32 = 3;
 
+/// `SpellEffect.EffectAura` values for health and power regeneration, whose points are per five
+/// seconds without a period of their own, e.g. drinks writing `${($s1/5)*$d}` or `$/5;s1`.
+const AURA_MOD_REGEN: i64 = 84;
+const AURA_MOD_POWER_REGEN: i64 = 85;
+const REGEN_PERIOD: f64 = 5000.0;
+
 fn pattern(regex: &str) -> Regex {
     Regex::new(regex).expect("the pattern is valid")
 }
@@ -45,6 +51,7 @@ static OPERAND: LazyLock<Regex> =
 
 #[derive(Clone, Copy, Debug, Default)]
 struct Effect {
+    aura: i64,
     points: f64,
     variance: f64,
     period: f64,
@@ -53,6 +60,17 @@ struct Effect {
     chain_amplitude: f64,
     points_per_resource: f64,
     amplitude: f64,
+}
+
+impl Effect {
+    /// Milliseconds between ticks, for `$t` and `$o`.
+    fn tick_period(&self) -> Option<f64> {
+        if self.period > 0.0 {
+            Some(self.period)
+        } else {
+            matches!(self.aura, AURA_MOD_REGEN | AURA_MOD_POWER_REGEN).then_some(REGEN_PERIOD)
+        }
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default)]
@@ -110,6 +128,7 @@ impl SpellDescriptions {
                 spells.effects.entry(row.int("SpellID")).or_default().insert(
                     row.int("EffectIndex"),
                     Effect {
+                        aura: row.int("EffectAura"),
                         points: php::float(row.get("EffectBasePointsF")),
                         variance: php::float(row.get("Variance")),
                         period: php::float(row.get("EffectAuraPeriod")),
@@ -304,13 +323,11 @@ impl SpellDescriptions {
         match token.to_ascii_lowercase().as_str() {
             "s" | "m" | "w" => effect.map(|effect| effect.points),
             "o" => {
-                let effect = effect.filter(|effect| effect.period > 0.0)?;
+                let effect = effect?;
 
-                Some(effect.points * self.duration(spell_id)? * 1000.0 / effect.period)
+                Some(effect.points * self.duration(spell_id)? * 1000.0 / effect.tick_period()?)
             }
-            "t" => effect
-                .filter(|effect| effect.period > 0.0)
-                .map(|effect| effect.period / 1000.0),
+            "t" => effect.and_then(Effect::tick_period).map(|period| period / 1000.0),
             "a" => effect.map(|effect| self.radii.get(&effect.radius).copied().unwrap_or(0.0)),
             "x" => effect.map(|effect| effect.chain_targets as f64),
             "f" => effect.map(|effect| effect.chain_amplitude),

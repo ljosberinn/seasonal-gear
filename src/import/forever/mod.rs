@@ -5,7 +5,7 @@ pub mod bonuses;
 pub mod classifier;
 pub mod spells;
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::LazyLock;
 
 use indexmap::IndexMap;
@@ -111,16 +111,11 @@ impl<'a> ForeverResolver<'a> {
         let item_classes = self
             .db2
             .keyed("Item", "ID", |row| ITEM_CLASSES.contains(&row.int("ClassID")))?;
-        let spells = SpellDescriptions::new(self.db2)?;
-        let mut effects = self.effects(&item_classes, &spells, &EffectClassifier::new(self.db2)?)?;
-        let points = self.db2.keyed("RandPropPoints", "ID", |_| true)?;
-        let mut items = Vec::new();
-        let mut unknown_stats: BTreeMap<i64, usize> = BTreeMap::new();
+        let mut candidates = Vec::new();
 
         for row in self.db2.rows("ItemSparse")? {
             let row = row?;
             let item = item_classes.get(&row.int("ID"));
-            let quality = row.int("OverallQualityID");
             let slot = Slot::from_inventory_type(row.int("InventoryType"));
 
             // Requirements above the level cap only show up on placeholder items.
@@ -128,13 +123,26 @@ impl<'a> ForeverResolver<'a> {
                 continue;
             };
 
-            if quality < MIN_QUALITY
+            if row.int("OverallQualityID") < MIN_QUALITY
                 || row.int("RequiredLevel") > self.max_level
                 || PLACEHOLDER_ITEM.is_match(row.get("Display_lang"))
             {
                 continue;
             }
 
+            candidates.push((row, item, slot));
+        }
+
+        // Rendering only these items' effects keeps unshipped items out of the unresolved spell report.
+        let candidate_ids = candidates.iter().map(|(row, _, _)| row.int("ID")).collect();
+        let spells = SpellDescriptions::new(self.db2)?;
+        let mut effects = self.effects(&candidate_ids, &spells, &EffectClassifier::new(self.db2)?)?;
+        let points = self.db2.keyed("RandPropPoints", "ID", |_| true)?;
+        let mut items = Vec::new();
+        let mut unknown_stats: BTreeMap<i64, usize> = BTreeMap::new();
+
+        for (row, item, slot) in candidates {
+            let quality = row.int("OverallQualityID");
             let budget = points.get(&row.int("ItemLevel")).map_or(0, |points| {
                 points.int(&budget_column(quality, row.int("InventoryType")))
             });
@@ -207,7 +215,7 @@ impl<'a> ForeverResolver<'a> {
     /// Each item's use, equip and chance on hit effects in tooltip order, by item ID.
     fn effects(
         &self,
-        items: &IndexMap<i64, super::db2::Row>,
+        items: &HashSet<i64>,
         spells: &SpellDescriptions,
         classifier: &EffectClassifier,
     ) -> laravel::Result<IndexMap<i64, ItemEffects>> {
@@ -216,7 +224,7 @@ impl<'a> ForeverResolver<'a> {
         for row in self.db2.rows("ItemXItemEffect")? {
             let row = row?;
 
-            if items.contains_key(&row.int("ItemID")) {
+            if items.contains(&row.int("ItemID")) {
                 links
                     .entry(row.int("ItemEffectID"))
                     .or_default()
