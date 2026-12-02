@@ -1,16 +1,16 @@
 {
     "build": "1.60.1.71139",
     "hotfixes": {
-        "Item": "2026-12-01 21:52:16",
-        "ItemEffect": "2026-12-01 17:14:14",
-        "ItemSparse": "2026-12-01 21:52:16",
+        "Item": "2026-12-02 03:08:21",
+        "ItemEffect": "2026-12-02 03:08:21",
+        "ItemSparse": "2026-12-02 03:08:21",
         "ItemXItemEffect": "2026-11-25 21:19:13",
-        "Spell": "2026-12-01 21:56:15",
+        "Spell": "2026-12-02 03:08:21",
         "SpellAuraOptions": "2026-12-01 21:56:15",
         "SpellDescriptionVariables": "2026-11-25 21:19:13",
         "SpellDuration": "2026-11-25 21:19:13",
         "SpellEffect": "2026-12-01 21:56:15",
-        "SpellMisc": "2026-12-01 21:52:16",
+        "SpellMisc": "2026-12-02 03:08:21",
         "SpellRadius": "2026-11-25 21:19:13",
         "SpellTargetRestrictions": "2026-12-01 21:56:15",
         "SpellXDescriptionVariables": "2026-11-25 21:19:13"
@@ -162800,7 +162800,7 @@
             "inventoryType": 1,
             "slot": "head",
             "classId": 4,
-            "subclassId": 0,
+            "subclassId": 1,
             "allowableClass": -1,
             "stats": [],
             "effects": [
