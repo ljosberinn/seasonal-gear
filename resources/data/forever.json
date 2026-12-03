@@ -1,9 +1,9 @@
 {
     "build": "1.60.1.71139",
     "hotfixes": {
-        "Item": "2026-12-02 03:08:21",
+        "Item": "2026-12-03 00:23:20",
         "ItemEffect": "2026-12-02 03:08:21",
-        "ItemSparse": "2026-12-02 03:08:21",
+        "ItemSparse": "2026-12-03 00:23:20",
         "ItemXItemEffect": "2026-11-25 21:19:13",
         "Spell": "2026-12-02 03:08:21",
         "SpellAuraOptions": "2026-12-01 21:56:15",
@@ -163459,11 +163459,10 @@
             "subclassId": 2,
             "allowableClass": 1024,
             "stats": {
-                "agi": 12,
-                "str": 11,
-                "int": 11,
-                "sta": 14,
-                "expertise": 9,
+                "agi": 8,
+                "str": 15,
+                "int": 12,
+                "sta": 18,
                 "nature-resistance": 7
             },
             "effects": [],
@@ -163528,10 +163527,10 @@
             "subclassId": 2,
             "allowableClass": 1024,
             "stats": {
-                "str": 15,
-                "sta": 18,
+                "str": 13,
+                "sta": 16,
                 "defense": 7,
-                "hit": 7,
+                "dodge": 12,
                 "nature-resistance": 7
             },
             "effects": [],
@@ -163800,11 +163799,10 @@
             "subclassId": 3,
             "allowableClass": 64,
             "stats": {
-                "agi": 11,
-                "str": 12,
-                "int": 11,
-                "sta": 14,
-                "hit": 9,
+                "str": 14,
+                "int": 12,
+                "sta": 15,
+                "spell-power": 13,
                 "nature-resistance": 7
             },
             "effects": [],
