@@ -14,7 +14,7 @@ use tokio::io::AsyncWriteExt;
 use super::db2::Db2Directory;
 use crate::config::Gear;
 
-pub const TABLES: [&str; 30] = [
+pub const TABLES: [&str; 31] = [
     "Achievement",
     "ChallengeModeItemBonusOverride",
     "CraftingData",
@@ -26,6 +26,7 @@ pub const TABLES: [&str; 30] = [
     "ItemBonusTreeNode",
     "ItemEffect",
     "ItemLimitCategory",
+    "ItemNameDescription",
     "ItemScalingConfig",
     "ItemSet",
     "ItemSparse",

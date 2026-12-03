@@ -13,16 +13,18 @@ pub enum SourceType {
     Delve,
     World,
     Crafted,
+    Fabled,
 }
 
 impl SourceType {
-    pub const ALL: [Self; 6] = [
+    pub const ALL: [Self; 7] = [
         Self::Raid,
         Self::Tier,
         Self::Dungeon,
         Self::Delve,
         Self::World,
         Self::Crafted,
+        Self::Fabled,
     ];
 
     /// Picked when the request names no sources.
@@ -40,6 +42,7 @@ impl SourceType {
             Self::Delve => "delve",
             Self::World => "world",
             Self::Crafted => "crafted",
+            Self::Fabled => "fabled",
         }
     }
 
@@ -51,6 +54,7 @@ impl SourceType {
             Self::Delve => "Delves",
             Self::World => "World",
             Self::Crafted => "Crafted",
+            Self::Fabled => "Fabled",
         }
     }
 
@@ -63,8 +67,9 @@ impl SourceType {
         sources.len() == Self::DEFAULTS.len() && Self::DEFAULTS.iter().all(|source| sources.contains(source))
     }
 
-    pub fn are_all(sources: &[Self]) -> bool {
-        Self::ALL.iter().all(|source| sources.contains(source))
+    /// Whether `sources` covers every type in `shown`, the ones the catalog has items for.
+    pub fn are_all(sources: &[Self], shown: &[Self]) -> bool {
+        shown.iter().all(|source| sources.contains(source))
     }
 }
 

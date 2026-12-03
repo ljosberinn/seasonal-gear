@@ -22,6 +22,9 @@ pub struct Season {
     pub min_group: i64,
     /// Bonus tree shared by tier pieces and catalyst-only pieces.
     pub catalyst_bonus_trees: &'static [i64],
+    /// Bonus tree of the Fabled gear the Catalyst makes from Fabled Embers, which happens
+    /// server-side, so DB2 doesn't tie the embers to the gear.
+    pub fabled_bonus_trees: &'static [i64],
     pub crafted: Crafted,
 }
 
@@ -62,6 +65,7 @@ static SEASON: Season = Season {
     ascendant_bonus_lists: &[12848, 12856],
     min_group: 617,
     catalyst_bonus_trees: &[5997],
+    fabled_bonus_trees: &[],
     crafted: Crafted {
         quality_bonus_list: 12497,
         reagent_bonus_list: 13751,
@@ -103,6 +107,7 @@ static PTR_SEASON: Option<Season> = Some(Season {
     ascendant_bonus_lists: &[],
     min_group: 629,
     catalyst_bonus_trees: &[6144],
+    fabled_bonus_trees: &[6191],
     crafted: Crafted {
         quality_bonus_list: 12497,
         reagent_bonus_list: 14087,

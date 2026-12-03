@@ -1,13 +1,40 @@
 use laravel::testing::prelude::*;
 
-const ALL_SOURCES: [(&str, &str); 6] = [
+const ALL_SOURCES: [(&str, &str); 7] = [
     ("sources[]", "raid"),
     ("sources[]", "tier"),
     ("sources[]", "dungeon"),
     ("sources[]", "delve"),
     ("sources[]", "world"),
     ("sources[]", "crafted"),
+    ("sources[]", "fabled"),
 ];
+
+fn with_ptr() -> Application {
+    app::testing::configure()
+        .with_env("GEAR_PTR_DATA_PATH", "tests/fixtures/ptr.json")
+        .create()
+}
+
+#[laravel::test(app = with_ptr)]
+async fn lists_the_stat_sets_fabled_items_roll(app: Application) {
+    app.get("/ptr?sources%5B%5D=fabled")
+        .await
+        .assert_ok()
+        .assert_see(r#"value="fabled""#)
+        .assert_see("Protocloak of Thulian Order")
+        .assert_see("Rolls one of")
+        .assert_see_in_order(&["+54 Chronosurge, +56 Vigilance", "+61 Warding, +52 Readiness"]);
+}
+
+#[laravel::test]
+async fn shows_only_source_types_the_season_has(app: Application) {
+    app.get("/retail")
+        .await
+        .assert_ok()
+        .assert_see(r#"value="crafted""#)
+        .assert_dont_see(r#"value="fabled""#);
+}
 
 fn retail(path: &str, query: &[(&str, &str)]) -> String {
     let query = form_urlencoded::Serializer::new(String::new())

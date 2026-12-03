@@ -22,6 +22,7 @@ impl Preview {
         season: &str,
         item_sets: &IndexMap<u32, &str>,
         encounters: &IndexMap<i64, String>,
+        shown_sources: &[SourceType],
     ) -> Self {
         let class = filter.class;
         let audience = match (class, spec) {
@@ -43,7 +44,7 @@ impl Preview {
             description.push_str(&format!(" using {}", stats.join("/")));
         }
 
-        if filter.encounter.is_none() && SourceType::are_all(&filter.sources) {
+        if filter.encounter.is_none() && SourceType::are_all(&filter.sources, shown_sources) {
             description.push_str(" from all sources");
         } else if filter.encounter.is_some() || !SourceType::are_defaults(&filter.sources) {
             let names: Vec<&str> = SourceType::ALL
