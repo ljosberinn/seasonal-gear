@@ -115,7 +115,9 @@ pub async fn import_gear(
                 .chain(dataset.encounters.values().map(|encounter| encounter.achievement_id))
                 .filter(|id| *id != 0)
                 .collect();
-            let icons = wowhead.achievement_icons(&achievement_ids).await;
+            let icons = wowhead
+                .achievement_icons(dataset.wowhead_path.as_deref(), &achievement_ids)
+                .await;
 
             for instance in dataset.instances.values_mut() {
                 instance.icon = instance.achievement_id.and_then(|id| icons.get(&id).cloned());
