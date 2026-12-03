@@ -100158,6 +100158,87 @@
             "itemSet": null
         },
         {
+            "id": 284155,
+            "name": "Forged Order Breastplate",
+            "slot": "chest",
+            "inventoryType": 5,
+            "classId": 4,
+            "subclassId": 4,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "str",
+                "int"
+            ],
+            "secondaries": {
+                "crit": 4861,
+                "haste": 2139
+            },
+            "choiceStats": false,
+            "statRolls": [
+                [
+                    {
+                        "name": "Chronosurge",
+                        "amount": 54
+                    },
+                    {
+                        "name": "Vigilance",
+                        "amount": 56
+                    }
+                ],
+                [
+                    {
+                        "name": "Critical Overpower",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Spirit",
+                        "amount": 54
+                    }
+                ],
+                [
+                    {
+                        "name": "Reaping",
+                        "amount": 57
+                    },
+                    {
+                        "name": "Grit",
+                        "amount": 52
+                    }
+                ],
+                [
+                    {
+                        "name": "Warding",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Readiness",
+                        "amount": 52
+                    }
+                ]
+            ],
+            "itemLevel": 389,
+            "tracks": {
+                "myth": {
+                    "bonusList": 13955,
+                    "itemLevel": 389
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "primary": 315,
+                "sta": 7331,
+                "crit": 170,
+                "haste": 75
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
             "id": 284219,
             "name": "Granite Ritual Cuirass",
             "slot": "chest",
@@ -101176,6 +101257,83 @@
             "sockets": 0,
             "onUse": false,
             "onEquip": true,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 285241,
+            "name": "Perfected Ingenuity Band",
+            "slot": "finger",
+            "inventoryType": 11,
+            "classId": 4,
+            "subclassId": 0,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [],
+            "secondaries": {
+                "mastery": 14250,
+                "crit": 3250
+            },
+            "choiceStats": false,
+            "statRolls": [
+                [
+                    {
+                        "name": "Chronosurge",
+                        "amount": 54
+                    },
+                    {
+                        "name": "Vigilance",
+                        "amount": 56
+                    }
+                ],
+                [
+                    {
+                        "name": "Critical Overpower",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Spirit",
+                        "amount": 54
+                    }
+                ],
+                [
+                    {
+                        "name": "Reaping",
+                        "amount": 57
+                    },
+                    {
+                        "name": "Grit",
+                        "amount": 52
+                    }
+                ],
+                [
+                    {
+                        "name": "Warding",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Readiness",
+                        "amount": 52
+                    }
+                ]
+            ],
+            "itemLevel": 389,
+            "tracks": {
+                "myth": {
+                    "bonusList": 13955,
+                    "itemLevel": 389
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "sta": 4124,
+                "mastery": 432,
+                "crit": 99
+            },
+            "sockets": 1,
+            "onUse": false,
+            "onEquip": false,
             "embellished": false,
             "itemSet": null
         },
@@ -113286,6 +113444,653 @@
                 "primary": 244,
                 "mastery": 163,
                 "vers": 163
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 288773,
+            "name": "Starbound Slippers",
+            "slot": "feet",
+            "inventoryType": 8,
+            "classId": 4,
+            "subclassId": 1,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "int"
+            ],
+            "secondaries": {
+                "haste": 4999,
+                "crit": 2001
+            },
+            "choiceStats": false,
+            "statRolls": [
+                [
+                    {
+                        "name": "Chronosurge",
+                        "amount": 54
+                    },
+                    {
+                        "name": "Vigilance",
+                        "amount": 56
+                    }
+                ],
+                [
+                    {
+                        "name": "Critical Overpower",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Spirit",
+                        "amount": 54
+                    }
+                ],
+                [
+                    {
+                        "name": "Reaping",
+                        "amount": 57
+                    },
+                    {
+                        "name": "Grit",
+                        "amount": 52
+                    }
+                ],
+                [
+                    {
+                        "name": "Warding",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Readiness",
+                        "amount": 52
+                    }
+                ]
+            ],
+            "itemLevel": 389,
+            "tracks": {
+                "myth": {
+                    "bonusList": 13955,
+                    "itemLevel": 389
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "primary": 236,
+                "sta": 5498,
+                "haste": 131,
+                "crit": 53
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 288774,
+            "name": "Robes of Celestial Wisdom",
+            "slot": "chest",
+            "inventoryType": 5,
+            "classId": 4,
+            "subclassId": 1,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "int"
+            ],
+            "secondaries": {
+                "mastery": 4944,
+                "crit": 2056
+            },
+            "choiceStats": false,
+            "statRolls": [
+                [
+                    {
+                        "name": "Chronosurge",
+                        "amount": 54
+                    },
+                    {
+                        "name": "Vigilance",
+                        "amount": 56
+                    }
+                ],
+                [
+                    {
+                        "name": "Critical Overpower",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Spirit",
+                        "amount": 54
+                    }
+                ],
+                [
+                    {
+                        "name": "Reaping",
+                        "amount": 57
+                    },
+                    {
+                        "name": "Grit",
+                        "amount": 52
+                    }
+                ],
+                [
+                    {
+                        "name": "Warding",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Readiness",
+                        "amount": 52
+                    }
+                ]
+            ],
+            "itemLevel": 389,
+            "tracks": {
+                "myth": {
+                    "bonusList": 13955,
+                    "itemLevel": 389
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "primary": 315,
+                "sta": 7331,
+                "mastery": 173,
+                "crit": 72
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 288775,
+            "name": "Eternal Dreamer's Clasp",
+            "slot": "waist",
+            "inventoryType": 6,
+            "classId": 4,
+            "subclassId": 2,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "agi",
+                "int"
+            ],
+            "secondaries": {
+                "crit": 4843,
+                "haste": 2157
+            },
+            "choiceStats": false,
+            "statRolls": [
+                [
+                    {
+                        "name": "Chronosurge",
+                        "amount": 54
+                    },
+                    {
+                        "name": "Vigilance",
+                        "amount": 56
+                    }
+                ],
+                [
+                    {
+                        "name": "Critical Overpower",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Spirit",
+                        "amount": 54
+                    }
+                ],
+                [
+                    {
+                        "name": "Reaping",
+                        "amount": 57
+                    },
+                    {
+                        "name": "Grit",
+                        "amount": 52
+                    }
+                ],
+                [
+                    {
+                        "name": "Warding",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Readiness",
+                        "amount": 52
+                    }
+                ]
+            ],
+            "itemLevel": 389,
+            "tracks": {
+                "myth": {
+                    "bonusList": 13955,
+                    "itemLevel": 389
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "primary": 236,
+                "sta": 5498,
+                "crit": 127,
+                "haste": 57
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 288776,
+            "name": "Tights of the Titanic Vigil",
+            "slot": "legs",
+            "inventoryType": 7,
+            "classId": 4,
+            "subclassId": 2,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "agi",
+                "int"
+            ],
+            "secondaries": {
+                "mastery": 4853,
+                "haste": 2147
+            },
+            "choiceStats": false,
+            "statRolls": [
+                [
+                    {
+                        "name": "Chronosurge",
+                        "amount": 54
+                    },
+                    {
+                        "name": "Vigilance",
+                        "amount": 56
+                    }
+                ],
+                [
+                    {
+                        "name": "Critical Overpower",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Spirit",
+                        "amount": 54
+                    }
+                ],
+                [
+                    {
+                        "name": "Reaping",
+                        "amount": 57
+                    },
+                    {
+                        "name": "Grit",
+                        "amount": 52
+                    }
+                ],
+                [
+                    {
+                        "name": "Warding",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Readiness",
+                        "amount": 52
+                    }
+                ]
+            ],
+            "itemLevel": 389,
+            "tracks": {
+                "myth": {
+                    "bonusList": 13955,
+                    "itemLevel": 389
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "primary": 315,
+                "sta": 7331,
+                "mastery": 170,
+                "haste": 75
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 288777,
+            "name": "Blooming Life Mantle",
+            "slot": "shoulder",
+            "inventoryType": 3,
+            "classId": 4,
+            "subclassId": 3,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "agi",
+                "int"
+            ],
+            "secondaries": {
+                "crit": 4726,
+                "haste": 2274
+            },
+            "choiceStats": false,
+            "statRolls": [
+                [
+                    {
+                        "name": "Chronosurge",
+                        "amount": 54
+                    },
+                    {
+                        "name": "Vigilance",
+                        "amount": 56
+                    }
+                ],
+                [
+                    {
+                        "name": "Critical Overpower",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Spirit",
+                        "amount": 54
+                    }
+                ],
+                [
+                    {
+                        "name": "Reaping",
+                        "amount": 57
+                    },
+                    {
+                        "name": "Grit",
+                        "amount": 52
+                    }
+                ],
+                [
+                    {
+                        "name": "Warding",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Readiness",
+                        "amount": 52
+                    }
+                ]
+            ],
+            "itemLevel": 389,
+            "tracks": {
+                "myth": {
+                    "bonusList": 13955,
+                    "itemLevel": 389
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "primary": 236,
+                "sta": 5498,
+                "crit": 124,
+                "haste": 60
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 288778,
+            "name": "Gaze of the Cosmic Watch",
+            "slot": "head",
+            "inventoryType": 1,
+            "classId": 4,
+            "subclassId": 3,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "agi",
+                "int"
+            ],
+            "secondaries": {
+                "mastery": 4942,
+                "crit": 2058
+            },
+            "choiceStats": false,
+            "statRolls": [
+                [
+                    {
+                        "name": "Chronosurge",
+                        "amount": 54
+                    },
+                    {
+                        "name": "Vigilance",
+                        "amount": 56
+                    }
+                ],
+                [
+                    {
+                        "name": "Critical Overpower",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Spirit",
+                        "amount": 54
+                    }
+                ],
+                [
+                    {
+                        "name": "Reaping",
+                        "amount": 57
+                    },
+                    {
+                        "name": "Grit",
+                        "amount": 52
+                    }
+                ],
+                [
+                    {
+                        "name": "Warding",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Readiness",
+                        "amount": 52
+                    }
+                ]
+            ],
+            "itemLevel": 389,
+            "tracks": {
+                "myth": {
+                    "bonusList": 13955,
+                    "itemLevel": 389
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "primary": 315,
+                "sta": 7331,
+                "mastery": 173,
+                "crit": 72
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 288779,
+            "name": "Grasps of the Shaper",
+            "slot": "hands",
+            "inventoryType": 10,
+            "classId": 4,
+            "subclassId": 4,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "str",
+                "int"
+            ],
+            "secondaries": {
+                "mastery": 4908,
+                "crit": 2092
+            },
+            "choiceStats": false,
+            "statRolls": [
+                [
+                    {
+                        "name": "Chronosurge",
+                        "amount": 54
+                    },
+                    {
+                        "name": "Vigilance",
+                        "amount": 56
+                    }
+                ],
+                [
+                    {
+                        "name": "Critical Overpower",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Spirit",
+                        "amount": 54
+                    }
+                ],
+                [
+                    {
+                        "name": "Reaping",
+                        "amount": 57
+                    },
+                    {
+                        "name": "Grit",
+                        "amount": 52
+                    }
+                ],
+                [
+                    {
+                        "name": "Warding",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Readiness",
+                        "amount": 52
+                    }
+                ]
+            ],
+            "itemLevel": 389,
+            "tracks": {
+                "myth": {
+                    "bonusList": 13955,
+                    "itemLevel": 389
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "primary": 236,
+                "sta": 5498,
+                "mastery": 129,
+                "crit": 55
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
+        },
+        {
+            "id": 288780,
+            "name": "Protocloak of Thulian Order",
+            "slot": "back",
+            "inventoryType": 16,
+            "classId": 4,
+            "subclassId": 1,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "agi",
+                "str",
+                "int"
+            ],
+            "secondaries": {
+                "haste": 4994,
+                "mastery": 2006
+            },
+            "choiceStats": false,
+            "statRolls": [
+                [
+                    {
+                        "name": "Chronosurge",
+                        "amount": 54
+                    },
+                    {
+                        "name": "Vigilance",
+                        "amount": 56
+                    }
+                ],
+                [
+                    {
+                        "name": "Critical Overpower",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Spirit",
+                        "amount": 54
+                    }
+                ],
+                [
+                    {
+                        "name": "Reaping",
+                        "amount": 57
+                    },
+                    {
+                        "name": "Grit",
+                        "amount": 52
+                    }
+                ],
+                [
+                    {
+                        "name": "Warding",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Readiness",
+                        "amount": 52
+                    }
+                ]
+            ],
+            "itemLevel": 389,
+            "tracks": {
+                "myth": {
+                    "bonusList": 13955,
+                    "itemLevel": 389
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "primary": 177,
+                "sta": 4124,
+                "haste": 98,
+                "mastery": 40
             },
             "sockets": 0,
             "onUse": false,
@@ -132204,6 +133009,15 @@
             "itemLevel": 380
         },
         {
+            "itemId": 284155,
+            "type": "fabled",
+            "instanceId": null,
+            "instance": null,
+            "encounterId": null,
+            "encounter": null,
+            "itemLevel": 389
+        },
+        {
             "itemId": 284219,
             "type": "world",
             "instanceId": null,
@@ -132372,6 +133186,15 @@
             "instance": "The Worldcore",
             "encounterId": 2908,
             "encounter": "Echo of Archaedas",
+            "itemLevel": 389
+        },
+        {
+            "itemId": 285241,
+            "type": "fabled",
+            "instanceId": null,
+            "instance": null,
+            "encounterId": null,
+            "encounter": null,
             "itemLevel": 389
         },
         {
@@ -134506,6 +135329,78 @@
             "encounterId": null,
             "encounter": null,
             "itemLevel": 367
+        },
+        {
+            "itemId": 288773,
+            "type": "fabled",
+            "instanceId": null,
+            "instance": null,
+            "encounterId": null,
+            "encounter": null,
+            "itemLevel": 389
+        },
+        {
+            "itemId": 288774,
+            "type": "fabled",
+            "instanceId": null,
+            "instance": null,
+            "encounterId": null,
+            "encounter": null,
+            "itemLevel": 389
+        },
+        {
+            "itemId": 288775,
+            "type": "fabled",
+            "instanceId": null,
+            "instance": null,
+            "encounterId": null,
+            "encounter": null,
+            "itemLevel": 389
+        },
+        {
+            "itemId": 288776,
+            "type": "fabled",
+            "instanceId": null,
+            "instance": null,
+            "encounterId": null,
+            "encounter": null,
+            "itemLevel": 389
+        },
+        {
+            "itemId": 288777,
+            "type": "fabled",
+            "instanceId": null,
+            "instance": null,
+            "encounterId": null,
+            "encounter": null,
+            "itemLevel": 389
+        },
+        {
+            "itemId": 288778,
+            "type": "fabled",
+            "instanceId": null,
+            "instance": null,
+            "encounterId": null,
+            "encounter": null,
+            "itemLevel": 389
+        },
+        {
+            "itemId": 288779,
+            "type": "fabled",
+            "instanceId": null,
+            "instance": null,
+            "encounterId": null,
+            "encounter": null,
+            "itemLevel": 389
+        },
+        {
+            "itemId": 288780,
+            "type": "fabled",
+            "instanceId": null,
+            "instance": null,
+            "encounterId": null,
+            "encounter": null,
+            "itemLevel": 389
         },
         {
             "itemId": 289485,
