@@ -76,6 +76,9 @@ pub struct Item {
     pub secondaries: IndexMap<String, u32>,
     /// Crafted items take whichever secondaries the crafter picks, and random-stat drops can roll any.
     pub choice_stats: bool,
+    /// Stat sets the item rolls one of, such as Fabled gear's Chronosurge and Vigilance.
+    #[serde(default)]
+    pub stat_rolls: Vec<Vec<RolledStat>>,
     /// The highest item level the item reaches.
     pub item_level: Option<u32>,
     /// The item's top rank by upgrade track key.
@@ -87,6 +90,12 @@ pub struct Item {
     pub on_equip: bool,
     pub embellished: bool,
     pub item_set: Option<ItemSet>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct RolledStat {
+    pub name: String,
+    pub amount: u32,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize)]
@@ -269,6 +278,14 @@ impl GearCatalog {
     /// Every raid boss in `raids()`, by journal encounter ID.
     pub fn raid_encounters(&self) -> IndexMap<i64, String> {
         self.raids().into_iter().flat_map(|raid| raid.encounters).collect()
+    }
+
+    /// Shown source types the dataset has items for; Fabled gear, for one, only exists some seasons.
+    pub fn source_types(&self) -> Vec<SourceType> {
+        SourceType::ALL
+            .into_iter()
+            .filter(|kind| self.sources.iter().any(|source| source.kind == Some(*kind)))
+            .collect()
     }
 
     pub fn instance(&self, id: i64) -> Option<&Instance> {

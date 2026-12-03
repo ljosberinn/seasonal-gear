@@ -71,6 +71,23 @@ Depths, The Underrot, Iron Docks, The Stonecore, and the raids The Worldcore and
 - No Ascendant bonus lists exist for Season 3.
 - World and delve drops move onto new trees through `ChallengeModeItemBonusOverride` once TE 2771 has passed: 5846/6019 → 6333 (delve), 5877/6066 → 6124 and 6065 → 6242 (world). Tree 6356 ("of the Lost Edict") uses the world trees' contexts, so it's counted as world.
 
+### Fabled gear
+
+The Catalyst in Silvermoon turns Fabled Embers (Mythic raid bosses, Mythic Keystone 16+), the Fabled Titan Framework (Xal'atath) and the Resplendent Fabled Ember (Keth'rezar) into Fabled gear. That happens server-side, so the gear is found through its bonus tree **6191**, pinned as `fabled_bonus_trees`. Its context-free nodes give:
+
+- list 13955: track 630 (type 34) at a fixed `ItemScalingConfig` 480 = 389, Myth rank 9, so the gear has no drop rank. The import reads ranks like these from an item's context-free lists.
+- list 14052: the "Fabled" name.
+- subtrees 6367, 6368, 6190 and 6192, of which the item rolls one. Each one's two lists pair an ItemBonus **type 44** with a type 23 on-equip effect, whose spell has no description:
+
+| Subtree | Stats |
+|---|---|
+| 6367 | Chronosurge 54, Vigilance 56 |
+| 6368 | Critical Overpower 61, Spirit 54 |
+| 6190 | Reaping 57, Grit 52 |
+| 6192 | Warding 61, Readiness 52 |
+
+Type 44's `Value_0` is the amount the tooltip shows and `Value_1` an `ItemNameDescription` for its name. The amounts don't go through the stat formula, and they match in-game tooltips at 389 as they are (Protocloak of Thulian Order: 54 Chronosurge, 56 Vigilance). Older lists use the type for flat labels too (Luck, Sustaining, Scourgebane).
+
 wago.tools serves 12.2's `Spell` with unnamed columns (`Field_12_2_0_71269_000_lang` …) until WoWDBDefs catches up. Matching spell IDs against 12.1.7 shows that 12.2 moved `Name_lang` from SpellName into Spell, ahead of `NameSubtext_lang`, `Description_lang` and `AuraDescription_lang`. `src/import/db2.rs` names them while the names are missing.
 
 ## WorldStateExpression gating on loot rows

@@ -224,6 +224,8 @@ pub(super) struct Row {
     type_label: &'static str,
     choice: Option<&'static str>,
     secondaries: Vec<RankedStat>,
+    /// Each stat set the item can roll, such as "+54 Chronosurge, +56 Vigilance".
+    rolls: Vec<String>,
     extras: String,
     sources: Vec<SourceCell>,
 }
@@ -260,6 +262,7 @@ impl Page {
     ) -> Self {
         let class = filter.class;
         let counts = catalog.counts(filter);
+        let shown_sources = catalog.source_types();
         let item_sets = catalog.item_sets();
         let raid_encounters = catalog.raid_encounters();
         let encounter_icons = catalog.encounter_icons();
@@ -334,6 +337,7 @@ impl Page {
                 &catalog.season.name,
                 &item_sets,
                 &raid_encounters,
+                &shown_sources,
             ),
             season: catalog.season.name.clone(),
             class_options: class_options(&base, query, class, spec),
@@ -344,12 +348,13 @@ impl Page {
             all_sources: Card {
                 href: sources_url(&SourceType::ALL, None),
                 label: "All Sources".to_owned(),
-                active: filter.encounter.is_none() && SourceType::are_all(&filter.sources),
+                active: filter.encounter.is_none() && SourceType::are_all(&filter.sources, &shown_sources),
                 count: counts.any_source,
                 icon: None,
             },
-            source_cards: SourceType::ALL
-                .into_iter()
+            source_cards: shown_sources
+                .iter()
+                .copied()
                 .map(|source| {
                     let encounters = (source == SourceType::Raid).then(|| encounter_flyout.take()).flatten();
                     // picking a boss shows only its loot, tier pieces from its tokens included
@@ -646,6 +651,16 @@ pub(super) fn row(
                 stat: stat.to_owned(),
                 relation: relation.map(|relation| relation.symbol()),
                 highlighted: highlighted.contains(&stat),
+            })
+            .collect(),
+        rolls: item
+            .stat_rolls
+            .iter()
+            .map(|roll| {
+                roll.iter()
+                    .map(|stat| format!("+{} {}", stat.amount, stat.name))
+                    .collect::<Vec<_>>()
+                    .join(", ")
             })
             .collect(),
         extras: extras.join(" | "),

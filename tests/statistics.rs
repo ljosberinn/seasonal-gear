@@ -1,6 +1,6 @@
 use laravel::testing::prelude::*;
 
-const ALL_SOURCES: &str = "sources%5B%5D=raid&amp;sources%5B%5D=tier&amp;sources%5B%5D=dungeon&amp;sources%5B%5D=delve&amp;sources%5B%5D=world&amp;sources%5B%5D=crafted";
+const ALL_SOURCES: &str = "sources%5B%5D=raid&amp;sources%5B%5D=tier&amp;sources%5B%5D=dungeon&amp;sources%5B%5D=delve&amp;sources%5B%5D=world&amp;sources%5B%5D=crafted&amp;sources%5B%5D=fabled";
 
 #[laravel::test]
 async fn summary_covers_only_raid_tier_set_and_dungeon_items(app: Application) {

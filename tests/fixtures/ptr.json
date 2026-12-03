@@ -659,6 +659,88 @@
                 "id": 9999,
                 "name": "Catalyzed Regalia"
             }
+        },
+        {
+            "id": 288780,
+            "name": "Protocloak of Thulian Order",
+            "slot": "back",
+            "inventoryType": 16,
+            "classId": 4,
+            "subclassId": 1,
+            "quality": 4,
+            "allowableClass": -1,
+            "specs": [],
+            "primaries": [
+                "agi",
+                "str",
+                "int"
+            ],
+            "secondaries": {
+                "haste": 4994,
+                "mastery": 2006
+            },
+            "choiceStats": false,
+            "statRolls": [
+                [
+                    {
+                        "name": "Chronosurge",
+                        "amount": 54
+                    },
+                    {
+                        "name": "Vigilance",
+                        "amount": 56
+                    }
+                ],
+                [
+                    {
+                        "name": "Critical Overpower",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Spirit",
+                        "amount": 54
+                    }
+                ],
+                [
+                    {
+                        "name": "Reaping",
+                        "amount": 57
+                    },
+                    {
+                        "name": "Grit",
+                        "amount": 52
+                    }
+                ],
+                [
+                    {
+                        "name": "Warding",
+                        "amount": 61
+                    },
+                    {
+                        "name": "Readiness",
+                        "amount": 52
+                    }
+                ]
+            ],
+            "itemLevel": 389,
+            "tracks": {
+                "myth": {
+                    "bonusList": 13955,
+                    "itemLevel": 389
+                }
+            },
+            "defaultBonusLists": [],
+            "stats": {
+                "primary": 177,
+                "sta": 4124,
+                "haste": 98,
+                "mastery": 40
+            },
+            "sockets": 0,
+            "onUse": false,
+            "onEquip": false,
+            "embellished": false,
+            "itemSet": null
         }
     ],
     "sources": [
@@ -805,6 +887,15 @@
             "encounterId": null,
             "encounter": null,
             "itemLevel": 334
+        },
+        {
+            "itemId": 288780,
+            "type": "fabled",
+            "instanceId": null,
+            "instance": null,
+            "encounterId": null,
+            "encounter": null,
+            "itemLevel": 389
         }
     ]
 }
