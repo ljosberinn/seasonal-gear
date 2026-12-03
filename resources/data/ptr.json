@@ -104,7 +104,7 @@
                 2909,
                 -1327
             ],
-            "icon": null
+            "icon": "8572854"
         },
         "1329": {
             "name": "Thraegar's Stand",
@@ -114,7 +114,7 @@
                 2914,
                 2915
             ],
-            "icon": null
+            "icon": "8500165"
         },
         "1328": {
             "name": "The Gearhold",
@@ -122,45 +122,45 @@
             "encounters": [
                 2910
             ],
-            "icon": null
+            "icon": "8471828"
         }
     },
     "encounters": {
         "2902": {
             "achievementId": 64525,
-            "icon": null
+            "icon": "8471829"
         },
         "2903": {
             "achievementId": 64526,
-            "icon": null
+            "icon": "8471840"
         },
         "2904": {
             "achievementId": 64527,
-            "icon": null
+            "icon": "8471831"
         },
         "2905": {
             "achievementId": 64528,
-            "icon": null
+            "icon": "8471842"
         },
         "2906": {
             "achievementId": 64530,
-            "icon": null
+            "icon": "8471841"
         },
         "2907": {
             "achievementId": 64529,
-            "icon": null
+            "icon": "8471839"
         },
         "2908": {
             "achievementId": 64531,
-            "icon": null
+            "icon": "8471830"
         },
         "2909": {
             "achievementId": 64532,
-            "icon": null
+            "icon": "8593048"
         },
         "2910": {
             "achievementId": 64337,
-            "icon": null
+            "icon": "8471828"
         }
     },
     "tracks": {
