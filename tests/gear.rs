@@ -536,7 +536,8 @@ async fn preview_describes_the_selection(app: Application) {
         .assert_see_html(
             r#"<meta property="og:description" content="7 items available in Test Season. 12.1.5 (Build 70961)">"#,
         )
-        .assert_see_html(r#"<meta property="og:image" content="http://localhost/logo.jpg">"#);
+        .assert_see_html(r#"<meta property="og:image" content="http://localhost/logo.jpg">"#)
+        .assert_see_html(r#"<meta name="twitter:image" content="http://localhost/logo-large.jpg">"#);
 
     app.get(retail("/paladin/retribution", &[("stats[]", "haste"), ("stats[]", "vers"), ("sources[]", "world")]))
         .await
