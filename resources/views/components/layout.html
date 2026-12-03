@@ -25,6 +25,8 @@
             <meta property="og:url" content="{{ current_url }}">
             <meta property="og:image" content="{{ preview.image }}">
             <meta name="twitter:card" content="summary">
+            {#- X drops images under 144px, which every og:image is #}
+            <meta name="twitter:image" content="{{ url('/logo-large.jpg') }}">
         {% endif %}
 
         {# inline so the stored theme applies before first paint; mirrors resources/js/theme.js #}
