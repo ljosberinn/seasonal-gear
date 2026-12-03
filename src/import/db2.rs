@@ -7,6 +7,20 @@ use indexmap::IndexMap;
 
 use super::php;
 
+/// wago.tools names columns from WoWDBDefs, which lags behind new builds; until it catches up,
+/// they're exported as `Field_<build>_<index>_lang`. Each entry maps a table's index suffix to the
+/// name it's read by, and only applies while that name is missing. Spell's are 12.2's layout,
+/// which took `Name_lang` over from SpellName, matched to 12.1.7 by spell ID.
+const UNNAMED_COLUMNS: [(&str, &[(&str, &str)]); 1] = [(
+    "Spell",
+    &[
+        ("000_lang", "Name_lang"),
+        ("001_lang", "NameSubtext_lang"),
+        ("002_lang", "Description_lang"),
+        ("003_lang", "AuraDescription_lang"),
+    ],
+)];
+
 /// Reads DB2 CSV exports and game tables downloaded from wago.tools. Rows are streamed because
 /// ItemSparse alone is ~50 MB.
 pub struct Db2Directory {
@@ -98,12 +112,13 @@ impl Db2Directory {
             .flexible(true)
             .has_headers(true)
             .from_reader(std::io::BufReader::new(reader));
-        let columns = reader
+        let mut columns: HashMap<String, usize> = reader
             .headers()?
             .iter()
             .enumerate()
             .map(|(index, column)| (column.to_owned(), index))
             .collect();
+        name_unnamed_columns(table, &mut columns);
         let table = Arc::new(Table {
             name: table.to_owned(),
             columns,
@@ -166,5 +181,65 @@ impl Db2Directory {
                 )
             })
             .collect())
+    }
+}
+
+fn name_unnamed_columns(table: &str, columns: &mut HashMap<String, usize>) {
+    let Some((_, names)) = UNNAMED_COLUMNS.iter().find(|(known, _)| *known == table) else {
+        return;
+    };
+
+    for (suffix, name) in *names {
+        if columns.contains_key(*name) {
+            continue;
+        }
+
+        let unnamed = columns
+            .iter()
+            .find(|(column, _)| column.starts_with("Field_") && column.ends_with(&format!("_{suffix}")))
+            .map(|(_, index)| *index);
+
+        if let Some(index) = unnamed {
+            columns.insert((*name).to_owned(), index);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn columns(header: &[&str]) -> HashMap<String, usize> {
+        let mut columns = header
+            .iter()
+            .enumerate()
+            .map(|(index, column)| ((*column).to_owned(), index))
+            .collect();
+        name_unnamed_columns("Spell", &mut columns);
+
+        columns
+    }
+
+    #[test]
+    fn names_the_columns_of_a_build_wago_tools_has_no_names_for() {
+        let columns = columns(&[
+            "ID",
+            "Field_12_2_0_71269_000_lang",
+            "Field_12_2_0_71269_001_lang",
+            "Field_12_2_0_71269_002_lang",
+            "Field_12_2_0_71269_003_lang",
+        ]);
+
+        assert_eq!(columns["Name_lang"], 1);
+        assert_eq!(columns["Description_lang"], 3);
+        assert_eq!(columns["AuraDescription_lang"], 4);
+    }
+
+    #[test]
+    fn keeps_named_columns() {
+        let columns = columns(&["ID", "NameSubtext_lang", "Description_lang", "AuraDescription_lang"]);
+
+        assert_eq!(columns["Description_lang"], 2);
+        assert!(!columns.contains_key("Name_lang"));
     }
 }

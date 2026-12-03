@@ -57,6 +57,22 @@ All of these point at "Midnight Season 2":
 There's no direct FK between DisplaySeason and MythicPlusSeason / TimeEvent. The join is
 "instances in the condition group" ∩ "maps tracked for the DisplaySeason".
 
+## Season 3 (12.2 PTR)
+
+Traced on PTR `12.2.0.71269`. `DisplaySeason[40]` is "Midnight Season 3". Tier 505 gains condition
+**166155**: Magisters' Terrace, Maisara Caverns, Thraegar's Stand, Uldaman: Legacy of Tyr, Sanguine
+Depths, The Underrot, Iron Docks, The Stonecore, and the raids The Worldcore and The Gearhold.
+
+- 166155 has no ModifierTree. It sets `WorldStateExpressionID` 54390 instead, `TE(2771) == 1 OR F22(44171) == 1`, so the season opens when Season 2 ends. Function 22 is server-side. The import takes a condition's window from its TimeEvent gates (`== 1` start, `== 0` end) when the ModifierTree names none.
+- Its end, **1886**, only shows in the upgrade tracks' condition 163254 (flags 545, "The season has ended. This item can no longer be upgraded."). It works like S2's 143187, which names TE 2771. Loot gates agree: WSE 55139 `TE(1886) == 0` keeps the S3 remakes of legacy dungeon loot, and overrides such as 4816 → 6309 need 2771 passed and 1886 not passed. So TimeEvent IDs don't always grow over time (see caveat 2).
+- Tracks 626–630 (`ItemGroupIlvlScalingID` 13): Adventurer 311–334, Veteran 324–347, Champion 337–360, Hero 350–373, Myth 363–389 (rank 9 above the cap). Tree nodes with `IblGroupPointsModSetID` 2970 again drop at Myth rank 9 (trees 6160 and 6161, reached from raid tree 6159 and from tree 6158 of the Echo of Archaedas and Xal'atath Voidcaches).
+- Catalyst tree **6144** holds the 13 class sets. Tokens drop from Keth'rezar, Gemellus Prime, The Oracle, Forgewatcher Eccutus and Vixilath.
+- Crafted: reagent list 14087 "Shadow Crafted" sets 337, Veteran rank 5, the way S2's 13751 "Tidal Crafted" set 292. The other crafted item levels assume the same rank 5 on every track (324, 350, 363, 376), which DB2 can't confirm.
+- No Ascendant bonus lists exist for Season 3.
+- World and delve drops move onto new trees through `ChallengeModeItemBonusOverride` once TE 2771 has passed: 5846/6019 → 6333 (delve), 5877/6066 → 6124 and 6065 → 6242 (world). Tree 6356 ("of the Lost Edict") uses the world trees' contexts, so it's counted as world.
+
+wago.tools serves 12.2's `Spell` with unnamed columns (`Field_12_2_0_71269_000_lang` …) until WoWDBDefs catches up. Matching spell IDs against 12.1.7 shows that 12.2 moved `Name_lang` from SpellName into Spell, ahead of `NameSubtext_lang`, `Description_lang` and `AuraDescription_lang`. `src/import/db2.rs` names them while the names are missing.
+
 ## WorldStateExpression gating on loot rows
 
 Some JEI rows are swapped depending on season. Most visible on legacy dungeons: Kings'
@@ -322,8 +338,9 @@ Curve 92181 maps pre-squish ilvls (e.g. 571 → 80, 730 → 170). It only matter
    before the season starts, so `src/import/gear/season.rs` pins the season by start
    TimeEvent and everything else is derived from DB2.
 2. **Evaluating WSE in a window** needs "has TE x passed?" for other TEs. The heuristic is
-   `passed(x) = x < seasonEndTE`, assuming TimeEvent IDs grow over time. That holds for every
-   ID seen (574 < 576 < 600 < 1525 < 1550 < 1552 < 1867 < 2771), but it isn't guaranteed.
+   `passed(x) = x ≠ end and (x < end or x ≤ start)`. TimeEvent IDs mostly grow over time
+   (574 < 576 < 600 < 1525 < 1550 < 1552 < 1867 < 2771), but Season 3 runs from 2771 until 1886.
+   For Season 2 the heuristic comes down to `x < 2771`.
 3. **History isn't kept.** S1 *dungeons* were removed from tier 505. Only S1 raids remain,
    under the closed window. To reproduce a past season, extract from a build pinned to that
    season (the old Remix app pinned builds per season).

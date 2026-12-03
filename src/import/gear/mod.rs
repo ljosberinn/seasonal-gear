@@ -402,21 +402,49 @@ impl<'a> SeasonResolver<'a> {
         let modifiers = self.db2.grouped("ModifierTree", "Parent", |row| {
             tree_ids.contains(&row.int("Parent")) && row.int("Type") == MODIFIER_TIME_EVENT_PASSED
         })?;
+        let expression_ids = ids(conditions.values(), "WorldStateExpressionID");
+        let expressions = self.db2.keyed("WorldStateExpression", "ID", |row| {
+            expression_ids.contains(&row.int("ID"))
+        })?;
+        let mut windows: HashMap<i64, (Option<i64>, Option<i64>)> = HashMap::new();
 
-        let mut instance_ids = HashSet::new();
-
-        for row in tier_instances.values() {
-            let children = conditions
-                .get(&row.int("AvailabilityCondition"))
-                .and_then(|condition| modifiers.get(&condition.int("ModifierTreeID")))
+        for (id, condition) in &conditions {
+            let children = modifiers
+                .get(&condition.int("ModifierTreeID"))
                 .map(Vec::as_slice)
                 .unwrap_or_default();
-            let start = children.iter().find(|child| child.get("Operator") == "2");
-            let end = children.iter().find(|child| child.get("Operator") == "3");
+            let modifier = |operator: &str| {
+                children
+                    .iter()
+                    .find(|child| child.get("Operator") == operator)
+                    .map(|child| child.int("Asset"))
+            };
+            let mut window = (modifier("2"), modifier("3"));
 
-            if start.is_some_and(|start| start.int("Asset") == self.season.start_time_event) {
+            // 12.2's Season 3 condition gates through an expression instead
+            if window.0.is_none()
+                && let Some(expression) = expressions.get(&condition.int("WorldStateExpressionID"))
+            {
+                let gates = world_state::time_event_gates(expression.get("Expression"))?;
+                let gate = |passed: bool| gates.iter().find(|gate| gate.1 == passed).map(|gate| gate.0);
+                window = (gate(true), gate(false));
+            }
+
+            windows.insert(*id, window);
+        }
+
+        let mut instance_ids = HashSet::new();
+        let mut end_time_event = None;
+
+        for row in tier_instances.values() {
+            let (start, end) = windows
+                .get(&row.int("AvailabilityCondition"))
+                .copied()
+                .unwrap_or_default();
+
+            if start == Some(self.season.start_time_event) {
                 instance_ids.insert(row.int("JournalInstanceID"));
-                self.end_time_event = end.map_or(i64::MAX, |end| end.int("Asset"));
+                end_time_event = end;
             }
         }
 
@@ -426,6 +454,11 @@ impl<'a> SeasonResolver<'a> {
                 self.season.start_time_event
             )));
         }
+
+        self.end_time_event = match end_time_event {
+            Some(end) => end,
+            None => self.track_end_time_event()?.unwrap_or(i64::MAX),
+        };
 
         let journal_instances = self
             .db2
@@ -450,6 +483,43 @@ impl<'a> SeasonResolver<'a> {
                 )
             })
             .collect())
+    }
+
+    /// The TimeEvent that ends the season's upgrade tracks, whose condition fails with "The season
+    /// has ended.", for a journal condition that names no end.
+    fn track_end_time_event(&self) -> laravel::Result<Option<i64>> {
+        let groups = self.db2.keyed("ItemBonusListGroup", "ID", |row| {
+            row.int("ItemGroupIlvlScalingID") == self.season.ilvl_scaling_id
+        })?;
+        let condition_ids = ids(groups.values(), "PlayerConditionID");
+        let conditions = self
+            .db2
+            .keyed("PlayerCondition", "ID", |row| condition_ids.contains(&row.int("ID")))?;
+        let tree_ids = ids(conditions.values(), "ModifierTreeID");
+        let mut ends = HashSet::new();
+
+        for row in self.db2.rows("ModifierTree")? {
+            let row = row?;
+
+            if tree_ids.contains(&row.int("Parent")) && row.int("Type") == MODIFIER_TIME_EVENT_PASSED {
+                ends.insert(row.int("Asset"));
+            }
+        }
+
+        match ends.len() {
+            0 => Ok(None),
+            1 => Ok(ends.into_iter().next()),
+            _ => Err(laravel::Error::msg(format!(
+                "The season's upgrade tracks end at several TimeEvents: {ends:?}"
+            ))),
+        }
+    }
+
+    /// TimeEvent IDs mostly grow over time, but not always: Season 3 runs from 2771 until 1886. So
+    /// those below the season's end have passed, and so have those up to its start.
+    fn time_event_passed(&self, time_event: i64) -> bool {
+        time_event != self.end_time_event
+            && (time_event < self.end_time_event || time_event <= self.season.start_time_event)
     }
 
     /// Achievements that can stand for an instance or boss with their icon, by map ID. Statistics
@@ -541,7 +611,7 @@ impl<'a> SeasonResolver<'a> {
         for entry in entries.values() {
             if let Some(expression) = expressions.get(&entry.int("WorldStateExpressionID"))
                 && !world_state::evaluate(expression.get("Expression"), |time_event| {
-                    time_event < self.end_time_event
+                    self.time_event_passed(time_event)
                 })?
             {
                 continue;
@@ -737,16 +807,13 @@ impl<'a> SeasonResolver<'a> {
             })
             .collect();
 
-        let end_time_event = self.end_time_event;
-        let passed = |time_event: i64| time_event < end_time_event;
-
         for row in self.db2.rows("ChallengeModeItemBonusOverride")? {
             let row = row?;
             let required_passed = row.int("RequiredTimeEventPassed");
             let required_not_passed = row.int("RequiredTimeEventNotPassed");
 
-            if (required_passed == 0 || passed(required_passed))
-                && (required_not_passed == 0 || !passed(required_not_passed))
+            if (required_passed == 0 || self.time_event_passed(required_passed))
+                && (required_not_passed == 0 || !self.time_event_passed(required_not_passed))
             {
                 self.challenge_mode_overrides
                     .entry(row.int("SrcItemBonusTreeID"))
