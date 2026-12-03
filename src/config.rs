@@ -23,7 +23,7 @@ pub struct Gear {
     pub wago_base_url: String,
     #[env("WAGO_CONCURRENCY", default = 6)]
     pub wago_concurrency: usize,
-    /// Wowhead's tooltip API names achievement icons the way wow.zamimg.com serves them: by name
+    /// Wowhead's achievement data names icons the way wow.zamimg.com serves them: by name
     /// once Wowhead knows it, by file data ID before that. The client listfile can't tell the two
     /// apart.
     #[env("WOWHEAD_BASE_URL", default = "https://nether.wowhead.com")]

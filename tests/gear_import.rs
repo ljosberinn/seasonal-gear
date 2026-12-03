@@ -139,27 +139,59 @@ async fn records_the_hotfix_times_of_downloaded_tables(app: Application) {
 }
 
 #[laravel::test]
-async fn keeps_the_icon_key_wowhead_serves_and_skips_failed_lookups(app: Application) {
-    let http = client::fake()
-        .with(
-            "*/tooltip/achievement/63521",
-            json!({ "name": "The Venomous Abyss", "icon": "8039569" }),
-        )
-        .with(
-            "*/tooltip/achievement/61508",
-            json!({ "name": "Voidscar Arena", "icon": "INV_Achievement_Dungeon_VoidscarArena" }),
-        )
-        .with("*/tooltip/achievement/1", 404);
+async fn keeps_the_icon_key_wowhead_serves_for_the_requested_achievements(app: Application) {
+    let http = client::fake().with(
+        "*/data/achievement-names",
+        json!([
+            { "id": 63521, "icon": "8039569", "name_enus": "The Venomous Abyss" },
+            { "id": 61508, "icon": "INV_Achievement_Dungeon_VoidscarArena", "name_enus": "Voidscar Arena" },
+            { "id": 61639, "icon": "inv_achievement_dungeon_maisarahills", "name_enus": "Maisara Caverns" },
+            { "id": 2, "icon": null, "name_enus": "Iconless" },
+        ]),
+    );
 
     let icons = app
         .resolve::<WowheadClient>()
         .await
-        .achievement_icons(&[63521, 61508, 1, 63521])
+        .achievement_icons(None, &[63521, 61508, 2, 1, 63521])
         .await;
 
     assert_eq!(icons.len(), 2);
     assert_eq!(icons[&63521], "8039569");
     assert_eq!(icons[&61508], "inv_achievement_dungeon_voidscararena");
-    http.assert_sent_count(3);
-    http.assert_sent(|request: &Request| request.has_header("user-agent", USER_AGENT));
+    http.assert_sent_count(1);
+    http.assert_sent(|request: &Request| {
+        request.url() == "https://nether.wowhead.com/data/achievement-names"
+            && request.has_header("user-agent", USER_AGENT)
+    });
+}
+
+#[laravel::test]
+async fn reads_achievement_icons_from_the_ptr_data_environment(app: Application) {
+    let http = client::fake().with(
+        "*/ptr-2/data/achievement-names",
+        json!([{ "id": 64522, "icon": "8572854", "name_enus": "The Worldcore" }]),
+    );
+
+    let icons = app
+        .resolve::<WowheadClient>()
+        .await
+        .achievement_icons(Some("ptr-2"), &[64522])
+        .await;
+
+    assert_eq!(icons[&64522], "8572854");
+    http.assert_sent(|request: &Request| request.url() == "https://nether.wowhead.com/ptr-2/data/achievement-names");
+}
+
+#[laravel::test]
+async fn resolves_no_icons_when_wowhead_fails(app: Application) {
+    let _http = client::fake().with("*/data/achievement-names", 503);
+
+    let icons = app
+        .resolve::<WowheadClient>()
+        .await
+        .achievement_icons(None, &[63521])
+        .await;
+
+    assert!(icons.is_empty());
 }
