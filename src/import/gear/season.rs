@@ -8,6 +8,7 @@ pub struct Season {
     pub slug: &'static str,
     pub name: &'static str,
     pub expansion_id: i64,
+    /// The TimeEvent whose passing opens the season's journal condition.
     pub start_time_event: i64,
     pub ilvl_scaling_id: i64,
     /// IblGroupPointsModSet IDs that drop at the track's highest above-cap rank (Mythic Coiled
@@ -91,8 +92,45 @@ static EXPANSION: Expansion = Expansion {
 
 /// Replace Retail's while the PTR runs the next season or expansion; once that goes live, it moves
 /// into Retail's and these go back to `None`.
-static PTR_SEASON: Option<Season> = None;
-static PTR_EXPANSION: Option<Expansion> = None;
+static PTR_SEASON: Option<Season> = Some(Season {
+    slug: "midnight-season-3",
+    name: "Midnight Season 3",
+    expansion_id: 11,
+    // Season 2's end; Season 3's end, 1886, is only named by its upgrade tracks
+    start_time_event: 2771,
+    ilvl_scaling_id: 13,
+    top_rank_points_mod_sets: &[2970],
+    ascendant_bonus_lists: &[],
+    min_group: 629,
+    catalyst_bonus_trees: &[6144],
+    crafted: Crafted {
+        quality_bonus_list: 12497,
+        reagent_bonus_list: 14087,
+        item_levels: &[
+            ("adventurer", 324),
+            ("veteran", 337),
+            ("champion", 350),
+            ("hero", 363),
+            ("myth", 376),
+        ],
+    },
+});
+
+/// Season 3 moves world and delve drops onto new trees through `ChallengeModeItemBonusOverride`.
+static PTR_EXPANSION: Option<Expansion> = Some(Expansion {
+    delve: Pool {
+        bonus_trees: &[5846, 5888, 6019, 6060, 6333],
+        max_group: Some(629),
+    },
+    world: Pool {
+        bonus_trees: &[5853, 5877, 5884, 5886, 6065, 6066, 6099, 6124, 6242, 6356],
+        max_group: Some(629),
+    },
+    crafted: Pool {
+        bonus_trees: &[5274],
+        max_group: None,
+    },
+});
 
 /// wago.tools PTR products, with the Wowhead path of their tooltips.
 pub const PTR_PRODUCTS: [(&str, &str); 2] = [("wowt", "ptr"), ("wowxptr", "ptr-2")];
