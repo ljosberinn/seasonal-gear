@@ -27,6 +27,14 @@ async fn lists_the_stat_sets_fabled_items_roll(app: Application) {
         .assert_see_in_order(&["+54 Chronosurge, +56 Vigilance", "+61 Warding, +52 Readiness"]);
 }
 
+#[laravel::test(app = with_ptr)]
+async fn links_fabled_items_with_their_label_and_first_stat_roll(app: Application) {
+    app.get("/ptr?sources%5B%5D=fabled")
+        .await
+        .assert_ok()
+        .assert_see_html(r#"data-wowhead="bonus=14052:13958:13960:13955&amp;ilvl=389""#);
+}
+
 #[laravel::test]
 async fn shows_only_source_types_the_season_has(app: Application) {
     app.get("/retail")

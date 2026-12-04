@@ -93,9 +93,11 @@ pub struct Item {
 }
 
 #[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct RolledStat {
     pub name: String,
     pub amount: u32,
+    pub bonus_list: u32,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize)]
@@ -497,10 +499,19 @@ impl GearCatalog {
 }
 
 impl Item {
-    /// Wowhead tooltip query for the item at `rank`: its default bonus lists plus the rank's.
+    /// Wowhead tooltip query for the item at `rank`: its default bonus lists, its first stat roll's
+    /// and the rank's.
     pub fn wowhead_params(&self, rank: Option<Rank>) -> Option<String> {
         let mut bonus_lists = self.default_bonus_lists.clone();
+        bonus_lists.extend(
+            self.stat_rolls
+                .first()
+                .into_iter()
+                .flatten()
+                .map(|stat| stat.bonus_list),
+        );
         bonus_lists.extend(rank.map(|rank| rank.bonus_list));
+        bonus_lists.dedup();
 
         if bonus_lists.is_empty() {
             return None;
