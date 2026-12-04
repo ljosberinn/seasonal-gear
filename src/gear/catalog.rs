@@ -1,10 +1,6 @@
 use std::collections::{HashMap, HashSet};
-use std::fmt;
-use std::marker::PhantomData;
 
 use indexmap::IndexMap;
-use serde::de::value::MapAccessDeserializer;
-use serde::de::{self, IgnoredAny, MapAccess, SeqAccess, Visitor};
 use serde::{Deserialize, Deserializer};
 
 use super::Slot;
@@ -28,12 +24,9 @@ pub struct GearCatalog {
     pub season: Season,
     /// Season instances, each with its journal encounter IDs in Adventure Guide order. The main
     /// raid's end with the pseudo-encounter of its lieutenants' BoEs, whose ID is the raid's negated.
-    #[serde(deserialize_with = "map_or_empty_list")]
     instances: IndexMap<i64, Instance>,
-    #[serde(deserialize_with = "map_or_empty_list")]
     encounters: HashMap<i64, Encounter>,
     /// Upgrade track key => name, lowest first.
-    #[serde(deserialize_with = "map_or_empty_list")]
     tracks: IndexMap<String, String>,
     items: Vec<Item>,
     sources: Vec<Source>,
@@ -72,7 +65,6 @@ pub struct Item {
     pub specs: Vec<u32>,
     pub primaries: Vec<String>,
     /// Secondary stat key => budget, in the dataset's order, which breaks ties.
-    #[serde(deserialize_with = "map_or_empty_list")]
     pub secondaries: IndexMap<String, u32>,
     /// Crafted items take whichever secondaries the crafter picks, and random-stat drops can roll any.
     pub choice_stats: bool,
@@ -82,7 +74,6 @@ pub struct Item {
     /// The highest item level the item reaches.
     pub item_level: Option<u32>,
     /// The item's top rank by upgrade track key.
-    #[serde(deserialize_with = "map_or_empty_list")]
     pub tracks: IndexMap<String, Rank>,
     pub default_bonus_lists: Vec<u32>,
     pub sockets: u32,
@@ -637,38 +628,6 @@ pub(super) fn type_label(class_id: u32, subclass_id: u32, slot: Slot, inventory_
     }
 }
 
-/// Datasets imported before the import wrote empty maps as `{}` have `[]`.
-pub(super) fn map_or_empty_list<'de, D, M>(deserializer: D) -> Result<M, D::Error>
-where
-    D: Deserializer<'de>,
-    M: Deserialize<'de> + Default,
-{
-    // a visitor rather than an untagged enum, which would buffer the keys and so no longer parse
-    // JSON's string keys as integers
-    struct MapOrEmptyList<M>(PhantomData<M>);
-
-    impl<'de, M: Deserialize<'de> + Default> Visitor<'de> for MapOrEmptyList<M> {
-        type Value = M;
-
-        fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-            formatter.write_str("a map or an empty list")
-        }
-
-        fn visit_map<A: MapAccess<'de>>(self, map: A) -> Result<M, A::Error> {
-            M::deserialize(MapAccessDeserializer::new(map))
-        }
-
-        fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<M, A::Error> {
-            match seq.next_element::<IgnoredAny>()? {
-                Some(_) => Err(de::Error::invalid_length(1, &self)),
-                None => Ok(M::default()),
-            }
-        }
-    }
-
-    deserializer.deserialize_any(MapOrEmptyList(PhantomData))
-}
-
 fn source_type<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<SourceType>, D::Error> {
     Ok(SourceType::from_key(&String::deserialize(deserializer)?))
 }
@@ -682,7 +641,7 @@ mod tests {
             "id": 1, "name": "Cloak", "slot": "back", "inventoryType": 16, "classId": 4, "subclassId": 1,
             "quality": 4, "allowableClass": -1, "specs": [], "primaries": [],
             "secondaries": secondaries.iter().map(|(stat, value)| ((*stat).to_owned(), *value)).collect::<IndexMap<_, _>>(),
-            "choiceStats": false, "itemLevel": 334, "tracks": [], "defaultBonusLists": [], "sockets": 0,
+            "choiceStats": false, "itemLevel": 334, "tracks": {}, "defaultBonusLists": [], "sockets": 0,
             "onUse": false, "onEquip": false, "embellished": false, "itemSet": null,
         }))
         .unwrap()

@@ -11,7 +11,7 @@ use super::effect::{BONUS_KINDS, OUTCOMES, TRIGGERS, parse_key};
 use super::{ForeverClass, ForeverFilter, ForeverStat, Threshold, format_value, slug};
 use crate::config::Forever;
 use crate::gear::Slot;
-use crate::gear::catalog::{map_or_empty_list, type_label};
+use crate::gear::catalog::type_label;
 
 /// Bonus filter key matching every item with a conditional bonus.
 pub const ANY_BONUS: &str = "any";
@@ -43,7 +43,6 @@ type Thresholds = HashMap<String, Vec<(String, f64)>>;
 #[serde(rename_all = "camelCase")]
 struct Dataset {
     build: String,
-    #[serde(deserialize_with = "map_or_empty_list")]
     ratings_per_percent: HashMap<String, f64>,
     items: Vec<Item>,
 }
@@ -62,11 +61,9 @@ pub struct Item {
     pub subclass_id: u32,
     pub allowable_class: i64,
     /// Stat key => value, negative for penalties.
-    #[serde(deserialize_with = "map_or_empty_list")]
     pub stats: IndexMap<String, i32>,
     pub effects: Vec<Effect>,
     /// Effect category key => the effect's value, for categories with a unit.
-    #[serde(deserialize_with = "map_or_empty_list")]
     pub effect_categories: IndexMap<String, Option<f64>>,
     pub conditional_bonuses: Vec<Bonus>,
     #[serde(skip)]
@@ -496,14 +493,14 @@ mod tests {
     use super::*;
 
     fn catalog(items: serde_json::Value) -> ForeverCatalog {
-        serde_json::from_value(json!({"build": "1.60.1.71139", "ratingsPerPercent": [], "items": items})).unwrap()
+        serde_json::from_value(json!({"build": "1.60.1.71139", "ratingsPerPercent": {}, "items": items})).unwrap()
     }
 
     fn item(id: u32, extra: serde_json::Value) -> serde_json::Value {
         let mut item = json!({
             "id": id, "name": format!("Item {id}"), "quality": 3, "itemLevel": 40, "requiredLevel": 35,
             "inventoryType": 8, "slot": "feet", "classId": 4, "subclassId": 1, "allowableClass": -1,
-            "stats": [], "effects": [], "effectCategories": [], "conditionalBonuses": [],
+            "stats": {}, "effects": [], "effectCategories": {}, "conditionalBonuses": [],
         });
         item.as_object_mut().unwrap().extend(extra.as_object().unwrap().clone());
         item

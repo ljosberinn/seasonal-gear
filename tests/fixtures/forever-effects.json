@@ -27,7 +27,7 @@
                 "hit": 5
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -47,7 +47,7 @@
                 "block-value": 24
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -69,7 +69,7 @@
                 "block-value": 32
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -88,7 +88,7 @@
                 "spell-power": 9
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -107,7 +107,7 @@
                 "block-value": 23
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -126,7 +126,7 @@
                 "arcane-damage": 9
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -145,7 +145,7 @@
                 "block-value": 23
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -164,7 +164,7 @@
                 "crit": 14
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -183,7 +183,7 @@
                 "spell-power": 5
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -206,7 +206,7 @@
                     "text": "Has a chance when struck in combat to increase your chance to block by 18% for 10 sec. (20s cooldown)"
                 }
             ],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -220,14 +220,14 @@
             "classId": 4,
             "subclassId": 0,
             "allowableClass": -1,
-            "stats": [],
+            "stats": {},
             "effects": [
                 {
                     "trigger": "use",
                     "text": "Increases damage and healing done by magical spells and effects by up to 175 for 15 sec. (1 Min, 30 Sec Cooldown)"
                 }
             ],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         }
     ]

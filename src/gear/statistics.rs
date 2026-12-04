@@ -669,7 +669,7 @@ mod tests {
             "id": 1, "name": "Ring", "slot": "finger", "inventoryType": 11, "classId": 4, "subclassId": 0,
             "quality": 4, "allowableClass": -1, "specs": [], "primaries": [],
             "secondaries": secondaries.iter().map(|(stat, value)| ((*stat).to_owned(), *value)).collect::<IndexMap<_, _>>(),
-            "choiceStats": choice_stats, "itemLevel": 334, "tracks": [], "defaultBonusLists": [], "sockets": 0,
+            "choiceStats": choice_stats, "itemLevel": 334, "tracks": {}, "defaultBonusLists": [], "sockets": 0,
             "onUse": false, "onEquip": false, "embellished": false, "itemSet": null,
         }))
         .unwrap()
