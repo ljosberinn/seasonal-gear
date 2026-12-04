@@ -1,6 +1,6 @@
 //! What the import commands share about wago.tools exports and the datasets made from them.
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use indexmap::IndexMap;
 use laravel::console::Console;
@@ -8,21 +8,30 @@ use serde::Serialize;
 
 use crate::import::php;
 
+/// Where the hotfix times a dataset was imported with are recorded. They sit beside the dataset
+/// rather than in it, so a hotfix that changes no item leaves the dataset alone and Vercel's
+/// ignored build step (`ignoreCommand` in vercel.json) skips the deployment.
+pub fn hotfixes_path(dataset: &Path) -> PathBuf {
+    dataset.with_extension("hotfixes.json")
+}
+
 /// Whether the dataset it would overwrite already has the build and every hotfix in the downloaded
 /// exports. Prints the tables whose hotfixes changed otherwise.
 pub fn is_up_to_date(console: &mut Console, output: &Path, build: &str, hotfixes: &IndexMap<String, String>) -> bool {
-    let previous: Option<serde_json::Value> = std::fs::read(output)
-        .ok()
-        .and_then(|json| serde_json::from_slice(&json).ok());
-
-    let Some(previous) =
-        previous.filter(|previous| previous.get("build").and_then(|build| build.as_str()) == Some(build))
-    else {
-        return false;
+    let read = |path: &Path| -> Option<serde_json::Value> {
+        std::fs::read(path)
+            .ok()
+            .and_then(|json| serde_json::from_slice(&json).ok())
     };
 
-    let recorded: IndexMap<String, String> = previous
-        .get("hotfixes")
+    let previous_build = read(output).and_then(|previous| previous.get("build")?.as_str().map(str::to_owned));
+
+    if previous_build.as_deref() != Some(build) {
+        return false;
+    }
+
+    let recorded: IndexMap<String, String> = read(&hotfixes_path(output))
+        .as_ref()
         .and_then(|hotfixes| hotfixes.as_object())
         .into_iter()
         .flatten()
@@ -52,13 +61,31 @@ pub fn is_up_to_date(console: &mut Console, output: &Path, build: &str, hotfixes
     false
 }
 
-pub fn write_dataset(console: &mut Console, output: &Path, dataset: &impl Serialize) -> laravel::Result<()> {
+pub fn write_dataset(
+    console: &mut Console,
+    output: &Path,
+    dataset: &impl Serialize,
+    hotfixes: &IndexMap<String, String>,
+) -> laravel::Result<()> {
     if let Some(directory) = output.parent() {
         std::fs::create_dir_all(directory)?;
     }
 
     std::fs::write(output, php::pretty_json(dataset)? + "\n")?;
+    std::fs::write(hotfixes_path(output), php::pretty_json(hotfixes)? + "\n")?;
     console.info(format!("Wrote {}", output.display()));
+
+    Ok(())
+}
+
+/// Removes a dataset along with its recorded hotfixes.
+pub fn remove_dataset(output: &Path) -> laravel::Result<()> {
+    for path in [output.to_owned(), hotfixes_path(output)] {
+        match std::fs::remove_file(path) {
+            Err(error) if error.kind() != std::io::ErrorKind::NotFound => return Err(error.into()),
+            _ => {}
+        }
+    }
 
     Ok(())
 }

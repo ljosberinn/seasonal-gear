@@ -24,7 +24,10 @@ pub async fn cache_static_files(request: Request, next: Next) -> Response {
             .with_header("vercel-cdn-cache-control", CDN_MAX_AGE);
     }
 
-    if path.starts_with("/build/") || matches!(path.as_str(), "/favicon.ico" | "/logo.jpg" | "/logo-large.jpg") {
+    if path.starts_with("/build/")
+        || path.starts_with("/images/")
+        || matches!(path.as_str(), "/favicon.ico" | "/logo.jpg" | "/logo-large.jpg")
+    {
         return response
             .with_header("cache-control", UNFINGERPRINTED)
             .with_header("vercel-cdn-cache-control", CDN_MAX_AGE);

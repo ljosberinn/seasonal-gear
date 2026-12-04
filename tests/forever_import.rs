@@ -709,7 +709,12 @@ async fn writes_the_dataset_and_warns_about_unknown_stats(app: Application) {
 
     let dataset = exports::read(&output);
     assert_eq!(dataset["build"], BUILD);
-    assert_eq!(dataset["hotfixes"], json!({ "ItemSparse": "2026-11-26 04:47:19" }));
+    // recorded beside the dataset, so a hotfix that changes no item leaves it untouched
+    assert!(dataset.get("hotfixes").is_none());
+    assert_eq!(
+        exports::read(&exports.path("forever.hotfixes.json")),
+        json!({ "ItemSparse": "2026-11-26 04:47:19" })
+    );
     assert_eq!(
         dataset["items"][0]["stats"],
         json!({ "sta": 9, "block-value": 11, "hit": 5 })
@@ -757,8 +762,13 @@ const HOTFIXED_BUILD: &str = "1.60.1.2";
 async fn keeps_the_dataset_while_build_and_hotfixes_are_unchanged(app: Application) {
     let exports = Exports::new();
     let output = exports.path("forever.json");
-    let previous = format!(r#"{{"build":"{UNCHANGED_BUILD}","hotfixes":{{"ItemSparse":"2026-11-26 04:47:19"}}}}"#);
+    let previous = format!(r#"{{"build":"{UNCHANGED_BUILD}"}}"#);
     std::fs::write(&output, &previous).unwrap();
+    std::fs::write(
+        exports.path("forever.hotfixes.json"),
+        r#"{"ItemSparse":"2026-11-26 04:47:19"}"#,
+    )
+    .unwrap();
     let _http = fake_wago(&exports, "2026-11-26 04:47:19");
 
     app.command_args(download(&output, UNCHANGED_BUILD))
@@ -776,9 +786,10 @@ async fn keeps_the_dataset_while_build_and_hotfixes_are_unchanged(app: Applicati
 async fn lists_tables_with_new_hotfixes_before_importing(app: Application) {
     let exports = Exports::new();
     let output = exports.path("forever.json");
+    std::fs::write(&output, format!(r#"{{"build":"{HOTFIXED_BUILD}"}}"#)).unwrap();
     std::fs::write(
-        &output,
-        format!(r#"{{"build":"{HOTFIXED_BUILD}","hotfixes":{{"ItemSparse":"2026-11-18 08:40:18"}}}}"#),
+        exports.path("forever.hotfixes.json"),
+        r#"{"ItemSparse":"2026-11-18 08:40:18"}"#,
     )
     .unwrap();
     let _http = fake_wago(&exports, "2026-11-26 04:47:19");

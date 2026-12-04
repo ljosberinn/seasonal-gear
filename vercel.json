@@ -1,5 +1,6 @@
 {
     "$schema": "https://openapi.vercel.sh/vercel.json",
+    "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)resources/data/*.hotfixes.json'",
     "services": {
         "app": {
             "root": ".",
@@ -7,6 +8,9 @@
             "runtime": "container"
         }
     },
+    "redirects": [
+        { "source": "/", "destination": "/retail", "permanent": false }
+    ],
     "rewrites": [
         { "source": "/(.*)", "destination": { "service": "app" } }
     ]

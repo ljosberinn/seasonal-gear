@@ -51,13 +51,15 @@ pub async fn import_forever(
                     .await
             })
             .await?;
+    }
 
-        if !force && is_up_to_date(console, &output, &build, &Db2Directory::new(&directory).hotfixes()?) {
-            console.info(format!("Dataset already has build {build} and its current hotfixes."));
-            discard_exports(console, &directory, keep)?;
+    let hotfixes = Db2Directory::new(&directory).hotfixes()?;
 
-            return Ok(0);
-        }
+    if from.is_none() && !force && is_up_to_date(console, &output, &build, &hotfixes) {
+        console.info(format!("Dataset already has build {build} and its current hotfixes."));
+        discard_exports(console, &directory, keep)?;
+
+        return Ok(0);
     }
 
     let dataset = console
@@ -96,7 +98,7 @@ pub async fn import_forever(
         return Ok(1);
     }
 
-    write_dataset(console, &output, &dataset)?;
+    write_dataset(console, &output, &dataset, &hotfixes)?;
 
     if from.is_none() {
         discard_exports(console, &directory, keep)?;
