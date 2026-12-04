@@ -6,7 +6,7 @@ use laravel::config::app::App;
 use laravel::console::{Console, command};
 use laravel::container::Inject;
 
-use super::exports::{discard_exports, is_up_to_date, write_dataset};
+use super::exports::{discard_exports, is_up_to_date, remove_dataset, write_dataset};
 use crate::config::Gear;
 use crate::gear::{GameVersion, PtrBuild};
 use crate::import::db2::Db2Directory;
@@ -55,9 +55,7 @@ pub async fn import_gear(
         ptr_build = latest_ptr_build(console, &wago, build.as_deref()).await?;
 
         if ptr_build.is_none() {
-            if output.exists() {
-                std::fs::remove_file(&output)?;
-            }
+            remove_dataset(&output)?;
 
             return Ok(0);
         }
@@ -83,13 +81,15 @@ pub async fn import_gear(
                 wago.download(&build, &directory, &TABLES, &GAME_TABLES).await
             })
             .await?;
+    }
 
-        if !force && is_up_to_date(console, &output, &build, &Db2Directory::new(&directory).hotfixes()?) {
-            console.info(format!("Dataset already has build {build} and its current hotfixes."));
-            discard_exports(console, &directory, keep)?;
+    let hotfixes = Db2Directory::new(&directory).hotfixes()?;
 
-            return Ok(0);
-        }
+    if from.is_none() && !force && is_up_to_date(console, &output, &build, &hotfixes) {
+        console.info(format!("Dataset already has build {build} and its current hotfixes."));
+        discard_exports(console, &directory, keep)?;
+
+        return Ok(0);
     }
 
     let mut dataset = console
@@ -192,7 +192,7 @@ pub async fn import_gear(
         console.warn(format!("Raid bosses without an icon: {}", names.join(", ")));
     }
 
-    write_dataset(console, &output, &dataset)?;
+    write_dataset(console, &output, &dataset, &hotfixes)?;
 
     if from.is_none() {
         discard_exports(console, &directory, keep)?;

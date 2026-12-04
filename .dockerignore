@@ -6,6 +6,7 @@
 node_modules
 public/build
 public/hot
+resources/data/*.hotfixes.json
 storage
 tests
 target

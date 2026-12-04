@@ -51,8 +51,6 @@ const LIEUTENANT_ENCOUNTER: &str = "BoEs via Lieutenants";
 #[serde(rename_all = "camelCase")]
 pub struct Dataset {
     pub build: String,
-    #[serde(serialize_with = "map_or_empty_list")]
-    pub hotfixes: IndexMap<String, String>,
     pub season: SeasonName,
     #[serde(serialize_with = "map_or_empty_list")]
     pub instances: IndexMap<i64, Instance>,
@@ -359,7 +357,6 @@ impl<'a> SeasonResolver<'a> {
 
         Ok(Dataset {
             build: build.to_owned(),
-            hotfixes: self.db2.hotfixes()?,
             season: SeasonName {
                 slug: self.season.slug,
                 name: self.season.name,

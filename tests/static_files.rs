@@ -7,6 +7,13 @@ async fn unfingerprinted_files_are_cached_on_the_cdn_and_briefly_by_browsers(app
         .assert_ok()
         .assert_header("cache-control", "public, max-age=86400")
         .assert_header("vercel-cdn-cache-control", "max-age=31536000");
+
+    // every page shows these, so without CDN caching each view would reach the container
+    app.get("/images/game-versions/retail.webp")
+        .await
+        .assert_ok()
+        .assert_header("cache-control", "public, max-age=86400")
+        .assert_header("vercel-cdn-cache-control", "max-age=31536000");
 }
 
 #[laravel::test]

@@ -4,9 +4,13 @@
         "app": {
             "root": ".",
             "entrypoint": "Dockerfile",
-            "runtime": "container"
+            "runtime": "container",
+            "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)resources/data/*.hotfixes.json'"
         }
     },
+    "redirects": [
+        { "source": "/", "destination": "/retail", "permanent": false }
+    ],
     "rewrites": [
         { "source": "/(.*)", "destination": { "service": "app" } }
     ]

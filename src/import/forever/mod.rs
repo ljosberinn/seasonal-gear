@@ -36,8 +36,6 @@ static PLACEHOLDER_ITEM: LazyLock<Regex> = LazyLock::new(|| {
 #[serde(rename_all = "camelCase")]
 pub struct Dataset {
     pub build: String,
-    #[serde(serialize_with = "map_or_empty_list")]
-    pub hotfixes: IndexMap<String, String>,
     /// Rating points per percent at the level cap, by stat key.
     #[serde(serialize_with = "php::float_map")]
     pub ratings_per_percent: IndexMap<&'static str, f64>,
@@ -204,7 +202,6 @@ impl<'a> ForeverResolver<'a> {
 
         Ok(Dataset {
             build: build.to_owned(),
-            hotfixes: self.db2.hotfixes()?,
             ratings_per_percent: self.ratings_per_percent()?,
             items,
             unknown_stats,

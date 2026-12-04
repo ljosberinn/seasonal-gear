@@ -42,10 +42,12 @@ fn fake_builds() -> client::HttpFake {
 }
 
 #[laravel::test]
-async fn deletes_the_ptr_dataset_when_no_ptr_is_ahead(app: Application) {
+async fn deletes_the_ptr_dataset_and_its_hotfixes_when_no_ptr_is_ahead(app: Application) {
     let http = fake_builds();
     let output = TempPath::new("ptr.json");
+    let hotfixes = TempPath(output.0.with_extension("hotfixes.json"));
     std::fs::write(&output.0, r#"{"build":"12.1.7.71087"}"#).unwrap();
+    std::fs::write(&hotfixes.0, r#"{"ItemSparse":"2026-11-26 04:47:19"}"#).unwrap();
 
     app.command_args(["gear:import", "--ptr", "--output", output.0.to_str().unwrap()])
         .await
@@ -53,6 +55,7 @@ async fn deletes_the_ptr_dataset_when_no_ptr_is_ahead(app: Application) {
         .assert_error_output_contains("No PTR build is ahead of live 12.1.5.70961.");
 
     assert!(!output.0.exists());
+    assert!(!hotfixes.0.exists());
     http.assert_sent_count(1);
 }
 
