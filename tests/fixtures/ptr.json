@@ -346,7 +346,7 @@
             "allowableClass": -1,
             "specs": [],
             "primaries": [],
-            "secondaries": [],
+            "secondaries": {},
             "choiceStats": true,
             "itemLevel": 334,
             "tracks": {
@@ -382,7 +382,7 @@
             "primaries": [
                 "int"
             ],
-            "secondaries": [],
+            "secondaries": {},
             "choiceStats": true,
             "itemLevel": 331,
             "tracks": {

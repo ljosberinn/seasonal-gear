@@ -27,7 +27,7 @@
                 "hit": 5
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -47,7 +47,7 @@
                 "block-value": 24
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -69,7 +69,7 @@
                 "block-value": 32
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -88,7 +88,7 @@
                 "spell-power": 9
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -107,7 +107,7 @@
                 "block-value": 23
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -126,7 +126,7 @@
                 "arcane-damage": 9
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -145,7 +145,7 @@
                 "block-value": 23
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -164,7 +164,7 @@
                 "crit": 14
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -183,7 +183,7 @@
                 "spell-power": 5
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -197,9 +197,9 @@
             "classId": 4,
             "subclassId": 0,
             "allowableClass": -1,
-            "stats": [],
+            "stats": {},
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": [
                 {
                     "kind": "target",
@@ -219,9 +219,9 @@
             "classId": 2,
             "subclassId": 7,
             "allowableClass": -1,
-            "stats": [],
+            "stats": {},
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": [
                 {
                     "kind": "target",
@@ -241,9 +241,9 @@
             "classId": 2,
             "subclassId": 7,
             "allowableClass": -1,
-            "stats": [],
+            "stats": {},
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": [
                 {
                     "kind": "target",
@@ -267,7 +267,7 @@
                 "sta": 8
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": [
                 {
                     "kind": "area",

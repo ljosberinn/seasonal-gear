@@ -27,7 +27,7 @@
                 "hit": 5
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -47,7 +47,7 @@
                 "block-value": 24
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -69,7 +69,7 @@
                 "block-value": 32
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -88,7 +88,7 @@
                 "spell-power": 9
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -107,7 +107,7 @@
                 "block-value": 23
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -126,7 +126,7 @@
                 "arcane-damage": 9
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -145,7 +145,7 @@
                 "block-value": 23
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -164,7 +164,7 @@
                 "crit": 14
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -183,7 +183,7 @@
                 "spell-power": 5
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -201,7 +201,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -219,7 +219,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -237,7 +237,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -255,7 +255,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -273,7 +273,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -291,7 +291,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -309,7 +309,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -327,7 +327,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -345,7 +345,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -363,7 +363,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -381,7 +381,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -399,7 +399,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -417,7 +417,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -435,7 +435,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -453,7 +453,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -471,7 +471,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -489,7 +489,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -507,7 +507,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -525,7 +525,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -543,7 +543,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -561,7 +561,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -579,7 +579,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -597,7 +597,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -615,7 +615,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -633,7 +633,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -651,7 +651,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -669,7 +669,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -687,7 +687,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -705,7 +705,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -723,7 +723,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -741,7 +741,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -759,7 +759,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -777,7 +777,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -795,7 +795,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -813,7 +813,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -831,7 +831,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -849,7 +849,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -867,7 +867,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -885,7 +885,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -903,7 +903,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -921,7 +921,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -939,7 +939,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -957,7 +957,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -975,7 +975,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -993,7 +993,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1011,7 +1011,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1029,7 +1029,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1047,7 +1047,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1065,7 +1065,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1083,7 +1083,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1101,7 +1101,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1119,7 +1119,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1137,7 +1137,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1155,7 +1155,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1173,7 +1173,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1191,7 +1191,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1209,7 +1209,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1227,7 +1227,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1245,7 +1245,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1263,7 +1263,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1281,7 +1281,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1299,7 +1299,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1317,7 +1317,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1335,7 +1335,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1353,7 +1353,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1371,7 +1371,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1389,7 +1389,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1407,7 +1407,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1425,7 +1425,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1443,7 +1443,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1461,7 +1461,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1479,7 +1479,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1497,7 +1497,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1515,7 +1515,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1533,7 +1533,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1551,7 +1551,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1569,7 +1569,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1587,7 +1587,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1605,7 +1605,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1623,7 +1623,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1641,7 +1641,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1659,7 +1659,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1677,7 +1677,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1695,7 +1695,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1713,7 +1713,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1731,7 +1731,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1749,7 +1749,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1767,7 +1767,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1785,7 +1785,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1803,7 +1803,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1821,7 +1821,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1839,7 +1839,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1857,7 +1857,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1875,7 +1875,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1893,7 +1893,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1911,7 +1911,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1929,7 +1929,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1947,7 +1947,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1965,7 +1965,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         },
         {
@@ -1983,7 +1983,7 @@
                 "sta": 1
             },
             "effects": [],
-            "effectCategories": [],
+            "effectCategories": {},
             "conditionalBonuses": []
         }
     ]
