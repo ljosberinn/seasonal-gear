@@ -53,7 +53,6 @@ fn patch(build: &str) -> Vec<u64> {
     build.split('.').take(3).map(|part| part.parse().unwrap_or(0)).collect()
 }
 
-/// PHP's `version_compare` for builds, which are all numbers.
 fn compare(a: &str, b: &str) -> Ordering {
     let parts = |build: &str| -> Vec<u64> { build.split('.').map(|part| part.parse().unwrap_or(0)).collect() };
 

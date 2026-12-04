@@ -6,8 +6,6 @@ use indexmap::IndexMap;
 use laravel::console::Console;
 use serde::Serialize;
 
-use crate::import::php;
-
 /// Where the hotfix times a dataset was imported with are recorded. They sit beside the dataset
 /// rather than in it, so a hotfix that changes no item leaves the dataset alone and Vercel's
 /// ignored build step (`ignoreCommand` in vercel.json) skips the deployment.
@@ -71,8 +69,8 @@ pub fn write_dataset(
         std::fs::create_dir_all(directory)?;
     }
 
-    std::fs::write(output, php::pretty_json(dataset)? + "\n")?;
-    std::fs::write(hotfixes_path(output), php::pretty_json(hotfixes)? + "\n")?;
+    std::fs::write(output, serde_json::to_string_pretty(dataset)? + "\n")?;
+    std::fs::write(hotfixes_path(output), serde_json::to_string_pretty(hotfixes)? + "\n")?;
     console.info(format!("Wrote {}", output.display()));
 
     Ok(())

@@ -8,7 +8,7 @@ use laravel::container::singleton;
 use serde::Deserialize;
 
 use super::effect::{BONUS_KINDS, OUTCOMES, TRIGGERS, parse_key};
-use super::{ForeverClass, ForeverFilter, ForeverStat, Threshold, format_value, natural_case_cmp, slug};
+use super::{ForeverClass, ForeverFilter, ForeverStat, Threshold, format_value, slug};
 use crate::config::Forever;
 use crate::gear::Slot;
 use crate::gear::catalog::{map_or_empty_list, type_label};
@@ -417,7 +417,7 @@ fn bonus_options(items: &[Item]) -> Vec<OptionGroup> {
             continue;
         }
 
-        conditions.sort_by(|_, a, _, b| natural_case_cmp(a, b));
+        conditions.sort_by_cached_key(|_, condition| condition.to_lowercase());
         let mut options = with_thresholds(kind.value, kind.any_label, &values[kind.value], multiplier);
 
         for (key, condition) in &conditions {

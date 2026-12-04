@@ -46,7 +46,7 @@ The `laravel` CLI 0.3 fails on Windows with "application has no binary" after bu
 ## Conventions
 
 - Read the framework docs for the installed version rather than guessing APIs: `.agents/skills/writing-laravel-rust-apps/scripts/docs-path.sh` prints their directory.
-- The datasets' format, number formatting and rounding come from the earlier PHP app; `src/import/php.rs` and `src/support.rs` keep them. An import change should leave unrelated output byte-identical: run the import with `--from=<exports> --output=<file>` before and after and compare.
+- An import change should leave unrelated output unchanged: run the import with `--from=<exports> --output=<file>` before and after and compare.
 - Views escape like Blade (`'` as `&#039;`). `assert_see` escapes its whole argument, so mixed text and markup needs `assert_see_html`.
 - Don't name a page variable `icon`: the layout imports the icon component under that name.
 - Tailwind scans `resources/` and `src/http/`, so class names built in handlers must be written out in full.

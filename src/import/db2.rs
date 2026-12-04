@@ -5,8 +5,6 @@ use std::sync::Arc;
 
 use indexmap::IndexMap;
 
-use super::php;
-
 /// wago.tools names columns from WoWDBDefs, which lags behind new builds; until it catches up,
 /// they're exported as `Field_<build>_<index>_lang`. Each entry maps a table's index suffix to the
 /// name it's read by, and only applies while that name is missing. Spell's are 12.2's layout,
@@ -41,7 +39,7 @@ struct Table {
 }
 
 impl Row {
-    /// A cell, or an empty string when the row is short of it, as PHP pads short rows.
+    /// A cell, or an empty string when the row is short of it.
     ///
     /// # Panics
     ///
@@ -54,13 +52,40 @@ impl Row {
         self.record.get(*index).unwrap_or("")
     }
 
+    /// An integer cell, 0 when empty.
+    ///
+    /// # Panics
+    ///
+    /// Panics when the cell isn't an integer, which means the export's layout changed.
     pub fn int(&self, column: &str) -> i64 {
-        php::int(self.get(column))
+        self.number(column)
+    }
+
+    /// A number cell, 0 when empty.
+    ///
+    /// # Panics
+    ///
+    /// Panics when the cell isn't a number, which means the export's layout changed.
+    pub fn float(&self, column: &str) -> f64 {
+        self.number(column)
+    }
+
+    fn number<T: std::str::FromStr + Default>(&self, column: &str) -> T {
+        match self.get(column).trim() {
+            "" => T::default(),
+            cell => cell.parse().unwrap_or_else(|_| {
+                panic!(
+                    "DB2 table {} has {cell:?} in column {column}, which isn't a {}",
+                    self.table.name,
+                    std::any::type_name::<T>()
+                )
+            }),
+        }
     }
 }
 
 /// A table's rows by a column's value, in the order their first row came; a later row with the
-/// same value replaces the earlier one in its place, as a PHP array does.
+/// same value replaces the earlier one in its place.
 pub type Keyed = IndexMap<i64, Row>;
 
 pub type Grouped = IndexMap<i64, Vec<Row>>;
@@ -171,7 +196,10 @@ impl Db2Directory {
 
         Ok(lines
             .map(|line| {
-                let values: Vec<f64> = line.split('\t').map(php::float).collect();
+                let values: Vec<f64> = line
+                    .split('\t')
+                    .map(|cell| cell.trim().parse().unwrap_or_default())
+                    .collect();
                 #[allow(clippy::cast_possible_truncation)]
                 let level = values.first().copied().unwrap_or_default() as i64;
 

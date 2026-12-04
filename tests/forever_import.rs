@@ -409,7 +409,7 @@ fn reads_rating_conversions_at_the_level_cap() {
 
     assert_eq!(
         serde_json::to_string(&resolve(&exports)["ratingsPerPercent"]).unwrap(),
-        r#"{"dodge":12,"parry":15,"block":5,"hit":10,"crit":14,"haste":10,"expertise":10}"#
+        r#"{"dodge":12.0,"parry":15.0,"block":5.0,"hit":10.0,"crit":14.0,"haste":10.0,"expertise":10.0}"#
     );
 }
 
@@ -610,7 +610,7 @@ fn keeps_items_whose_only_bonus_is_an_effect() {
 
     assert_eq!(dataset["items"].as_array().unwrap().len(), 1);
     assert_eq!(dataset["items"][0]["id"], 6629);
-    assert_eq!(dataset["items"][0]["stats"], json!([]));
+    assert_eq!(dataset["items"][0]["stats"], json!({}));
     assert_eq!(
         dataset["items"][0]["effects"],
         json!([{ "trigger": "equip", "text": "When struck in combat, inflicts 1 Nature damage to the attacker." }])
@@ -639,7 +639,7 @@ fn keeps_the_highest_value_of_an_effect_category() {
 
     assert_eq!(
         serde_json::to_string(&resolve(&exports)["items"][0]["effectCategories"]).unwrap(),
-        r#"{"equip-run-speed":8,"equip-swim-speed":15}"#
+        r#"{"equip-run-speed":8.0,"equip-swim-speed":15.0}"#
     );
 }
 
@@ -669,7 +669,7 @@ fn reads_conditional_bonuses_from_the_rendered_effect_text() {
 
     assert_eq!(
         resolve(&exports)["items"][0]["conditionalBonuses"],
-        json!([{ "kind": "target", "condition": "Murlocs", "multiplier": 4 }])
+        json!([{ "kind": "target", "condition": "Murlocs", "multiplier": 4.0 }])
     );
 }
 

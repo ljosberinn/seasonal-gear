@@ -7,8 +7,6 @@ mod effect;
 mod filter;
 mod stat;
 
-use std::cmp::Ordering;
-
 use crate::support::slug;
 
 pub use catalog::{ANY_BONUS, FilterOption, ForeverCatalog, ForeverCounts, Item, OptionGroup};
@@ -17,54 +15,13 @@ pub use effect::OUTCOMES;
 pub use filter::{ForeverFilter, MAX_LEVEL, Threshold};
 pub use stat::{ForeverStat, GROUPS, PRIMARY_GROUPS};
 
-/// PHP's `number_format($value, 1)`.
 pub fn decimal(value: f64) -> String {
-    crate::support::number_format(value, 1)
+    format!("{value:.1}")
 }
 
 /// An effect value or multiplier as the filter options name it, e.g. `8` or `2.5`.
 pub fn format_value(value: f64) -> String {
     decimal(value).trim_end_matches('0').trim_end_matches('.').to_owned()
-}
-
-/// PHP's `strnatcasecmp`: case-insensitive, with digit runs compared by their number.
-fn natural_case_cmp(a: &str, b: &str) -> Ordering {
-    let (mut a, mut b) = (a.chars().peekable(), b.chars().peekable());
-
-    loop {
-        match (a.peek().copied(), b.peek().copied()) {
-            (None, None) => return Ordering::Equal,
-            (None, Some(_)) => return Ordering::Less,
-            (Some(_), None) => return Ordering::Greater,
-            (Some(x), Some(y)) if x.is_ascii_digit() && y.is_ascii_digit() => {
-                let number = |chars: &mut std::iter::Peekable<std::str::Chars<'_>>| {
-                    let mut digits = String::new();
-
-                    while let Some(digit) = chars.next_if(char::is_ascii_digit) {
-                        digits.push(digit);
-                    }
-
-                    digits.trim_start_matches('0').to_owned()
-                };
-                let (x, y) = (number(&mut a), number(&mut b));
-                let ordering = x.len().cmp(&y.len()).then_with(|| x.cmp(&y));
-
-                if ordering != Ordering::Equal {
-                    return ordering;
-                }
-            }
-            (Some(x), Some(y)) => {
-                let ordering = x.to_lowercase().cmp(y.to_lowercase());
-
-                if ordering != Ordering::Equal {
-                    return ordering;
-                }
-
-                a.next();
-                b.next();
-            }
-        }
-    }
 }
 
 #[cfg(test)]
@@ -76,14 +33,6 @@ mod tests {
         assert_eq!(format_value(8.0), "8");
         assert_eq!(format_value(2.5), "2.5");
         assert_eq!(format_value(100.0), "100");
-        assert_eq!(decimal(0.25), "0.3");
-    }
-
-    #[test]
-    fn natural_order_ignores_case_and_reads_numbers() {
-        let mut words = vec!["plants", "Marsh 10", "Marsh 9", "Murlocs"];
-        words.sort_by(|a, b| natural_case_cmp(a, b));
-
-        assert_eq!(words, ["Marsh 9", "Marsh 10", "Murlocs", "plants"]);
+        assert_eq!(format_value(1.25), "1.2");
     }
 }

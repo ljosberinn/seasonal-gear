@@ -20,7 +20,7 @@
     <span class="w-24 shrink-0 text-xs tracking-wide text-gray-500 uppercase dark:text-gray-400">{{ row.label }}</span>
     {% for stat in row.chips %}
         {% call filter.chip(active=stat.active, count=stat.count, dot=stat.dot, class=stat.class) %}
-            <input type="checkbox" name="stats[]" value="{{ stat.key }}" class="sr-only"{% if stat.active %} checked{% endif %}>
+            <input type="checkbox" name="stats" value="{{ stat.key }}" class="sr-only"{% if stat.active %} checked{% endif %}>
             {{ stat.label }}
         {% endcall %}
     {% endfor %}

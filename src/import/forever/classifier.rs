@@ -8,8 +8,6 @@ use indexmap::IndexMap;
 
 use crate::gear::forever::OUTCOMES;
 use crate::import::db2::Db2Directory;
-use crate::import::php;
-use crate::support::round;
 
 /// `ItemEffect.TriggerType`
 pub const TRIGGER_USE: i64 = 0;
@@ -129,7 +127,7 @@ impl EffectClassifier {
                 effects.entry(row.int("SpellID")).or_default().push(Effect {
                     effect: row.int("Effect"),
                     aura: row.int("EffectAura"),
-                    points: php::float(row.get("EffectBasePointsF")),
+                    points: row.float("EffectBasePointsF"),
                     trigger_spell: row.int("EffectTriggerSpell"),
                     on_enemy: ENEMY_TARGETS.contains(&row.int("ImplicitTarget_0"))
                         || ENEMY_TARGETS.contains(&row.int("ImplicitTarget_1")),
@@ -328,7 +326,7 @@ fn value(outcome: &str, aura: i64, points: f64) -> Option<f64> {
         // Flat damage taken reductions don't compare with the percentage ones.
         "damage-reduction" => (aura == AURA_MOD_DAMAGE_TAKEN_FLAT && points < 0.0).then_some(-points),
         // Stealth levels are stored as five points per level, like the tooltips' `${$s1/5}`.
-        "stealth" | "stealth-detection" => Some(round(points / 5.0, 0)),
+        "stealth" | "stealth-detection" => Some((points / 5.0).round()),
         _ => Some(points),
     }
 }

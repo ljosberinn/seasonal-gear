@@ -39,7 +39,6 @@ static AREAS: LazyLock<Regex> = LazyLock::new(|| pattern(r" areas$"));
 pub struct Bonus {
     pub kind: &'static str,
     pub condition: String,
-    #[serde(serialize_with = "crate::import::php::float_or_int")]
     pub multiplier: Option<f64>,
 }
 
