@@ -144,10 +144,12 @@ pub struct Item {
 }
 
 #[derive(Clone, Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct RolledStat {
     pub name: String,
     /// Shown as is: it doesn't scale with item level.
     pub amount: i64,
+    pub bonus_list: i64,
 }
 
 #[derive(Debug, Serialize)]
@@ -1207,7 +1209,14 @@ impl<'a> SeasonResolver<'a> {
         let mut default_bonus_lists: HashMap<i64, Vec<i64>> = item_trees
             .iter()
             .filter(|(item_id, _)| item_levels.contains_key(*item_id))
-            .map(|(item_id, trees)| (*item_id, self.default_bonus_lists(trees)))
+            .map(|(item_id, trees)| {
+                let mut lists = self.default_bonus_lists(trees);
+                // a fixed rank's list, like Fabled gear's, comes with its track instead
+                let tracks = item_tracks.get(item_id);
+                lists.retain(|list| !tracks.is_some_and(|tracks| tracks.values().any(|rank| rank.bonus_list == *list)));
+
+                (*item_id, lists)
+            })
             .collect();
 
         for source in sources.iter().filter(|source| source.kind == "crafted") {
@@ -1333,16 +1342,25 @@ impl<'a> SeasonResolver<'a> {
 
     /// Bonus lists an item drops with in every context, such as the "Venomcursed" label and its
     /// effect. Trees with several context-free nodes can roll among them (tertiary stats, chance
-    /// sockets), so only trees made of a single such node count.
+    /// sockets), so only trees made of a single such node count, plus Fabled trees, whose lists
+    /// (rank, "Fabled" label) always apply while only their subtrees roll.
     fn default_bonus_lists(&self, trees: &[Row]) -> Vec<i64> {
         let mut lists: Vec<i64> = trees
             .iter()
-            .filter_map(
-                |row| match self.tree_nodes.get(&row.int("ItemBonusTreeID")).map(Vec::as_slice) {
-                    Some([node]) if node.context == 0 && node.child_list != 0 => Some(node.child_list),
-                    _ => None,
-                },
-            )
+            .flat_map(|row| {
+                let tree = row.int("ItemBonusTreeID");
+                let nodes = self.tree_nodes.get(&tree).map_or(&[][..], Vec::as_slice);
+
+                if nodes.len() == 1 || self.season.fabled_bonus_trees.contains(&tree) {
+                    nodes
+                        .iter()
+                        .filter(|node| node.context == 0 && node.child_list != 0)
+                        .map(|node| node.child_list)
+                        .collect()
+                } else {
+                    Vec::new()
+                }
+            })
             .collect();
 
         lists.sort_unstable();
@@ -1401,12 +1419,13 @@ impl<'a> SeasonResolver<'a> {
                     .map(|lists| {
                         lists
                             .iter()
-                            .flat_map(|list| &stat_lists[list])
-                            .map(|(name, amount)| RolledStat {
+                            .flat_map(|list| stat_lists[list].iter().map(move |stat| (*list, stat)))
+                            .map(|(list, (name, amount))| RolledStat {
                                 name: names
                                     .get(name)
                                     .map_or_else(String::new, |row| row.get("Description_lang").to_owned()),
                                 amount: *amount,
+                                bonus_list: list,
                             })
                             .collect()
                     })

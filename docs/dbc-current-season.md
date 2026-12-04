@@ -86,6 +86,8 @@ The Catalyst in Silvermoon turns Fabled Embers (Mythic raid bosses, Mythic Keyst
 | 6190 | Reaping 57, Grit 52 |
 | 6192 | Warding 61, Readiness 52 |
 
+The tree's direct lists apply in every context while only its subtrees roll, so 14052 joins the item's default bonus lists. Each rolled stat keeps its list, and the Wowhead tooltip shows the first roll: `bonus=14052:13958:13960:13955&ilvl=389`. The other subtrees are a chance socket (5837 → 13668) and context-gated lists, such as 13974 (type 37, an `ItemConversion`), which don't change the tooltip.
+
 Type 44's `Value_0` is the amount the tooltip shows and `Value_1` an `ItemNameDescription` for its name. The amounts don't go through the stat formula, and they match in-game tooltips at 389 as they are (Protocloak of Thulian Order: 54 Chronosurge, 56 Vigilance). Older lists use the type for flat labels too (Luck, Sustaining, Scourgebane).
 
 wago.tools serves 12.2's `Spell` with unnamed columns (`Field_12_2_0_71269_000_lang` …) until WoWDBDefs catches up. Matching spell IDs against 12.1.7 shows that 12.2 moved `Name_lang` from SpellName into Spell, ahead of `NameSubtext_lang`, `Description_lang` and `AuraDescription_lang`. `src/import/db2.rs` names them while the names are missing.
