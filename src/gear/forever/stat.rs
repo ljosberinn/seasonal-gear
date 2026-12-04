@@ -249,8 +249,7 @@ mod tests {
 
         assert_eq!(ForeverStat::find("hit").unwrap().format(5, &ratings), "+0.5% Hit");
         assert_eq!(ForeverStat::find("parry").unwrap().format(-15, &ratings), "-1.0% Parry");
-        // PHP's number_format rounds halves away from zero
-        assert_eq!(ForeverStat::find("block").unwrap().format(3, &ratings), "+0.3% Block");
+        assert_eq!(ForeverStat::find("block").unwrap().format(3, &ratings), "+0.2% Block");
         assert_eq!(
             ForeverStat::find("block-value").unwrap().format(11, &ratings),
             "+11 Block Value"

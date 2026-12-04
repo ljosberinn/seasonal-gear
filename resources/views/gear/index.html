@@ -53,7 +53,7 @@
                     {# picking a boss shows only its loot, tier pieces from its tokens included; the other sources can be ticked back on #}
                     <div data-flyout class="relative">
                         {% call filter.card(active=source.active, count=source.count, image=source.icon, class="h-full", trigger=true) %}
-                            <input type="checkbox" name="sources[]" value="{{ source.key }}" aria-controls="raid-encounters" aria-expanded="false" class="sr-only"{% if source.active %} checked{% endif %}>
+                            <input type="checkbox" name="sources" value="{{ source.key }}" aria-controls="raid-encounters" aria-expanded="false" class="sr-only"{% if source.active %} checked{% endif %}>
                             {{ source.label }}
                         {% endcall %}
                         {% if source.encounters.selected is not none %}
@@ -79,7 +79,7 @@
                     </div>
                 {% else %}
                     {% call filter.card(active=source.active, count=source.count) %}
-                        <input type="checkbox" name="sources[]" value="{{ source.key }}" class="sr-only"{% if source.active %} checked{% endif %}>
+                        <input type="checkbox" name="sources" value="{{ source.key }}" class="sr-only"{% if source.active %} checked{% endif %}>
                         {{ source.label }}
                     {% endcall %}
                 {% endif %}
@@ -103,7 +103,7 @@
             {% for stat in stats %}
                 {% set chip = stat_chips[stat.key] %}
                 {% call filter.chip(active=stat.active, count=stat.count, dot=chip.dot, active_color=chip.active) %}
-                    <input type="checkbox" name="stats[]" value="{{ stat.key }}" class="sr-only"{% if stat.active %} checked{% endif %}>
+                    <input type="checkbox" name="stats" value="{{ stat.key }}" class="sr-only"{% if stat.active %} checked{% endif %}>
                     {{ chip.label }}
                 {% endcall %}
             {% endfor %}

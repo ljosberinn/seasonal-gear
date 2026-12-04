@@ -190,7 +190,7 @@ async fn class_filter_keeps_the_best_armor_type_and_trainable_weapons(app: Appli
 
 #[laravel::test]
 async fn stat_filter_requires_every_picked_stat(app: Application) {
-    app.get("/forever?stats[]=block-value&stats[]=hit")
+    app.get("/forever?stats=block-value&stats=hit")
         .await
         .assert_ok()
         .assert_see("Zarmok")
@@ -200,7 +200,7 @@ async fn stat_filter_requires_every_picked_stat(app: Application) {
 
 #[laravel::test]
 async fn stat_penalties_do_not_match_the_stat_filter(app: Application) {
-    app.get("/forever?stats[]=parry")
+    app.get("/forever?stats=parry")
         .await
         .assert_ok()
         .assert_dont_see("Fletcher")
@@ -217,7 +217,7 @@ async fn preview_describes_the_selection_and_names_the_build(app: Application) {
         )
         .assert_see_html(r#"<meta property="og:image" content="http://localhost/logo.jpg">"#);
 
-    app.get("/forever?class=warrior&stats[]=hit&stats[]=block-value")
+    app.get("/forever?class=warrior&stats=hit&stats=block-value")
         .await
         .assert_ok()
         .assert_see_html(
@@ -313,21 +313,21 @@ async fn paginates_a_hundred_items_per_page_and_keeps_the_filters(app: Applicati
         .assert_see("Filler Cloak 100")
         .assert_dont_see("Page 1 of");
 
-    app.get("/forever?stats[]=sta")
+    app.get("/forever?stats=sta")
         .await
         .assert_ok()
         .assert_see("Filler Cloak 100")
         .assert_dont_see("Zarmok")
         .assert_see("Page 1 of 2")
         .assert_see("| showing 1–100")
-        .assert_see_html(r#"href="http://localhost/forever?stats%5B%5D=sta&amp;page=2" rel="next""#);
+        .assert_see_html(r#"href="http://localhost/forever?stats=sta&amp;page=2" rel="next""#);
 
-    app.get("/forever?stats[]=sta&page=2")
+    app.get("/forever?stats=sta&page=2")
         .await
         .assert_ok()
         .assert_see("Zarmok")
         .assert_dont_see("Filler Cloak")
-        .assert_see_html(r#"href="http://localhost/forever?stats%5B%5D=sta&amp;page=1" rel="prev""#);
+        .assert_see_html(r#"href="http://localhost/forever?stats=sta&amp;page=1" rel="prev""#);
 }
 
 #[laravel::test]
@@ -369,7 +369,7 @@ async fn stats_without_matches_get_a_dashed_chip(app: Application) {
         .assert_see_html(r#"<details>"#);
 
     // a picked rarer stat opens the collapsed groups
-    app.get("/forever?stats[]=fire-resistance")
+    app.get("/forever?stats=fire-resistance")
         .await
         .assert_ok()
         .assert_see_html(r#"<details open>"#);
@@ -395,7 +395,7 @@ async fn hides_the_retail_only_statistics_link(app: Application) {
 async fn ignores_unknown_filter_values(app: Application) {
     for query in [
         "class=death-knight",
-        "stats[]=mastery",
+        "stats=mastery",
         "slot=tabard",
         "min_level=0",
         "max_level=61",

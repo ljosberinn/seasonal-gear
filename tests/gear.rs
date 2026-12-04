@@ -1,13 +1,13 @@
 use laravel::testing::prelude::*;
 
 const ALL_SOURCES: [(&str, &str); 7] = [
-    ("sources[]", "raid"),
-    ("sources[]", "tier"),
-    ("sources[]", "dungeon"),
-    ("sources[]", "delve"),
-    ("sources[]", "world"),
-    ("sources[]", "crafted"),
-    ("sources[]", "fabled"),
+    ("sources", "raid"),
+    ("sources", "tier"),
+    ("sources", "dungeon"),
+    ("sources", "delve"),
+    ("sources", "world"),
+    ("sources", "crafted"),
+    ("sources", "fabled"),
 ];
 
 fn with_ptr() -> Application {
@@ -18,7 +18,7 @@ fn with_ptr() -> Application {
 
 #[laravel::test(app = with_ptr)]
 async fn lists_the_stat_sets_fabled_items_roll(app: Application) {
-    app.get("/ptr?sources%5B%5D=fabled")
+    app.get("/ptr?sources=fabled")
         .await
         .assert_ok()
         .assert_see(r#"value="fabled""#)
@@ -29,7 +29,7 @@ async fn lists_the_stat_sets_fabled_items_roll(app: Application) {
 
 #[laravel::test(app = with_ptr)]
 async fn links_fabled_items_with_their_label_and_first_stat_roll(app: Application) {
-    app.get("/ptr?sources%5B%5D=fabled")
+    app.get("/ptr?sources=fabled")
         .await
         .assert_ok()
         .assert_see_html(r#"data-wowhead="bonus=14052:13958:13960:13955&amp;ilvl=389""#);
@@ -107,7 +107,7 @@ async fn hides_catalyst_items(app: Application) {
         .assert_see("Hasty Helm")
         .assert_dont_see("Catalyzed Cowl");
 
-    app.get(retail("", &[("sources[]", "catalyst")]))
+    app.get(retail("", &[("sources", "catalyst")]))
         .await
         .assert_ok()
         .assert_see("Visor of the Predator")
@@ -134,7 +134,7 @@ async fn upgrade_track_picks_the_linked_rank_or_the_nearest_reachable_track(app:
         .assert_dont_see_html("bonus=13848");
 
     // delve gear tops out at Hero
-    app.get(retail("", &[("track", "myth"), ("sources[]", "delve")]))
+    app.get(retail("", &[("track", "myth"), ("sources", "delve")]))
         .await
         .assert_ok()
         .assert_see_html(r#"data-wowhead="bonus=12846&amp;ilvl=321""#)
@@ -148,12 +148,12 @@ async fn upgrade_track_picks_the_linked_rank_or_the_nearest_reachable_track(app:
 
 #[laravel::test]
 async fn crafted_item_links_carry_the_crafted_step_of_the_track(app: Application) {
-    app.get(retail("", &[("sources[]", "crafted")]))
+    app.get(retail("", &[("sources", "crafted")]))
         .await
         .assert_ok()
         .assert_see_html(r#"data-wowhead="bonus=12497:13751&amp;ilvl=331""#);
 
-    app.get(retail("", &[("sources[]", "crafted"), ("track", "hero")]))
+    app.get(retail("", &[("sources", "crafted"), ("track", "hero")]))
         .await
         .assert_ok()
         .assert_see_html(r#"data-wowhead="bonus=12497:13751&amp;ilvl=318""#);
@@ -169,7 +169,7 @@ async fn item_links_keep_default_bonus_lists_on_every_track(app: Application) {
 
 #[laravel::test]
 async fn orders_by_potential_item_level_before_stat_matches(app: Application) {
-    app.get(retail("", &with(&ALL_SOURCES, &[("stats[]", "crit")])))
+    app.get(retail("", &with(&ALL_SOURCES, &[("stats", "crit")])))
         .await
         .assert_ok()
         .assert_see_in_order(&["Aqirbane Reliquary", "Visor of the Predator", "Hasty Helm"]);
@@ -181,7 +181,7 @@ async fn filters_by_slot_and_all_selected_stats(app: Application) {
         "",
         &with(
             &ALL_SOURCES,
-            &[("slot", "head"), ("stats[]", "mastery"), ("stats[]", "crit")],
+            &[("slot", "head"), ("stats", "mastery"), ("stats", "crit")],
         ),
     ))
     .await
@@ -195,7 +195,7 @@ async fn filters_by_slot_and_all_selected_stats(app: Application) {
 
 #[laravel::test]
 async fn filters_by_source_type(app: Application) {
-    app.get(retail("", &[("sources[]", "raid")]))
+    app.get(retail("", &[("sources", "raid")]))
         .await
         .assert_ok()
         .assert_see("Vile Alchemist")
@@ -205,7 +205,7 @@ async fn filters_by_source_type(app: Application) {
 
 #[laravel::test]
 async fn filters_raid_loot_by_encounter_and_leaves_other_sources_alone(app: Application) {
-    app.get(retail("", &[("sources[]", "raid"), ("encounter", "2895")]))
+    app.get(retail("", &[("sources", "raid"), ("encounter", "2895")]))
         .await
         .assert_ok()
         .assert_see("Aqirbane Reliquary")
@@ -215,7 +215,7 @@ async fn filters_raid_loot_by_encounter_and_leaves_other_sources_alone(app: Appl
 
     app.get(retail(
         "",
-        &[("sources[]", "raid"), ("sources[]", "dungeon"), ("encounter", "2895")],
+        &[("sources", "raid"), ("sources", "dungeon"), ("encounter", "2895")],
     ))
     .await
     .assert_ok()
@@ -228,7 +228,7 @@ async fn filters_raid_loot_by_encounter_and_leaves_other_sources_alone(app: Appl
 async fn picked_boss_narrows_tier_pieces_to_the_ones_its_tokens_make(app: Application) {
     app.get(retail(
         "",
-        &[("sources[]", "raid"), ("sources[]", "tier"), ("encounter", "2894")],
+        &[("sources", "raid"), ("sources", "tier"), ("encounter", "2894")],
     ))
     .await
     .assert_ok()
@@ -237,7 +237,7 @@ async fn picked_boss_narrows_tier_pieces_to_the_ones_its_tokens_make(app: Applic
 
     app.get(retail(
         "",
-        &[("sources[]", "raid"), ("sources[]", "tier"), ("encounter", "2895")],
+        &[("sources", "raid"), ("sources", "tier"), ("encounter", "2895")],
     ))
     .await
     .assert_ok()
@@ -247,7 +247,7 @@ async fn picked_boss_narrows_tier_pieces_to_the_ones_its_tokens_make(app: Applic
 
 #[laravel::test]
 async fn tier_pieces_name_the_boss_that_drops_their_token(app: Application) {
-    app.get(retail("", &[("sources[]", "tier")]))
+    app.get(retail("", &[("sources", "tier")]))
         .await
         .assert_ok()
         .assert_see_in_order(&[
@@ -260,7 +260,7 @@ async fn tier_pieces_name_the_boss_that_drops_their_token(app: Application) {
 
 #[laravel::test]
 async fn sources_show_the_icon_of_the_boss_they_drop_from(app: Application) {
-    app.get(retail("", &[("sources[]", "raid")]))
+    app.get(retail("", &[("sources", "raid")]))
         .await
         .assert_ok()
         .assert_see_in_order(&[
@@ -276,7 +276,7 @@ async fn sources_show_the_icon_of_the_boss_they_drop_from(app: Application) {
 
 #[laravel::test]
 async fn dungeon_sources_show_the_dungeon_icon(app: Application) {
-    app.get(retail("", &[("sources[]", "dungeon")]))
+    app.get(retail("", &[("sources", "dungeon")]))
         .await
         .assert_ok()
         .assert_see_in_order(&[
@@ -289,7 +289,7 @@ async fn dungeon_sources_show_the_dungeon_icon(app: Application) {
 
 #[laravel::test]
 async fn lieutenant_drops_are_filtered_like_loot_of_a_boss_of_their_raid(app: Application) {
-    app.get(retail("", &[("sources[]", "raid")]))
+    app.get(retail("", &[("sources", "raid")]))
         .await
         .assert_ok()
         .assert_see_in_order(&[
@@ -302,7 +302,7 @@ async fn lieutenant_drops_are_filtered_like_loot_of_a_boss_of_their_raid(app: Ap
 
     app.get(retail(
         "",
-        &[("sources[]", "raid"), ("sources[]", "tier"), ("encounter", "-1320")],
+        &[("sources", "raid"), ("sources", "tier"), ("encounter", "-1320")],
     ))
     .await
     .assert_ok()
@@ -310,7 +310,7 @@ async fn lieutenant_drops_are_filtered_like_loot_of_a_boss_of_their_raid(app: Ap
     .assert_dont_see("Aqirbane Reliquary")
     .assert_dont_see("Calamitous Echo");
 
-    app.get(retail("", &[("sources[]", "raid"), ("encounter", "2895")]))
+    app.get(retail("", &[("sources", "raid"), ("encounter", "2895")]))
         .await
         .assert_ok()
         .assert_dont_see("Bound Serpent");
@@ -318,7 +318,7 @@ async fn lieutenant_drops_are_filtered_like_loot_of_a_boss_of_their_raid(app: Ap
 
 #[laravel::test]
 async fn only_crafted_items_let_the_player_choose_their_secondaries(app: Application) {
-    app.get(retail("", &[("sources[]", "crafted")]))
+    app.get(retail("", &[("sources", "crafted")]))
         .await
         .assert_ok()
         .assert_see("Your Choice")
@@ -337,7 +337,7 @@ async fn ignores_the_encounter_without_an_explicit_raid_source(app: Application)
     // unticking Raid leaves the boss in the form
     app.get(retail(
         "",
-        &[("sources[]", "dungeon"), ("sources[]", "world"), ("encounter", "2895")],
+        &[("sources", "dungeon"), ("sources", "world"), ("encounter", "2895")],
     ))
     .await
     .assert_ok()
@@ -350,18 +350,15 @@ async fn raid_card_offers_every_boss_with_its_icon_by_raid_in_journal_order(app:
     let boss = |encounter: &'static str| {
         href(
             "",
-            &[("sources[]", "raid"), ("sources[]", "tier"), ("encounter", encounter)],
+            &[("sources", "raid"), ("sources", "tier"), ("encounter", encounter)],
         )
     };
 
-    app.get(retail("", &[("sources[]", "dungeon")]))
+    app.get(retail("", &[("sources", "dungeon")]))
         .await
         .assert_ok()
         .assert_see_in_order(&[
-            &href(
-                "",
-                &[("sources[]", "raid"), ("sources[]", "tier"), ("sources[]", "dungeon")],
-            ),
+            &href("", &[("sources", "raid"), ("sources", "tier"), ("sources", "dungeon")]),
             "All Encounters",
             // the main raid leads, though it sorts last by name and journal instance ID
             "The Venomous Abyss",
@@ -392,7 +389,7 @@ async fn raid_card_offers_every_boss_with_its_icon_by_raid_in_journal_order(app:
 
 #[laravel::test]
 async fn raid_card_names_the_picked_boss_with_its_icon(app: Application) {
-    app.get(retail("", &[("sources[]", "raid"), ("encounter", "2895")]))
+    app.get(retail("", &[("sources", "raid"), ("encounter", "2895")]))
         .await
         .assert_ok()
         .assert_see_in_order(&[
@@ -466,14 +463,14 @@ async fn set_name_links_to_every_piece_of_the_set(app: Application) {
     let set_url = href("", &with(&[("set", "2070")], &with(&ALL_SOURCES, &[("track", "hero")])));
 
     // slot, stats and the boss would hide pieces of the set
-    app.get(retail("", &[("slot", "neck"), ("stats[]", "crit"), ("track", "hero")]))
+    app.get(retail("", &[("slot", "neck"), ("stats", "crit"), ("track", "hero")]))
         .await
         .assert_ok()
         .assert_see_html(&set_url);
 
     app.get(retail(
         "",
-        &[("track", "hero"), ("sources[]", "raid"), ("encounter", "2895")],
+        &[("track", "hero"), ("sources", "raid"), ("encounter", "2895")],
     ))
     .await
     .assert_ok()
@@ -547,7 +544,7 @@ async fn preview_describes_the_selection(app: Application) {
         .assert_see_html(r#"<meta property="og:image" content="http://localhost/logo.jpg">"#)
         .assert_see_html(r#"<meta name="twitter:image" content="http://localhost/logo-large.jpg">"#);
 
-    app.get(retail("/paladin/retribution", &[("stats[]", "haste"), ("stats[]", "vers"), ("sources[]", "world")]))
+    app.get(retail("/paladin/retribution", &[("stats", "haste"), ("stats", "vers"), ("sources", "world")]))
         .await
         .assert_ok()
         .assert_see_html(r#"<meta property="og:description" content="1 item available for Retribution Paladin using Haste/Vers from World. 12.1.5 (Build 70961)">"#)
@@ -571,7 +568,7 @@ async fn preview_describes_the_selection(app: Application) {
 
     app.get(retail(
         "",
-        &[("sources[]", "raid"), ("sources[]", "dungeon"), ("encounter", "2895")],
+        &[("sources", "raid"), ("sources", "dungeon"), ("encounter", "2895")],
     ))
     .await
     .assert_ok()
@@ -579,7 +576,7 @@ async fn preview_describes_the_selection(app: Application) {
 
     app.get(retail(
         "",
-        &[("sources[]", "raid"), ("sources[]", "tier"), ("encounter", "2894")],
+        &[("sources", "raid"), ("sources", "tier"), ("encounter", "2894")],
     ))
     .await
     .assert_ok()
@@ -587,7 +584,7 @@ async fn preview_describes_the_selection(app: Application) {
 
     app.get(retail(
         "",
-        &[("sources[]", "raid"), ("sources[]", "tier"), ("encounter", "-1320")],
+        &[("sources", "raid"), ("sources", "tier"), ("encounter", "-1320")],
     ))
     .await
     .assert_ok()
@@ -610,7 +607,7 @@ async fn spec_override_limits_items_without_a_primary_stat(app: Application) {
 
 #[laravel::test]
 async fn marks_embellished_crafted_items(app: Application) {
-    app.get(retail("", &[("sources[]", "crafted")]))
+    app.get(retail("", &[("sources", "crafted")]))
         .await
         .assert_ok()
         .assert_see_in_order(&["Martyr's Crown", "Embellished"]);
@@ -634,7 +631,7 @@ async fn type_column_only_shows_when_it_tells_items_apart(app: Application) {
         .assert_dont_see_html(">Slot</th>");
 
     // jewelry and trinkets have none
-    app.get(retail("", &[("sources[]", "raid")]))
+    app.get(retail("", &[("sources", "raid")]))
         .await
         .assert_ok()
         .assert_dont_see_html(">Type</th>");
@@ -691,7 +688,7 @@ async fn links_to_the_statistics(app: Application) {
 #[laravel::test]
 async fn exports_the_listed_items_with_equipment_slots(app: Application) {
     assert_eq!(
-        export_rows(&app, &retail("", &[("sources[]", "raid")])).await,
+        export_rows(&app, &retail("", &[("sources", "raid")])).await,
         serde_json::json!([
             {"id": 268265, "name": "Aqirbane Reliquary", "slot": "neck", "max_itemlevel": 344},
             {"id": 271638, "name": "Bound Serpent's Jade Eye", "slot": "neck", "max_itemlevel": 334},
@@ -769,8 +766,8 @@ async fn ignores_unknown_filter_values(app: Application) {
     app.get(retail(
         "",
         &[
-            ("stats[]", "leech"),
-            ("stats[]", "crit"),
+            ("stats", "leech"),
+            ("stats", "crit"),
             ("slot", "tabard"),
             ("track", "explorer"),
             ("set", "9999"),
@@ -780,7 +777,7 @@ async fn ignores_unknown_filter_values(app: Application) {
     .assert_ok()
     .assert_see_html(r#"content="7 items available in Test Season using Crit."#);
 
-    app.get(retail("", &[("sources[]", "raid"), ("encounter", "1")]))
+    app.get(retail("", &[("sources", "raid"), ("encounter", "1")]))
         .await
         .assert_ok()
         .assert_dont_see_html(r#"name="encounter""#);

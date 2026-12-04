@@ -411,21 +411,13 @@ fn round_to_tenth(value: f64) -> f64 {
     (value * 10.0).round() / 10.0
 }
 
-/// As PHP echoes a float: to 14 significant digits, without trailing zeros.
+/// Shares and CSS widths, where an empty catalog divides by zero.
 fn number(value: f64) -> String {
     if value == 0.0 || !value.is_finite() {
         return "0".to_owned();
     }
 
-    let integer_digits = value.abs().log10().floor() as i32 + 1;
-    let decimals = (14 - integer_digits).max(0) as usize;
-    let formatted = format!("{value:.decimals$}");
-
-    if formatted.contains('.') {
-        formatted.trim_end_matches('0').trim_end_matches('.').to_owned()
-    } else {
-        formatted
-    }
+    value.to_string()
 }
 
 /// e.g. "1 spec" or "40 specs".
@@ -438,11 +430,10 @@ mod tests {
     use super::number;
 
     #[test]
-    fn numbers_print_like_php_floats() {
-        assert_eq!(number(32.49999999999999), "32.5");
-        assert_eq!(number(87.95811518324608), "87.958115183246");
+    fn numbers_print_without_trailing_zeros() {
         assert_eq!(number(100.0), "100");
-        assert_eq!(number(0.0), "0");
+        assert_eq!(number(-0.0), "0");
+        assert_eq!(number(f64::NAN), "0");
         assert_eq!(number(16.7), "16.7");
     }
 }

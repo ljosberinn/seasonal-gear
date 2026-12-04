@@ -3,7 +3,6 @@ use std::collections::HashMap;
 use indexmap::IndexMap;
 
 use crate::import::db2::Db2Directory;
-use crate::import::php;
 
 const WEAPON_SUBCLASS_WAND: i64 = 19;
 
@@ -58,7 +57,7 @@ impl StatCalculator {
             let budgets = (0..4)
                 .map(|column| {
                     let column = format!("EpicF_{column}");
-                    let budget = php::float(row.get(&column));
+                    let budget = row.float(&column);
 
                     (column, budget)
                 })

@@ -16,10 +16,8 @@ use self::bonuses::Bonus;
 use self::classifier::{EffectClassifier, TRIGGER_EQUIP, TRIGGER_HIT, TRIGGER_USE};
 use self::spells::SpellDescriptions;
 use super::db2::Db2Directory;
-use super::php::{self, map_or_empty_list};
 use crate::gear::Slot;
-use crate::gear::forever::ForeverStat;
-use crate::support::number_format;
+use crate::gear::forever::{ForeverStat, format_value};
 
 const ITEM_CLASSES: [i64; 2] = [2, 4];
 const MIN_QUALITY: i64 = 2;
@@ -37,7 +35,6 @@ static PLACEHOLDER_ITEM: LazyLock<Regex> = LazyLock::new(|| {
 pub struct Dataset {
     pub build: String,
     /// Rating points per percent at the level cap, by stat key.
-    #[serde(serialize_with = "php::float_map")]
     pub ratings_per_percent: IndexMap<&'static str, f64>,
     pub items: Vec<Item>,
     /// Stat IDs [`ForeverStat`] doesn't know => how many items have them, which the import reports.
@@ -61,10 +58,8 @@ pub struct Item {
     pub class_id: i64,
     pub subclass_id: i64,
     pub allowable_class: i64,
-    #[serde(serialize_with = "map_or_empty_list")]
     pub stats: IndexMap<&'static str, i64>,
     pub effects: Vec<Line>,
-    #[serde(serialize_with = "php::optional_float_map")]
     pub effect_categories: IndexMap<String, Option<f64>>,
     pub conditional_bonuses: Vec<Bonus>,
 }
@@ -363,9 +358,7 @@ fn format_proc_cooldown(milliseconds: i64) -> String {
         return String::new();
     }
 
-    let seconds = number_format(milliseconds as f64 / 1000.0, 1);
-
-    format!("({}s cooldown)", seconds.trim_end_matches('0').trim_end_matches('.'))
+    format!("({}s cooldown)", format_value(milliseconds as f64 / 1000.0))
 }
 
 /// `RandPropPoints` column holding the stat budget for an item's quality and slot.

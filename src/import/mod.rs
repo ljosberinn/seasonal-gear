@@ -4,6 +4,5 @@
 pub mod db2;
 pub mod forever;
 pub mod gear;
-pub mod php;
 pub mod wago;
 pub mod wowhead;

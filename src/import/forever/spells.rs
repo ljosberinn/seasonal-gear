@@ -1,7 +1,5 @@
 //! Fills in the `$` variables of spell descriptions (`Spell.Description_lang`) the way the game's
 //! tooltips do, e.g. `$s1`, `$17351d`, `${$h/3}.1` or `$?s2060[Greater Heal][Healing Wave]`.
-//!
-//! The patterns spell PCRE's ASCII `\w`, `\d` and `\s` out, since the regex crate's are Unicode.
 
 use std::cell::RefCell;
 use std::collections::{BTreeSet, HashMap};
@@ -11,8 +9,6 @@ use indexmap::IndexMap;
 use regex::{Captures, Regex};
 
 use crate::import::db2::Db2Directory;
-use crate::import::php;
-use crate::support::{number_format, round};
 
 /// `$@spelldesc` can nest; Wowhead stops at a few levels too.
 const MAX_DEPTH: u32 = 3;
@@ -32,14 +28,14 @@ static SPELL_DESCRIPTION: LazyLock<Regex> = LazyLock::new(|| pattern(r"\$@spelld
 static EXPRESSION: LazyLock<Regex> = LazyLock::new(|| pattern(r"\$\{([^{}]*)\}(?:\.([0-9]))?"));
 static SCALED: LazyLock<Regex> = LazyLock::new(|| pattern(r"\$([/*])([0-9]+);\$?([0-9]*)([a-zA-Z])([0-9]?)"));
 static VARIABLE: LazyLock<Regex> = LazyLock::new(|| pattern(r"\$<([0-9A-Za-z_]+)>"));
-/// PHP's pattern skips `$g` and `$l` when a `:` follows before the next `;`, with a lookahead the
+/// `$g` and `$l` pick words when a `:` follows before the next `;`, which takes a lookahead the
 /// regex crate lacks; [`replace_tokens`] skips those matches instead.
 static TOKEN: LazyLock<Regex> = LazyLock::new(|| pattern(r"\$([0-9]*)(proccooldown|[a-zA-Z])([0-9]?)"));
 static WORD_CHOICE: LazyLock<Regex> = LazyLock::new(|| pattern(r"^[gl][^:;]*:"));
 static PRONOUN: LazyLock<Regex> = LazyLock::new(|| pattern(r"\$g([^:;]*):[^;]*;"));
 static PLURAL: LazyLock<Regex> = LazyLock::new(|| pattern(r"\$l([^:;]*):([^;]*);"));
 static LAST_NUMBER: LazyLock<Regex> = LazyLock::new(|| pattern(r"([0-9]+(?:\.[0-9]+)?)[^0-9]*$"));
-static WHITESPACE: LazyLock<Regex> = LazyLock::new(|| pattern(r"[ \t\n\x0B\x0C\r]+"));
+static WHITESPACE: LazyLock<Regex> = LazyLock::new(|| pattern(r"\s+"));
 static CONDITIONAL: LazyLock<Regex> = LazyLock::new(|| {
     pattern(r"\$\?(?:!?\(?[a-zA-Z]+[0-9]+(?:[&|]!?[a-zA-Z]+[0-9]+)*\)?\[[^\[\]]*\]\??)+\[([^\[\]]*)\]")
 });
@@ -120,23 +116,23 @@ impl SpellDescriptions {
             let row = row?;
 
             if row.get("DifficultyID") == "0" {
-                let radius = match row.get("EffectRadiusIndex_0") {
-                    "" | "0" => row.int("EffectRadiusIndex_1"),
-                    index => php::int(index),
+                let radius = match row.int("EffectRadiusIndex_0") {
+                    0 => row.int("EffectRadiusIndex_1"),
+                    index => index,
                 };
 
                 spells.effects.entry(row.int("SpellID")).or_default().insert(
                     row.int("EffectIndex"),
                     Effect {
                         aura: row.int("EffectAura"),
-                        points: php::float(row.get("EffectBasePointsF")),
-                        variance: php::float(row.get("Variance")),
-                        period: php::float(row.get("EffectAuraPeriod")),
+                        points: row.float("EffectBasePointsF"),
+                        variance: row.float("Variance"),
+                        period: row.float("EffectAuraPeriod"),
                         radius,
                         chain_targets: row.int("EffectChainTargets"),
-                        chain_amplitude: php::float(row.get("EffectChainAmplitude")),
-                        points_per_resource: php::float(row.get("EffectPointsPerResource")),
-                        amplitude: php::float(row.get("EffectAmplitude")),
+                        chain_amplitude: row.float("EffectChainAmplitude"),
+                        points_per_resource: row.float("EffectPointsPerResource"),
+                        amplitude: row.float("EffectAmplitude"),
                     },
                 );
             }
@@ -183,12 +179,12 @@ impl SpellDescriptions {
 
         for row in db2.rows("SpellRadius")? {
             let row = row?;
-            spells.radii.insert(row.int("ID"), php::float(row.get("Radius")));
+            spells.radii.insert(row.int("ID"), row.float("Radius"));
         }
 
         for row in db2.rows("SpellRange")? {
             let row = row?;
-            spells.ranges.insert(row.int("ID"), php::float(row.get("RangeMax_0")));
+            spells.ranges.insert(row.int("ID"), row.float("RangeMax_0"));
         }
 
         let mut definitions = HashMap::new();
@@ -210,7 +206,7 @@ impl SpellDescriptions {
                         .variables
                         .entry(row.int("SpellID"))
                         .or_default()
-                        .insert(captures[1].to_owned(), php_trim(&captures[2]).to_owned());
+                        .insert(captures[1].to_owned(), captures[2].trim().to_owned());
                 }
             }
         }
@@ -232,7 +228,8 @@ impl SpellDescriptions {
 
         let text = SPELL_ICON.replace_all(description, "");
         let text = SPELL_DESCRIPTION.replace_all(&text, |captures: &Captures<'_>| {
-            self.render_at(php::int(&captures[1]), depth + 1).unwrap_or_default()
+            self.render_at(captures[1].parse().unwrap_or_default(), depth + 1)
+                .unwrap_or_default()
         });
         let text = resolve_conditionals(&text);
         let text = EXPRESSION.replace_all(&text, |captures: &Captures<'_>| {
@@ -240,22 +237,17 @@ impl SpellDescriptions {
                 Some(value) => {
                     let decimals = captures.get(2).map_or(0, |digit| digit.as_str().parse().unwrap_or(0));
 
-                    number_format(value, decimals)
+                    format!("{value:.decimals$}")
                 }
                 None => self.unresolved(spell_id),
             }
         });
         let text = SCALED.replace_all(&text, |captures: &Captures<'_>| {
-            let id = if captures[3].is_empty() {
-                spell_id
-            } else {
-                php::int(&captures[3])
-            };
+            let id = referenced_spell(&captures[3], spell_id);
             let Some(value) = self.value(id, &captures[4], index(&captures[5])) else {
                 return self.unresolved(spell_id);
             };
-            #[allow(clippy::cast_precision_loss)]
-            let factor = php::int(&captures[2]) as f64;
+            let factor: f64 = captures[2].parse().unwrap_or_default();
 
             format_number(if &captures[1] == "/" {
                 value.abs() / factor
@@ -270,11 +262,7 @@ impl SpellDescriptions {
         // `$g` and `$l` pick words rather than numbers, so they're left for below.
         let text = replace_tokens(&text, |captures| {
             let token = &captures[2];
-            let id = if captures[1].is_empty() {
-                spell_id
-            } else {
-                php::int(&captures[1])
-            };
+            let id = referenced_spell(&captures[1], spell_id);
             let index = index(&captures[3]);
 
             match (self.value(id, token, index), token.to_ascii_lowercase().as_str()) {
@@ -287,7 +275,7 @@ impl SpellDescriptions {
         let text = PRONOUN.replace_all(&text, "$1");
         let text = resolve_plurals(text.into_owned());
 
-        Some(php_trim(&WHITESPACE.replace_all(&text, " ")).to_owned())
+        Some(WHITESPACE.replace_all(&text, " ").trim().to_owned())
     }
 
     /// Milliseconds before the spell's proc can trigger again.
@@ -372,26 +360,22 @@ impl SpellDescriptions {
         let arithmetic = OPERAND.replace_all(expression, |captures: &Captures<'_>| {
             let value = match captures.get(1) {
                 Some(name) => self.variable(spell_id, name.as_str()),
-                None => {
-                    let id = if captures[2].is_empty() {
-                        spell_id
-                    } else {
-                        php::int(&captures[2])
-                    };
-
-                    self.value(id, &captures[3], index(&captures[4]))
-                }
+                None => self.value(
+                    referenced_spell(&captures[2], spell_id),
+                    &captures[3],
+                    index(&captures[4]),
+                ),
             };
             failed = failed || value.is_none();
 
-            format!("({})", php_float_string(value.unwrap_or(0.0)))
+            format!("({})", value.unwrap_or(0.0))
         });
 
         if failed {
             return None;
         }
 
-        let tokens = tokenize(php_trim(&arithmetic));
+        let tokens = tokenize(&arithmetic);
         let mut position = 0;
         let value = parse_sum(&tokens, &mut position);
 
@@ -408,13 +392,11 @@ impl SpellDescriptions {
         }
 
         let spread = points * effect.variance / 2.0;
+        // Variance is a float32, so e.g. 38.5 ± 18.18% lands just below 31.5; rounding to thousandths
+        // first undoes that.
+        let round = |value: f64| ((value * 1000.0).round() / 1000.0).round();
 
-        // Variance is a float32, so e.g. 38.5 ± 18.18% lands just below 31.5; the inner round undoes that.
-        format!(
-            "{} to {}",
-            php_float_string(round(round(points - spread, 3), 0)),
-            php_float_string(round(round(points + spread, 3), 0))
-        )
+        format!("{} to {}", round(points - spread), round(points + spread))
     }
 
     fn unresolved(&self, spell_id: i64) -> String {
@@ -424,8 +406,8 @@ impl SpellDescriptions {
     }
 }
 
-/// Replaces [`TOKEN`] matches, except a `$g` or `$l` followed by a `:` before the next `;`, which
-/// PHP's pattern excluded with a lookahead. Nothing in a skipped match can start another one.
+/// Replaces [`TOKEN`] matches, except a `$g` or `$l` followed by a `:` before the next `;`. Nothing
+/// in a skipped match can start another one.
 fn replace_tokens(text: &str, mut replace: impl FnMut(&Captures<'_>) -> String) -> String {
     let mut result = String::with_capacity(text.len());
     let mut last = 0;
@@ -449,7 +431,16 @@ fn replace_tokens(text: &str, mut replace: impl FnMut(&Captures<'_>) -> String) 
 }
 
 fn index(digit: &str) -> i64 {
-    if digit.is_empty() { 1 } else { php::int(digit) }
+    digit.parse().unwrap_or(1)
+}
+
+/// The spell a variable such as `$17351d` reads, or the described spell for `$d`.
+fn referenced_spell(digits: &str, spell_id: i64) -> i64 {
+    if digits.is_empty() {
+        spell_id
+    } else {
+        digits.parse().unwrap_or_default()
+    }
 }
 
 /// Conditions such as `$?s2060` test the reader's spells and auras, so the fallback branch is the
@@ -464,7 +455,7 @@ fn resolve_plurals(mut text: String) -> String {
         let whole = captures.get(0).expect("a match has a whole");
         let is_singular = LAST_NUMBER
             .captures(&text[..whole.start()])
-            .is_some_and(|number| php::float(&number[1]) == 1.0);
+            .is_some_and(|number| number[1].parse() == Ok(1.0));
         let word = if is_singular { &captures[1] } else { &captures[2] };
         text = format!("{}{word}{}", &text[..whole.start()], &text[whole.end()..]);
     }
@@ -472,12 +463,12 @@ fn resolve_plurals(mut text: String) -> String {
     text
 }
 
-/// `preg_split('/\s*([-+*\/()])\s*/', ...)` with captured delimiters and no empty pieces.
+/// Numbers and operators, without the whitespace around them.
 fn tokenize(arithmetic: &str) -> Vec<String> {
     let mut tokens = Vec::new();
     let mut piece = String::new();
     let flush = |piece: &mut String, tokens: &mut Vec<String>| {
-        let trimmed = piece.trim_matches(is_php_space);
+        let trimmed = piece.trim();
 
         if !trimmed.is_empty() {
             tokens.push(trimmed.to_owned());
@@ -546,20 +537,12 @@ fn parse_factor(tokens: &[String], position: &mut usize) -> Option<f64> {
 
             if closed { value } else { None }
         }
-        number => is_numeric(number).then(|| php::float(number)),
+        number => number.parse().ok().filter(|value: &f64| value.is_finite()),
     }
 }
 
-/// PHP's `is_numeric`, for the tokens a description's arithmetic has.
-fn is_numeric(token: &str) -> bool {
-    let token = token.trim_start_matches(is_php_space);
-
-    token.starts_with(|char: char| char.is_ascii_digit() || char == '.')
-        && token.trim_end_matches(is_php_space).parse::<f64>().is_ok()
-}
-
 fn format_number(value: f64) -> String {
-    let formatted = number_format(value, 2);
+    let formatted = format!("{value:.2}");
 
     formatted.trim_end_matches('0').trim_end_matches('.').to_owned()
 }
@@ -579,63 +562,12 @@ fn format_duration(seconds: f64) -> String {
     }
 }
 
-/// PHP's float to string conversion, which keeps 14 significant digits.
-fn php_float_string(value: f64) -> String {
-    if value == 0.0 {
-        return if value.is_sign_negative() { "-0" } else { "0" }.to_owned();
-    }
-
-    let scientific = format!("{value:.13e}");
-    let (mantissa, exponent) = scientific.split_once('e').expect("scientific notation has an exponent");
-    let exponent: i32 = exponent.parse().expect("the exponent is a number");
-    let negative = mantissa.starts_with('-');
-    let digits: String = mantissa.chars().filter(char::is_ascii_digit).collect();
-    let digits = digits.trim_end_matches('0');
-    let sign = if negative { "-" } else { "" };
-
-    if !(-5..15).contains(&exponent) {
-        let (first, rest) = digits.split_at(1);
-        let rest = if rest.is_empty() { "0" } else { rest };
-        let exponent_sign = if exponent < 0 { '-' } else { '+' };
-
-        return format!("{sign}{first}.{rest}E{exponent_sign}{}", exponent.abs());
-    }
-
-    let point = exponent + 1;
-
-    if point <= 0 {
-        format!("{sign}0.{}{digits}", "0".repeat(point.unsigned_abs() as usize))
-    } else if (point as usize) >= digits.len() {
-        format!("{sign}{digits}{}", "0".repeat(point as usize - digits.len()))
-    } else {
-        format!("{sign}{}.{}", &digits[..point as usize], &digits[point as usize..])
-    }
-}
-
-const fn is_php_space(char: char) -> bool {
-    matches!(char, ' ' | '\t' | '\n' | '\x0B' | '\x0C' | '\r')
-}
-
-/// PHP's `trim`, which leaves form feeds but strips NUL bytes.
-fn php_trim(text: &str) -> &str {
-    text.trim_matches(|char| matches!(char, ' ' | '\t' | '\n' | '\r' | '\0' | '\x0B'))
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn floats_convert_to_strings_like_php() {
-        assert_eq!(php_float_string(32.0), "32");
-        assert_eq!(php_float_string(0.1 + 0.2), "0.3");
-        assert_eq!(php_float_string(-1.5), "-1.5");
-        assert_eq!(php_float_string(1.0 / 3.0), "0.33333333333333");
-        assert_eq!(php_float_string(0.0001), "0.0001");
-    }
-
-    #[test]
-    fn arithmetic_splits_like_preg_split() {
+    fn arithmetic_splits_into_numbers_and_operators() {
         assert_eq!(tokenize("(5) / -1000"), ["(", "5", ")", "/", "-", "1000"]);
         assert_eq!(
             tokenize("( 249/5 )*(27)"),

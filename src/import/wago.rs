@@ -189,13 +189,11 @@ impl WagoClient {
             .filter_map(|(table, hotfix)| table.zip(hotfix))
             .collect();
 
-        // PHP's json_encode wrote an empty array as a list, and the datasets still record it so.
-        let json = if hotfixes.is_empty() {
-            "[]".to_owned()
-        } else {
-            serde_json::to_string(&hotfixes)?
-        };
-        tokio::fs::write(Db2Directory::hotfixes_path(directory), json).await?;
+        tokio::fs::write(
+            Db2Directory::hotfixes_path(directory),
+            serde_json::to_string(&hotfixes)?,
+        )
+        .await?;
 
         Ok(())
     }

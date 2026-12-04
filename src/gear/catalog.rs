@@ -637,7 +637,7 @@ pub(super) fn type_label(class_id: u32, subclass_id: u32, slot: Slot, inventory_
     }
 }
 
-/// PHP's `json_encode` writes an empty array as `[]`, whatever it stands for.
+/// Datasets imported before the import wrote empty maps as `{}` have `[]`.
 pub(super) fn map_or_empty_list<'de, D, M>(deserializer: D) -> Result<M, D::Error>
 where
     D: Deserializer<'de>,

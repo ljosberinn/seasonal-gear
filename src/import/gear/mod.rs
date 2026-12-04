@@ -13,7 +13,6 @@ use serde::Serialize;
 use self::season::{Expansion, Season};
 use self::stats::{SECONDARY_KEYS, StatCalculator, primaries, stat_key};
 use super::db2::{Db2Directory, Keyed, Row};
-use super::php::map_or_empty_list;
 use crate::gear::Slot;
 use crate::support::slug;
 
@@ -52,12 +51,9 @@ const LIEUTENANT_ENCOUNTER: &str = "BoEs via Lieutenants";
 pub struct Dataset {
     pub build: String,
     pub season: SeasonName,
-    #[serde(serialize_with = "map_or_empty_list")]
     pub instances: IndexMap<i64, Instance>,
-    #[serde(serialize_with = "map_or_empty_list")]
     pub encounters: IndexMap<i64, Encounter>,
     /// Upgrade track key => name, lowest first.
-    #[serde(serialize_with = "map_or_empty_list")]
     pub tracks: IndexMap<String, String>,
     pub items: Vec<Item>,
     pub sources: Vec<Source>,
@@ -132,7 +128,6 @@ pub struct Item {
     pub item_level: Option<i64>,
     pub tracks: IndexMap<String, Rank>,
     pub default_bonus_lists: Vec<i64>,
-    #[serde(serialize_with = "optional_map_or_empty_list")]
     pub stats: Option<IndexMap<&'static str, i64>>,
     pub sockets: i64,
     pub on_use: bool,
@@ -154,16 +149,6 @@ pub struct RolledStat {
 pub struct ItemSet {
     pub id: i64,
     pub name: Option<String>,
-}
-
-fn optional_map_or_empty_list<S: serde::Serializer>(
-    map: &Option<IndexMap<&'static str, i64>>,
-    serializer: S,
-) -> Result<S::Ok, S::Error> {
-    match map {
-        Some(map) => map_or_empty_list(map, serializer),
-        None => serializer.serialize_none(),
-    }
 }
 
 #[derive(Clone, Debug)]
@@ -1734,7 +1719,7 @@ fn is_gear(item: Option<&Row>, sparse: Option<&Row>) -> bool {
     is_equipment && has_stats
 }
 
-/// One source per item, type and drop, ordered by them; a later duplicate wins, as it did in PHP.
+/// One source per item, type and drop, ordered by them; a later duplicate wins.
 fn sort_sources(sources: Vec<Source>) -> Vec<Source> {
     type Key = (i64, &'static str, Option<i64>, Option<i64>);
     let mut unique: IndexMap<Key, Source> = IndexMap::new();
