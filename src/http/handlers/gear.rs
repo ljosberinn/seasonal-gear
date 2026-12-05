@@ -224,8 +224,8 @@ pub(super) struct Row {
     type_label: &'static str,
     choice: Option<&'static str>,
     secondaries: Vec<RankedStat>,
-    /// Each stat set the item can roll, such as "+54 Chronosurge, +56 Vigilance".
-    rolls: Vec<String>,
+    /// Such as "+54 Chronosurge, +56 Vigilance".
+    bonus_stats: String,
     extras: String,
     sources: Vec<SourceCell>,
 }
@@ -653,16 +653,12 @@ pub(super) fn row(
                 highlighted: highlighted.contains(&stat),
             })
             .collect(),
-        rolls: item
-            .stat_rolls
+        bonus_stats: item
+            .bonus_stats
             .iter()
-            .map(|roll| {
-                roll.iter()
-                    .map(|stat| format!("+{} {}", stat.amount, stat.name))
-                    .collect::<Vec<_>>()
-                    .join(", ")
-            })
-            .collect(),
+            .map(|stat| format!("+{} {}", stat.amount, stat.name))
+            .collect::<Vec<_>>()
+            .join(", "),
         extras: extras.join(" | "),
         sources: found
             .sources

@@ -68,9 +68,9 @@ pub struct Item {
     pub secondaries: IndexMap<String, u32>,
     /// Crafted items take whichever secondaries the crafter picks, and random-stat drops can roll any.
     pub choice_stats: bool,
-    /// Stat sets the item rolls one of, such as Fabled gear's Chronosurge and Vigilance.
+    /// Flat stats outside the item level budget, such as Fabled gear's Chronosurge and Vigilance.
     #[serde(default)]
-    pub stat_rolls: Vec<Vec<RolledStat>>,
+    pub bonus_stats: Vec<BonusStat>,
     /// The highest item level the item reaches.
     pub item_level: Option<u32>,
     /// The item's top rank by upgrade track key.
@@ -85,10 +85,9 @@ pub struct Item {
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct RolledStat {
+pub struct BonusStat {
     pub name: String,
     pub amount: u32,
-    pub bonus_list: u32,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize)]
@@ -490,17 +489,9 @@ impl GearCatalog {
 }
 
 impl Item {
-    /// Wowhead tooltip query for the item at `rank`: its default bonus lists, its first stat roll's
-    /// and the rank's.
+    /// Wowhead tooltip query for the item at `rank`: its default bonus lists and the rank's.
     pub fn wowhead_params(&self, rank: Option<Rank>) -> Option<String> {
         let mut bonus_lists = self.default_bonus_lists.clone();
-        bonus_lists.extend(
-            self.stat_rolls
-                .first()
-                .into_iter()
-                .flatten()
-                .map(|stat| stat.bonus_list),
-        );
         bonus_lists.extend(rank.map(|rank| rank.bonus_list));
         bonus_lists.dedup();
 

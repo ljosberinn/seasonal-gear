@@ -17,22 +17,22 @@ fn with_ptr() -> Application {
 }
 
 #[laravel::test(app = with_ptr)]
-async fn lists_the_stat_sets_fabled_items_roll(app: Application) {
+async fn lists_the_bonus_stats_of_fabled_items(app: Application) {
     app.get("/ptr?sources=fabled")
         .await
         .assert_ok()
         .assert_see(r#"value="fabled""#)
         .assert_see("Protocloak of Thulian Order")
-        .assert_see("Rolls one of")
-        .assert_see_in_order(&["+54 Chronosurge, +56 Vigilance", "+61 Warding, +52 Readiness"]);
+        .assert_see("+54 Chronosurge, +56 Vigilance")
+        .assert_dont_see("Warding");
 }
 
 #[laravel::test(app = with_ptr)]
-async fn links_fabled_items_with_their_label_and_first_stat_roll(app: Application) {
+async fn links_fabled_items_with_their_label_and_bonus_stats(app: Application) {
     app.get("/ptr?sources=fabled")
         .await
         .assert_ok()
-        .assert_see_html(r#"data-wowhead="bonus=14052:13958:13960:13955&amp;ilvl=389""#);
+        .assert_see_html(r#"data-wowhead="bonus=13958:13960:14052:13955&amp;ilvl=389""#);
 }
 
 #[laravel::test]

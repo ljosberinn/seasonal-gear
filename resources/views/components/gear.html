@@ -49,17 +49,8 @@
         </span>
     {% endif %}
 </div>
-{% if row.rolls|length == 1 %}
-    <div class="text-xs text-gray-600 dark:text-gray-300">{{ row.rolls[0] }}</div>
-{% elif row.rolls %}
-    <div class="text-xs text-gray-600 dark:text-gray-300">
-        <span class="text-gray-500 dark:text-gray-400">Rolls one of</span>
-        <ul>
-            {% for roll in row.rolls %}
-                <li>{{ roll }}</li>
-            {% endfor %}
-        </ul>
-    </div>
+{% if row.bonus_stats %}
+    <div class="text-xs text-gray-600 dark:text-gray-300">{{ row.bonus_stats }}</div>
 {% endif %}
 {% if row.extras %}
     <div class="text-xs text-gray-500 dark:text-gray-400">{{ row.extras }}</div>
