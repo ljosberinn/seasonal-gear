@@ -1,15 +1,4 @@
 {
   "Item": "2026-12-03 00:23:20",
-  "ItemEffect": "2026-12-02 03:08:21",
-  "ItemSparse": "2026-12-03 00:23:20",
-  "ItemXItemEffect": "2026-11-25 21:19:13",
-  "Spell": "2026-12-04 23:54:15",
-  "SpellAuraOptions": "2026-12-03 23:11:19",
-  "SpellDescriptionVariables": "2026-11-25 21:19:13",
-  "SpellDuration": "2026-11-25 21:19:13",
-  "SpellEffect": "2026-12-04 23:54:15",
-  "SpellMisc": "2026-12-04 23:54:15",
-  "SpellRadius": "2026-11-25 21:19:13",
-  "SpellTargetRestrictions": "2026-12-04 01:14:14",
-  "SpellXDescriptionVariables": "2026-11-25 21:19:13"
+  "ItemSparse": "2026-12-03 00:23:20"
 }
