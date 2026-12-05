@@ -163512,10 +163512,10 @@
       "subclassId": 2,
       "allowableClass": 1024,
       "stats": {
-        "str": 13,
-        "sta": 16,
+        "str": 15,
+        "sta": 18,
         "defense": 7,
-        "dodge": 12,
+        "hit": 7,
         "nature-resistance": 7
       },
       "effects": [],
