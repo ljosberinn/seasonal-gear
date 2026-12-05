@@ -41,7 +41,7 @@ The `laravel` CLI 0.3 fails on Windows with "application has no binary" after bu
 - The Vercel CLI never uploads `.dockerignore`, so `.vercelignore` repeats it; change both together.
 - The Dockerfile caches dependencies with stub crate roots. A direct dependency that `laravel-rust` doesn't pull in must be named in the stub `lib.rs`, or Cargo's `unused_dependencies` lint warns.
 - `.github/workflows/refresh-gear-data.yml` reimports every ten minutes and commits changed datasets to `main`, which deploys them. Don't hand-edit `resources/data/`; rebase branches that touch it.
-- Each dataset's hotfix times live beside it in `*.hotfixes.json`, which the site never reads. `ignoreCommand` in `vercel.json` skips deploying commits that only change those, since every deployment empties the CDN cache and starts new instances.
+- Each dataset's hotfix times live beside it in `*.hotfixes.json`, which the site never reads. They're gitignored: the refresh workflow keeps them in the Actions cache, so a hotfix that changes no item commits nothing. Every deployment empties the CDN cache and starts new instances, and Vercel ignores `ignoreCommand` on a service, so don't rely on it to skip one.
 
 ## Conventions
 

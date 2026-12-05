@@ -4,8 +4,7 @@
         "app": {
             "root": ".",
             "entrypoint": "Dockerfile",
-            "runtime": "container",
-            "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)resources/data/*.hotfixes.json'"
+            "runtime": "container"
         }
     },
     "redirects": [

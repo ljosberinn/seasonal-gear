@@ -50,8 +50,16 @@ jobs:
       # Artifacts drop the executable bit.
       - run: chmod +x seasonal-gear
 
-      # Scheduled runs keep the committed dataset while it has the latest build and hotfixes; manual
-      # runs rewrite it.
+      # The hotfix times the published datasets were imported with. They live in the cache rather
+      # than in git, so a hotfix that changes no item commits nothing and nothing deploys.
+      - uses: actions/cache/restore@v6
+        with:
+          path: resources/data/*.hotfixes.json
+          key: hotfixes-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: hotfixes-
+
+      # Scheduled runs keep the committed dataset while it has the latest build and the restored
+      # hotfix times are current; manual runs rewrite it.
       - name: Import
         env:
           BUILD: ${{ inputs.build }}
@@ -86,6 +94,12 @@ jobs:
           name: binary
 
       - run: chmod +x seasonal-gear
+
+      - uses: actions/cache/restore@v6
+        with:
+          path: resources/data/*.hotfixes.json
+          key: hotfixes-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: hotfixes-
 
       # Removes resources/data/ptr.json when no PTR build is ahead of live.
       - name: Import PTR
@@ -126,6 +140,16 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Keeps the recorded times of an import that didn't succeed.
+      - uses: actions/cache/restore@v6
+        with:
+          path: resources/data/*.hotfixes.json
+          key: hotfixes-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: hotfixes-
+
+      - id: recorded
+        run: echo "hash=${{ hashFiles('resources/data/*.hotfixes.json') }}" >> "$GITHUB_OUTPUT"
+
       - uses: actions/download-artifact@v8
         with:
           name: gear-data
@@ -145,11 +169,12 @@ jobs:
           if [ -f ptr-data/ptr.json ]; then
             mv ptr-data/ptr.json ptr-data/ptr.hotfixes.json resources/data/
           else
-            git rm --quiet --ignore-unmatch resources/data/ptr.json resources/data/ptr.hotfixes.json
+            git rm --quiet --ignore-unmatch resources/data/ptr.json
+            rm -f resources/data/ptr.hotfixes.json
           fi
 
-      # Vercel's Git integration deploys the pushed commit, unless it only records new hotfix times (see
-      # ignoreCommand in vercel.json). Staged first, so a first PTR dataset counts as a change.
+      # Vercel's Git integration deploys the pushed commit. Staged first, so a first PTR dataset counts
+      # as a change.
       - name: Commit if changed
         run: |
           git add resources/data
@@ -166,3 +191,10 @@ jobs:
           git commit -m "$message"
           git pull --rebase --quiet
           git push
+
+      # Saved only once the datasets they describe are pushed, so a failed run reimports next time.
+      - if: hashFiles('resources/data/*.hotfixes.json') != steps.recorded.outputs.hash
+        uses: actions/cache/save@v6
+        with:
+          path: resources/data/*.hotfixes.json
+          key: hotfixes-${{ github.run_id }}-${{ github.run_attempt }}

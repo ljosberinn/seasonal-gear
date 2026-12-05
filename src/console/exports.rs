@@ -7,8 +7,8 @@ use laravel::console::Console;
 use serde::Serialize;
 
 /// Where the hotfix times a dataset was imported with are recorded. They sit beside the dataset
-/// rather than in it, so a hotfix that changes no item leaves the dataset alone and Vercel's
-/// ignored build step (`ignoreCommand` in vercel.json) skips the deployment.
+/// rather than in it, so a hotfix that changes no item leaves the dataset alone; the refresh
+/// workflow keeps them in its cache instead of committing them.
 pub fn hotfixes_path(dataset: &Path) -> PathBuf {
     dataset.with_extension("hotfixes.json")
 }
