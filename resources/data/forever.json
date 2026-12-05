@@ -163444,11 +163444,10 @@
       "subclassId": 2,
       "allowableClass": 1024,
       "stats": {
-        "agi": 12,
-        "str": 11,
-        "int": 11,
-        "sta": 14,
-        "expertise": 9,
+        "agi": 8,
+        "str": 15,
+        "int": 12,
+        "sta": 18,
         "nature-resistance": 7
       },
       "effects": [],
@@ -163513,10 +163512,10 @@
       "subclassId": 2,
       "allowableClass": 1024,
       "stats": {
-        "str": 15,
-        "sta": 18,
+        "str": 13,
+        "sta": 16,
         "defense": 7,
-        "hit": 7,
+        "dodge": 12,
         "nature-resistance": 7
       },
       "effects": [],
@@ -163762,12 +163761,12 @@
       "subclassId": 3,
       "allowableClass": 64,
       "stats": {
-        "agi": 14,
-        "str": 16,
-        "int": 15,
+        "agi": 12,
+        "str": 18,
+        "int": 14,
         "sta": 19,
-        "expertise": 12,
-        "nature-resistance": 9
+        "spell-power": 11,
+        "nature-resistance": 10
       },
       "effects": [],
       "effectCategories": {},
