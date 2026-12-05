@@ -77,16 +77,16 @@ The Catalyst in Silvermoon turns Fabled Embers (Mythic raid bosses, Mythic Keyst
 
 - list 13955: track 630 (type 34) at a fixed `ItemScalingConfig` 480 = 389, Myth rank 9, so the gear has no drop rank. The import reads ranks like these from an item's context-free lists.
 - list 14052: the "Fabled" name.
-- subtrees 6367, 6368, 6190 and 6192, of which the item rolls one. Each one's two lists pair an ItemBonus **type 44** with a type 23 on-equip effect, whose spell has no description:
+- subtrees 6367, 6368, 6190 and 6192, whose `ItemBonusTree.InventoryTypeSlotMask` (bit `1 << InventoryType`) gives each slot exactly one, so an item's stats are fixed rather than rolled. Each one's two lists pair an ItemBonus **type 44** with a type 23 on-equip effect, whose spell has no description:
 
-| Subtree | Stats |
-|---|---|
-| 6367 | Chronosurge 54, Vigilance 56 |
-| 6368 | Critical Overpower 61, Spirit 54 |
-| 6190 | Reaping 57, Grit 52 |
-| 6192 | Warding 61, Readiness 52 |
+| Subtree | Mask | Slots | Stats |
+|---|---|---|---|
+| 6367 | 65536 | back | Chronosurge 54, Vigilance 56 |
+| 6368 | 162 | head, chest, legs | Critical Overpower 61, Spirit 54 |
+| 6190 | 1352 | shoulder, waist, feet, hands | Reaping 57, Grit 52 |
+| 6192 | 2048 | finger | Warding 61, Readiness 52 |
 
-The tree's direct lists apply in every context while only its subtrees roll, so 14052 joins the item's default bonus lists. Each rolled stat keeps its list, and the Wowhead tooltip shows the first roll: `bonus=14052:13958:13960:13955&ilvl=389`. The other subtrees are a chance socket (5837 → 13668) and context-gated lists, such as 13974 (type 37, an `ItemConversion`), which don't change the tooltip.
+Gaze of the Cosmic Watch (head) shows Critical Overpower 61 and Spirit 54 in game, with bonus lists `13955:14052:13964:13959:13974:13696`. The tree's direct lists apply in every context, so 14052 joins the item's default bonus lists along with the slot's stat lists, and the Wowhead tooltip asks for `bonus=13959:13964:14052:13955&ilvl=389`. The other subtrees are a chance socket (5837 → 13668) and context-gated lists, such as 13974 (type 37, an `ItemConversion`), which don't change the tooltip.
 
 Type 44's `Value_0` is the amount the tooltip shows and `Value_1` an `ItemNameDescription` for its name. The amounts don't go through the stat formula, and they match in-game tooltips at 389 as they are (Protocloak of Thulian Order: 54 Chronosurge, 56 Vigilance). Older lists use the type for flat labels too (Luck, Sustaining, Scourgebane).
 

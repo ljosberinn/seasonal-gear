@@ -100168,55 +100168,15 @@
         "haste": 2139
       },
       "choiceStats": false,
-      "statRolls": [
-        [
-          {
-            "name": "Chronosurge",
-            "amount": 54,
-            "bonusList": 13958
-          },
-          {
-            "name": "Vigilance",
-            "amount": 56,
-            "bonusList": 13960
-          }
-        ],
-        [
-          {
-            "name": "Critical Overpower",
-            "amount": 61,
-            "bonusList": 13964
-          },
-          {
-            "name": "Spirit",
-            "amount": 54,
-            "bonusList": 13959
-          }
-        ],
-        [
-          {
-            "name": "Reaping",
-            "amount": 57,
-            "bonusList": 13956
-          },
-          {
-            "name": "Grit",
-            "amount": 52,
-            "bonusList": 13961
-          }
-        ],
-        [
-          {
-            "name": "Warding",
-            "amount": 61,
-            "bonusList": 13962
-          },
-          {
-            "name": "Readiness",
-            "amount": 52,
-            "bonusList": 13954
-          }
-        ]
+      "bonusStats": [
+        {
+          "name": "Critical Overpower",
+          "amount": 61
+        },
+        {
+          "name": "Spirit",
+          "amount": 54
+        }
       ],
       "itemLevel": 389,
       "tracks": {
@@ -100226,6 +100186,8 @@
         }
       },
       "defaultBonusLists": [
+        13959,
+        13964,
         14052
       ],
       "stats": {
@@ -101278,55 +101240,15 @@
         "crit": 3250
       },
       "choiceStats": false,
-      "statRolls": [
-        [
-          {
-            "name": "Chronosurge",
-            "amount": 54,
-            "bonusList": 13958
-          },
-          {
-            "name": "Vigilance",
-            "amount": 56,
-            "bonusList": 13960
-          }
-        ],
-        [
-          {
-            "name": "Critical Overpower",
-            "amount": 61,
-            "bonusList": 13964
-          },
-          {
-            "name": "Spirit",
-            "amount": 54,
-            "bonusList": 13959
-          }
-        ],
-        [
-          {
-            "name": "Reaping",
-            "amount": 57,
-            "bonusList": 13956
-          },
-          {
-            "name": "Grit",
-            "amount": 52,
-            "bonusList": 13961
-          }
-        ],
-        [
-          {
-            "name": "Warding",
-            "amount": 61,
-            "bonusList": 13962
-          },
-          {
-            "name": "Readiness",
-            "amount": 52,
-            "bonusList": 13954
-          }
-        ]
+      "bonusStats": [
+        {
+          "name": "Warding",
+          "amount": 61
+        },
+        {
+          "name": "Readiness",
+          "amount": 52
+        }
       ],
       "itemLevel": 389,
       "tracks": {
@@ -101336,6 +101258,8 @@
         }
       },
       "defaultBonusLists": [
+        13954,
+        13962,
         14052
       ],
       "stats": {
@@ -113481,55 +113405,15 @@
         "crit": 2001
       },
       "choiceStats": false,
-      "statRolls": [
-        [
-          {
-            "name": "Chronosurge",
-            "amount": 54,
-            "bonusList": 13958
-          },
-          {
-            "name": "Vigilance",
-            "amount": 56,
-            "bonusList": 13960
-          }
-        ],
-        [
-          {
-            "name": "Critical Overpower",
-            "amount": 61,
-            "bonusList": 13964
-          },
-          {
-            "name": "Spirit",
-            "amount": 54,
-            "bonusList": 13959
-          }
-        ],
-        [
-          {
-            "name": "Reaping",
-            "amount": 57,
-            "bonusList": 13956
-          },
-          {
-            "name": "Grit",
-            "amount": 52,
-            "bonusList": 13961
-          }
-        ],
-        [
-          {
-            "name": "Warding",
-            "amount": 61,
-            "bonusList": 13962
-          },
-          {
-            "name": "Readiness",
-            "amount": 52,
-            "bonusList": 13954
-          }
-        ]
+      "bonusStats": [
+        {
+          "name": "Reaping",
+          "amount": 57
+        },
+        {
+          "name": "Grit",
+          "amount": 52
+        }
       ],
       "itemLevel": 389,
       "tracks": {
@@ -113539,6 +113423,8 @@
         }
       },
       "defaultBonusLists": [
+        13956,
+        13961,
         14052
       ],
       "stats": {
@@ -113571,55 +113457,15 @@
         "crit": 2056
       },
       "choiceStats": false,
-      "statRolls": [
-        [
-          {
-            "name": "Chronosurge",
-            "amount": 54,
-            "bonusList": 13958
-          },
-          {
-            "name": "Vigilance",
-            "amount": 56,
-            "bonusList": 13960
-          }
-        ],
-        [
-          {
-            "name": "Critical Overpower",
-            "amount": 61,
-            "bonusList": 13964
-          },
-          {
-            "name": "Spirit",
-            "amount": 54,
-            "bonusList": 13959
-          }
-        ],
-        [
-          {
-            "name": "Reaping",
-            "amount": 57,
-            "bonusList": 13956
-          },
-          {
-            "name": "Grit",
-            "amount": 52,
-            "bonusList": 13961
-          }
-        ],
-        [
-          {
-            "name": "Warding",
-            "amount": 61,
-            "bonusList": 13962
-          },
-          {
-            "name": "Readiness",
-            "amount": 52,
-            "bonusList": 13954
-          }
-        ]
+      "bonusStats": [
+        {
+          "name": "Critical Overpower",
+          "amount": 61
+        },
+        {
+          "name": "Spirit",
+          "amount": 54
+        }
       ],
       "itemLevel": 389,
       "tracks": {
@@ -113629,6 +113475,8 @@
         }
       },
       "defaultBonusLists": [
+        13959,
+        13964,
         14052
       ],
       "stats": {
@@ -113662,55 +113510,15 @@
         "haste": 2157
       },
       "choiceStats": false,
-      "statRolls": [
-        [
-          {
-            "name": "Chronosurge",
-            "amount": 54,
-            "bonusList": 13958
-          },
-          {
-            "name": "Vigilance",
-            "amount": 56,
-            "bonusList": 13960
-          }
-        ],
-        [
-          {
-            "name": "Critical Overpower",
-            "amount": 61,
-            "bonusList": 13964
-          },
-          {
-            "name": "Spirit",
-            "amount": 54,
-            "bonusList": 13959
-          }
-        ],
-        [
-          {
-            "name": "Reaping",
-            "amount": 57,
-            "bonusList": 13956
-          },
-          {
-            "name": "Grit",
-            "amount": 52,
-            "bonusList": 13961
-          }
-        ],
-        [
-          {
-            "name": "Warding",
-            "amount": 61,
-            "bonusList": 13962
-          },
-          {
-            "name": "Readiness",
-            "amount": 52,
-            "bonusList": 13954
-          }
-        ]
+      "bonusStats": [
+        {
+          "name": "Reaping",
+          "amount": 57
+        },
+        {
+          "name": "Grit",
+          "amount": 52
+        }
       ],
       "itemLevel": 389,
       "tracks": {
@@ -113720,6 +113528,8 @@
         }
       },
       "defaultBonusLists": [
+        13956,
+        13961,
         14052
       ],
       "stats": {
@@ -113753,55 +113563,15 @@
         "haste": 2147
       },
       "choiceStats": false,
-      "statRolls": [
-        [
-          {
-            "name": "Chronosurge",
-            "amount": 54,
-            "bonusList": 13958
-          },
-          {
-            "name": "Vigilance",
-            "amount": 56,
-            "bonusList": 13960
-          }
-        ],
-        [
-          {
-            "name": "Critical Overpower",
-            "amount": 61,
-            "bonusList": 13964
-          },
-          {
-            "name": "Spirit",
-            "amount": 54,
-            "bonusList": 13959
-          }
-        ],
-        [
-          {
-            "name": "Reaping",
-            "amount": 57,
-            "bonusList": 13956
-          },
-          {
-            "name": "Grit",
-            "amount": 52,
-            "bonusList": 13961
-          }
-        ],
-        [
-          {
-            "name": "Warding",
-            "amount": 61,
-            "bonusList": 13962
-          },
-          {
-            "name": "Readiness",
-            "amount": 52,
-            "bonusList": 13954
-          }
-        ]
+      "bonusStats": [
+        {
+          "name": "Critical Overpower",
+          "amount": 61
+        },
+        {
+          "name": "Spirit",
+          "amount": 54
+        }
       ],
       "itemLevel": 389,
       "tracks": {
@@ -113811,6 +113581,8 @@
         }
       },
       "defaultBonusLists": [
+        13959,
+        13964,
         14052
       ],
       "stats": {
@@ -113844,55 +113616,15 @@
         "haste": 2274
       },
       "choiceStats": false,
-      "statRolls": [
-        [
-          {
-            "name": "Chronosurge",
-            "amount": 54,
-            "bonusList": 13958
-          },
-          {
-            "name": "Vigilance",
-            "amount": 56,
-            "bonusList": 13960
-          }
-        ],
-        [
-          {
-            "name": "Critical Overpower",
-            "amount": 61,
-            "bonusList": 13964
-          },
-          {
-            "name": "Spirit",
-            "amount": 54,
-            "bonusList": 13959
-          }
-        ],
-        [
-          {
-            "name": "Reaping",
-            "amount": 57,
-            "bonusList": 13956
-          },
-          {
-            "name": "Grit",
-            "amount": 52,
-            "bonusList": 13961
-          }
-        ],
-        [
-          {
-            "name": "Warding",
-            "amount": 61,
-            "bonusList": 13962
-          },
-          {
-            "name": "Readiness",
-            "amount": 52,
-            "bonusList": 13954
-          }
-        ]
+      "bonusStats": [
+        {
+          "name": "Reaping",
+          "amount": 57
+        },
+        {
+          "name": "Grit",
+          "amount": 52
+        }
       ],
       "itemLevel": 389,
       "tracks": {
@@ -113902,6 +113634,8 @@
         }
       },
       "defaultBonusLists": [
+        13956,
+        13961,
         14052
       ],
       "stats": {
@@ -113935,55 +113669,15 @@
         "crit": 2058
       },
       "choiceStats": false,
-      "statRolls": [
-        [
-          {
-            "name": "Chronosurge",
-            "amount": 54,
-            "bonusList": 13958
-          },
-          {
-            "name": "Vigilance",
-            "amount": 56,
-            "bonusList": 13960
-          }
-        ],
-        [
-          {
-            "name": "Critical Overpower",
-            "amount": 61,
-            "bonusList": 13964
-          },
-          {
-            "name": "Spirit",
-            "amount": 54,
-            "bonusList": 13959
-          }
-        ],
-        [
-          {
-            "name": "Reaping",
-            "amount": 57,
-            "bonusList": 13956
-          },
-          {
-            "name": "Grit",
-            "amount": 52,
-            "bonusList": 13961
-          }
-        ],
-        [
-          {
-            "name": "Warding",
-            "amount": 61,
-            "bonusList": 13962
-          },
-          {
-            "name": "Readiness",
-            "amount": 52,
-            "bonusList": 13954
-          }
-        ]
+      "bonusStats": [
+        {
+          "name": "Critical Overpower",
+          "amount": 61
+        },
+        {
+          "name": "Spirit",
+          "amount": 54
+        }
       ],
       "itemLevel": 389,
       "tracks": {
@@ -113993,6 +113687,8 @@
         }
       },
       "defaultBonusLists": [
+        13959,
+        13964,
         14052
       ],
       "stats": {
@@ -114026,55 +113722,15 @@
         "crit": 2092
       },
       "choiceStats": false,
-      "statRolls": [
-        [
-          {
-            "name": "Chronosurge",
-            "amount": 54,
-            "bonusList": 13958
-          },
-          {
-            "name": "Vigilance",
-            "amount": 56,
-            "bonusList": 13960
-          }
-        ],
-        [
-          {
-            "name": "Critical Overpower",
-            "amount": 61,
-            "bonusList": 13964
-          },
-          {
-            "name": "Spirit",
-            "amount": 54,
-            "bonusList": 13959
-          }
-        ],
-        [
-          {
-            "name": "Reaping",
-            "amount": 57,
-            "bonusList": 13956
-          },
-          {
-            "name": "Grit",
-            "amount": 52,
-            "bonusList": 13961
-          }
-        ],
-        [
-          {
-            "name": "Warding",
-            "amount": 61,
-            "bonusList": 13962
-          },
-          {
-            "name": "Readiness",
-            "amount": 52,
-            "bonusList": 13954
-          }
-        ]
+      "bonusStats": [
+        {
+          "name": "Reaping",
+          "amount": 57
+        },
+        {
+          "name": "Grit",
+          "amount": 52
+        }
       ],
       "itemLevel": 389,
       "tracks": {
@@ -114084,6 +113740,8 @@
         }
       },
       "defaultBonusLists": [
+        13956,
+        13961,
         14052
       ],
       "stats": {
@@ -114118,55 +113776,15 @@
         "mastery": 2006
       },
       "choiceStats": false,
-      "statRolls": [
-        [
-          {
-            "name": "Chronosurge",
-            "amount": 54,
-            "bonusList": 13958
-          },
-          {
-            "name": "Vigilance",
-            "amount": 56,
-            "bonusList": 13960
-          }
-        ],
-        [
-          {
-            "name": "Critical Overpower",
-            "amount": 61,
-            "bonusList": 13964
-          },
-          {
-            "name": "Spirit",
-            "amount": 54,
-            "bonusList": 13959
-          }
-        ],
-        [
-          {
-            "name": "Reaping",
-            "amount": 57,
-            "bonusList": 13956
-          },
-          {
-            "name": "Grit",
-            "amount": 52,
-            "bonusList": 13961
-          }
-        ],
-        [
-          {
-            "name": "Warding",
-            "amount": 61,
-            "bonusList": 13962
-          },
-          {
-            "name": "Readiness",
-            "amount": 52,
-            "bonusList": 13954
-          }
-        ]
+      "bonusStats": [
+        {
+          "name": "Chronosurge",
+          "amount": 54
+        },
+        {
+          "name": "Vigilance",
+          "amount": 56
+        }
       ],
       "itemLevel": 389,
       "tracks": {
@@ -114176,6 +113794,8 @@
         }
       },
       "defaultBonusLists": [
+        13958,
+        13960,
         14052
       ],
       "stats": {

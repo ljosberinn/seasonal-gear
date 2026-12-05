@@ -680,55 +680,15 @@
                 "mastery": 2006
             },
             "choiceStats": false,
-            "statRolls": [
-                [
-                    {
-                        "name": "Chronosurge",
-                        "amount": 54,
-                        "bonusList": 13958
-                    },
-                    {
-                        "name": "Vigilance",
-                        "amount": 56,
-                        "bonusList": 13960
-                    }
-                ],
-                [
-                    {
-                        "name": "Critical Overpower",
-                        "amount": 61,
-                        "bonusList": 13964
-                    },
-                    {
-                        "name": "Spirit",
-                        "amount": 54,
-                        "bonusList": 13959
-                    }
-                ],
-                [
-                    {
-                        "name": "Reaping",
-                        "amount": 57,
-                        "bonusList": 13956
-                    },
-                    {
-                        "name": "Grit",
-                        "amount": 52,
-                        "bonusList": 13961
-                    }
-                ],
-                [
-                    {
-                        "name": "Warding",
-                        "amount": 61,
-                        "bonusList": 13962
-                    },
-                    {
-                        "name": "Readiness",
-                        "amount": 52,
-                        "bonusList": 13954
-                    }
-                ]
+            "bonusStats": [
+                {
+                    "name": "Chronosurge",
+                    "amount": 54
+                },
+                {
+                    "name": "Vigilance",
+                    "amount": 56
+                }
             ],
             "itemLevel": 389,
             "tracks": {
@@ -738,6 +698,8 @@
                 }
             },
             "defaultBonusLists": [
+                13958,
+                13960,
                 14052
             ],
             "stats": {

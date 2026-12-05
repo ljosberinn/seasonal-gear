@@ -34,7 +34,7 @@ const BIND_ON_EQUIP: i64 = 2;
 const BONUS_ITEM_EFFECT: i64 = 23;
 const BONUS_UPGRADE_TRACK: i64 = 34;
 const BONUS_LIMIT_CATEGORY: i64 = 35;
-const BONUS_ROLLED_STAT: i64 = 44;
+const BONUS_FLAT_STAT: i64 = 44;
 const BONUS_ITEM_LEVEL: i64 = 49;
 const ENTRY_FLAG_ABOVE_CAP: i64 = 0x1;
 const ACHIEVEMENT_FLAG_STATISTIC: i64 = 0x1;
@@ -122,9 +122,9 @@ pub struct Item {
     pub primaries: Vec<&'static str>,
     pub secondaries: IndexMap<&'static str, i64>,
     pub choice_stats: bool,
-    /// Stat sets the item rolls one of, such as Fabled gear's Chronosurge and Vigilance.
+    /// Flat stats outside the item level budget, such as Fabled gear's Chronosurge and Vigilance.
     #[serde(skip_serializing_if = "Vec::is_empty")]
-    pub stat_rolls: Vec<Vec<RolledStat>>,
+    pub bonus_stats: Vec<BonusStat>,
     pub item_level: Option<i64>,
     pub tracks: IndexMap<String, Rank>,
     pub default_bonus_lists: Vec<i64>,
@@ -138,11 +138,10 @@ pub struct Item {
 
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct RolledStat {
+pub struct BonusStat {
     pub name: String,
     /// Shown as is: it doesn't scale with item level.
     pub amount: i64,
-    pub bonus_list: i64,
 }
 
 #[derive(Debug, Serialize)]
@@ -989,21 +988,8 @@ impl<'a> SeasonResolver<'a> {
         sparse: &Keyed,
         item_trees: &IndexMap<i64, Vec<Row>>,
     ) -> laravel::Result<HashMap<i64, Vec<(i64, Rank)>>> {
-        let masks = self.tree_masks()?;
         let item_ids: IndexSet<i64> = sources.iter().map(|source| source.item_id).collect();
-        let lists_by_item: Vec<(i64, IndexSet<i64>)> = item_ids
-            .into_iter()
-            .map(|item_id| {
-                let inventory_type = sparse[&item_id].int("InventoryType");
-                let mut lists = IndexSet::new();
-
-                for row in item_trees.get(&item_id).into_iter().flatten() {
-                    self.collect_context_free_lists(row.int("ItemBonusTreeID"), inventory_type, &masks, &mut lists, 0);
-                }
-
-                (item_id, lists)
-            })
-            .collect();
+        let lists_by_item = self.context_free_lists(item_ids, sparse, item_trees)?;
         let wanted: HashSet<i64> = lists_by_item.iter().flat_map(|(_, lists)| lists).copied().collect();
         let mut groups = HashMap::new();
         let mut scaling_ids = HashMap::new();
@@ -1201,6 +1187,15 @@ impl<'a> SeasonResolver<'a> {
             })
             .collect();
 
+        let bonus_stats = self.bonus_stats(&item_levels, sparse, item_trees)?;
+
+        for (item_id, BonusStats { lists, .. }) in &bonus_stats {
+            let defaults = default_bonus_lists.entry(*item_id).or_default();
+            defaults.extend(lists);
+            defaults.sort_unstable();
+            defaults.dedup();
+        }
+
         for source in sources.iter().filter(|source| source.kind == "crafted") {
             let lists = default_bonus_lists.entry(source.item_id).or_default();
 
@@ -1226,7 +1221,10 @@ impl<'a> SeasonResolver<'a> {
             .db2
             .keyed("ItemSet", "ID", |row| set_ids.contains(&row.int("ID")))?;
         let calculator = StatCalculator::from_directory(self.db2)?;
-        let mut stat_rolls = self.stat_rolls(&item_levels, item_trees)?;
+        let mut bonus_stats: HashMap<i64, Vec<BonusStat>> = bonus_stats
+            .into_iter()
+            .map(|(item_id, BonusStats { stats, .. })| (item_id, stats))
+            .collect();
 
         item_levels.sort_keys();
 
@@ -1293,7 +1291,7 @@ impl<'a> SeasonResolver<'a> {
                     primaries: item_primaries.into_iter().collect(),
                     secondaries,
                     choice_stats: has_choice_stats,
-                    stat_rolls: stat_rolls.remove(id).unwrap_or_default(),
+                    bonus_stats: bonus_stats.remove(id).unwrap_or_default(),
                     item_level: *item_level,
                     tracks: self.ordered_tracks(item_tracks.remove(id).unwrap_or_default()),
                     default_bonus_lists: default_bonus_lists.get(id).cloned().unwrap_or_default(),
@@ -1324,8 +1322,8 @@ impl<'a> SeasonResolver<'a> {
 
     /// Bonus lists an item drops with in every context, such as the "Venomcursed" label and its
     /// effect. Trees with several context-free nodes can roll among them (tertiary stats, chance
-    /// sockets), so only trees made of a single such node count, plus Fabled trees, whose lists
-    /// (rank, "Fabled" label) always apply while only their subtrees roll.
+    /// sockets), so only trees made of a single such node count, plus Fabled trees, whose direct
+    /// lists (rank, "Fabled" label) always apply.
     fn default_bonus_lists(&self, trees: &[Row]) -> Vec<i64> {
         let mut lists: Vec<i64> = trees
             .iter()
@@ -1351,40 +1349,32 @@ impl<'a> SeasonResolver<'a> {
         lists
     }
 
-    /// Stats of ItemBonus type 44, a flat amount under an `ItemNameDescription` label. A tree whose
-    /// every node gives such a list is one set of them, and an item rolls one of its sets.
-    fn stat_rolls(
+    /// Flat stats of ItemBonus type 44, each an amount under an `ItemNameDescription` label, by item
+    /// ID along with the bonus lists that give them. Each Fabled subtree gives one pair, and their
+    /// `InventoryTypeSlotMask`s pick it by slot, so an item's pair is fixed rather than rolled.
+    fn bonus_stats(
         &self,
         item_ids: &IndexMap<i64, Option<i64>>,
+        sparse: &Keyed,
         item_trees: &IndexMap<i64, Vec<Row>>,
-    ) -> laravel::Result<HashMap<i64, Vec<Vec<RolledStat>>>> {
+    ) -> laravel::Result<HashMap<i64, BonusStats>> {
+        let lists_by_item = self.context_free_lists(item_ids.keys().copied(), sparse, item_trees)?;
+        let wanted: HashSet<i64> = lists_by_item.iter().flat_map(|(_, lists)| lists).copied().collect();
         let mut stat_lists: HashMap<i64, Vec<(i64, i64)>> = HashMap::new();
 
         for bonus in self.db2.rows("ItemBonus")? {
             let bonus = bonus?;
+            let list = bonus.int("ParentItemBonusListID");
 
-            if bonus.int("Type") == BONUS_ROLLED_STAT {
+            if bonus.int("Type") == BONUS_FLAT_STAT && wanted.contains(&list) {
                 stat_lists
-                    .entry(bonus.int("ParentItemBonusListID"))
+                    .entry(list)
                     .or_default()
                     .push((bonus.int("Value_1"), bonus.int("Value_0")));
             }
         }
 
-        let rolls_by_item: Vec<(i64, Vec<Vec<i64>>)> = item_ids
-            .keys()
-            .filter_map(|item_id| {
-                let mut rolls = Vec::new();
-
-                for row in item_trees.get(item_id).into_iter().flatten() {
-                    self.collect_rolls(row.int("ItemBonusTreeID"), &stat_lists, &mut rolls, 0);
-                }
-
-                (!rolls.is_empty()).then_some((*item_id, rolls))
-            })
-            .collect();
-
-        if rolls_by_item.is_empty() {
+        if stat_lists.is_empty() {
             return Ok(HashMap::new());
         }
 
@@ -1393,62 +1383,24 @@ impl<'a> SeasonResolver<'a> {
             .db2
             .keyed("ItemNameDescription", "ID", |row| name_ids.contains(&row.int("ID")))?;
 
-        Ok(rolls_by_item
+        Ok(lists_by_item
             .into_iter()
-            .map(|(item_id, rolls)| {
-                let rolls = rolls
-                    .into_iter()
-                    .map(|lists| {
-                        lists
-                            .iter()
-                            .flat_map(|list| stat_lists[list].iter().map(move |stat| (*list, stat)))
-                            .map(|(list, (name, amount))| RolledStat {
-                                name: names
-                                    .get(name)
-                                    .map_or_else(String::new, |row| row.get("Description_lang").to_owned()),
-                                amount: *amount,
-                                bonus_list: list,
-                            })
-                            .collect()
+            .filter_map(|(item_id, lists)| {
+                let lists: Vec<i64> = lists.into_iter().filter(|list| stat_lists.contains_key(list)).collect();
+                let stats = lists
+                    .iter()
+                    .flat_map(|list| &stat_lists[list])
+                    .map(|(name, amount)| BonusStat {
+                        name: names
+                            .get(name)
+                            .map_or_else(String::new, |row| row.get("Description_lang").to_owned()),
+                        amount: *amount,
                     })
                     .collect();
 
-                (item_id, rolls)
+                (!lists.is_empty()).then_some((item_id, BonusStats { lists, stats }))
             })
             .collect())
-    }
-
-    fn collect_rolls(
-        &self,
-        tree: i64,
-        stat_lists: &HashMap<i64, Vec<(i64, i64)>>,
-        rolls: &mut Vec<Vec<i64>>,
-        depth: u32,
-    ) {
-        let nodes: Vec<&TreeNode> = self
-            .tree_nodes
-            .get(&tree)
-            .into_iter()
-            .flatten()
-            .filter(|node| node.context == 0)
-            .collect();
-
-        if depth > 16 || nodes.is_empty() {
-            return;
-        }
-
-        if nodes
-            .iter()
-            .all(|node| node.child_tree == 0 && stat_lists.contains_key(&node.child_list))
-        {
-            rolls.push(nodes.iter().map(|node| node.child_list).collect());
-
-            return;
-        }
-
-        for node in nodes.iter().filter(|node| node.child_tree != 0) {
-            self.collect_rolls(node.child_tree, stat_lists, rolls, depth + 1);
-        }
     }
 
     fn effects(
@@ -1521,20 +1473,7 @@ impl<'a> SeasonResolver<'a> {
         sparse: &Keyed,
         item_trees: &IndexMap<i64, Vec<Row>>,
     ) -> laravel::Result<HashMap<i64, GuaranteedBonuses>> {
-        let masks = self.tree_masks()?;
-        let lists_by_item: Vec<(i64, IndexSet<i64>)> = item_ids
-            .keys()
-            .map(|item_id| {
-                let inventory_type = sparse[item_id].int("InventoryType");
-                let mut lists = IndexSet::new();
-
-                for row in item_trees.get(item_id).into_iter().flatten() {
-                    self.collect_context_free_lists(row.int("ItemBonusTreeID"), inventory_type, &masks, &mut lists, 0);
-                }
-
-                (*item_id, lists)
-            })
-            .collect();
+        let lists_by_item = self.context_free_lists(item_ids.keys().copied(), sparse, item_trees)?;
         let wanted: HashSet<i64> = lists_by_item.iter().flat_map(|(_, lists)| lists).copied().collect();
         let mut sockets: HashMap<i64, i64> = HashMap::new();
         let mut limit_categories = HashMap::new();
@@ -1571,7 +1510,14 @@ impl<'a> SeasonResolver<'a> {
             .collect())
     }
 
-    fn tree_masks(&self) -> laravel::Result<HashMap<i64, i64>> {
+    /// Bonus lists each item's trees give in every context, limited by each subtree's
+    /// `InventoryTypeSlotMask`. Chance rolls such as tertiary stats are among them.
+    fn context_free_lists(
+        &self,
+        item_ids: impl IntoIterator<Item = i64>,
+        sparse: &Keyed,
+        item_trees: &IndexMap<i64, Vec<Row>>,
+    ) -> laravel::Result<Vec<(i64, IndexSet<i64>)>> {
         let mut masks = HashMap::new();
 
         for tree in self.db2.rows("ItemBonusTree")? {
@@ -1579,7 +1525,19 @@ impl<'a> SeasonResolver<'a> {
             masks.insert(tree.int("ID"), tree.int("InventoryTypeSlotMask"));
         }
 
-        Ok(masks)
+        Ok(item_ids
+            .into_iter()
+            .map(|item_id| {
+                let inventory_type = sparse[&item_id].int("InventoryType");
+                let mut lists = IndexSet::new();
+
+                for row in item_trees.get(&item_id).into_iter().flatten() {
+                    self.collect_context_free_lists(row.int("ItemBonusTreeID"), inventory_type, &masks, &mut lists, 0);
+                }
+
+                (item_id, lists)
+            })
+            .collect())
     }
 
     fn collect_context_free_lists(
@@ -1616,6 +1574,11 @@ impl<'a> SeasonResolver<'a> {
 struct Effects {
     on_use: bool,
     on_equip: bool,
+}
+
+struct BonusStats {
+    lists: Vec<i64>,
+    stats: Vec<BonusStat>,
 }
 
 #[derive(Debug, Default)]
@@ -1742,4 +1705,126 @@ fn sort_sources(sources: Vec<Source>) -> Vec<Source> {
     });
 
     sources
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::gear::GameVersion;
+
+    struct Exports(std::path::PathBuf);
+
+    impl Exports {
+        fn new() -> Self {
+            let unique = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos();
+            let directory = std::env::temp_dir().join(format!("gear-{unique}-{:?}", std::thread::current().id()));
+            std::fs::create_dir_all(&directory).unwrap();
+
+            Self(directory)
+        }
+
+        fn csv(&self, table: &str, rows: &[&[&str]]) {
+            let mut writer = csv::Writer::from_path(Db2Directory::table_path(&self.0, table)).unwrap();
+
+            for row in rows {
+                writer.write_record(*row).unwrap();
+            }
+
+            writer.flush().unwrap();
+        }
+    }
+
+    impl std::ops::Drop for Exports {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+
+    fn node(child_list: i64, child_tree: i64) -> TreeNode {
+        TreeNode {
+            context: 0,
+            child_list,
+            child_group: 0,
+            child_tree,
+            points_mod_set: 0,
+        }
+    }
+
+    /// Fabled tree 6191 as of 12.2.0.71269, cut down to its label and two of its stat subtrees:
+    /// 6367 for cloaks (Protocloak of Thulian Order) and 6368 for heads (Gaze of the Cosmic Watch).
+    #[test]
+    fn gives_each_fabled_item_the_stats_of_its_slots_subtree() {
+        let exports = Exports::new();
+        exports.csv(
+            "ItemSparse",
+            &[&["ID", "InventoryType"], &["288778", "1"], &["288780", "16"]],
+        );
+        exports.csv(
+            "ItemXBonusTree",
+            &[
+                &["ID", "ItemBonusTreeID", "ItemID"],
+                &["1", "6191", "288778"],
+                &["2", "6191", "288780"],
+            ],
+        );
+        exports.csv(
+            "ItemBonusTree",
+            &[
+                &["ID", "InventoryTypeSlotMask"],
+                &["6191", "0"],
+                &["6367", "65536"],
+                &["6368", "162"],
+            ],
+        );
+        exports.csv(
+            "ItemBonus",
+            &[
+                &["ID", "Value_0", "Value_1", "ParentItemBonusListID", "Type"],
+                &["1", "54", "14536", "13958", "44"],
+                &["2", "56", "14539", "13960", "44"],
+                &["3", "61", "14543", "13964", "44"],
+                &["4", "54", "14538", "13959", "44"],
+            ],
+        );
+        exports.csv(
+            "ItemNameDescription",
+            &[
+                &["ID", "Description_lang"],
+                &["14536", "Chronosurge"],
+                &["14538", "Spirit"],
+                &["14539", "Vigilance"],
+                &["14543", "Critical Overpower"],
+            ],
+        );
+        let db2 = Db2Directory::new(&exports.0);
+        let mut resolver = SeasonResolver::new(&db2, GameVersion::Ptr.season(), GameVersion::Ptr.expansion());
+        resolver.tree_nodes = IndexMap::from([
+            (6191, vec![node(14052, 0), node(0, 6367), node(0, 6368)]),
+            (6367, vec![node(13958, 0), node(13960, 0)]),
+            (6368, vec![node(13964, 0), node(13959, 0)]),
+        ]);
+        let sparse = db2.keyed("ItemSparse", "ID", |_| true).unwrap();
+        let item_trees = db2.grouped("ItemXBonusTree", "ItemID", |_| true).unwrap();
+        let item_ids = IndexMap::from([(288778, Some(389)), (288780, Some(389))]);
+
+        let stats = resolver.bonus_stats(&item_ids, &sparse, &item_trees).unwrap();
+        let shown = |item_id: i64| {
+            let BonusStats { lists, stats } = &stats[&item_id];
+            let stats: Vec<(&str, i64)> = stats.iter().map(|stat| (stat.name.as_str(), stat.amount)).collect();
+
+            (lists.clone(), stats)
+        };
+
+        assert_eq!(
+            shown(288778),
+            (vec![13964, 13959], vec![("Critical Overpower", 61), ("Spirit", 54)])
+        );
+        assert_eq!(
+            shown(288780),
+            (vec![13958, 13960], vec![("Chronosurge", 54), ("Vigilance", 56)])
+        );
+    }
 }
