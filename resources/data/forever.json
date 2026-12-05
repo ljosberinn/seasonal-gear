@@ -163444,10 +163444,11 @@
       "subclassId": 2,
       "allowableClass": 1024,
       "stats": {
-        "agi": 8,
-        "str": 15,
-        "int": 12,
-        "sta": 18,
+        "agi": 12,
+        "str": 11,
+        "int": 11,
+        "sta": 14,
+        "expertise": 9,
         "nature-resistance": 7
       },
       "effects": [],
