@@ -624,11 +624,12 @@ async fn type_column_only_shows_when_it_tells_items_apart(app: Application) {
         .assert_see("1 Socket | On Use");
 
     // the slot implies the type
-    app.get(retail("", &[("slot", "head")]))
-        .await
-        .assert_ok()
-        .assert_dont_see_html(">Type</th>")
-        .assert_dont_see_html(">Slot</th>");
+    let response = app.get(retail("", &[("slot", "head")])).await;
+    response.assert_ok().assert_dont_see_html(">Type</th>");
+    // the collection dialog after the gear table has a slot column of its own
+    let body = response.text();
+    let (gear, _) = body.split_once("<dialog").expect("the page has the collection dialog");
+    assert!(!gear.contains(">Slot</th>"));
 
     // jewelry and trinkets have none
     app.get(retail("", &[("sources", "raid")]))
