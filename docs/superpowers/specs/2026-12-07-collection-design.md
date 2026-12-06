@@ -40,42 +40,46 @@ items that exceed their track's 6/6 item level, and header/footer widths that ma
 
 - A. Server renders the modal rows from stored ids via a new route. Fresh, one template, but a
   request per open. Not picked.
-- **B. Browser stores a snapshot (picked).** Builder refinement: the snapshot is each cell's
-  server-rendered HTML rather than JSON fed to a JS template, so the markup isn't duplicated.
-  Snapshots go stale after data refreshes; accepted.
+- **B. Browser stores a snapshot (picked).** The server puts the row's data in one JSON
+  attribute that JS stores as is; a JS renderer draws the modal rows from it. Considered and
+  rejected within B: scraping the cells' HTML, which avoids a second renderer but depends on
+  stripping what Wowhead injects. Costs accepted: the item link, stats and sources markup lives
+  in the macros and in JS (each points at the other), and snapshots go stale after data
+  refreshes.
 - C. Every page embeds all items' data. Too heavy; dropped.
 
 ## Design
 
 ### Row markup (server)
 
-Every collectible `<tr>` carries:
+Every collectible `<tr>` carries one `data-collect` attribute holding JSON:
 
-- `data-collect="<key>"`: `<item id>:<rank item level or 0>`, stable across filters. Not the
-  bonus list: crafted items use one reagent list on every track.
-- `data-simc-slot="<base>"`: `head`, `neck`, `shoulder`, `back`, `chest`, `wrist`, `hands`,
-  `waist`, `legs`, `feet`, `finger`, `trinket`, `main_hand` (one-hand, two-hand, main-hand,
-  ranged), `off_hand`.
-- `data-simc=",id=…[,bonus_id=a/b][,ilevel=N][,crafting_quality=5]"`: bonus ids are the item's
+- `key`: `<item id>:<rank item level or 0>`, stable across filters. Not the bonus list: crafted
+  items use one reagent list on every track.
+- `slot`: simc slot base: `head`, `neck`, `shoulder`, `back`, `chest`, `wrist`, `hands`, `waist`,
+  `legs`, `feet`, `finger`, `trinket`, `main_hand` (one-hand, two-hand, main-hand, ranged),
+  `off_hand`.
+- `simc`: `,id=…[,bonus_id=a/b][,ilevel=N][,crafting_quality=5]`. Bonus ids are the item's
   default bonus lists plus the rank's (same list Wowhead gets), `ilevel` the rank's item level
   (always present when ranked, since crafted bonus lists don't set it), `crafting_quality=5` for
   crafted sources.
-- Cells marked `data-collect-cell="item|slot|stats|source"`. Statistics rows have no source cell.
+- `row`: the display fields `Row` already serializes (href, wowhead, name, quality, embellished,
+  item set, slot label, type, choice, ranked secondaries, bonus stats, extras, sources).
+  Statistics rows carry their sources too.
 
-The simc fields come from a new `simc` part of `Row` built in `handlers/gear.rs::row`, which both
-pages use; `Slot` gains `simc_key()`.
+Built in `handlers/gear.rs::row`, which both pages use; `Slot` gains `simc_key()`.
 
 ### Client (`resources/js/collection.js`)
 
-- Storage key `collection:<version>`; value is an ordered array of
-  `{ key, slot, simc, cells: { item, slot, stats, source } }`. All storage access in try/catch;
-  failure means an in-memory collection for the page.
+- Storage key `collection:<version>`; value is an ordered array of the `data-collect` objects.
+  All storage access in try/catch; failure means an in-memory collection for the page.
 - Version comes from a `data-collection-version` attribute on the header button; absent (Forever,
   home, sitemap) means the feature is off.
 - `dblclick` on a `[data-collect]` row toggles it, unless the target is inside a link (the first
   click already opened it). Text selection from the double-click is cleared.
-  Cell snapshots drop the icon Wowhead injects (`.iconmedium`) and its marker attributes; the
-  modal calls Wowhead's link refresh after inserting rows so icons and tooltips come back.
+- The modal renderer mirrors `components/gear.html`'s `item_link` and `item_stats` and the gear
+  table's source cell, then calls Wowhead's link refresh so icons and tooltips appear. Values go in
+  through `textContent`/attributes, never HTML strings.
 - Collected rows get `data-collected`; the tint is the accent used by active filter chips
   (`bg-teal-500/10 dark:bg-teal-950/60`), strong enough to win over the zebra striping.
 - Keyboard: collectible rows are focusable (`tabindex="0"`), Enter toggles, `aria-selected`
@@ -86,15 +90,15 @@ pages use; `Slot` gains `simc_key()`.
 
 In collection order, each slot base fills its positions: `finger` → `finger1`, `finger2`;
 `trinket` → `trinket1`, `trinket2`; others one position. Items past a slot's positions become
-`# <base or base1>=…` bag lines. Line = `<position>=` + `data-simc`.
+`# <base or base1>=…` bag lines. Line = `<position>=` + `simc`.
 
 ### Modal
 
 - Native `<dialog>` (`showModal()`), rendered once in the layout for game-version pages, so Esc,
   focus trap and backdrop come free. Closes on Esc, a close button, or a backdrop click.
 - Textarea `readonly`, monospace, selects all on focus and click.
-- Below it a table using the gear table's row/cell classes (Item, Slot, Stats, Source), filled
-  from snapshots; double-click / Enter removes. An empty state when nothing is collected, plus a
+- Below it a table using the gear table's row/cell classes (Item, Slot, Stats, Source), drawn
+  from the stored data; double-click / Enter removes. An empty state when nothing is collected, plus a
   "Clear" action.
 - Header button: "Collection" with the count, next to Statistics in the Main nav.
 
