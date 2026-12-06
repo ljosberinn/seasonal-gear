@@ -507,11 +507,18 @@ impl Item {
         self.tracks.values().any(|rank| rank.above_cap)
     }
 
-    /// Wowhead tooltip query for the item at `rank`: its default bonus lists and the rank's.
-    pub fn wowhead_params(&self, rank: Option<Rank>) -> Option<String> {
+    /// The item's default bonus lists and the rank's.
+    pub fn bonus_lists(&self, rank: Option<Rank>) -> Vec<u32> {
         let mut bonus_lists = self.default_bonus_lists.clone();
         bonus_lists.extend(rank.map(|rank| rank.bonus_list));
         bonus_lists.dedup();
+
+        bonus_lists
+    }
+
+    /// Wowhead tooltip query for the item at `rank`.
+    pub fn wowhead_params(&self, rank: Option<Rank>) -> Option<String> {
+        let bonus_lists = self.bonus_lists(rank);
 
         if bonus_lists.is_empty() {
             return None;

@@ -151,6 +151,17 @@ async fn instance_page_lists_the_loot_per_encounter_with_tier_pieces_under_their
 }
 
 #[laravel::test]
+async fn instance_loot_rows_can_be_collected(app: Application) {
+    app.get("/retail/statistics/instances/1320")
+        .await
+        .assert_ok()
+        .assert_see_html(r#"tabindex="0" data-collect='{"#)
+        .assert_see_html(
+            r#""collect":{"key":"268265:344","slot":"neck","simc":",id=268265,bonus_id=13987/13848,ilevel=344"}"#,
+        );
+}
+
+#[laravel::test]
 async fn dungeon_page_shows_the_dungeon_icon_beside_its_bosses(app: Application) {
     app.get("/retail/statistics/instances/1313")
         .await

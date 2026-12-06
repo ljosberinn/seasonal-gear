@@ -107,7 +107,7 @@
                             </th>
                         </tr>
                         {% for row in group.rows %}
-                            <tr class="border-t border-gray-100 dark:border-gray-800">
+                            <tr tabindex="0" data-collect='{{ row|tojson }}' class="border-t border-gray-100 dark:border-gray-800 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent data-collected:bg-teal-500/10! dark:data-collected:bg-teal-950/60!">
                                 <td class="px-3 py-2">{{ gear.item_link(row) }}</td>
                                 <td class="px-3 py-2 whitespace-nowrap">
                                     {{ row.slot }}
