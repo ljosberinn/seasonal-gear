@@ -1,4 +1,5 @@
 import { inject } from '@vercel/analytics';
+import { initCollection } from './collection';
 import { initExport } from './export';
 import { initFlyouts } from './flyout';
 import { initRelativeTimes } from './relative-time';
@@ -56,6 +57,7 @@ document.addEventListener('keydown', (event) => {
     }
 });
 
+initCollection();
 initExport();
 initFlyouts();
 initRelativeTimes();
