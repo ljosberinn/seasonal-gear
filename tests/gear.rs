@@ -761,6 +761,43 @@ async fn hides_the_export_without_items(app: Application) {
 }
 
 #[laravel::test]
+async fn filters_items_above_their_tracks_cap(app: Application) {
+    app.get(retail("", &[("above_cap", "1")]))
+        .await
+        .assert_ok()
+        .assert_see("Aqirbane Reliquary")
+        .assert_dont_see("Vile Alchemist's Band")
+        .assert_see_html(r#"name="above_cap" value="1" class="sr-only" checked"#)
+        .assert_see_html(r#"content="1 item above the upgrade cap available in Test Season.""#);
+}
+
+#[laravel::test]
+async fn above_cap_chip_counts_against_the_other_filters(app: Application) {
+    let count = async |url: String| {
+        let response = app.get(&url).await;
+        response.assert_ok();
+        let body = response.text();
+        let (_, chip) = body.split_once("Above Cap").expect("the page has the chip");
+        let (chip, _) = chip.split_once("</span>").expect("the chip shows a count");
+        let (_, count) = chip.rsplit_once('>').unwrap();
+
+        count.to_owned()
+    };
+
+    assert_eq!(count(retail("", &[("slot", "neck")])).await, "1");
+    assert_eq!(count(retail("", &[("slot", "head")])).await, "0");
+}
+
+#[laravel::test(app = with_ptr)]
+async fn fixed_above_cap_ranks_count_as_above_the_cap(app: Application) {
+    app.get("/ptr?sources=fabled&sources=raid&above_cap=1")
+        .await
+        .assert_ok()
+        .assert_see("Protocloak of Thulian Order")
+        .assert_dont_see("Vile Alchemist's Band");
+}
+
+#[laravel::test]
 async fn ignores_unknown_filter_values(app: Application) {
     // a shared link may name an option a later dataset no longer has
     app.get(retail(
@@ -771,6 +808,7 @@ async fn ignores_unknown_filter_values(app: Application) {
             ("slot", "tabard"),
             ("track", "explorer"),
             ("set", "9999"),
+            ("above_cap", "yes"),
         ],
     ))
     .await

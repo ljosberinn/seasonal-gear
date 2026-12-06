@@ -80,6 +80,7 @@ fn filter(
         sources: requested_sources
             .filter(|sources| !sources.is_empty())
             .unwrap_or_else(|| SourceType::DEFAULTS.to_vec()),
+        above_cap: query.value("above_cap") == Some("1"),
     }
 }
 
@@ -119,6 +120,7 @@ struct Page {
     has_item_set_count: u32,
     has_item_set_selected: bool,
     item_set_groups: Vec<ItemSetGroup>,
+    above_cap: Chip,
     archon: Option<Archon>,
     export_name: String,
     export_rows: Vec<ExportRow>,
@@ -179,6 +181,12 @@ struct SelectOption {
     value: String,
     label: String,
     selected: bool,
+}
+
+#[derive(Serialize)]
+struct Chip {
+    active: bool,
+    count: u32,
 }
 
 #[derive(Serialize)]
@@ -413,6 +421,10 @@ impl Page {
             has_item_set_count: counts.has_item_set,
             has_item_set_selected: filter.item_set == Some(ItemSetFilter::Any),
             item_set_groups: item_set_groups(catalog, filter, &counts, &item_sets),
+            above_cap: Chip {
+                active: filter.above_cap,
+                count: counts.above_cap,
+            },
             archon: class.zip(spec).map(|(class, spec)| archon(class, spec)),
             export_name: [
                 "seasonal-gear",
@@ -443,7 +455,7 @@ impl Page {
                         Query::default()
                             .push("set", id)
                             .push_list("sources", SourceType::ALL.iter().map(|source| source.key()))
-                            .and(query.without(&["set", "sources", "slot", "stats", "encounter"]))
+                            .and(query.without(&["set", "sources", "slot", "stats", "encounter", "above_cap"]))
                             .url(&form_path)
                     };
 
@@ -465,6 +477,7 @@ fn has_filters(filter: &GearFilter) -> bool {
         || filter.track.is_some()
         || filter.item_set.is_some()
         || filter.encounter.is_some()
+        || filter.above_cap
         || !filter.stats.is_empty()
         || !SourceType::are_defaults(&filter.sources)
 }

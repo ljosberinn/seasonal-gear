@@ -137,6 +137,14 @@
                     </optgroup>
                 {% endfor %}
             {% endcall %}
+
+            {{ filter.divider() }}
+
+            {# ranks past 6/6, such as Mythic end bosses' drops; the Ascendant upgrade doesn't count #}
+            {% call filter.chip(active=above_cap.active, count=above_cap.count) %}
+                <input type="checkbox" name="above_cap" value="1" class="sr-only"{% if above_cap.active %} checked{% endif %}>
+                Above Cap
+            {% endcall %}
         </div>
     </form>
 

@@ -110,7 +110,8 @@
                 },
                 "myth": {
                     "bonusList": 13848,
-                    "itemLevel": 344
+                    "itemLevel": 344,
+                    "aboveCap": true
                 }
             },
             "defaultBonusLists": [

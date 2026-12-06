@@ -95,4 +95,6 @@ pub struct GearFilter {
     /// The journal encounter, or the lieutenants' pseudo-encounter, that raid loot and tier pieces
     /// must drop from. Other source types are unaffected.
     pub encounter: Option<i64>,
+    /// Only items with a rank past their track's 6/6.
+    pub above_cap: bool,
 }

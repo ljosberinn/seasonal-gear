@@ -37,7 +37,8 @@ impl Preview {
         };
         let slot = filter.slot.map(|slot| format!("{} ", slot.label())).unwrap_or_default();
         let items = if count == 1 { "item" } else { "items" };
-        let mut description = format!("{count} {slot}{items}{item_set} available {audience}");
+        let above_cap = if filter.above_cap { " above the upgrade cap" } else { "" };
+        let mut description = format!("{count} {slot}{items}{item_set}{above_cap} available {audience}");
 
         if !filter.stats.is_empty() {
             let stats: Vec<&str> = filter.stats.iter().map(|stat| short_stat_name(stat)).collect();
