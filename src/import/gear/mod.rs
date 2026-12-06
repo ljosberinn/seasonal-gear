@@ -90,6 +90,8 @@ pub struct Encounter {
 pub struct Rank {
     pub bonus_list: i64,
     pub item_level: i64,
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub above_cap: bool,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -211,6 +213,17 @@ struct Track {
     top: Rank,
     above_cap: Rank,
     ascendant: Option<Rank>,
+}
+
+impl Track {
+    /// Past the 6/6 rank, except through the Ascendant upgrade, which every fully upgraded item of
+    /// the slot gets.
+    fn is_above_cap(&self, rank: Rank) -> bool {
+        rank.item_level > self.top.item_level
+            && self
+                .ascendant
+                .is_none_or(|ascendant| ascendant.bonus_list != rank.bonus_list)
+    }
 }
 
 pub struct SeasonResolver<'a> {
@@ -897,6 +910,7 @@ impl<'a> SeasonResolver<'a> {
             Ok(Rank {
                 bonus_list: list,
                 item_level,
+                above_cap: false,
             })
         };
 
@@ -1033,6 +1047,7 @@ impl<'a> SeasonResolver<'a> {
                             Rank {
                                 bonus_list: list,
                                 item_level: config.int("ItemLevel"),
+                                above_cap: false,
                             },
                         ))
                     })
@@ -1126,6 +1141,7 @@ impl<'a> SeasonResolver<'a> {
                     Rank {
                         bonus_list: crafted.reagent_bonus_list,
                         item_level: *item_level,
+                        above_cap: false,
                     },
                 ))
             })
@@ -1316,7 +1332,12 @@ impl<'a> SeasonResolver<'a> {
     fn ordered_tracks(&self, mut tracks: IndexMap<String, Rank>) -> IndexMap<String, Rank> {
         self.tracks
             .values()
-            .filter_map(|track| Some((track.key.clone(), tracks.swap_remove(&track.key)?)))
+            .filter_map(|track| {
+                let mut rank = tracks.swap_remove(&track.key)?;
+                rank.above_cap = track.is_above_cap(rank);
+
+                Some((track.key.clone(), rank))
+            })
             .collect()
     }
 
@@ -1741,6 +1762,27 @@ mod tests {
         fn drop(&mut self) {
             let _ = std::fs::remove_dir_all(&self.0);
         }
+    }
+
+    #[test]
+    fn ranks_past_the_tracks_top_are_above_the_cap_unless_ascendant() {
+        let rank = |bonus_list, item_level| Rank {
+            bonus_list,
+            item_level,
+            above_cap: false,
+        };
+        let track = Track {
+            key: "myth".into(),
+            name: "Myth".into(),
+            top: rank(12854, 334),
+            above_cap: rank(13848, 344),
+            ascendant: Some(rank(12856, 341)),
+        };
+
+        assert!(track.is_above_cap(rank(13848, 344)));
+        assert!(!track.is_above_cap(rank(12856, 341)));
+        assert!(!track.is_above_cap(rank(12854, 334)));
+        assert!(!track.is_above_cap(rank(13751, 331)));
     }
 
     fn node(child_list: i64, child_tree: i64) -> TreeNode {
