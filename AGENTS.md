@@ -1,6 +1,6 @@
 # Seasonal Gear
 
-Item browser for the current World of Warcraft season and WoW Forever, built with [Laravel for Rust](https://crates.io/crates/laravel-rust) (`laravel-rust` 0.1, MiniJinja views, no database). Deployed to Vercel as a container from `Dockerfile`.
+Item browser for the current World of Warcraft season and WoW Forever, built with [Laravel for Rust](https://crates.io/crates/laravel-rust) (`laravel-rust` 0.2, MiniJinja views, no database). Deployed to Vercel as a container from `Dockerfile`.
 
 ## Layout
 
@@ -57,4 +57,5 @@ The `laravel` CLI 0.3 fails on Windows with "application has no binary" after bu
 Load the relevant skill under `.agents/skills/` when working in these areas:
 
 - `writing-laravel-rust-apps`: the framework's skill from the application skeleton, for finding docs and framework idioms. Its Inertia, database and CRUD guidance doesn't apply here, and this file's conventions win where they differ.
+- `upgrading-laravel-rust`: the skeleton's skill for bumping `laravel-rust` and applying its bundled upgrade guide. Also compare the import output before and after, as above.
 - `tailwindcss-development`: Tailwind CSS v4 in the MiniJinja views.
