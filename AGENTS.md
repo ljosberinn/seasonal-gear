@@ -1,6 +1,6 @@
 # Seasonal Gear
 
-Item browser for the current World of Warcraft season and WoW Forever, built with [Laravel for Rust](https://crates.io/crates/laravel-rust) (`laravel-rust` 0.2, MiniJinja views, no database). Deployed to Vercel as a container from `Dockerfile`.
+Item browser for the current World of Warcraft season and WoW Forever, built with [Laravel for Rust](https://crates.io/crates/laravel-rust) (`laravel-rust` 0.2, MiniJinja views, no database). Runs on Cloud Run as a container from `Dockerfile`, behind Firebase Hosting at https://seasonal-gear.web.app.
 
 ## Layout
 
@@ -37,11 +37,17 @@ The `laravel` CLI 0.3 fails on Windows with "application has no binary" after bu
 
 ## Deploy and data
 
+- Cloud Run service `seasonal-gear` in project `seasonal-gear`, region `us-east1`. Firebase Hosting (`firebase.json`) forwards every request to it; a change to `firebase.json` needs `npx firebase-tools deploy --only hosting`, a Cloud Run deploy doesn't. The app compresses its own responses.
+- `.github/workflows/deploy.yml` deploys the newest `main` on push, when called, and by hand. Pull requests from this repository get a preview at `https://pr-<n>---seasonal-gear-184700642941.us-east1.run.app`.
+- A preview deploy pins production traffic to the revision then serving and leaves the preview's image on the service; production deploys move traffic back to the latest revision. A manual `gcloud run services update` after a preview builds its revision from the preview's image.
+- Pages carry a weak ETag of the Cloud Run revision (`K_REVISION`), so a page may only change with a deploy. Locally they get none.
+- Generated links use the host the request arrived on (Hosting sends `X-Forwarded-Host`); the canonical link and `og:url` use `APP_URL`.
+- The old `seasonal-gear.vercel.app` serves only a permanent redirect to `web.app`, deployed outside this repository.
+- `gcloud` lives in `%LOCALAPPDATA%\Google\Cloud SDK\google-cloud-sdk\bin`, which isn't on the agent shell's `PATH`.
 - `rust-toolchain.toml` and the `FROM rust:` tag in `Dockerfile` pin the same Rust; bump both together.
-- The Vercel CLI never uploads `.dockerignore`, so `.vercelignore` repeats it; change both together.
 - The Dockerfile caches dependencies with stub crate roots. A direct dependency that `laravel-rust` doesn't pull in must be named in the stub `lib.rs`, or Cargo's `unused_dependencies` lint warns.
-- `.github/workflows/refresh-gear-data.yml` reimports every ten minutes and commits changed datasets to `main`, which deploys them. Don't hand-edit `resources/data/`; rebase branches that touch it.
-- Each dataset's hotfix times live beside it in `*.hotfixes.json`, which the site never reads. They're gitignored: the refresh workflow keeps them in the Actions cache, so a hotfix that changes no item commits nothing. Every deployment empties the CDN cache and starts new instances, and Vercel ignores `ignoreCommand` on a service, so don't rely on it to skip one.
+- `.github/workflows/refresh-gear-data.yml` reimports every ten minutes, commits changed datasets to `main` and calls the deploy itself, because a push with `GITHUB_TOKEN` triggers no workflow. Don't hand-edit `resources/data/`; rebase branches that touch it.
+- Each dataset's hotfix times live beside it in `*.hotfixes.json`, which the site never reads. They're gitignored: the refresh workflow keeps them in the Actions cache, so a hotfix that changes no item commits nothing and nothing deploys.
 
 ## Conventions
 

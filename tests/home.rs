@@ -15,10 +15,10 @@ fn production() -> Application {
 #[laravel::test(app = production)]
 async fn any_host_is_served_in_production(app: Application) {
     app.get("/robots.txt")
-        .header("host", "seasonal-gear-git-feature.vercel.app")
+        .header("host", "pr-7---seasonal-gear-184700642941.us-east1.run.app")
         .await
         .assert_ok()
-        .assert_see("Sitemap: http://seasonal-gear-git-feature.vercel.app/sitemap.xml");
+        .assert_see("Sitemap: http://pr-7---seasonal-gear-184700642941.us-east1.run.app/sitemap.xml");
 }
 
 #[laravel::test]

@@ -13,7 +13,6 @@ CLAUDE.local.md
 /public/fonts-manifest.dev.json
 /public/hot
 Thumbs.db
-.vercel
 .env*
 !.env.example
 /target
