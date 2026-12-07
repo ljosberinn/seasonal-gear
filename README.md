@@ -2,7 +2,7 @@
 
 Browse every item obtainable in the current World of Warcraft season, filtered by class, spec, slot and source, with per-spec statistics and an item browser for WoW Forever.
 
-Built with [Laravel for Rust](https://crates.io/crates/laravel-rust) and Tailwind CSS, and deployed to Vercel as a container.
+Built with [Laravel for Rust](https://crates.io/crates/laravel-rust) and Tailwind CSS, and served from Cloud Run behind Firebase Hosting at https://seasonal-gear.web.app.
 
 ## Development
 
