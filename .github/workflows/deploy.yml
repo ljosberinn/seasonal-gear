@@ -38,6 +38,8 @@ jobs:
     environment:
       name: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
       url: ${{ steps.target.outputs.url }}
+    outputs:
+      url: ${{ steps.target.outputs.url }}
     steps:
       # Production always builds the newest main, so a queued run that started for an older commit,
       # or a caller's pre-push SHA, can't roll the site back.
@@ -130,4 +132,41 @@ jobs:
           tags=$(gcloud run services describe "$SERVICE" --region="$REGION" --format='value(status.traffic[].tag)')
           if [[ ";$tags;" == *";$TAG;"* ]]; then
             gcloud run services update-traffic "$SERVICE" --region="$REGION" --remove-tags="$TAG" --quiet
+          fi
+
+  # One comment per PR, edited on every deploy, so the preview URL stays easy to find.
+  comment-preview:
+    needs: [deploy, remove-preview]
+    if: >-
+      always() && github.event_name == 'pull_request'
+      && (needs.deploy.result == 'success' || needs.remove-preview.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          CLOSED: ${{ github.event.action == 'closed' }}
+          URL: ${{ needs.deploy.outputs.url }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          marker='<!-- preview-deploy -->'
+          if [ "$CLOSED" = true ]; then
+            body="$marker
+          The preview was removed when this pull request closed."
+          else
+            body="$marker
+          **Preview:** $URL
+
+          Deployed from ${SHA:0:7}. Every push redeploys it at the same URL."
+          fi
+          id=$(gh api "repos/$REPO/issues/$PR/comments" --paginate \
+            --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\"))) | .id" | head -n 1)
+          if [ -n "$id" ]; then
+            gh api --method PATCH "repos/$REPO/issues/comments/$id" -f body="$body" > /dev/null
+          else
+            gh api "repos/$REPO/issues/$PR/comments" -f body="$body" > /dev/null
           fi
