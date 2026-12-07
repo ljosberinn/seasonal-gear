@@ -7,7 +7,7 @@ export default defineConfig({
     plugins: [
         laravel({
             input: ['resources/css/app.css', 'resources/js/app.js'],
-            refresh: true,
+            refresh: ['resources/views/**'],
             fonts: [
                 bunny('Space Grotesk', {
                     weights: [400, 500, 600, 700],
@@ -16,4 +16,8 @@ export default defineConfig({
         }),
         tailwindcss(),
     ],
+    server: {
+        // Cargo's target/ and the app's storage/ change constantly and never affect the frontend.
+        watch: { ignored: ['**/storage/**', '**/target/**'] },
+    },
 });
