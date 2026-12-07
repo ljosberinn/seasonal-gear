@@ -206,7 +206,10 @@ jobs:
   deploy:
     needs: publish
     if: ${{ !cancelled() && needs.publish.outputs.committed == 'true' }}
+    # A called workflow may not request more than its caller grants, even for jobs it skips, and
+    # deploy.yml comments on pull requests.
     permissions:
       contents: read
       id-token: write
+      pull-requests: write
     uses: ./.github/workflows/deploy.yml
