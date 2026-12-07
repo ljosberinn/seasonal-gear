@@ -1,6 +1,7 @@
 {% extends "components.layout" %}
 {% import "components.filter" as filter %}
 {% import "components.forever" as forever %}
+{% import "components.table" as table %}
 {% set section = "forever" %}
 
 {% block content %}
@@ -21,6 +22,9 @@
     <form method="get" action="{{ form_action }}" data-auto-submit class="z-10 mt-6 flex flex-col gap-3 rounded-md border border-gray-200 bg-white/90 p-3 shadow-sm backdrop-blur dark:border-gray-800 dark:bg-gray-950/90">
         {% if class %}
             <input type="hidden" name="class" value="{{ class }}">
+        {% endif %}
+        {% if sort %}
+            <input type="hidden" name="sort" value="{{ sort }}">
         {% endif %}
 
         <div role="group" aria-label="Slot and Levels" class="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -97,12 +101,12 @@
                 <table class="min-w-full table-fixed divide-y divide-gray-200 text-sm max-sm:block dark:divide-gray-800">
                     <thead class="bg-gray-50 text-left text-xs tracking-wide text-gray-500 uppercase max-sm:hidden dark:bg-gray-900/40 dark:text-gray-400">
                         <tr>
-                            <th class="w-80 px-3 py-2">Item</th>
+                            {{ table.sortable_th("Item", sort_headers.item, "w-80") }}
                             {% if section.shows_type %}
-                                <th class="w-28 px-3 py-2">Type</th>
+                                {{ table.sortable_th("Type", sort_headers.type, "w-28") }}
                             {% endif %}
-                            <th class="w-24 px-3 py-2 text-right">Item Level</th>
-                            <th class="w-24 px-3 py-2 text-right">Req. Level</th>
+                            {{ table.sortable_th("Item Level", sort_headers.item_level, "w-24 text-right") }}
+                            {{ table.sortable_th("Req. Level", sort_headers.required_level, "w-24 text-right") }}
                             <th class="px-3 py-2">Stats</th>
                         </tr>
                     </thead>

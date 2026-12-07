@@ -8,10 +8,10 @@ use laravel::container::singleton;
 use serde::Deserialize;
 
 use super::effect::{BONUS_KINDS, OUTCOMES, TRIGGERS, parse_key};
-use super::{ForeverClass, ForeverFilter, ForeverStat, Threshold, format_value, slug};
+use super::{ForeverClass, ForeverColumn, ForeverFilter, ForeverStat, Threshold, format_value, slug};
 use crate::config::Forever;
-use crate::gear::Slot;
 use crate::gear::catalog::type_label;
+use crate::gear::{Slot, Sort};
 
 /// Bonus filter key matching every item with a conditional bonus.
 pub const ANY_BONUS: &str = "any";
@@ -134,8 +134,8 @@ impl From<Dataset> for ForeverCatalog {
 }
 
 impl ForeverCatalog {
-    /// Grouped by slot in slot order, highest item level first within a slot, or highest value
-    /// first for a picked effect or bonus that has one.
+    /// Grouped by slot in slot order, then by the picked column within a slot, then highest value
+    /// first for a picked effect or bonus that has one, then highest item level first.
     pub fn search(&self, filter: &ForeverFilter) -> Vec<&Item> {
         let mut results: Vec<&Item> = self
             .items
@@ -156,6 +156,7 @@ impl ForeverCatalog {
         results.sort_by(|a, b| {
             slot_order(a.slot)
                 .cmp(&slot_order(b.slot))
+                .then_with(|| filter.sort.map_or(Ordering::Equal, |sort| by_column(sort, a, b)))
                 .then_with(|| {
                     value(&b.effect_categories, filter.effect.as_ref())
                         .total_cmp(&value(&a.effect_categories, filter.effect.as_ref()))
@@ -261,6 +262,16 @@ impl Item {
         }
 
         !self.slot.is_armor() || self.subclass_id == class.armor
+    }
+}
+
+fn by_column(sort: Sort<ForeverColumn>, a: &Item, b: &Item) -> Ordering {
+    match sort.column {
+        ForeverColumn::Item => sort.order(a.name.cmp(&b.name)),
+        ForeverColumn::Type => sort.labels(a.type_label(), b.type_label()),
+        ForeverColumn::ItemLevel => sort.order(a.item_level.cmp(&b.item_level)),
+        // like the level filter, no requirement counts as level one
+        ForeverColumn::RequiredLevel => sort.order(a.required_level.max(1).cmp(&b.required_level.max(1))),
     }
 }
 

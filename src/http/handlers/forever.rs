@@ -1,3 +1,5 @@
+use std::collections::BTreeMap;
+
 use laravel::container::Inject;
 use laravel::prelude::*;
 use laravel::view::View;
@@ -10,6 +12,7 @@ use crate::gear::forever::{
 };
 use crate::gear::{Preview, Slot, plural};
 use crate::http::query::Query;
+use crate::http::sort::{self, SortHeader};
 
 const PER_PAGE: usize = 100;
 
@@ -59,6 +62,7 @@ fn filter(catalog: &ForeverCatalog, query: &Query) -> ForeverFilter {
             .value("bonus")
             .filter(|option| catalog.has_bonus_option(option))
             .map(Threshold::parse),
+        sort: sort::parse(query),
     }
 }
 
@@ -107,6 +111,9 @@ struct Page {
     shows_more_stats: bool,
     total: String,
     showing: Option<String>,
+    sort: Option<String>,
+    /// Every slot table shares them, as the order applies within each slot.
+    sort_headers: BTreeMap<&'static str, SortHeader>,
     sections: Vec<Section>,
     pagination: Option<Pagination>,
 }
@@ -299,6 +306,8 @@ impl Page {
                 });
                 format!("{first}–{last}")
             }),
+            sort: filter.sort.map(|sort| sort.value()),
+            sort_headers: sort::headers(filter.sort, &query, path),
             sections: sections(&shown, filter, catalog),
             pagination: has_pages.then(|| Pagination {
                 previous: (page > 1).then(|| page_url(page - 1)),

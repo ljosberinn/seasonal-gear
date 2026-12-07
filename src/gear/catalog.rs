@@ -1,3 +1,4 @@
+use std::cmp::Ordering;
 use std::collections::{HashMap, HashSet};
 
 use indexmap::IndexMap;
@@ -5,7 +6,8 @@ use serde::{Deserialize, Deserializer};
 
 use super::Slot;
 use super::classes::{Class, Spec};
-use super::filter::{GearFilter, ItemSetFilter, SECONDARY_STATS, SourceType};
+use super::filter::{GearColumn, GearFilter, ItemSetFilter, SECONDARY_STATS, SourceType};
+use super::sort::Sort;
 
 /// Secondaries at least this share of the next higher one read as roughly equal.
 const NEAR_EQUAL_RATIO: f64 = 0.9;
@@ -317,7 +319,7 @@ impl GearCatalog {
             .collect()
     }
 
-    /// Matching items, highest potential item level first.
+    /// Matching items by the picked column, then highest potential item level first.
     pub fn search(&self, filter: &GearFilter) -> Vec<Found<'_>> {
         let mut results: Vec<Found<'_>> = self
             .from_sources(&filter.sources, filter.encounter)
@@ -333,7 +335,11 @@ impl GearCatalog {
         results.sort_by(|a, b| {
             let key = |found: &Found<'_>| (found.item.item_level.unwrap_or(0), stat_weight(found.item, filter));
 
-            key(b).cmp(&key(a)).then_with(|| a.item.name.cmp(&b.item.name))
+            filter
+                .sort
+                .map_or(Ordering::Equal, |sort| by_column(sort, a.item, b.item))
+                .then_with(|| key(b).cmp(&key(a)))
+                .then_with(|| a.item.name.cmp(&b.item.name))
         });
 
         results
@@ -597,6 +603,14 @@ fn is_usable_by_spec(item: &Item, spec: &Spec) -> bool {
         spec.off_hand
     } else {
         true
+    }
+}
+
+fn by_column(sort: Sort<GearColumn>, a: &Item, b: &Item) -> Ordering {
+    match sort.column {
+        GearColumn::Item => sort.order(a.name.cmp(&b.name)),
+        GearColumn::Slot => sort.order(a.slot.label().cmp(b.slot.label())),
+        GearColumn::Type => sort.labels(a.type_label(), b.type_label()),
     }
 }
 

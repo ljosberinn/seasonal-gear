@@ -1,5 +1,6 @@
 use super::Slot;
 use super::classes::{Class, Spec};
+use super::sort::{Column, Sort};
 
 pub const SECONDARY_STATS: [&str; 4] = ["crit", "haste", "mastery", "vers"];
 
@@ -97,4 +98,25 @@ pub struct GearFilter {
     pub encounter: Option<i64>,
     /// Only items with a rank past their track's 6/6.
     pub above_cap: bool,
+    /// Orders the matches rather than narrowing them, so counts and resets leave it out.
+    pub sort: Option<Sort<GearColumn>>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum GearColumn {
+    Item,
+    Slot,
+    Type,
+}
+
+impl Column for GearColumn {
+    const ALL: &'static [Self] = &[Self::Item, Self::Slot, Self::Type];
+
+    fn key(self) -> &'static str {
+        match self {
+            Self::Item => "item",
+            Self::Slot => "slot",
+            Self::Type => "type",
+        }
+    }
 }
