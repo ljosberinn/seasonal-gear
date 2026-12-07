@@ -620,22 +620,104 @@ async fn type_column_only_shows_when_it_tells_items_apart(app: Application) {
     app.get("/retail")
         .await
         .assert_ok()
-        .assert_see_html(">Type</th>")
+        .assert_see_html("?sort=type")
         .assert_see("1 Socket | On Use");
 
     // the slot implies the type
     let response = app.get(retail("", &[("slot", "head")])).await;
-    response.assert_ok().assert_dont_see_html(">Type</th>");
-    // the collection dialog after the gear table has a slot column of its own
-    let body = response.text();
-    let (gear, _) = body.split_once("<dialog").expect("the page has the collection dialog");
-    assert!(!gear.contains(">Slot</th>"));
+    response.assert_ok().assert_dont_see_html("sort=type");
+    assert!(!response.text().contains("sort=slot"));
 
     // jewelry and trinkets have none
     app.get(retail("", &[("sources", "raid")]))
         .await
         .assert_ok()
-        .assert_dont_see_html(">Type</th>");
+        .assert_dont_see_html("sort=type");
+}
+
+#[laravel::test]
+async fn sorts_by_a_column_and_keeps_the_default_order_for_ties(app: Application) {
+    app.get(retail("", &[("sort", "slot")]))
+        .await
+        .assert_ok()
+        .assert_see_in_order(&[
+            "Vile Alchemist",
+            "Visor of the Predator",
+            "Worldroot Canopy",
+            "Bound Serpent",
+        ]);
+
+    app.get(retail("", &[("sort", "-slot")]))
+        .await
+        .assert_ok()
+        .assert_see_in_order(&[
+            "Bound Serpent",
+            "Visor of the Predator",
+            "Worldroot Canopy",
+            "Vile Alchemist",
+        ]);
+
+    app.get(retail("", &[("sort", "-item")]))
+        .await
+        .assert_ok()
+        .assert_see_in_order(&["Worldroot Canopy", "Visor of the Predator", "Aqirbane Reliquary"]);
+
+    let rows = export_rows(&app, &retail("", &[("sort", "-item")])).await;
+    assert_eq!(rows[0]["name"], "Worldroot Canopy");
+}
+
+#[laravel::test]
+async fn items_without_a_type_stay_last_in_either_direction(app: Application) {
+    app.get(retail("", &[("sort", "type")]))
+        .await
+        .assert_ok()
+        .assert_see_in_order(&["Worldroot Canopy", "Visor of the Predator", "Bound Serpent"]);
+
+    app.get(retail("", &[("sort", "-type")]))
+        .await
+        .assert_ok()
+        .assert_see_in_order(&["Visor of the Predator", "Worldroot Canopy", "Bound Serpent"]);
+}
+
+#[laravel::test]
+async fn column_headers_cycle_through_ascending_descending_and_the_default_order(app: Application) {
+    app.get("/retail")
+        .await
+        .assert_ok()
+        .assert_see_html(&href("", &[("sort", "slot")]))
+        .assert_dont_see_html("aria-sort")
+        .assert_dont_see_html(r#"name="sort""#);
+
+    app.get(retail("", &[("stats", "crit"), ("sort", "slot")]))
+        .await
+        .assert_ok()
+        .assert_see_html(r#"<th aria-sort="ascending""#)
+        .assert_see_html(&href("", &[("stats", "crit"), ("sort", "-slot")]))
+        .assert_see_html(&href("", &[("stats", "crit"), ("sort", "item")]))
+        .assert_see_html(r#"<input type="hidden" name="sort" value="slot">"#);
+
+    app.get(retail("", &[("sort", "-slot"), ("stats", "crit")]))
+        .await
+        .assert_ok()
+        .assert_see_html(r#"<th aria-sort="descending""#)
+        .assert_see_html(&format!("{} class=\"group", href("", &[("stats", "crit")])));
+}
+
+#[laravel::test]
+async fn ignores_unknown_sorts_and_sorts_by_hidden_columns(app: Application) {
+    app.get(retail("", &[("sort", "bogus")]))
+        .await
+        .assert_ok()
+        .assert_dont_see_html("aria-sort")
+        .assert_dont_see_html(r#"name="sort""#)
+        .assert_see_in_order(&["Visor of the Predator", "Worldroot Canopy"]);
+
+    // a picked slot hides the type column
+    app.get(retail("", &[("slot", "head"), ("sort", "type")]))
+        .await
+        .assert_ok()
+        .assert_dont_see_html(r#"name="sort""#)
+        .assert_see_in_order(&["Visor of the Predator", "Worldroot Canopy"]);
 }
 
 #[laravel::test]

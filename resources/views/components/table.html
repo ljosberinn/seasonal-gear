@@ -1,0 +1,18 @@
+{%- import "components.icon" as icon -%}
+
+{#- A column header that links to the next order, with `header` from src/http/sort.rs. Unsorted
+    columns show their arrows only on hover, keeping the space so the label doesn't shift. -#}
+{% macro sortable_th(label, header, class="") -%}
+<th{% if header.direction %} aria-sort="{{ header.direction }}"{% endif %} class="px-3 py-2{{ ' ' ~ class if class }}">
+    <a href="{{ header.href }}" class="group inline-flex items-center gap-1 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-accent dark:hover:text-gray-100{{ ' text-gray-900 dark:text-gray-100' if header.direction }}">
+        {{- label -}}
+        {%- if header.direction == "ascending" -%}
+            {{ icon.arrow_up("size-3.5 shrink-0") }}
+        {%- elif header.direction == "descending" -%}
+            {{ icon.arrow_down("size-3.5 shrink-0") }}
+        {%- else -%}
+            {{ icon.arrows_up_down("size-3.5 shrink-0 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100") }}
+        {%- endif -%}
+    </a>
+</th>
+{%- endmacro %}

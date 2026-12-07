@@ -2,6 +2,7 @@
 {% import "components.filter" as filter %}
 {% import "components.gear" as gear %}
 {% import "components.icon" as icon %}
+{% import "components.table" as table %}
 {% from "components.archon-banner" import archon_banner %}
 {% set section = "gear" %}
 
@@ -46,6 +47,10 @@
 
     {# positioned at every width so the encounter flyout stays above the content below #}
     <form method="get" action="{{ form_action }}" data-auto-submit class="relative z-10 mt-6 flex flex-col gap-3 rounded-md border border-gray-200 bg-white/90 p-3 shadow-sm backdrop-blur lg:sticky lg:top-0 dark:border-gray-800 dark:bg-gray-950/90">
+        {% if sort %}
+            <input type="hidden" name="sort" value="{{ sort }}">
+        {% endif %}
+
         <div role="group" aria-label="Source" data-flyout-container class="grid grid-cols-2 gap-1.5 sm:grid-cols-4 {{ 'lg:grid-cols-8' if source_cards|length > 6 else 'lg:grid-cols-7' }}">
             {% call filter.card(href=all_sources.href, active=all_sources.active, count=all_sources.count) %}All Sources{% endcall %}
             {% for source in source_cards %}
@@ -180,12 +185,12 @@
         <table class="min-w-full divide-y divide-gray-200 text-sm max-sm:block dark:divide-gray-800">
             <thead class="bg-gray-50 text-left text-xs tracking-wide text-gray-500 uppercase max-sm:hidden dark:bg-gray-900/40 dark:text-gray-400">
                 <tr>
-                    <th class="px-3 py-2">Item</th>
+                    {{ table.sortable_th("Item", sort_headers.item) }}
                     {% if shows_slot %}
-                        <th class="px-3 py-2">Slot</th>
+                        {{ table.sortable_th("Slot", sort_headers.slot) }}
                     {% endif %}
                     {% if shows_type %}
-                        <th class="px-3 py-2">Type</th>
+                        {{ table.sortable_th("Type", sort_headers.type) }}
                     {% endif %}
                     <th class="px-3 py-2">Stats</th>
                     <th class="px-3 py-2">Source</th>

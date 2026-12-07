@@ -1,5 +1,5 @@
 use super::{ForeverClass, ForeverStat};
-use crate::gear::Slot;
+use crate::gear::{Column, Slot, Sort};
 
 /// Combat ratings convert to percentages at this level, and the required level filter stops here.
 pub const MAX_LEVEL: u32 = 60;
@@ -16,6 +16,30 @@ pub struct ForeverFilter {
     pub stats: Vec<&'static ForeverStat>,
     pub effect: Option<Threshold>,
     pub bonus: Option<Threshold>,
+    /// Orders the matches within each slot rather than narrowing them, so counts and resets leave
+    /// it out.
+    pub sort: Option<Sort<ForeverColumn>>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ForeverColumn {
+    Item,
+    Type,
+    ItemLevel,
+    RequiredLevel,
+}
+
+impl Column for ForeverColumn {
+    const ALL: &'static [Self] = &[Self::Item, Self::Type, Self::ItemLevel, Self::RequiredLevel];
+
+    fn key(self) -> &'static str {
+        match self {
+            Self::Item => "item",
+            Self::Type => "type",
+            Self::ItemLevel => "item_level",
+            Self::RequiredLevel => "required_level",
+        }
+    }
 }
 
 /// A picked effect or bonus option: a key such as `equip-swim-speed`, optionally narrowed to the

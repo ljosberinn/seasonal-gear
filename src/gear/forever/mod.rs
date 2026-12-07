@@ -12,7 +12,7 @@ use crate::support::slug;
 pub use catalog::{ANY_BONUS, FilterOption, ForeverCatalog, ForeverCounts, Item, OptionGroup};
 pub use classes::{FOREVER_CLASSES, ForeverClass};
 pub use effect::OUTCOMES;
-pub use filter::{ForeverFilter, MAX_LEVEL, Threshold};
+pub use filter::{ForeverColumn, ForeverFilter, MAX_LEVEL, Threshold};
 pub use stat::{ForeverStat, GROUPS, PRIMARY_GROUPS};
 
 pub fn decimal(value: f64) -> String {

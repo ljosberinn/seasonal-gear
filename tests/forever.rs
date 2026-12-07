@@ -411,3 +411,33 @@ async fn ignores_unknown_filter_values(app: Application) {
             .assert_dont_see("Reset Filters");
     }
 }
+
+#[laravel::test]
+async fn sorts_within_every_slot_table(app: Application) {
+    app.get("/forever?slot=legs&sort=required_level")
+        .await
+        .assert_ok()
+        .assert_see_in_order(&["Ghostweave Leggings", "Dreadnaught Legplates"])
+        .assert_see_html(r#"<th aria-sort="ascending""#)
+        .assert_see_html(r#"href="http://localhost/forever?slot=legs&amp;sort=-required_level""#)
+        .assert_see_html(r#"<input type="hidden" name="sort" value="required_level">"#);
+
+    app.get("/forever?slot=legs&sort=-item")
+        .await
+        .assert_ok()
+        .assert_see_in_order(&["Ghostweave Leggings", "Dreadnaught Legplates"]);
+
+    let body = app.get("/forever?sort=-item_level").await.text();
+    assert_eq!(
+        body.matches(r#"<th aria-sort="descending""#).count(),
+        body.matches("</h2>").count(),
+    );
+}
+
+#[laravel::test(app = filler)]
+async fn sorting_starts_over_on_the_first_page(app: Application) {
+    app.get("/forever?stats=sta&page=2")
+        .await
+        .assert_ok()
+        .assert_see_html(r#"href="http://localhost/forever?stats=sta&amp;sort=item""#);
+}

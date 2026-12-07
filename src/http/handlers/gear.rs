@@ -1,3 +1,5 @@
+use std::collections::BTreeMap;
+
 use laravel::OrAbort;
 use laravel::axum::Extension;
 use laravel::container::Inject;
@@ -7,10 +9,11 @@ use serde::Serialize;
 
 use crate::gear::classes::{CLASSES, Class, Spec};
 use crate::gear::{
-    Counts, Found, GameVersion, GearCatalog, GearCatalogs, GearFilter, ItemSetFilter, Preview, SECONDARY_STATS, Slot,
-    SourceType,
+    Counts, Found, GameVersion, GearCatalog, GearCatalogs, GearColumn, GearFilter, ItemSetFilter, Preview,
+    SECONDARY_STATS, Slot, SourceType,
 };
 use crate::http::query::Query;
+use crate::http::sort::{self, SortHeader};
 
 pub async fn index(
     Extension(version): Extension<GameVersion>,
@@ -44,8 +47,9 @@ fn filter(
         .list("sources")
         .map(|sources| unique(sources.into_iter().filter_map(SourceType::from_key)));
 
+    let slot = query.value("slot").and_then(Slot::from_value);
+
     GearFilter {
-        slot: query.value("slot").and_then(Slot::from_value),
         stats: unique(
             query
                 .list("stats")
@@ -81,6 +85,9 @@ fn filter(
             .filter(|sources| !sources.is_empty())
             .unwrap_or_else(|| SourceType::DEFAULTS.to_vec()),
         above_cap: query.value("above_cap") == Some("1"),
+        // a picked slot hides the slot and type columns, which would leave no header to undo the order
+        sort: sort::parse(query).filter(|sort| slot.is_none() || sort.column == GearColumn::Item),
+        slot,
     }
 }
 
@@ -124,6 +131,8 @@ struct Page {
     archon: Option<Archon>,
     export_name: String,
     export_rows: Vec<ExportRow>,
+    sort: Option<String>,
+    sort_headers: BTreeMap<&'static str, SortHeader>,
     shows_slot: bool,
     shows_type: bool,
     rows: Vec<Row>,
@@ -456,6 +465,8 @@ impl Page {
                     max_itemlevel: found.rank.map(|rank| rank.item_level),
                 })
                 .collect(),
+            sort: filter.sort.map(|sort| sort.value()),
+            sort_headers: sort::headers(filter.sort, query, path),
             shows_slot: filter.slot.is_none(),
             // a picked slot already implies the type, and slots like neck or back have none
             shows_type: filter.slot.is_none() && items.iter().any(|found| !found.item.type_label().is_empty()),
