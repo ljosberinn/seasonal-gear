@@ -95,6 +95,9 @@ pub struct BonusStat {
 pub struct Rank {
     pub bonus_list: u32,
     pub item_level: u32,
+    /// Past the track's 6/6 rank, not counting the Ascendant upgrade.
+    #[serde(default)]
+    pub above_cap: bool,
 }
 
 #[derive(Debug, Deserialize)]
@@ -158,6 +161,7 @@ pub struct Counts {
     pub any_item_set: u32,
     pub has_item_set: u32,
     pub any_encounter: u32,
+    pub above_cap: u32,
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -398,6 +402,15 @@ impl GearCatalog {
             let matches_stats = has_stats(item, &filter.stats);
             let matches_source = filter.sources.is_empty() || kinds.iter().any(|kind| filter.sources.contains(kind));
             let matches_item_set = is_in_item_set(item, filter.item_set);
+            let matches_above_cap = !filter.above_cap || item.is_above_cap();
+
+            if matches_slot && matches_stats && matches_source && matches_item_set && item.is_above_cap() {
+                counts.above_cap += 1;
+            }
+
+            if !matches_above_cap {
+                continue;
+            }
 
             if matches_stats && matches_source && matches_item_set {
                 counts.any_slot += 1;
@@ -482,6 +495,7 @@ impl GearCatalog {
         filter.slot.is_none_or(|slot| item.slot == slot)
             && has_stats(item, &filter.stats)
             && is_in_item_set(item, filter.item_set)
+            && (!filter.above_cap || item.is_above_cap())
             && filter
                 .class
                 .is_none_or(|class| self.is_usable_by(item, class, &filter.specs))
@@ -489,11 +503,22 @@ impl GearCatalog {
 }
 
 impl Item {
-    /// Wowhead tooltip query for the item at `rank`: its default bonus lists and the rank's.
-    pub fn wowhead_params(&self, rank: Option<Rank>) -> Option<String> {
+    pub fn is_above_cap(&self) -> bool {
+        self.tracks.values().any(|rank| rank.above_cap)
+    }
+
+    /// The item's default bonus lists and the rank's.
+    pub fn bonus_lists(&self, rank: Option<Rank>) -> Vec<u32> {
         let mut bonus_lists = self.default_bonus_lists.clone();
         bonus_lists.extend(rank.map(|rank| rank.bonus_list));
         bonus_lists.dedup();
+
+        bonus_lists
+    }
+
+    /// Wowhead tooltip query for the item at `rank`.
+    pub fn wowhead_params(&self, rank: Option<Rank>) -> Option<String> {
+        let bonus_lists = self.bonus_lists(rank);
 
         if bonus_lists.is_empty() {
             return None;

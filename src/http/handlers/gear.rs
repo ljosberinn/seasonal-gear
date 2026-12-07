@@ -80,6 +80,7 @@ fn filter(
         sources: requested_sources
             .filter(|sources| !sources.is_empty())
             .unwrap_or_else(|| SourceType::DEFAULTS.to_vec()),
+        above_cap: query.value("above_cap") == Some("1"),
     }
 }
 
@@ -119,6 +120,7 @@ struct Page {
     has_item_set_count: u32,
     has_item_set_selected: bool,
     item_set_groups: Vec<ItemSetGroup>,
+    above_cap: Chip,
     archon: Option<Archon>,
     export_name: String,
     export_rows: Vec<ExportRow>,
@@ -182,6 +184,12 @@ struct SelectOption {
 }
 
 #[derive(Serialize)]
+struct Chip {
+    active: bool,
+    count: u32,
+}
+
+#[derive(Serialize)]
 struct StatChip {
     key: &'static str,
     active: bool,
@@ -228,6 +236,18 @@ pub(super) struct Row {
     bonus_stats: String,
     extras: String,
     sources: Vec<SourceCell>,
+    collect: Collect,
+}
+
+/// What resources/js/collection.js stores for a collected row.
+#[derive(Serialize)]
+pub(super) struct Collect {
+    /// One per upgrade rank, so an item's Hero and Myth versions are collected apart. Crafted items
+    /// use one reagent bonus list on every track, so the item level tells them apart.
+    key: String,
+    slot: &'static str,
+    /// A simc item line without its slot, such as `,id=1,bonus_id=2/3,ilevel=334`.
+    simc: String,
 }
 
 #[derive(Serialize)]
@@ -413,6 +433,10 @@ impl Page {
             has_item_set_count: counts.has_item_set,
             has_item_set_selected: filter.item_set == Some(ItemSetFilter::Any),
             item_set_groups: item_set_groups(catalog, filter, &counts, &item_sets),
+            above_cap: Chip {
+                active: filter.above_cap,
+                count: counts.above_cap,
+            },
             archon: class.zip(spec).map(|(class, spec)| archon(class, spec)),
             export_name: [
                 "seasonal-gear",
@@ -443,7 +467,7 @@ impl Page {
                         Query::default()
                             .push("set", id)
                             .push_list("sources", SourceType::ALL.iter().map(|source| source.key()))
-                            .and(query.without(&["set", "sources", "slot", "stats", "encounter"]))
+                            .and(query.without(&["set", "sources", "slot", "stats", "encounter", "above_cap"]))
                             .url(&form_path)
                     };
 
@@ -465,6 +489,7 @@ fn has_filters(filter: &GearFilter) -> bool {
         || filter.track.is_some()
         || filter.item_set.is_some()
         || filter.encounter.is_some()
+        || filter.above_cap
         || !filter.stats.is_empty()
         || !SourceType::are_defaults(&filter.sources)
 }
@@ -602,6 +627,10 @@ pub(super) fn row(
 ) -> Row {
     let item = found.item;
     let wowhead = item.wowhead_params(found.rank);
+    let crafted = found
+        .sources
+        .iter()
+        .any(|source| source.kind == Some(SourceType::Crafted));
     let path = wowhead_path.map(|path| format!("{path}/")).unwrap_or_default();
     let extras: Vec<String> = [
         match item.sockets {
@@ -633,17 +662,9 @@ pub(super) fn row(
         slot: item.slot.label(),
         type_label: item.type_label(),
         // crafters pick these secondaries through reagents, while drops roll them
-        choice: item.choice_stats.then(|| {
-            if found
-                .sources
-                .iter()
-                .any(|source| source.kind == Some(SourceType::Crafted))
-            {
-                "Your Choice"
-            } else {
-                "Random"
-            }
-        }),
+        choice: item
+            .choice_stats
+            .then_some(if crafted { "Your Choice" } else { "Random" }),
         secondaries: item
             .ranked_secondaries()
             .into_iter()
@@ -673,5 +694,32 @@ pub(super) fn row(
                 instance: source.instance.clone(),
             })
             .collect(),
+        collect: collect(found, crafted),
+    }
+}
+
+fn collect(found: &Found<'_>, crafted: bool) -> Collect {
+    let item = found.item;
+    let bonus_lists = item.bonus_lists(found.rank);
+    let mut simc = format!(",id={}", item.id);
+
+    if !bonus_lists.is_empty() {
+        let bonus_ids: Vec<String> = bonus_lists.iter().map(u32::to_string).collect();
+        simc.push_str(&format!(",bonus_id={}", bonus_ids.join("/")));
+    }
+
+    // crafted reagent lists don't set the item level, so it's always spelled out
+    if let Some(rank) = found.rank {
+        simc.push_str(&format!(",ilevel={}", rank.item_level));
+    }
+
+    if crafted {
+        simc.push_str(",crafting_quality=5");
+    }
+
+    Collect {
+        key: format!("{}:{}", item.id, found.rank.map_or(0, |rank| rank.item_level)),
+        slot: item.slot.export_key(),
+        simc,
     }
 }

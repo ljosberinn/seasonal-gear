@@ -9,7 +9,8 @@
 
 {#- Links can't nest, so the set link is laid over the item link's grid area instead. The item link
     keeps a box of its own, which Wowhead's tooltips need, and subgrids into the rows its icon spans.
-    The grid fits its content so that box, which is also the tooltip's hover area, ends with the text. -#}
+    The grid fits its content so that box, which is also the tooltip's hover area, ends with the text.
+    resources/js/collection.js renders the collection dialog's rows the same way; keep them in step. -#}
 {%- macro item_link(row) -%}
 {%- set quality_classes = {4: "text-purple-700 dark:text-purple-400", 3: "text-blue-700 dark:text-blue-400", 2: "text-green-700 dark:text-green-400"} -%}
 <div class="grid w-fit grid-cols-[auto_1fr] gap-x-2">

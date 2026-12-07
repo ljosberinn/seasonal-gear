@@ -624,11 +624,12 @@ async fn type_column_only_shows_when_it_tells_items_apart(app: Application) {
         .assert_see("1 Socket | On Use");
 
     // the slot implies the type
-    app.get(retail("", &[("slot", "head")]))
-        .await
-        .assert_ok()
-        .assert_dont_see_html(">Type</th>")
-        .assert_dont_see_html(">Slot</th>");
+    let response = app.get(retail("", &[("slot", "head")])).await;
+    response.assert_ok().assert_dont_see_html(">Type</th>");
+    // the collection dialog after the gear table has a slot column of its own
+    let body = response.text();
+    let (gear, _) = body.split_once("<dialog").expect("the page has the collection dialog");
+    assert!(!gear.contains(">Slot</th>"));
 
     // jewelry and trinkets have none
     app.get(retail("", &[("sources", "raid")]))
@@ -761,6 +762,81 @@ async fn hides_the_export_without_items(app: Application) {
 }
 
 #[laravel::test]
+async fn rows_carry_their_simc_line(app: Application) {
+    app.get("/retail")
+        .await
+        .assert_ok()
+        .assert_see_html(r#"tabindex="0" data-collect='{"#)
+        .assert_see_html(
+            r#""collect":{"key":"268265:344","slot":"neck","simc":",id=268265,bonus_id=13987/13848,ilevel=344"}"#,
+        )
+        .assert_see_html(r#""slot":"finger","simc":",id=268249,bonus_id=12854,ilevel=334""#)
+        // the apostrophe would end the single-quoted attribute
+        .assert_see_html(r#""name":"Vile Alchemist\u0027s Band""#);
+
+    // Hero and Myth versions are collected apart
+    app.get(retail("", &with(&ALL_SOURCES, &[("track", "hero")])))
+        .await
+        .assert_ok()
+        .assert_see_html(r#""key":"268265:321""#)
+        .assert_see_html(r#""slot":"main_hand","simc":",id=900002,bonus_id=12846,ilevel=321""#)
+        .assert_see_html(r#""slot":"off_hand""#);
+}
+
+#[laravel::test]
+async fn crafted_rows_carry_their_crafting_quality_and_track_specific_key(app: Application) {
+    app.get(retail("", &[("sources", "crafted")]))
+        .await
+        .assert_ok()
+        .assert_see_html(
+            r#""key":"239652:331","slot":"head","simc":",id=239652,bonus_id=12497/13751,ilevel=331,crafting_quality=5""#,
+        );
+
+    // every track uses the same reagent bonus list, so the key tells them apart by item level
+    app.get(retail("", &[("sources", "crafted"), ("track", "hero")]))
+        .await
+        .assert_ok()
+        .assert_see_html(r#""key":"239652:318""#);
+}
+
+#[laravel::test]
+async fn filters_items_above_their_tracks_cap(app: Application) {
+    app.get(retail("", &[("above_cap", "1")]))
+        .await
+        .assert_ok()
+        .assert_see("Aqirbane Reliquary")
+        .assert_dont_see("Vile Alchemist's Band")
+        .assert_see_html(r#"name="above_cap" value="1" class="sr-only" checked"#)
+        .assert_see_html(r#"content="1 item above the upgrade cap available in Test Season.""#);
+}
+
+#[laravel::test]
+async fn above_cap_chip_counts_against_the_other_filters(app: Application) {
+    let count = async |url: String| {
+        let response = app.get(&url).await;
+        response.assert_ok();
+        let body = response.text();
+        let (_, chip) = body.split_once("Above Cap").expect("the page has the chip");
+        let (chip, _) = chip.split_once("</span>").expect("the chip shows a count");
+        let (_, count) = chip.rsplit_once('>').unwrap();
+
+        count.to_owned()
+    };
+
+    assert_eq!(count(retail("", &[("slot", "neck")])).await, "1");
+    assert_eq!(count(retail("", &[("slot", "head")])).await, "0");
+}
+
+#[laravel::test(app = with_ptr)]
+async fn fixed_above_cap_ranks_count_as_above_the_cap(app: Application) {
+    app.get("/ptr?sources=fabled&sources=raid&above_cap=1")
+        .await
+        .assert_ok()
+        .assert_see("Protocloak of Thulian Order")
+        .assert_dont_see("Vile Alchemist's Band");
+}
+
+#[laravel::test]
 async fn ignores_unknown_filter_values(app: Application) {
     // a shared link may name an option a later dataset no longer has
     app.get(retail(
@@ -771,6 +847,7 @@ async fn ignores_unknown_filter_values(app: Application) {
             ("slot", "tabard"),
             ("track", "explorer"),
             ("set", "9999"),
+            ("above_cap", "yes"),
         ],
     ))
     .await

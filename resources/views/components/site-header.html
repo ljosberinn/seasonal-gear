@@ -16,7 +16,7 @@
 {%- endmacro -%}
 
 <header class="border-b border-b-(--pattern-fg) bg-white dark:bg-gray-950">
-    <div class="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-y-4 px-4 py-10 xl:max-w-7xl">
+    <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-y-4 px-4 py-10 sm:px-6">
         <div class="flex items-center gap-4 sm:gap-6">
             <a href="{{ url('/retail') }}" class="flex items-center">
                 <img src="{{ url('/logo.jpg') }}" width="32" height="32" class="mr-3 size-8 rounded-sm" alt="">
@@ -39,6 +39,11 @@
             {% if current_version %}
                 <nav aria-label="Main" class="flex gap-3 text-sm sm:gap-4">
                     <a href="{{ url('/' ~ current_version.value ~ '/statistics') }}"{% if current_section == "statistics" %} aria-current="page"{% endif %} class="hover:text-primary-700 aria-[current=page]:font-semibold dark:hover:text-primary-400">Statistics</a>
+                    {# resources/js/collection.js keeps a list per game version and fills in the count #}
+                    <button type="button" data-collection-open data-collection-version="{{ current_version.value }}" aria-haspopup="dialog" aria-controls="collection" class="flex cursor-pointer items-center gap-1.5 hover:text-primary-700 dark:hover:text-primary-400">
+                        Collection
+                        <span data-collection-count class="rounded-full bg-gray-100 px-1.5 text-xs text-gray-600 tabular-nums dark:bg-gray-800 dark:text-gray-300">0</span>
+                    </button>
                 </nav>
             {% endif %}
 

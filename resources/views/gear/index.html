@@ -137,6 +137,14 @@
                     </optgroup>
                 {% endfor %}
             {% endcall %}
+
+            {{ filter.divider() }}
+
+            {# ranks past 6/6, such as Mythic end bosses' drops; the Ascendant upgrade doesn't count #}
+            {% call filter.chip(active=above_cap.active, count=above_cap.count) %}
+                <input type="checkbox" name="above_cap" value="1" class="sr-only"{% if above_cap.active %} checked{% endif %}>
+                Above Cap
+            {% endcall %}
         </div>
     </form>
 
@@ -184,8 +192,9 @@
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100 max-sm:block dark:divide-gray-800 *:even:bg-gray-50 dark:*:even:bg-gray-900/40">
+                {# resources/js/collection.js collects rows on double-click or Enter; `tojson` escapes ' but not ", hence the quotes #}
                 {% for row in rows %}
-                    <tr class="max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:gap-x-3 max-sm:gap-y-1 max-sm:px-3 max-sm:py-2">
+                    <tr tabindex="0" data-collect='{{ row|tojson }}' class="focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent data-collected:bg-teal-500/10! dark:data-collected:bg-teal-950/60! max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:gap-x-3 max-sm:gap-y-1 max-sm:px-3 max-sm:py-2">
                         <td class="px-3 py-2 max-sm:col-span-full max-sm:p-0">
                             {{ gear.item_link(row) }}
                         </td>

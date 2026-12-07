@@ -27,6 +27,32 @@ async fn pages_render_inside_the_layout(app: Application) {
 }
 
 #[laravel::test]
+async fn game_version_pages_offer_the_collection(app: Application) {
+    app.get("/retail")
+        .await
+        .assert_ok()
+        .assert_see_html(r#"data-collection-version="retail""#)
+        .assert_see_html(r#"<dialog id="collection""#);
+
+    app.get("/retail/statistics/instances/1320")
+        .await
+        .assert_ok()
+        .assert_see_html(r#"<dialog id="collection""#);
+
+    // Forever has no upgrade tracks to collect at
+    app.get("/forever")
+        .await
+        .assert_ok()
+        .assert_dont_see_html("data-collection-version")
+        .assert_dont_see_html(r#"<dialog id="collection""#);
+}
+
+#[laravel::test]
+async fn header_and_footer_match_the_page_width(app: Application) {
+    app.get("/retail").await.assert_ok().assert_dont_see_html("max-w-4xl");
+}
+
+#[laravel::test]
 async fn whitespace_between_tags_is_collapsed(app: Application) {
     app.get("/retail")
         .await

@@ -111,7 +111,8 @@
                 },
                 "myth": {
                     "bonusList": 13848,
-                    "itemLevel": 344
+                    "itemLevel": 344,
+                    "aboveCap": true
                 }
             },
             "defaultBonusLists": [
@@ -694,7 +695,8 @@
             "tracks": {
                 "myth": {
                     "bonusList": 13955,
-                    "itemLevel": 389
+                    "itemLevel": 389,
+                    "aboveCap": true
                 }
             },
             "defaultBonusLists": [
