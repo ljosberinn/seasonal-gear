@@ -134,6 +134,8 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: write
+    outputs:
+      committed: ${{ steps.commit.outputs.committed }}
     steps:
       # Full history, so the commit can be rebased onto commits pushed during the run.
       - uses: actions/checkout@v7
@@ -173,9 +175,9 @@ jobs:
             rm -f resources/data/ptr.hotfixes.json
           fi
 
-      # Vercel's Git integration deploys the pushed commit. Staged first, so a first PTR dataset counts
-      # as a change.
+      # Staged first, so a first PTR dataset counts as a change.
       - name: Commit if changed
+        id: commit
         run: |
           git add resources/data
           if git diff --cached --quiet -- resources/data; then
@@ -191,6 +193,7 @@ jobs:
           git commit -m "$message"
           git pull --rebase --quiet
           git push
+          echo "committed=true" >> "$GITHUB_OUTPUT"
 
       # Saved only once the datasets they describe are pushed, so a failed run reimports next time.
       - if: hashFiles('resources/data/*.hotfixes.json') != steps.recorded.outputs.hash
@@ -198,3 +201,12 @@ jobs:
         with:
           path: resources/data/*.hotfixes.json
           key: hotfixes-${{ github.run_id }}-${{ github.run_attempt }}
+
+  # A push with GITHUB_TOKEN triggers no workflow, so the deploy is called directly.
+  deploy:
+    needs: publish
+    if: ${{ !cancelled() && needs.publish.outputs.committed == 'true' }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/deploy.yml

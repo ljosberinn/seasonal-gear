@@ -1,0 +1,133 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  # The refresh workflow pushes with GITHUB_TOKEN, which triggers no push event, so it calls this.
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  REGION: us-east1
+  SERVICE: seasonal-gear
+  REGISTRY: us-east1-docker.pkg.dev/seasonal-gear/seasonal-gear
+  RUN_HOST: seasonal-gear-184700642941.us-east1.run.app
+
+jobs:
+  deploy:
+    # Fork and Dependabot PRs get no OIDC token.
+    if: >-
+      github.event_name != 'pull_request' || (
+        github.event.action != 'closed'
+        && github.event.pull_request.head.repo.full_name == github.repository
+        && github.event.pull_request.user.login != 'dependabot[bot]'
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Production deploys queue instead of cancelling, so none stops halfway; GitHub keeps only the
+    # newest pending run.
+    concurrency:
+      group: ${{ github.event_name == 'pull_request' && format('deploy-pr-{0}', github.event.pull_request.number) || 'deploy-production' }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    environment:
+      name: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
+      url: ${{ steps.target.outputs.url }}
+    steps:
+      # Production always builds the newest main, so a queued run that started for an older commit,
+      # or a caller's pre-push SHA, can't roll the site back.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name != 'pull_request' && 'main' || '' }}
+
+      - id: target
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          sha=$(git rev-parse --short HEAD)
+          if [ -n "$PR" ]; then
+            {
+              echo "image=$REGISTRY/preview:$sha"
+              echo "tag=pr-$PR"
+              echo "url=https://pr-$PR---$RUN_HOST"
+            } >> "$GITHUB_OUTPUT"
+          else
+            {
+              echo "image=$REGISTRY/app:$sha"
+              echo "url=https://seasonal-gear.web.app"
+            } >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/184700642941/locations/global/workloadIdentityPools/github/providers/github-oidc
+          service_account: github-deploy@seasonal-gear.iam.gserviceaccount.com
+
+      - uses: google-github-actions/setup-gcloud@v3
+
+      - run: gcloud auth configure-docker us-east1-docker.pkg.dev --quiet
+
+      - uses: docker/setup-buildx-action@v4
+
+      # A data refresh only changes the runtime stage's last layers, so a warm cache skips the Rust
+      # and asset builds.
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.target.outputs.image }}
+          # A single-platform image without an attestation index, so the registry's cleanup policy
+          # sees one version per deploy.
+          provenance: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Deploy preview
+        if: github.event_name == 'pull_request'
+        env:
+          IMAGE: ${{ steps.target.outputs.image }}
+          TAG: ${{ steps.target.outputs.tag }}
+        run: gcloud run deploy "$SERVICE" --region="$REGION" --image="$IMAGE" --no-traffic --tag="$TAG" --quiet
+
+      # A preview deploy pins production traffic to the revision it found serving, so a plain deploy
+      # would leave the new revision without traffic.
+      - name: Deploy production
+        if: github.event_name != 'pull_request'
+        env:
+          IMAGE: ${{ steps.target.outputs.image }}
+        run: |
+          gcloud run deploy "$SERVICE" --region="$REGION" --image="$IMAGE" --quiet
+          gcloud run services update-traffic "$SERVICE" --region="$REGION" --to-latest --quiet
+
+  remove-preview:
+    if: >-
+      github.event_name == 'pull_request' && github.event.action == 'closed'
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: deploy-pr-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    steps:
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/184700642941/locations/global/workloadIdentityPools/github/providers/github-oidc
+          service_account: github-deploy@seasonal-gear.iam.gserviceaccount.com
+
+      - uses: google-github-actions/setup-gcloud@v3
+
+      # The tag is missing when the preview never deployed.
+      - env:
+          TAG: pr-${{ github.event.pull_request.number }}
+        run: |
+          tags=$(gcloud run services describe "$SERVICE" --region="$REGION" --format='value(status.traffic[].tag)')
+          if [[ ";$tags;" == *";$TAG;"* ]]; then
+            gcloud run services update-traffic "$SERVICE" --region="$REGION" --remove-tags="$TAG" --quiet
+          fi
