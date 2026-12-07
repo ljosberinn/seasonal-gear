@@ -10,3 +10,6 @@ resources/data/*.hotfixes.json
 storage
 tests
 target
+firebase
+firebase.json
+.firebaserc
