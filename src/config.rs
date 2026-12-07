@@ -43,6 +43,14 @@ impl Gear {
     }
 }
 
+/// The running deployment. Cloud Run names a new revision for every deploy and sets `K_REVISION`
+/// in its instances; nothing sets it locally.
+#[derive(Clone, Debug, Section)]
+pub struct Deployment {
+    #[env("K_REVISION")]
+    pub revision: Option<String>,
+}
+
 /// Where `forever:import` writes the WoW Forever dataset, relative to the application's base path.
 /// It defaults to `resources/data/forever.json`.
 #[derive(Clone, Debug, Section)]

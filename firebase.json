@@ -1,0 +1,9 @@
+{
+    "hosting": {
+        "public": "firebase",
+        "ignore": ["**/.*"],
+        "rewrites": [
+            { "source": "**", "run": { "serviceId": "seasonal-gear", "region": "us-east1" } }
+        ]
+    }
+}

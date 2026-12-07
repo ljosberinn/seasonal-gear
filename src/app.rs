@@ -1,5 +1,7 @@
 use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
+use laravel::http::layer;
+use tower_http::compression::CompressionLayer;
 
 use crate::http::middleware::{cache_static_files, collapse_html_whitespace};
 use crate::{routes, view};
@@ -15,15 +17,18 @@ pub fn configure() -> ApplicationBuilder {
             }
         })
         .with_routing(|routing, _| {
-            // Outside the `web` group: nothing reads a session and there are no forms, and Vercel's CDN
-            // won't cache a response that sets a cookie.
+            // Outside the `web` group: nothing reads a session and there are no forms, and a shared
+            // cache won't store a response that sets a cookie.
             routing.routes(routes::web::routes).health("/up");
         })
         .with_middleware(|middleware, _| {
-            // Vercel terminates TLS in front of the container; without this, generated URLs use http://.
+            // Cloud Run terminates TLS in front of the container; without this, generated URLs use http://.
             middleware.trust_proxies(["*"]);
-            // Preview deployments get their own hosts, and Vercel only routes hosts it serves anyway.
+            // PR previews get their own run.app hosts, and Cloud Run only routes hosts it serves anyway.
             middleware.trust_hosts(["*"]);
+            // No CDN sits in front of Cloud Run to compress for us. First, so it compresses the
+            // body the other middleware produce.
+            middleware.append(layer(CompressionLayer::new()));
             middleware.append(cache_static_files);
             middleware.append(collapse_html_whitespace);
         })

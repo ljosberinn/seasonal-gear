@@ -2,10 +2,10 @@ use laravel::prelude::*;
 
 use crate::gear::GameVersion;
 use crate::http::handlers::{forever, gear, home, legacy, sitemap, statistics};
-use crate::http::middleware::{self, serve_game_version, share_layout};
+use crate::http::middleware::{revalidate_per_deployment, serve_game_version, share_layout};
 
 pub fn routes(route: &mut Router) {
-    route.middleware(middleware::cache_on_cdn()).group(|route| {
+    route.middleware(revalidate_per_deployment).group(|route| {
         route.get("/", home::show);
         route.get("/sitemap.xml", sitemap::sitemap);
         route.get("/robots.txt", sitemap::robots);
