@@ -27,6 +27,20 @@ async fn pages_render_inside_the_layout(app: Application) {
 }
 
 #[laravel::test]
+async fn pages_name_the_public_url_as_canonical() {
+    let app = app::testing::configure()
+        .with_env("APP_URL", "https://seasonal-gear.web.app")
+        .create();
+
+    app.get("/retail?slot=head")
+        .header("host", "seasonal-gear-184700642941.us-east1.run.app")
+        .await
+        .assert_ok()
+        .assert_see_html(r#"<link rel="canonical" href="https://seasonal-gear.web.app/retail?slot=head">"#)
+        .assert_see_html(r#"<meta property="og:url" content="https://seasonal-gear.web.app/retail?slot=head">"#);
+}
+
+#[laravel::test]
 async fn game_version_pages_offer_the_collection(app: Application) {
     app.get("/retail")
         .await

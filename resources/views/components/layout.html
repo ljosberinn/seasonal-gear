@@ -13,6 +13,7 @@
         <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff">
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
         <link rel="icon" type="image/jpeg" href="{{ url('/logo.jpg') }}">
+        <link rel="canonical" href="{{ canonical_url }}">
 
         <title>{% if title is defined and title %}{{ title }} | {% endif %}{{ app_name }}</title>
 
@@ -22,7 +23,7 @@
             <meta property="og:site_name" content="{{ app_name }}">
             <meta property="og:title" content="{{ title if title is defined and title else app_name }}">
             <meta property="og:description" content="{{ preview.description }}{% if build is defined and build %} {{ build|build_label }}{% endif %}">
-            <meta property="og:url" content="{{ current_url }}">
+            <meta property="og:url" content="{{ canonical_url }}">
             <meta property="og:image" content="{{ preview.image }}">
             <meta name="twitter:card" content="summary">
             {#- X drops images under 144px, which every og:image is #}
