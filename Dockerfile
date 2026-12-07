@@ -29,10 +29,7 @@ RUN npm run build
 
 FROM debian:trixie-slim AS runtime
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends libcap2-bin \
-    && rm -rf /var/lib/apt/lists/* \
-    && useradd --system --home-dir /app app
+RUN useradd --system --home-dir /app app
 
 WORKDIR /app
 
@@ -42,17 +39,14 @@ COPY --from=assets /app/public/build public/build
 COPY resources/views resources/views
 COPY resources/data resources/data
 
-# Vercel routes to port 80, which a non-root process may only bind with this capability.
-RUN setcap CAP_NET_BIND_SERVICE=+eip seasonal-gear \
-    && mkdir -p storage \
-    && chown app:app storage
+RUN mkdir -p storage && chown app:app storage
 
 # Laravel Rust only reads PORT on Laravel Cloud, and binds to localhost unless told otherwise.
 ENV APP_ENV=production \
     APP_DEBUG=false \
     LOG_CHANNEL=stderr \
     SERVER_HOST=0.0.0.0 \
-    SERVER_PORT=80
+    SERVER_PORT=8080
 
 USER app
 

@@ -43,5 +43,5 @@ jobs:
 
       - run: npm ci
 
-      # Otherwise a broken asset build only surfaces when Vercel builds the image.
+      # Otherwise a broken asset build only surfaces when the deploy builds the image.
       - run: npm run build
