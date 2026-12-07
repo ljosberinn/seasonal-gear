@@ -7,7 +7,7 @@ Item browser for the current World of Warcraft season and WoW Forever, built wit
 - `src/app.rs`: application configuration: routing, middleware, views, and in-memory session and cache stores.
 - `src/config.rs`: config sections for the dataset paths and import services. Tests point the dataset paths at `tests/fixtures/`.
 - `src/routes/web.rs`: routes. The router has no parameter constraints, so each game version's routes are registered once per version.
-- `src/http/handlers/`: one module per page. `src/http/middleware/`: CDN caching, static file caching, whitespace collapsing, game version, layout data.
+- `src/http/handlers/`: one module per page. `src/http/middleware/`: static file caching, whitespace collapsing, game version, layout data.
 - `src/view/`: MiniJinja setup: the `fonts()` function, the `build_label` filter and the shared `built_at`.
 - `src/gear/`: the read side. Catalogs load the datasets in `resources/data/*.json` once (`#[singleton]`) and filter them per request.
 - `src/import/` and `src/console/`: the `gear:import` and `forever:import` commands, which download DB2 tables from wago.tools and write the datasets. `docs/dbc-current-season.md` documents how an item's source is resolved; the season itself is pinned in `src/import/gear/season.rs`.

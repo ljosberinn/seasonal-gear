@@ -66,8 +66,7 @@ async fn missing_ptr_redirects_to_retail(app: Application) {
     app.get("/ptr?slot=head")
         .await
         .assert_status(302)
-        .assert_redirect_to("http://localhost/retail?slot=head")
-        .assert_header_missing("vercel-cdn-cache-control");
+        .assert_redirect_to("http://localhost/retail?slot=head");
 }
 
 #[laravel::test(app = with_stale_ptr)]
