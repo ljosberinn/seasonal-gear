@@ -1,20 +1,11 @@
-use laravel::http::middleware::CacheHeaders;
 use laravel::prelude::*;
 
 use crate::gear::GameVersion;
 use crate::http::handlers::{forever, gear, home, legacy, sitemap, statistics};
-use crate::http::middleware::{serve_game_version, share_layout};
+use crate::http::middleware::{revalidate_per_deployment, serve_game_version, share_layout};
 
 pub fn routes(route: &mut Router) {
-    // Pages only change when a deployment ships a new dataset or new code, which browsers can't
-    // see, so they revalidate every time and get a 304 while the page is unchanged.
-    let revalidate = CacheHeaders::new()
-        .public()
-        .max_age(0.seconds())
-        .must_revalidate()
-        .etag();
-
-    route.middleware(revalidate).group(|route| {
+    route.middleware(revalidate_per_deployment).group(|route| {
         route.get("/", home::show);
         route.get("/sitemap.xml", sitemap::sitemap);
         route.get("/robots.txt", sitemap::robots);
