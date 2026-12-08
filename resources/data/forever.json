@@ -47383,6 +47383,46 @@
       "conditionalBonuses": []
     },
     {
+      "id": 12752,
+      "name": "Cap of the Scarlet Savant",
+      "quality": 4,
+      "itemLevel": 62,
+      "requiredLevel": 0,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 1488,
+      "stats": {
+        "int": 20,
+        "sta": 21,
+        "crit": 28
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 12756,
+      "name": "Leggings of Arcana",
+      "quality": 4,
+      "itemLevel": 62,
+      "requiredLevel": 0,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 20,
+        "spi": 26,
+        "spell-power": 27
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 12757,
       "name": "Breastplate of Bloodthirst",
       "quality": 4,
