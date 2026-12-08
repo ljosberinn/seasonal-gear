@@ -47383,6 +47383,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 12757,
+      "name": "Breastplate of Bloodthirst",
+      "quality": 4,
+      "itemLevel": 62,
+      "requiredLevel": 0,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 29,
+        "str": 17,
+        "sta": 20,
+        "hit": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 12764,
       "name": "Thorium Greatsword",
       "quality": 2,
@@ -163490,10 +163511,10 @@
       "subclassId": 2,
       "allowableClass": 1024,
       "stats": {
-        "agi": 15,
         "str": 19,
         "sta": 22,
         "defense": 7,
+        "expertise": 15,
         "nature-resistance": 9
       },
       "effects": [],
@@ -163512,10 +163533,10 @@
       "subclassId": 2,
       "allowableClass": 1024,
       "stats": {
-        "str": 13,
-        "sta": 16,
+        "str": 15,
+        "sta": 18,
         "defense": 7,
-        "dodge": 12,
+        "hit": 7,
         "nature-resistance": 7
       },
       "effects": [],
