@@ -3043,7 +3043,7 @@
       "effects": [
         {
           "trigger": "use",
-          "text": "Heal your target for 648 to 792. (5 Min Cooldown)"
+          "text": "Heal your target for 810 to 990. (5 Min Cooldown)"
         }
       ],
       "effectCategories": {
@@ -6301,7 +6301,7 @@
       "effects": [
         {
           "trigger": "use",
-          "text": "Increases Fire resistance by 33 and absorbs 465 Fire damage. Lasts 15 sec. (10 Min Cooldown)"
+          "text": "Increases Fire resistance by 33 and absorbs 581 Fire damage. Lasts 15 sec. (10 Min Cooldown)"
         }
       ],
       "effectCategories": {
@@ -14319,7 +14319,7 @@
       "effects": [
         {
           "trigger": "use",
-          "text": "Dispels Polymorph effects on a friendly target. Also restores 203 to 338 Health and 96 to 160 Mana. (5 Min Cooldown)"
+          "text": "Dispels Polymorph effects on a friendly target. Also restores 254 to 423 Health and 96 to 160 Mana. (5 Min Cooldown)"
         }
       ],
       "effectCategories": {
@@ -33049,7 +33049,7 @@
         },
         {
           "trigger": "hit",
-          "text": "Shields the wielder from physical damage, absorbing 66 to 102 damage. Lasts 20 sec."
+          "text": "Shields the wielder from physical damage, absorbing 83 to 128 damage. Lasts 20 sec."
         }
       ],
       "effectCategories": {
@@ -39269,7 +39269,7 @@
       "effects": [
         {
           "trigger": "use",
-          "text": "A shield of force protects you from the next 500 damage done over the next 10 min. WARNING: Force Field may overload when struck temporarily removing the wearer from this dimension. (1 Hour Cooldown)"
+          "text": "A shield of force protects you from the next 625 damage done over the next 10 min. WARNING: Force Field may overload when struck temporarily removing the wearer from this dimension. (1 Hour Cooldown)"
         }
       ],
       "effectCategories": {
@@ -40859,7 +40859,7 @@
         },
         {
           "trigger": "hit",
-          "text": "Shields the wielder from physical damage, absorbing 66 to 102 damage. Lasts 20 sec."
+          "text": "Shields the wielder from physical damage, absorbing 83 to 128 damage. Lasts 20 sec."
         }
       ],
       "effectCategories": {
@@ -63726,7 +63726,7 @@
       "effects": [
         {
           "trigger": "use",
-          "text": "Restores 40 health every 3 sec for 30 sec. (30 Min Cooldown)"
+          "text": "Restores 50 health every 3 sec for 30 sec. (30 Min Cooldown)"
         }
       ],
       "effectCategories": {
@@ -63752,7 +63752,7 @@
       "effects": [
         {
           "trigger": "use",
-          "text": "Restores 40 health every 3 sec for 30 sec. (30 Min Cooldown)"
+          "text": "Restores 50 health every 3 sec for 30 sec. (30 Min Cooldown)"
         }
       ],
       "effectCategories": {
@@ -81913,7 +81913,7 @@
       "effects": [
         {
           "trigger": "use",
-          "text": "Dispels Polymorph effects on a friendly target. Also restores 500 to 833 Health and 228 to 380 Mana. (5 Min Cooldown)"
+          "text": "Dispels Polymorph effects on a friendly target. Also restores 625 to 1041 Health and 228 to 380 Mana. (5 Min Cooldown)"
         }
       ],
       "effectCategories": {
@@ -84649,7 +84649,7 @@
         },
         {
           "trigger": "use",
-          "text": "Absorbs 810 to 1350 damage. Lasts 20 sec. (9 Min Cooldown)"
+          "text": "Absorbs 1013 to 1688 damage. Lasts 20 sec. (9 Min Cooldown)"
         }
       ],
       "effectCategories": {
@@ -91712,7 +91712,7 @@
       "effects": [
         {
           "trigger": "use",
-          "text": "Absorbs 554 to 678 physical damage. Lasts 15 sec. (3 Min Cooldown)"
+          "text": "Absorbs 693 to 847 physical damage. Lasts 15 sec. (3 Min Cooldown)"
         }
       ],
       "effectCategories": {
@@ -91737,7 +91737,7 @@
       "effects": [
         {
           "trigger": "use",
-          "text": "Absorbs 554 to 678 physical damage. Lasts 15 sec. (3 Min Cooldown)"
+          "text": "Absorbs 693 to 847 physical damage. Lasts 15 sec. (3 Min Cooldown)"
         }
       ],
       "effectCategories": {
@@ -96425,7 +96425,7 @@
       "effects": [
         {
           "trigger": "use",
-          "text": "Absorbs 454 to 554 physical damage. Lasts 15 sec. (3 Min Cooldown)"
+          "text": "Absorbs 568 to 692 physical damage. Lasts 15 sec. (3 Min Cooldown)"
         }
       ],
       "effectCategories": {
@@ -96450,7 +96450,7 @@
       "effects": [
         {
           "trigger": "use",
-          "text": "Absorbs 353 to 431 physical damage. Lasts 15 sec. (3 Min Cooldown)"
+          "text": "Absorbs 442 to 538 physical damage. Lasts 15 sec. (3 Min Cooldown)"
         }
       ],
       "effectCategories": {
@@ -96475,7 +96475,7 @@
       "effects": [
         {
           "trigger": "use",
-          "text": "Absorbs 454 to 554 physical damage. Lasts 15 sec. (3 Min Cooldown)"
+          "text": "Absorbs 568 to 692 physical damage. Lasts 15 sec. (3 Min Cooldown)"
         }
       ],
       "effectCategories": {
@@ -96500,7 +96500,7 @@
       "effects": [
         {
           "trigger": "use",
-          "text": "Absorbs 353 to 431 physical damage. Lasts 15 sec. (3 Min Cooldown)"
+          "text": "Absorbs 442 to 538 physical damage. Lasts 15 sec. (3 Min Cooldown)"
         }
       ],
       "effectCategories": {
@@ -96525,7 +96525,7 @@
       "effects": [
         {
           "trigger": "use",
-          "text": "Absorbs 278 to 338 physical damage. Lasts 15 sec. (3 Min Cooldown)"
+          "text": "Absorbs 347 to 423 physical damage. Lasts 15 sec. (3 Min Cooldown)"
         }
       ],
       "effectCategories": {
@@ -96550,7 +96550,7 @@
       "effects": [
         {
           "trigger": "use",
-          "text": "Absorbs 278 to 338 physical damage. Lasts 15 sec. (3 Min Cooldown)"
+          "text": "Absorbs 347 to 423 physical damage. Lasts 15 sec. (3 Min Cooldown)"
         }
       ],
       "effectCategories": {
@@ -163784,11 +163784,10 @@
       "subclassId": 3,
       "allowableClass": 64,
       "stats": {
-        "agi": 11,
-        "str": 12,
-        "int": 11,
-        "sta": 14,
-        "hit": 9,
+        "str": 14,
+        "int": 12,
+        "sta": 15,
+        "spell-power": 13,
         "nature-resistance": 7
       },
       "effects": [],
@@ -182255,7 +182254,7 @@
       "effects": [
         {
           "trigger": "use",
-          "text": "Absorbs 570 Fire damage, healing for all damage absorbed. (5 Min Cooldown)"
+          "text": "Absorbs 713 Fire damage, healing for all damage absorbed. (5 Min Cooldown)"
         }
       ],
       "effectCategories": {
