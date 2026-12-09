@@ -77607,6 +77607,96 @@
       "conditionalBonuses": []
     },
     {
+      "id": 18202,
+      "name": "Eskhandar's Left Claw",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 22,
+      "slot": "off-hand",
+      "classId": 2,
+      "subclassId": 13,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 11,
+        "str": 9
+      },
+      "effects": [
+        {
+          "trigger": "hit",
+          "text": "Slows enemy's movement by 60% and causes them to bleed for 105 damage over 5 sec."
+        }
+      ],
+      "effectCategories": {
+        "hit-dot": null,
+        "hit-slow": null
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 18203,
+      "name": "Eskhandar's Right Claw",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 21,
+      "slot": "main-hand",
+      "classId": 2,
+      "subclassId": 13,
+      "allowableClass": -1,
+      "stats": {},
+      "effects": [
+        {
+          "trigger": "hit",
+          "text": "Increases your Attack Speed by 10% for 6 sec."
+        }
+      ],
+      "effectCategories": {
+        "hit-stats": null
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 18204,
+      "name": "Eskhandar's Pelt",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 16,
+      "slot": "back",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 15,
+        "hit": 10,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 18205,
+      "name": "Eskhandar's Collar",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 2,
+      "slot": "neck",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 14,
+        "dodge": 12,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 18238,
       "name": "Shadowskin Gloves",
       "quality": 3,
@@ -83457,6 +83547,26 @@
         "sta": 12,
         "crit": 14,
         "spell-power": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 18813,
+      "name": "Ring of Binding",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 11,
+      "slot": "finger",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "defense": 4,
+        "armor": 50,
+        "all-resistances": 8
       },
       "effects": [],
       "effectCategories": {},
@@ -112066,7 +112176,7 @@
       "name": "Filcher's Cowl",
       "quality": 3,
       "itemLevel": 50,
-      "requiredLevel": 0,
+      "requiredLevel": 50,
       "inventoryType": 16,
       "slot": "back",
       "classId": 4,
@@ -118439,11 +118549,11 @@
       "subclassId": 4,
       "allowableClass": 2,
       "stats": {
-        "int": 12,
+        "str": 12,
+        "int": 8,
         "sta": 18,
         "defense": 5,
-        "block": 5,
-        "spell-power": 9
+        "block": 5
       },
       "effects": [],
       "effectCategories": {},
@@ -118504,11 +118614,11 @@
       "subclassId": 4,
       "allowableClass": 2,
       "stats": {
-        "int": 11,
+        "str": 11,
+        "int": 10,
         "sta": 15,
         "defense": 5,
-        "parry": 12,
-        "spell-power": 12
+        "parry": 12
       },
       "effects": [],
       "effectCategories": {},
@@ -151635,7 +151745,7 @@
       "slot": "waist",
       "classId": 4,
       "subclassId": 1,
-      "allowableClass": 128,
+      "allowableClass": 400,
       "stats": {
         "int": 24,
         "sta": 12,
@@ -163451,6 +163561,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 273884,
+      "name": "Grovekeeper Trousers",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 19,
+        "spi": 13,
+        "sta": 20,
+        "spell-power": 21,
+        "nature-resistance": 9
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 273886,
       "name": "Grovekeeper Shoulderpads",
       "quality": 4,
@@ -163473,6 +163605,29 @@
       "conditionalBonuses": []
     },
     {
+      "id": 273887,
+      "name": "Grovekeeper Stompers",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 12,
+        "spi": 11,
+        "sta": 14,
+        "hit": 9,
+        "spell-power": 13,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 273889,
       "name": "Grovekeeper Mitts",
       "quality": 4,
@@ -163488,6 +163643,28 @@
         "str": 12,
         "int": 11,
         "sta": 15,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 273890,
+      "name": "Grovekeeper Mantle",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "agi": 8,
+        "str": 15,
+        "int": 12,
+        "sta": 18,
         "nature-resistance": 7
       },
       "effects": [],
@@ -163518,6 +163695,30 @@
       "conditionalBonuses": []
     },
     {
+      "id": 273893,
+      "name": "Grovekeeper Handguards",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 13,
+        "spi": 7,
+        "sta": 15,
+        "crit": 14,
+        "healing": 14,
+        "spell-damage": 5,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 273895,
       "name": "Grovekeeper Boots",
       "quality": 4,
@@ -163540,6 +163741,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 273896,
+      "name": "Grovekeeper Leggings",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "agi": 15,
+        "str": 19,
+        "sta": 22,
+        "defense": 7,
+        "nature-resistance": 9
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 273898,
       "name": "Grovekeeper Spaulders",
       "quality": 4,
@@ -163555,6 +163778,28 @@
         "str": 13,
         "sta": 22,
         "defense": 7,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 273899,
+      "name": "Grovekeeper Treads",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "str": 15,
+        "sta": 18,
+        "defense": 7,
+        "hit": 7,
         "nature-resistance": 7
       },
       "effects": [],
@@ -163585,6 +163830,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 273902,
+      "name": "Wildstalker's Spaulders",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 17,
+        "int": 11,
+        "spi": 9,
+        "sta": 17,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 273904,
       "name": "Manaflare Pants",
       "quality": 4,
@@ -163608,6 +163875,29 @@
       "conditionalBonuses": []
     },
     {
+      "id": 273905,
+      "name": "Manaflare Gloves",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 14,
+        "spi": 10,
+        "sta": 12,
+        "hit": 9,
+        "spell-power": 13,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 273907,
       "name": "Manaflare Boots",
       "quality": 4,
@@ -163623,6 +163913,29 @@
         "sta": 14,
         "spell-power": 25,
         "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 273908,
+      "name": "Justice Leggings",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "str": 18,
+        "int": 17,
+        "sta": 19,
+        "crit": 14,
+        "spell-power": 8,
+        "nature-resistance": 9
       },
       "effects": [],
       "effectCategories": {},
@@ -163652,6 +163965,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 273911,
+      "name": "Justice Greaves",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "str": 14,
+        "int": 9,
+        "sta": 10,
+        "crit": 14,
+        "spell-power": 11
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 273913,
       "name": "Justice Gloves",
       "quality": 4,
@@ -163667,6 +164002,30 @@
         "sta": 14,
         "healing": 24,
         "spell-damage": 8,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 273914,
+      "name": "Justice Epaulets",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "int": 10,
+        "spi": 9,
+        "sta": 14,
+        "crit": 14,
+        "healing": 20,
+        "spell-damage": 6,
         "nature-resistance": 7
       },
       "effects": [],
@@ -163697,6 +164056,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 273917,
+      "name": "Justice Handguards",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "int": 13,
+        "sta": 18,
+        "defense": 5,
+        "spell-power": 18,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 273919,
       "name": "Justice Sabatons",
       "quality": 4,
@@ -163720,6 +164101,29 @@
       "conditionalBonuses": []
     },
     {
+      "id": 273920,
+      "name": "Pants of Conviction",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 18,
+        "spi": 10,
+        "sta": 20,
+        "crit": 14,
+        "spell-power": 15,
+        "nature-resistance": 9
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 273922,
       "name": "Mantle of Conviction",
       "quality": 4,
@@ -163732,6 +164136,29 @@
       "allowableClass": 16,
       "stats": {
         "int": 17,
+        "sta": 14,
+        "hit": 9,
+        "spell-power": 13,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 273923,
+      "name": "Treads of Conviction",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 12,
+        "spi": 11,
         "sta": 14,
         "hit": 9,
         "spell-power": 13,
@@ -163766,6 +164193,29 @@
       "conditionalBonuses": []
     },
     {
+      "id": 273926,
+      "name": "Pauldrons of Conviction",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 11,
+        "spi": 13,
+        "sta": 15,
+        "healing": 32,
+        "spell-damage": 11,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 273928,
       "name": "Grimstitch Pants",
       "quality": 4,
@@ -163788,6 +164238,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 273929,
+      "name": "Grimstitch Gloves",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "agi": 13,
+        "str": 10,
+        "sta": 15,
+        "crit": 14,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 273931,
       "name": "Grimstitch Boots",
       "quality": 4,
@@ -163803,6 +164275,29 @@
         "sta": 14,
         "hit": 11,
         "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 273932,
+      "name": "Spiritcaller Leggings",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "agi": 12,
+        "str": 18,
+        "int": 14,
+        "sta": 19,
+        "spell-power": 11,
+        "nature-resistance": 10
       },
       "effects": [],
       "effectCategories": {},
@@ -163831,6 +164326,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 273935,
+      "name": "Spiritcaller Treads",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "str": 14,
+        "int": 12,
+        "sta": 15,
+        "spell-power": 13,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 273937,
       "name": "Spiritcaller Gauntlets",
       "quality": 4,
@@ -163844,6 +164361,29 @@
       "stats": {
         "int": 21,
         "sta": 14,
+        "healing": 24,
+        "spell-damage": 8,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 273938,
+      "name": "Spiritcaller Epaulets",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "int": 14,
+        "spi": 12,
+        "sta": 15,
         "healing": 24,
         "spell-damage": 8,
         "nature-resistance": 7
@@ -163876,6 +164416,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 273941,
+      "name": "Demonheart Gloves",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 13,
+        "sta": 15,
+        "crit": 14,
+        "spell-power": 13,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 273943,
       "name": "Demonheart Boots",
       "quality": 4,
@@ -163891,6 +164453,28 @@
         "sta": 19,
         "spell-power": 17,
         "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 273944,
+      "name": "Legplates of Glory",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 1,
+      "stats": {
+        "agi": 15,
+        "str": 22,
+        "sta": 23,
+        "hit": 9,
+        "nature-resistance": 9
       },
       "effects": [],
       "effectCategories": {},
@@ -163919,6 +164503,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 273947,
+      "name": "Greaves of Glory",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 1,
+      "stats": {
+        "str": 21,
+        "sta": 13,
+        "crit": 14,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 273949,
       "name": "Handguards of Glory",
       "quality": 4,
@@ -163935,6 +164540,28 @@
         "sta": 20,
         "defense": 8,
         "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 273950,
+      "name": "Pauldrons of Glory",
+      "quality": 4,
+      "itemLevel": 60,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 1,
+      "stats": {
+        "str": 13,
+        "sta": 21,
+        "defense": 7,
+        "expertise": 9,
+        "nature-resistance": 6
       },
       "effects": [],
       "effectCategories": {},
@@ -175658,6 +176285,321 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278202,
+      "name": "Dreampiercer",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 6,
+      "allowableClass": -1,
+      "stats": {
+        "str": 21,
+        "spi": 14,
+        "sta": 18
+      },
+      "effects": [
+        {
+          "trigger": "hit",
+          "text": "Dispels a magic effect on the current foe."
+        }
+      ],
+      "effectCategories": {
+        "hit-dispel": null
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278203,
+      "name": "Moonwoven Leggings",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 15,
+        "sta": 22,
+        "mp5": 12
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increases healing done by up to 22 and damage done by up to 7 for all magical spells and effects. This effect is doubled at Night."
+        }
+      ],
+      "effectCategories": {
+        "equip-stats": null
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278204,
+      "name": "Wildkeeper's Cord",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 14,
+        "sta": 18,
+        "hit": 15,
+        "mp5": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278205,
+      "name": "Longwatch Handguards",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 27,
+        "int": 13,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278206,
+      "name": "Dreamcaller's Visage",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "int": 13,
+        "sta": 27,
+        "healing": 40,
+        "spell-damage": 13,
+        "mp5": 8
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278207,
+      "name": "Ironoak Breastplate",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 10,
+        "sta": 32,
+        "defense": 11,
+        "armor": 200
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278208,
+      "name": "Seed of Eternity",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 12,
+      "slot": "trinket",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 10,
+        "defense": 10
+      },
+      "effects": [
+        {
+          "trigger": "use",
+          "text": "Increases healing received by up to 252 for 20 sec. (6 Min Cooldown)"
+        }
+      ],
+      "effectCategories": {
+        "use-other": null
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278209,
+      "name": "Bandalar's Grasp",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 13,
+      "slot": "one-hand",
+      "classId": 2,
+      "subclassId": 13,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 10,
+        "sta": 11,
+        "spell-damage-versus-demons": 18
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278210,
+      "name": "Moonwake Bands",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 10,
+        "spi": 12,
+        "sta": 10,
+        "spell-power": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278211,
+      "name": "Grovewalker Treads",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 20,
+        "str": 15
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Movement speed increased by 5% in Forest and Grassland areas."
+        }
+      ],
+      "effectCategories": {
+        "equip-run-speed": 5.0
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278212,
+      "name": "Mantle of the Greatstag",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 11,
+        "spi": 16,
+        "sta": 24,
+        "defense": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278213,
+      "name": "Stormroot Bindings",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 10,
+        "sta": 10,
+        "spell-power": 21,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278214,
+      "name": "Rootbreaker Boots",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 13,
+        "str": 18,
+        "sta": 14,
+        "nature-resistance": 11,
+        "attack-power-versus-elementals": 30
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278215,
+      "name": "Drape of the Black Thorn",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 16,
+      "slot": "back",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 18,
+        "crit": 14,
+        "ap": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278468,
       "name": "Premier Grand Marshal's Barricade",
       "quality": 4,
@@ -175700,6 +176642,117 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278496,
+      "name": "Starbreaker Gauntlets",
+      "quality": 4,
+      "itemLevel": 75,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "str": 23,
+        "sta": 19,
+        "crit": 14,
+        "nature-damage": 19
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278509,
+      "name": "Vest of the Lightless Sky",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 18,
+        "str": 23,
+        "sta": 23,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278513,
+      "name": "Belt of Fallen Kingdoms",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 14,
+        "sta": 21,
+        "defense": 7,
+        "parry": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278519,
+      "name": "Votive Ring",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 11,
+      "slot": "finger",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "int": 10,
+        "spi": 11,
+        "sta": 10,
+        "healing": 33,
+        "spell-damage": 11
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278551,
+      "name": "Matron's Call",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 21,
+      "slot": "main-hand",
+      "classId": 2,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 10,
+        "sta": 11
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Healing spells have a chance to call forth an Onyxia Whelpling to protect you in battle for 15 sec. (45s cooldown)"
+        }
+      ],
+      "effectCategories": {
+        "cast-summon": null
+      },
+      "conditionalBonuses": []
+    },
+    {
       "id": 278567,
       "name": "Stromgarde Hood",
       "quality": 2,
@@ -175734,6 +176787,27 @@
         "int": 10,
         "sta": 10,
         "holy-damage": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278992,
+      "name": "Barrow Bastion",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 14,
+      "slot": "off-hand",
+      "classId": 4,
+      "subclassId": 6,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 15,
+        "defense": 6,
+        "dodge": 12,
+        "nature-resistance": 10
       },
       "effects": [],
       "effectCategories": {},
@@ -176245,6 +177319,91 @@
       "effectCategories": {
         "hit-dot": null
       },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 279511,
+      "name": "Rootsilk Cuffs",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 12,
+        "sta": 13,
+        "armor": 110,
+        "healing": 22,
+        "spell-damage": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 279512,
+      "name": "Ring of Feral Hunger",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 11,
+      "slot": "finger",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "str": 13,
+        "int": 10,
+        "sta": 12,
+        "spell-power": 13
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 279515,
+      "name": "Howling Peak Helm",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 27,
+        "int": 21,
+        "sta": 19,
+        "frost-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 279516,
+      "name": "Overgrowth Leggings",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "int": 21,
+        "sta": 24,
+        "hit": 10,
+        "spell-power": 27
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": []
     },
     {
@@ -178515,8 +179674,7 @@
       "allowableClass": -1,
       "stats": {
         "crit": 7,
-        "ap": 8,
-        "fist-weapons": 1
+        "ap": 8
       },
       "effects": [
         {
@@ -182818,7 +183976,7 @@
       "subclassId": 0,
       "allowableClass": -1,
       "stats": {
-        "spi": 6,
+        "spi": 14,
         "sta": 13,
         "hit": 10
       },
