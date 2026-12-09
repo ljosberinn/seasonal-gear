@@ -176600,6 +176600,198 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278226,
+      "name": "Wand of Forgotten Wails",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 26,
+      "slot": "ranged",
+      "classId": 2,
+      "subclassId": 19,
+      "allowableClass": -1,
+      "stats": {
+        "int": 7,
+        "sta": 5,
+        "spell-power": 13
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278227,
+      "name": "Dreadmire Hatchet",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 13,
+      "slot": "one-hand",
+      "classId": 2,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "str": 11,
+        "sta": 13,
+        "attack-power-versus-elementals": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278413,
+      "name": "Mirewoven Mitts",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 12,
+        "spi": 12,
+        "sta": 18,
+        "shadow-damage": 26
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278414,
+      "name": "Miststalker Leggings",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 26,
+        "crit": 14,
+        "spell-power": 36
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278416,
+      "name": "Belt of Faded Steps",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "str": 14,
+        "int": 14,
+        "sta": 18,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278419,
+      "name": "Old Gloomlurker Eye",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 12,
+      "slot": "trinket",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "nature-resistance": 15,
+        "spell-damage-versus-elementals": 35
+      },
+      "effects": [
+        {
+          "trigger": "use",
+          "text": "Increases your effective stealth detection level by 4 for 10 sec. (5 Min Cooldown)"
+        }
+      ],
+      "effectCategories": {
+        "use-stealth-detection": 4.0
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278421,
+      "name": "Spaulders of Lost Paths",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 18,
+        "sta": 16,
+        "dodge": 12,
+        "hit": 10,
+        "nature-resistance": 8
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278422,
+      "name": "Gloomhide Chestguard",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "int": 15,
+        "spi": 31,
+        "crit": 14,
+        "healing": 46,
+        "spell-damage": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278426,
+      "name": "Gloomrunner's Ring",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 11,
+      "slot": "finger",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 13,
+        "sta": 13,
+        "hit": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278468,
       "name": "Premier Grand Marshal's Barricade",
       "quality": 4,
@@ -176663,6 +176855,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278508,
+      "name": "Last Seer's Handwraps",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 21,
+        "spi": 10,
+        "sta": 15,
+        "healing": 33,
+        "spell-damage": 11
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278509,
       "name": "Vest of the Lightless Sky",
       "quality": 4,
@@ -176699,6 +176913,27 @@
         "sta": 21,
         "defense": 7,
         "parry": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278514,
+      "name": "Shroud of Bygone Thrones",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 16,
+      "slot": "back",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 11,
+        "str": 11,
+        "int": 11,
+        "sta": 12
       },
       "effects": [],
       "effectCategories": {},
@@ -177401,6 +177636,47 @@
         "sta": 24,
         "hit": 10,
         "spell-power": 27
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 279517,
+      "name": "Frost Giant Belt",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 24,
+        "sta": 10,
+        "frost-resistance": 20
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 279518,
+      "name": "Nordrassil's Ward",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 11,
+      "slot": "finger",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "str": 8,
+        "sta": 18,
+        "defense": 8,
+        "armor": 80
       },
       "effects": [],
       "effectCategories": {},
