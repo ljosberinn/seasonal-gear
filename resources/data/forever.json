@@ -176791,6 +176791,26 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278247,
+      "name": "Hood of Twisted Renewal",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 21,
+        "spi": 21,
+        "crit": 28
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278248,
       "name": "Leggings of Forgotten Duty",
       "quality": 4,
@@ -176811,6 +176831,34 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278253,
+      "name": "Fallen Grove Sabatons",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 13,
+        "sta": 21,
+        "healing": 29,
+        "spell-damage": 10
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Restores 10 Mana per 5 sec in Wasteland areas."
+        }
+      ],
+      "effectCategories": {
+        "equip-regeneration": null
+      },
+      "conditionalBonuses": []
+    },
+    {
       "id": 278266,
       "name": "Legionstriders",
       "quality": 4,
@@ -176826,6 +176874,26 @@
         "sta": 24,
         "ap": 32,
         "attack-power-versus-demons": 18
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278270,
+      "name": "Decayer's Drape",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 16,
+      "slot": "back",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 8,
+        "hit": 10,
+        "spell-penetration": 7
       },
       "effects": [],
       "effectCategories": {},
@@ -176956,6 +177024,28 @@
         "int": 14,
         "sta": 18,
         "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278417,
+      "name": "Helm of the Murkwatch",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "int": 17,
+        "spi": 12,
+        "sta": 23,
+        "hit": 10,
+        "spell-power": 23
       },
       "effects": [],
       "effectCategories": {},
@@ -177270,6 +177360,32 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278503,
+      "name": "Boots of Hidden Tracks",
+      "quality": 4,
+      "itemLevel": 75,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 20,
+        "sta": 26
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increases your effective stealth level by 2."
+        }
+      ],
+      "effectCategories": {
+        "equip-stealth": 2.0
+      },
+      "conditionalBonuses": []
+    },
+    {
       "id": 278508,
       "name": "Last Seer's Handwraps",
       "quality": 4,
@@ -177307,6 +177423,27 @@
         "str": 23,
         "sta": 23,
         "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278510,
+      "name": "Thunderwake Handguards",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "int": 14,
+        "sta": 18,
+        "hit": 10,
+        "spell-power": 20
       },
       "effects": [],
       "effectCategories": {},
