@@ -41,8 +41,12 @@ COPY resources/data resources/data
 
 RUN mkdir -p storage && chown app:app storage
 
+# Every RUN after this would rebuild with each commit, so it comes last.
+ARG BUILT_AT
+
 # Laravel Rust only reads PORT on Laravel Cloud, and binds to localhost unless told otherwise.
-ENV APP_ENV=production \
+ENV BUILT_AT=$BUILT_AT \
+    APP_ENV=production \
     APP_DEBUG=false \
     LOG_CHANNEL=stderr \
     SERVER_HOST=0.0.0.0 \

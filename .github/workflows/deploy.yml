@@ -52,6 +52,7 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
         run: |
           sha=$(git rev-parse --short HEAD)
+          echo "built_at=$(git log -1 --format=%cI)" >> "$GITHUB_OUTPUT"
           if [ -n "$PR" ]; then
             {
               echo "image=$REGISTRY/preview:$sha"
@@ -84,6 +85,8 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: ${{ steps.target.outputs.image }}
+          # The commit's time rather than the clock's, so redeploying a commit keeps its date.
+          build-args: BUILT_AT=${{ steps.target.outputs.built_at }}
           # A single-platform image without an attestation index, so the registry's cleanup policy
           # sees one version per deploy.
           provenance: false

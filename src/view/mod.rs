@@ -1,14 +1,14 @@
 mod fonts;
 
-use std::path::Path;
-
 use laravel::config::Config;
 use laravel::view::ViewConfig;
 use laravel::view::minijinja::{Error, ErrorKind, Value};
 
+use crate::config::Deployment;
+
 pub fn configure(views: &mut ViewConfig, config: &Config) {
-    // assets are built during every deploy, so the manifest dates the running site
-    views.share("built_at", built_at(&config.app.public_path("build/manifest.json")));
+    let built_at = config.section::<Deployment>().built_at;
+    views.share("built_at", built_at.map(|timestamp| timestamp.to_string()));
 
     let build_directory = config.app.public_path("build");
     views.minijinja(move |environment| {
@@ -20,16 +20,6 @@ pub fn configure(views: &mut ViewConfig, config: &Config) {
         });
         environment.add_filter("build_label", build_label);
     });
-}
-
-fn built_at(manifest: &Path) -> Option<String> {
-    let modified = std::fs::metadata(manifest)
-        .and_then(|metadata| metadata.modified())
-        .ok()?;
-
-    laravel::time::Timestamp::try_from(modified)
-        .ok()
-        .map(|timestamp| timestamp.to_string())
 }
 
 /// e.g. "12.1.5 (Build 70961)" for build "12.1.5.70961".

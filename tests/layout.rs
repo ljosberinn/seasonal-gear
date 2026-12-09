@@ -41,6 +41,26 @@ async fn pages_name_the_public_url_as_canonical() {
 }
 
 #[laravel::test]
+async fn deployed_pages_show_when_they_were_built() {
+    let app = app::testing::configure()
+        .with_env("BUILT_AT", "2026-12-08T23:27:49+01:00")
+        .create();
+
+    app.get("/retail")
+        .await
+        .assert_ok()
+        .assert_see_html(r#"<time datetime="2026-12-08T22:27:49+00:00" data-relative-time="Built""#);
+}
+
+#[laravel::test]
+async fn local_pages_show_no_build_time(app: Application) {
+    app.get("/retail")
+        .await
+        .assert_ok()
+        .assert_dont_see_html("data-relative-time=\"Built\"");
+}
+
+#[laravel::test]
 async fn game_version_pages_offer_the_collection(app: Application) {
     app.get("/retail")
         .await

@@ -2,6 +2,7 @@ use std::path::PathBuf;
 
 use laravel::config::Section;
 use laravel::config::app::App;
+use laravel::time::Timestamp;
 
 use crate::gear::GameVersion;
 
@@ -44,11 +45,15 @@ impl Gear {
 }
 
 /// The running deployment. Cloud Run names a new revision for every deploy and sets `K_REVISION`
-/// in its instances; nothing sets it locally.
+/// in its instances; nothing sets either variable locally.
 #[derive(Clone, Debug, Section)]
 pub struct Deployment {
     #[env("K_REVISION")]
     pub revision: Option<String>,
+    /// The deployed commit's time, baked into the image by the Dockerfile. A file's mtime can't
+    /// stand in: Docker reuses a cached layer, timestamps and all, when its content is unchanged.
+    #[env("BUILT_AT")]
+    pub built_at: Option<Timestamp>,
 }
 
 /// Where `forever:import` writes the WoW Forever dataset, relative to the application's base path.
