@@ -74187,6 +74187,29 @@
       "conditionalBonuses": []
     },
     {
+      "id": 17075,
+      "name": "Vis'kag the Bloodletter",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 13,
+      "slot": "one-hand",
+      "classId": 2,
+      "subclassId": 7,
+      "allowableClass": -1,
+      "stats": {},
+      "effects": [
+        {
+          "trigger": "hit",
+          "text": "Delivers a fatal wound for 197 to 275 Physical damage. Deals 75% increased damage to targets below 25% health."
+        }
+      ],
+      "effectCategories": {
+        "hit-damage": null
+      },
+      "conditionalBonuses": []
+    },
+    {
       "id": 17078,
       "name": "Sapphiron Drape",
       "quality": 4,
@@ -123656,6 +123679,27 @@
       "effectCategories": {
         "use-summon": null
       },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 228165,
+      "name": "Dragonslayer's Javelin",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 25,
+      "slot": "ranged",
+      "classId": 2,
+      "subclassId": 16,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 8,
+        "crit": 7,
+        "ap": 12,
+        "attack-power-versus-dragonkin": 12
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": []
     },
     {
@@ -176702,6 +176746,69 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278216,
+      "name": "Bulwark of Lost Seasons",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 14,
+      "slot": "off-hand",
+      "classId": 4,
+      "subclassId": 6,
+      "allowableClass": -1,
+      "stats": {
+        "defense": 12
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Deals 1 to 113 damage whenever you block. Damage range and school change with the Season."
+        }
+      ],
+      "effectCategories": {
+        "equip-other": null
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278217,
+      "name": "Wyr'raendor, the Rotcleaver",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "str": 27,
+        "sta": 23,
+        "attack-power-versus-elementals": 30
+      },
+      "effects": [
+        {
+          "trigger": "hit",
+          "text": "Deal 105 to 147 Nature damage to the target and their nearest ally. Deals 3 times as much damage to Plants and Undead."
+        }
+      ],
+      "effectCategories": {
+        "hit-damage": null
+      },
+      "conditionalBonuses": [
+        {
+          "kind": "target",
+          "condition": "Plants",
+          "multiplier": 3.0
+        },
+        {
+          "kind": "target",
+          "condition": "Undead",
+          "multiplier": 3.0
+        }
+      ]
+    },
+    {
       "id": 278226,
       "name": "Wand of Forgotten Wails",
       "quality": 4,
@@ -176742,6 +176849,34 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278237,
+      "name": "Mask of Festering Madness",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 27,
+        "sta": 22,
+        "hit": 12,
+        "shadow-resistance": 5
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Reduces the duration of all Disease effects applied to you by 15%."
+        }
+      ],
+      "effectCategories": {
+        "equip-cc-resistance": 15.0
+      },
+      "conditionalBonuses": []
+    },
+    {
       "id": 278238,
       "name": "Thornrot Treads",
       "quality": 4,
@@ -176767,6 +176902,27 @@
       "effectCategories": {
         "equip-stats": null
       },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278239,
+      "name": "Grips of Fading Life",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 26,
+        "sta": -20,
+        "crit": 21,
+        "hp5": 9
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": []
     },
     {
@@ -176831,6 +176987,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278251,
+      "name": "Blightbark Hauberk",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 21,
+        "sta": 24,
+        "spell-power": 27,
+        "spell-damage-versus-elementals": 16
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278253,
       "name": "Fallen Grove Sabatons",
       "quality": 4,
@@ -176859,6 +177036,55 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278257,
+      "name": "Spiritbound Wristguards",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 18,
+        "sta": 10,
+        "healing": 29,
+        "spell-damage": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278264,
+      "name": "Vaelorian's Clutches",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 17,
+        "sta": 16,
+        "fire-resistance": 10,
+        "attack-power-versus-demons": 33
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Improves your chance to hit with Off Hand attacks by 2.0%."
+        }
+      ],
+      "effectCategories": {
+        "equip-stats": null
+      },
+      "conditionalBonuses": []
+    },
+    {
       "id": 278266,
       "name": "Legionstriders",
       "quality": 4,
@@ -176874,6 +177100,26 @@
         "sta": 24,
         "ap": 32,
         "attack-power-versus-demons": 18
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278269,
+      "name": "Basaltus' Seal",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 11,
+      "slot": "finger",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 18,
+        "defense": 6,
+        "block-value": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -177250,6 +177496,76 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278432,
+      "name": "Helm of the Empty Vessel",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 12,
+        "str": 20,
+        "int": 18,
+        "sta": 22,
+        "spell-power": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278433,
+      "name": "Loop of Lingering Echoes",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 11,
+      "slot": "finger",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "int": 8,
+        "crit": 14
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "+36 Attack Power. In Haunted areas, gain an additional 12 Attack Power."
+        }
+      ],
+      "effectCategories": {
+        "equip-stats": null
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278434,
+      "name": "Specterskin Bracers",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 13,
+        "sta": 10,
+        "healing": 26,
+        "spell-damage": 9,
+        "shadow-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278435,
       "name": "Bands of the Abyss",
       "quality": 4,
@@ -177265,6 +177581,78 @@
         "sta": 13,
         "ap": 16,
         "attack-power-versus-undead": 24
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278436,
+      "name": "Leggings of Borrowed Flesh",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 31,
+        "int": 21,
+        "spi": 10,
+        "crit": 14
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Reduces the hit chance of Charm effects against you by 5%."
+        }
+      ],
+      "effectCategories": {
+        "equip-cc-resistance": 5.0
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278438,
+      "name": "Soulwake Gauntlets",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 18,
+        "sta": 18,
+        "crit": 14,
+        "healing": 24,
+        "spell-damage": 8
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278442,
+      "name": "Sunken Spaulders",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 21,
+        "sta": 15,
+        "crit": 14,
+        "healing": 24,
+        "spell-damage": 8
       },
       "effects": [],
       "effectCategories": {},
@@ -177535,6 +177923,32 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278545,
+      "name": "Dawnbloom Bracers",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "int": 16,
+        "sta": 12
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increases healing done by up to 18 and damage done by up to 6 for all magical spells and effects. This effect is doubled during the Day."
+        }
+      ],
+      "effectCategories": {
+        "equip-stats": null
+      },
+      "conditionalBonuses": []
+    },
+    {
       "id": 278548,
       "name": "Sash of the Broodmother",
       "quality": 4,
@@ -177774,6 +178188,26 @@
       ]
     },
     {
+      "id": 278666,
+      "name": "Crystalstring Hornbow",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 15,
+      "slot": "ranged",
+      "classId": 2,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 6,
+        "hit": 10,
+        "ap": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278667,
       "name": "Sorrow's Reflection",
       "quality": 4,
@@ -177810,6 +178244,27 @@
         "sta": 11,
         "frost-damage": 17,
         "mp5": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278932,
+      "name": "Undertow Legplates",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 27,
+        "int": 12,
+        "crit": 21,
+        "holy-damage": 26
       },
       "effects": [],
       "effectCategories": {},
@@ -178360,6 +178815,48 @@
         "sta": 14,
         "crit": 7,
         "spell-power": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 279486,
+      "name": "Dynastic Breastplate",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 24,
+        "sta": 27,
+        "crit": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 279491,
+      "name": "Stagspeaker Sash",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 12,
+        "spi": 21,
+        "sta": 15,
+        "healing": 29,
+        "spell-damage": 10
       },
       "effects": [],
       "effectCategories": {},
@@ -181238,6 +181735,44 @@
       "effects": [],
       "effectCategories": {},
       "conditionalBonuses": []
+    },
+    {
+      "id": 280206,
+      "name": "Abysswalker Greathammer",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 5,
+      "allowableClass": -1,
+      "stats": {
+        "str": 26,
+        "sta": 24,
+        "attack-power-versus-undead": 33
+      },
+      "effects": [
+        {
+          "trigger": "hit",
+          "text": "Deal 151 to 185 Holy damage to the target. Deals 3 times as much damage to Undead and Demons."
+        }
+      ],
+      "effectCategories": {
+        "hit-damage": null
+      },
+      "conditionalBonuses": [
+        {
+          "kind": "target",
+          "condition": "Undead",
+          "multiplier": 3.0
+        },
+        {
+          "kind": "target",
+          "condition": "Demons",
+          "multiplier": 3.0
+        }
+      ]
     },
     {
       "id": 280310,
