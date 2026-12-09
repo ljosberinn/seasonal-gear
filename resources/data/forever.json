@@ -74109,6 +74109,31 @@
       "conditionalBonuses": []
     },
     {
+      "id": 17064,
+      "name": "Shard of the Scale",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 12,
+      "slot": "trinket",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "mp5": 10
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Restores 235 Mana when you kill a Dragonkin that gives experience. This effect cannot occur more than once every 10 sec."
+        }
+      ],
+      "effectCategories": {
+        "kill-restore-power": null
+      },
+      "conditionalBonuses": []
+    },
+    {
       "id": 17073,
       "name": "Earthshaker",
       "quality": 4,
@@ -74159,6 +74184,29 @@
         "hit-life-steal": null,
         "use-other": null
       },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 17078,
+      "name": "Sapphiron Drape",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 16,
+      "slot": "back",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 11,
+        "sta": 9,
+        "crit": 7,
+        "spell-power": 16,
+        "frost-resistance": 6,
+        "arcane-resistance": 6
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": []
     },
     {
@@ -75841,7 +75889,7 @@
     {
       "id": 17695,
       "name": "Chestnut Mantle",
-      "quality": 3,
+      "quality": 2,
       "itemLevel": 28,
       "requiredLevel": 0,
       "inventoryType": 3,
@@ -75850,8 +75898,8 @@
       "subclassId": 1,
       "allowableClass": -1,
       "stats": {
-        "sta": 4,
-        "spell-power": 8
+        "sta": 3,
+        "spell-power": 5
       },
       "effects": [],
       "effectCategories": {},
@@ -123585,6 +123633,60 @@
       "conditionalBonuses": []
     },
     {
+      "id": 228162,
+      "name": "Deceit",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 21,
+      "slot": "main-hand",
+      "classId": 2,
+      "subclassId": 15,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 7,
+        "dodge": 12
+      },
+      "effects": [
+        {
+          "trigger": "use",
+          "text": "Deceive enemies with a look-alike, causing nearby creatures to attack it for 15 sec. (10 Min Cooldown)"
+        }
+      ],
+      "effectCategories": {
+        "use-summon": null
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 228166,
+      "name": "Key to the Kingdom",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 10,
+      "allowableClass": -1,
+      "stats": {
+        "int": 20,
+        "spi": 17,
+        "sta": 27,
+        "spell-penetration": 5
+      },
+      "effects": [
+        {
+          "trigger": "use",
+          "text": "Open a difficult lock."
+        }
+      ],
+      "effectCategories": {
+        "use-other": null
+      },
+      "conditionalBonuses": []
+    },
+    {
       "id": 228190,
       "name": "Knowledge of the Timbermaw",
       "quality": 4,
@@ -151745,7 +151847,7 @@
       "slot": "waist",
       "classId": 4,
       "subclassId": 1,
-      "allowableClass": 400,
+      "allowableClass": 128,
       "stats": {
         "int": 24,
         "sta": 12,
@@ -176640,6 +176742,164 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278238,
+      "name": "Thornrot Treads",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 18,
+        "armor": 80,
+        "healing": 18,
+        "spell-damage": 6
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Reduces the Mana cost of spells by 1%."
+        }
+      ],
+      "effectCategories": {
+        "equip-stats": null
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278240,
+      "name": "Rootbound Girdle",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 21,
+        "defense": 6,
+        "hit": 10,
+        "spell-power": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278248,
+      "name": "Leggings of Forgotten Duty",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 37,
+        "defense": 14,
+        "expertise": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278266,
+      "name": "Legionstriders",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "int": 10,
+        "sta": 24,
+        "ap": 32,
+        "attack-power-versus-demons": 18
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278271,
+      "name": "Seed of Unreason",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 2,
+      "slot": "neck",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 9,
+        "crit": 14,
+        "ap": 36
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278299,
+      "name": "Robe of Veiled Stars",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 13,
+        "sta": 21,
+        "healing": 37,
+        "spell-damage": 12
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Decreases all threat generated by 4%."
+        }
+      ],
+      "effectCategories": {
+        "equip-threat-reduction": 4.0
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278305,
+      "name": "Wand of Pale Light",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 26,
+      "slot": "ranged",
+      "classId": 2,
+      "subclassId": 19,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 10,
+        "healing": 22,
+        "spell-damage": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278413,
       "name": "Mirewoven Mitts",
       "quality": 4,
@@ -176702,6 +176962,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278418,
+      "name": "Suffocating Gauntlets",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 16,
+        "sta": 24,
+        "defense": 7,
+        "block": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278419,
       "name": "Old Gloomlurker Eye",
       "quality": 4,
@@ -176725,6 +177006,28 @@
       "effectCategories": {
         "use-stealth-detection": 4.0
       },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278420,
+      "name": "Robe of Unseen Whispers",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 55,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 18,
+        "spi": 19,
+        "sta": 23,
+        "healing": 40,
+        "spell-damage": 13
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": []
     },
     {
@@ -176772,6 +177075,50 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278424,
+      "name": "Girdle of the Drowned",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 16,
+        "int": 13,
+        "sta": 14,
+        "hit": 10,
+        "spell-power": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278425,
+      "name": "Patient Terror Pauldrons",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "int": 14,
+        "spi": 16,
+        "sta": 19,
+        "healing": 24,
+        "spell-damage": 8
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278426,
       "name": "Gloomrunner's Ring",
       "quality": 4,
@@ -176786,6 +177133,48 @@
         "agi": 13,
         "sta": 13,
         "hit": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278431,
+      "name": "Pauldrons of the Hollow God",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "int": 21,
+        "sta": 15,
+        "hit": 15,
+        "spell-power": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278435,
+      "name": "Bands of the Abyss",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 16,
+        "sta": 13,
+        "ap": 16,
+        "attack-power-versus-undead": 24
       },
       "effects": [],
       "effectCategories": {},
@@ -176831,6 +177220,32 @@
       },
       "effects": [],
       "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278476,
+      "name": "Bark of the Scale",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 12,
+      "slot": "trinket",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "hp5": 15,
+        "nature-resistance": 20
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Restores 235 Health when you kill a Dragonkin that gives experience. This effect cannot occur more than once every 10 sec."
+        }
+      ],
+      "effectCategories": {
+        "kill-heal": null
+      },
       "conditionalBonuses": []
     },
     {
@@ -176962,6 +177377,70 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278520,
+      "name": "Moonscribe Trousers",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 31,
+        "spi": 10,
+        "sta": 17,
+        "spell-power": 26
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278548,
+      "name": "Sash of the Broodmother",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 15,
+        "sta": 16,
+        "healing": 42,
+        "spell-damage": 14,
+        "fire-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278550,
+      "name": "Regent's Veil",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 16,
+      "slot": "back",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "str": 7,
+        "sta": 20,
+        "defense": 4,
+        "hp5": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278551,
       "name": "Matron's Call",
       "quality": 4,
@@ -176985,6 +177464,28 @@
       "effectCategories": {
         "cast-summon": null
       },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278553,
+      "name": "Prestor's Stride",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 25,
+        "int": 15,
+        "sta": 20,
+        "fire-resistance": 15,
+        "attack-power-versus-humanoids": 30
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": []
     },
     {
@@ -177022,6 +177523,156 @@
         "int": 10,
         "sta": 10,
         "holy-damage": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278611,
+      "name": "Legguards of Bitter Cold",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "str": 26,
+        "int": 17,
+        "sta": 18
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Improves your chance to get a critical strike by 1.0%. This effect is doubled in Snowy areas."
+        }
+      ],
+      "effectCategories": {
+        "equip-stats": null
+      },
+      "conditionalBonuses": [
+        {
+          "kind": "area",
+          "condition": "Snowy",
+          "multiplier": 2.0
+        }
+      ]
+    },
+    {
+      "id": 278615,
+      "name": "Crown of the Hollow Queen",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 18,
+        "sta": 23,
+        "spell-power": 29,
+        "spell-penetration": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278616,
+      "name": "Winterhide Cinch",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 13,
+        "str": 14,
+        "int": 13,
+        "sta": 14,
+        "expertise": 9
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278656,
+      "name": "Snowrunners",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "int": 13,
+        "sta": 16
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increases damage and healing done by up to 21 for all magical spells and effects. This effect is doubled in Snowy areas."
+        }
+      ],
+      "effectCategories": {
+        "equip-stats": null
+      },
+      "conditionalBonuses": [
+        {
+          "kind": "area",
+          "condition": "Snowy",
+          "multiplier": 2.0
+        }
+      ]
+    },
+    {
+      "id": 278667,
+      "name": "Sorrow's Reflection",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 26,
+      "slot": "ranged",
+      "classId": 2,
+      "subclassId": 19,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 4,
+        "crit": 7,
+        "healing": 22,
+        "spell-damage": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278928,
+      "name": "Manaflow Bracers",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 9,
+        "sta": 11,
+        "frost-damage": 17,
+        "mp5": 5
       },
       "effects": [],
       "effectCategories": {},
@@ -177557,6 +178208,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 279485,
+      "name": "Gloves of Unbound Thought",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 26,
+        "sta": 14,
+        "crit": 7,
+        "spell-power": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 279511,
       "name": "Rootsilk Cuffs",
       "quality": 4,
@@ -177594,6 +178266,48 @@
         "int": 10,
         "sta": 12,
         "spell-power": 13
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 279513,
+      "name": "Dream's Divide",
+      "quality": 4,
+      "itemLevel": 62,
+      "requiredLevel": 57,
+      "inventoryType": 21,
+      "slot": "main-hand",
+      "classId": 2,
+      "subclassId": 15,
+      "allowableClass": -1,
+      "stats": {
+        "int": 7,
+        "sta": 11,
+        "hit": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 279514,
+      "name": "Springtide Sash",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 24,
+        "sta": 16,
+        "healing": 24,
+        "spell-damage": 8,
+        "mp5": 4
       },
       "effects": [],
       "effectCategories": {},
