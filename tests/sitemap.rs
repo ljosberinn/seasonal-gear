@@ -101,3 +101,11 @@ async fn robots_points_crawlers_to_the_sitemap(app: Application) {
         .assert_header("content-type", "text/plain; charset=utf-8")
         .assert_see("Sitemap: http://localhost/sitemap.xml");
 }
+
+#[laravel::test]
+async fn robots_keeps_crawlers_off_filtered_pages(app: Application) {
+    app.get("/robots.txt")
+        .await
+        .assert_ok()
+        .assert_see("User-agent: *\nDisallow: /*?\n");
+}

@@ -49,9 +49,12 @@ pub async fn sitemap(catalogs: Inject<GearCatalogs>) -> View {
 }
 
 /// Served from here rather than public/ because the Sitemap line needs an absolute URL on whichever host serves it.
+///
+/// Filter combinations are unbounded and crawlers otherwise fetch them endlessly; the sitemap
+/// already lists every page without its filters.
 pub async fn robots() -> Response {
     let body = format!(
-        "User-agent: *\nDisallow:\n\nSitemap: {}\n",
+        "User-agent: *\nDisallow: /*?\n\nSitemap: {}\n",
         laravel::url::to("/sitemap.xml")
     );
 
