@@ -183152,6 +183152,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278446,
+      "name": "Cloak of the Verdant Conclave",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 16,
+      "slot": "back",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "str": 10,
+        "sta": 15,
+        "defense": 7,
+        "expertise": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278448,
       "name": "Lucid Slumber Leggings",
       "quality": 4,
