@@ -182125,6 +182125,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278320,
+      "name": "Waistband of Ala'ro",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "int": 14,
+        "sta": 18,
+        "hit": 10,
+        "spell-power": 20
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278321,
       "name": "Snowdrift Bindings",
       "quality": 4,
@@ -182141,6 +182162,26 @@
         "crit": 7,
         "healing": 18,
         "spell-damage": 6
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278322,
+      "name": "Bearclaw Bracers",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 13,
+        "sta": 14,
+        "crit": 14
       },
       "effects": [],
       "effectCategories": {},
@@ -183467,6 +183508,27 @@
       "effectCategories": {
         "equip-stats": null
       },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278546,
+      "name": "Shockseed Amulet",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 2,
+      "slot": "neck",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "int": 10,
+        "sta": 13,
+        "crit": 14,
+        "spell-penetration": 3
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": []
     },
     {
