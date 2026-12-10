@@ -181116,6 +181116,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278254,
+      "name": "Footwraps of the Fallen Watch",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 14,
+        "sta": 20,
+        "spell-power": 19,
+        "spell-damage-versus-undead": 19
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278255,
       "name": "Echoesworn Brigandine",
       "quality": 4,
@@ -181183,6 +181204,53 @@
       "effectCategories": {
         "equip-ability-modifier": null
       },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278259,
+      "name": "Phantom Commander Cloak",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 16,
+      "slot": "back",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 22,
+        "ap": 10
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Reduces the hit chance of Fear effects against you by 5%."
+        }
+      ],
+      "effectCategories": {
+        "equip-cc-resistance": 5.0
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278260,
+      "name": "Wraithfang Knives",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 25,
+      "slot": "ranged",
+      "classId": 2,
+      "subclassId": 16,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 7,
+        "hit": 10,
+        "ap": 10,
+        "attack-power-versus-undead": 9
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": []
     },
     {
@@ -181339,6 +181407,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278274,
+      "name": "Summitrider Footpads",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 14,
+        "spi": 10,
+        "sta": 22,
+        "hit": 18
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278277,
       "name": "Huntmaster's Gauntlets",
       "quality": 4,
@@ -181358,6 +181447,33 @@
       },
       "effects": [],
       "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278298,
+      "name": "Skywarden Pendant",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 2,
+      "slot": "neck",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 13,
+        "sta": 10,
+        "hit": 10
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Reduces ranged damage taken by 12."
+        }
+      ],
+      "effectCategories": {
+        "equip-damage-reduction": null
+      },
       "conditionalBonuses": []
     },
     {
@@ -181404,6 +181520,26 @@
         "defense": 6,
         "expertise": 9,
         "ap": 20
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278301,
+      "name": "Phasewalkers",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "int": 17,
+        "spell-power": 28,
+        "spell-penetration": 5
       },
       "effects": [],
       "effectCategories": {},
@@ -181525,6 +181661,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278310,
+      "name": "Gauntlets of Lunar Resolve",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "int": 11,
+        "spi": 15,
+        "sta": 16,
+        "healing": 35,
+        "spell-damage": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278311,
       "name": "Ring of Last Light",
       "quality": 4,
@@ -181610,6 +181768,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278323,
+      "name": "Great Bear's Mark",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 2,
+      "slot": "neck",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "str": 12,
+        "sta": 15,
+        "defense": 5,
+        "expertise": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278389,
       "name": "Wildweave Pants",
       "quality": 4,
@@ -181626,6 +181805,27 @@
         "hit": 10,
         "spell-power": 26,
         "fire-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278412,
+      "name": "Cloak of the Unerring",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 16,
+      "slot": "back",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 7,
+        "str": 15,
+        "sta": 12,
+        "hit": 10
       },
       "effects": [],
       "effectCategories": {},
@@ -182705,6 +182905,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278544,
+      "name": "Wildfang Chainmail",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 23,
+        "int": 22,
+        "sta": 20,
+        "hit": 10,
+        "attack-power-versus-beasts": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278545,
       "name": "Dawnbloom Bracers",
       "quality": 4,
@@ -183313,6 +183535,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278918,
+      "name": "Gemcutter's Grips",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "str": 21,
+        "sta": 14,
+        "crit": 14,
+        "arcane-resistance": 10,
+        "attack-power-versus-elementals": 18
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278919,
       "name": "Pulsewalker Boots",
       "quality": 4,
@@ -183701,6 +183945,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278960,
+      "name": "Crown of the Blackmaw",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 21,
+        "sta": 23,
+        "parry": 15,
+        "crit": 14,
+        "attack-power-versus-beasts": 30
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278961,
       "name": "Earthshaker Sabatons",
       "quality": 4,
@@ -183737,6 +184003,27 @@
         "agi": 18,
         "sta": 16,
         "hit": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278991,
+      "name": "Ancient Verdict",
+      "quality": 4,
+      "itemLevel": 62,
+      "requiredLevel": 60,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 5,
+      "allowableClass": -1,
+      "stats": {
+        "str": 20,
+        "sta": 30,
+        "defense": 7,
+        "nature-resistance": 15
       },
       "effects": [],
       "effectCategories": {},
@@ -187495,6 +187782,141 @@
       "profession": "Engineering"
     },
     {
+      "id": 280450,
+      "name": "Manaflare Robes",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 15,
+        "sta": 21,
+        "hit": 11,
+        "crit": 14,
+        "spell-power": 20,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280451,
+      "name": "Manaflare Gloves",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 16,
+        "spi": 11,
+        "sta": 13,
+        "hit": 10,
+        "spell-power": 14,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280452,
+      "name": "Manaflare Boots",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 12,
+        "sta": 16,
+        "spell-power": 27,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280453,
+      "name": "Manaflare Pants",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 20,
+        "spi": 10,
+        "sta": 17,
+        "spell-power": 21,
+        "spell-penetration": 5,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280454,
+      "name": "Manaflare Mantle",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 13,
+        "sta": 16,
+        "hit": 10,
+        "spell-power": 14,
+        "spell-penetration": 4,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280455,
+      "name": "Manaflare Crown",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 21,
+        "sta": 18,
+        "crit": 14,
+        "spell-power": 27,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 280505,
       "name": "Old Leather Jacket",
       "quality": 2,
@@ -188044,6 +188466,279 @@
         "sta": 31,
         "defense": 11,
         "expertise": 12,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280912,
+      "name": "Robes of Conviction",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 15,
+        "spi": 15,
+        "sta": 20,
+        "crit": 14,
+        "healing": 37,
+        "spell-damage": 12,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280913,
+      "name": "Handguards of Conviction",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 13,
+        "spi": 12,
+        "sta": 16,
+        "healing": 22,
+        "spell-damage": 7,
+        "mp5": 5,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280914,
+      "name": "Boots of Conviction",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 23,
+        "sta": 16,
+        "healing": 26,
+        "spell-damage": 9,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280915,
+      "name": "Leggings of Conviction",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 17,
+        "spi": 21,
+        "sta": 20,
+        "healing": 35,
+        "spell-damage": 12,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280917,
+      "name": "Pauldrons of Conviction",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 12,
+        "spi": 14,
+        "sta": 16,
+        "healing": 35,
+        "spell-damage": 12,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280918,
+      "name": "Halo of Conviction",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 20,
+        "spi": 14,
+        "sta": 21,
+        "healing": 40,
+        "spell-damage": 13,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280919,
+      "name": "Garb of Conviction",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 16,
+        "sta": 21,
+        "hit": 17,
+        "spell-power": 23,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280920,
+      "name": "Gloves of Conviction",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 12,
+        "sta": 16,
+        "spell-power": 12,
+        "spell-penetration": 6,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280921,
+      "name": "Treads of Conviction",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 13,
+        "spi": 12,
+        "sta": 16,
+        "hit": 10,
+        "spell-power": 14,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280922,
+      "name": "Pants of Conviction",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 20,
+        "spi": 11,
+        "sta": 21,
+        "crit": 14,
+        "spell-power": 16,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280923,
+      "name": "Mantle of Conviction",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 18,
+        "sta": 16,
+        "hit": 10,
+        "spell-power": 14,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280924,
+      "name": "Crown of Conviction",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 17,
+        "sta": 20,
+        "hit": 12,
+        "spell-power": 27,
         "nature-resistance": 10
       },
       "effects": [],
