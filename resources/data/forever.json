@@ -181159,6 +181159,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278256,
+      "name": "Belt of Endless Marches",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 26,
+        "int": 8,
+        "spi": 8,
+        "sta": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278257,
       "name": "Spiritbound Wristguards",
       "quality": 4,
@@ -181782,6 +181803,28 @@
         "healing": 24,
         "spell-damage": 8,
         "frost-resistance": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278315,
+      "name": "Helm of the Unbreakable",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 18,
+        "sta": 28,
+        "defense": 8,
+        "expertise": 15,
+        "frost-resistance": 10
       },
       "effects": [],
       "effectCategories": {},
@@ -182681,6 +182724,35 @@
       },
       "effects": [],
       "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278501,
+      "name": "Blackthorne Boots",
+      "quality": 4,
+      "itemLevel": 75,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 12,
+        "spi": 11,
+        "sta": 12,
+        "healing": 37,
+        "spell-damage": 12
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Improves your chance to get a critical strike or heal by 6.0% against targets below 25% Health."
+        }
+      ],
+      "effectCategories": {
+        "equip-stats": null
+      },
       "conditionalBonuses": []
     },
     {
