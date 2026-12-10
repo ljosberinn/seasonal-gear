@@ -177535,6 +177535,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278300,
+      "name": "Astral Bindings",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 18,
+        "defense": 6,
+        "expertise": 9,
+        "ap": 20
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278302,
       "name": "Crown of the Crescent Hunt",
       "quality": 4,
@@ -177685,6 +177706,50 @@
         "sta": 17,
         "frost-damage": 26,
         "frost-resistance": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278313,
+      "name": "Cowl of Winter's Grace",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 21,
+        "sta": 23,
+        "crit": 14,
+        "healing": 24,
+        "spell-damage": 8,
+        "frost-resistance": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278319,
+      "name": "Leggings of the White Summit",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "str": 22,
+        "sta": 27,
+        "crit": 14,
+        "frost-resistance": 17
       },
       "effects": [],
       "effectCategories": {},
@@ -178222,6 +178287,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278445,
+      "name": "Vambraces of Bound Spirit",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 9,
+        "sta": 18,
+        "defense": 4,
+        "parry": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278449,
       "name": "Tunic of the Restless",
       "quality": 4,
@@ -178329,6 +178415,28 @@
         "sta": 21,
         "healing": 18,
         "spell-damage": 6
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278474,
+      "name": "Legplates of Mourning",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "int": 25,
+        "sta": 19,
+        "healing": 31,
+        "spell-damage": 10,
+        "mp5": 8
       },
       "effects": [],
       "effectCategories": {},
@@ -178669,6 +178777,27 @@
         "crit": 21,
         "ap": 58,
         "attack-power-versus-demons": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278538,
+      "name": "Oath of Elune",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 2,
+      "slot": "neck",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "str": 8,
+        "sta": 18,
+        "defense": 5,
+        "dodge": 12
       },
       "effects": [],
       "effectCategories": {},
@@ -179227,6 +179356,26 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278664,
+      "name": "Gallowsbough",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 10,
+      "allowableClass": -1,
+      "stats": {
+        "int": 31,
+        "spi": 21,
+        "sta": 22
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278666,
       "name": "Crystalstring Hornbow",
       "quality": 4,
@@ -179262,6 +179411,27 @@
         "crit": 7,
         "healing": 22,
         "spell-damage": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278668,
+      "name": "The Tangleclaw",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 21,
+      "slot": "main-hand",
+      "classId": 2,
+      "subclassId": 13,
+      "allowableClass": -1,
+      "stats": {
+        "int": 8,
+        "sta": 10,
+        "spell-penetration": 3,
+        "spell-damage-versus-beasts": 14
       },
       "effects": [],
       "effectCategories": {},
@@ -179308,6 +179478,40 @@
       "effects": [],
       "effectCategories": {},
       "conditionalBonuses": []
+    },
+    {
+      "id": 278920,
+      "name": "Talusguard Legplates",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 25,
+        "sta": 27,
+        "defense": 9,
+        "armor": 80
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increases your chance to Block attacks with a shield by 1.0%. This effect is doubled in Mountainous areas."
+        }
+      ],
+      "effectCategories": {
+        "equip-stats": null
+      },
+      "conditionalBonuses": [
+        {
+          "kind": "area",
+          "condition": "Mountainous",
+          "multiplier": 2.0
+        }
+      ]
     },
     {
       "id": 278921,
@@ -179659,6 +179863,26 @@
         "expertise": 10,
         "fire-resistance": 8,
         "nature-resistance": 9
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278962,
+      "name": "Omenfur Pelt",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 16,
+      "slot": "back",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 18,
+        "sta": 16,
+        "hit": 5
       },
       "effects": [],
       "effectCategories": {},
@@ -183943,6 +184167,420 @@
         "defense": 11,
         "expertise": 12,
         "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280925,
+      "name": "Justice Gauntlets",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "str": 13,
+        "int": 12,
+        "sta": 16,
+        "hit": 10,
+        "spell-power": 14,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280926,
+      "name": "Justice Greaves",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "str": 16,
+        "int": 10,
+        "sta": 11,
+        "crit": 14,
+        "spell-power": 13,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280927,
+      "name": "Justice Leggings",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "str": 19,
+        "int": 19,
+        "sta": 20,
+        "crit": 14,
+        "spell-power": 9,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280928,
+      "name": "Justice Breastplate",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "str": 17,
+        "int": 16,
+        "sta": 20,
+        "expertise": 15,
+        "spell-power": 14,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280929,
+      "name": "Justice Spaulders",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "str": 16,
+        "int": 12,
+        "sta": 12,
+        "hit": 10,
+        "spell-power": 11,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280930,
+      "name": "Justice Crown",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "str": 21,
+        "int": 20,
+        "sta": 17,
+        "spell-power": 19,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280931,
+      "name": "Justice Gloves",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "int": 23,
+        "sta": 16,
+        "healing": 26,
+        "spell-damage": 9,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280932,
+      "name": "Justice Treads",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "int": 12,
+        "sta": 16,
+        "crit": 14,
+        "healing": 20,
+        "spell-damage": 7,
+        "mp5": 5,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280933,
+      "name": "Justice Legplates",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "int": 17,
+        "spi": 15,
+        "sta": 20,
+        "crit": 14,
+        "healing": 33,
+        "spell-damage": 11,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280934,
+      "name": "Justice Tunic",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "int": 21,
+        "sta": 20,
+        "crit": 14,
+        "healing": 35,
+        "spell-damage": 12,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280935,
+      "name": "Justice Epaulets",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "int": 11,
+        "spi": 10,
+        "sta": 16,
+        "crit": 14,
+        "healing": 22,
+        "spell-damage": 7,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280936,
+      "name": "Justice Headpiece",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "int": 20,
+        "spi": 14,
+        "sta": 21,
+        "healing": 40,
+        "spell-damage": 13,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280937,
+      "name": "Justice Greathelm",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "int": 20,
+        "sta": 27,
+        "defense": 7,
+        "block": 10,
+        "spell-power": 20,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280938,
+      "name": "Justice Handguards",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "int": 14,
+        "sta": 19,
+        "defense": 5,
+        "spell-power": 20,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280939,
+      "name": "Justice Sabatons",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "int": 15,
+        "sta": 21,
+        "defense": 5,
+        "expertise": 8,
+        "spell-power": 11,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280940,
+      "name": "Justice Legguards",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "int": 22,
+        "sta": 25,
+        "defense": 7,
+        "hit": 13,
+        "spell-power": 12,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280941,
+      "name": "Justice Chestguard",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "int": 19,
+        "sta": 27,
+        "defense": 7,
+        "block": 10,
+        "spell-power": 15,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280942,
+      "name": "Justice Pauldrons",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "int": 15,
+        "sta": 21,
+        "defense": 5,
+        "block-value": 12,
+        "spell-power": 11,
+        "nature-resistance": 7
       },
       "effects": [],
       "effectCategories": {},
