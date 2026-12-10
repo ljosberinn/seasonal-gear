@@ -3,7 +3,7 @@ mod exports;
 use app::import::forever::ForeverResolver;
 use app::import::forever::classifier::EffectClassifier;
 use app::import::forever::spells::SpellDescriptions;
-use exports::{Exports, Spell, SpellEffect, aura, points};
+use exports::{Exports, Sources, Spell, SpellEffect, aura, points};
 use laravel::http::client::{self, Request};
 use laravel::testing::prelude::*;
 use serde_json::{Value, json};
@@ -400,6 +400,77 @@ fn computes_stats_from_the_slot_and_quality_budget() {
         r#"{"str":23,"sta":37,"defense":13,"dodge":12,"block-value":32}"#
     );
     assert_eq!(item(&dataset, 275_000)["slot"], "finger");
+}
+
+/// Requirements and recipes are 1.60.1.71346 DB2 rows; item levels share the test stat budget.
+#[test]
+fn reads_sources_from_requirements_and_profession_recipes() {
+    let creates = |spell: i64, item: i64| Spell {
+        id: spell,
+        effects: vec![SpellEffect {
+            effect: 24,
+            item_type: item,
+            ..points(1.0)
+        }],
+        ..Spell::default()
+    };
+    let exports = Exports::new();
+    exports.write_with_sources(
+        &[
+            (16442, "Marshal's Silk Leggings", 4, 1, 4, 75, 60, 7, -1, &[(7, 5000)]),
+            (20041, "Highlander's Plate Girdle", 4, 4, 3, 75, 58, 6, -1, &[(7, 5000)]),
+            (
+                234_016,
+                "Signet Ring of the Bronze Dragonflight",
+                4,
+                0,
+                4,
+                75,
+                60,
+                11,
+                -1,
+                &[(7, 5000)],
+            ),
+            (16984, "Black Dragonscale Boots", 4, 3, 4, 75, 56, 8, -1, &[(7, 5000)]),
+            (18608, "Benediction", 2, 10, 4, 75, 60, 17, -1, &[(7, 5000)]),
+        ],
+        &[],
+        &[creates(20855, 16984), creates(23151, 18608)],
+        Sources {
+            requirements: &[(16442, 16, 0, 0), (20041, 0, 509, 5), (234_016, 0, 910, 3)],
+            factions: &[
+                (509, "The League of Arathor", 891),
+                (891, "Alliance Forces", 0),
+                (910, "Brood of Nozdormu", 0),
+            ],
+            skill_lines: &[(165, "Leatherworking", 11)],
+            recipes: &[(20855, 165)],
+        },
+    );
+    let dataset = resolve(&exports);
+    let sources = |id: i64| {
+        let item = item(&dataset, id);
+
+        [&item["honorRank"], &item["reputation"], &item["profession"]].map(Value::clone)
+    };
+
+    assert_eq!(sources(16442), [json!(12), Value::Null, Value::Null]);
+    assert_eq!(
+        sources(20041),
+        [
+            Value::Null,
+            json!({"faction": "The League of Arathor", "standing": 5, "pvp": true}),
+            Value::Null
+        ]
+    );
+    assert_eq!(
+        sources(234_016)[1],
+        json!({"faction": "Brood of Nozdormu", "standing": 3, "pvp": false})
+    );
+    assert_eq!(sources(16984), [Value::Null, Value::Null, json!("Leatherworking")]);
+    // created by a quest's spell rather than a recipe
+    assert_eq!(sources(18608), [Value::Null, Value::Null, Value::Null]);
+    assert!(item(&dataset, 18608).get("profession").is_none());
 }
 
 #[test]

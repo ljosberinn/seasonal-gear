@@ -3,6 +3,7 @@
 
 pub mod bonuses;
 pub mod classifier;
+pub mod sources;
 pub mod spells;
 
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -14,6 +15,7 @@ use serde::Serialize;
 
 use self::bonuses::Bonus;
 use self::classifier::{EffectClassifier, TRIGGER_EQUIP, TRIGGER_HIT, TRIGGER_USE};
+use self::sources::{Reputation, Sources};
 use self::spells::SpellDescriptions;
 use super::db2::Db2Directory;
 use crate::gear::Slot;
@@ -62,6 +64,12 @@ pub struct Item {
     pub effects: Vec<Line>,
     pub effect_categories: IndexMap<String, Option<f64>>,
     pub conditional_bonuses: Vec<Bonus>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub honor_rank: Option<i64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reputation: Option<Reputation>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub profession: Option<String>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -131,6 +139,7 @@ impl<'a> ForeverResolver<'a> {
         let spells = SpellDescriptions::new(self.db2)?;
         let mut effects = self.effects(&candidate_ids, &spells, &EffectClassifier::new(self.db2)?)?;
         let points = self.db2.keyed("RandPropPoints", "ID", |_| true)?;
+        let sources = Sources::new(self.db2)?;
         let mut items = Vec::new();
         let mut unknown_stats: BTreeMap<i64, usize> = BTreeMap::new();
 
@@ -190,6 +199,9 @@ impl<'a> ForeverResolver<'a> {
                 effects: item_effects.lines,
                 effect_categories: item_effects.categories,
                 conditional_bonuses: item_effects.bonuses.into_values().collect(),
+                honor_rank: Sources::honor_rank(&row),
+                reputation: sources.reputation(&row),
+                profession: sources.profession(row.int("ID")),
             });
         }
 

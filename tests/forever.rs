@@ -23,6 +23,10 @@ fn filler() -> Application {
     with_dataset("forever-filler")
 }
 
+fn sources() -> Application {
+    with_dataset("forever-sources")
+}
+
 #[laravel::test]
 async fn lists_items_in_slot_tables_by_descending_item_level(app: Application) {
     app.get("/forever")
@@ -160,6 +164,109 @@ async fn bonus_threshold_keeps_items_with_at_least_that_multiplier(app: Applicat
         .assert_see("Cursed Murloc Eye")
         .assert_dont_see("Everlook Pathcarver")
         .assert_dont_see("Unearthed Barrier");
+}
+
+#[laravel::test(app = sources)]
+async fn source_select_offers_ranks_and_battleground_factions_then_reputations_and_professions(app: Application) {
+    app.get("/forever")
+        .await
+        .assert_ok()
+        .assert_see_html(r#"<option value="">Any Source (9)</option>"#)
+        .assert_see_in_order(&[
+            r#"<optgroup label="PvP">"#,
+            "Rank 8 - Knight-Captain / Legionnaire (1)",
+            "Rank 12 - Marshal / General (2)",
+            "The League of Arathor (2)",
+            "The League of Arathor - Honored (1)",
+            "The League of Arathor - Revered (2)",
+            r#"<optgroup label="Reputation">"#,
+            "Brood of Nozdormu (1)",
+            "Brood of Nozdormu - Neutral (1)",
+            r#"<optgroup label="Crafted">"#,
+            "Any profession (2)",
+            "Blacksmithing (1)",
+            "Leatherworking (1)",
+            r#"<optgroup label="Other">"#,
+            "No known source (2)",
+        ])
+        .assert_see_html(r#"<option value="faction-the-league-of-arathor:honored">&nbsp;&nbsp;&nbsp;The League of Arathor - Honored (1)</option>"#)
+        .assert_see_html(r#"<option value="rank-12">Rank 12 - Marshal / General (2)</option>"#);
+}
+
+#[laravel::test(app = sources)]
+async fn source_filter_takes_lower_ranks_and_standings_too(app: Application) {
+    app.get("/forever?source=rank-12")
+        .await
+        .assert_ok()
+        .assert_see("Marshal&#039;s Silk Leggings")
+        .assert_see("Knight-Captain&#039;s Silk Leggings")
+        .assert_see_html(r#"<option value="rank-12" selected>"#)
+        .assert_dont_see("Highlander");
+
+    app.get("/forever?source=rank-8")
+        .await
+        .assert_ok()
+        .assert_see("Knight-Captain&#039;s Silk Leggings")
+        .assert_dont_see("Marshal&#039;s Silk Leggings");
+
+    app.get("/forever?source=faction-the-league-of-arathor:honored")
+        .await
+        .assert_ok()
+        .assert_see("Highlander&#039;s Plate Girdle")
+        .assert_dont_see("Highlander&#039;s Plate Greaves");
+
+    app.get("/forever?source=crafted:leatherworking")
+        .await
+        .assert_ok()
+        .assert_see("Black Dragonscale Boots")
+        .assert_dont_see("Ornate Thorium Handaxe")
+        .assert_dont_see("Zarmok");
+
+    app.get("/forever?source=unknown")
+        .await
+        .assert_ok()
+        .assert_see("Zarmok")
+        .assert_see("Plain Hood")
+        .assert_dont_see("Silk Leggings")
+        .assert_dont_see("Highlander")
+        .assert_dont_see("Black Dragonscale Boots");
+}
+
+#[laravel::test(app = sources)]
+async fn source_counts_follow_the_other_filters(app: Application) {
+    app.get("/forever?slot=feet")
+        .await
+        .assert_ok()
+        .assert_see_html(r#"<option value="">Any Source (2)</option>"#)
+        .assert_see("The League of Arathor (1)")
+        .assert_see("Leatherworking (1)");
+
+    app.get("/forever?source=crafted")
+        .await
+        .assert_ok()
+        .assert_see_html(r#"<option value="">Any Slot (2)</option>"#);
+}
+
+#[laravel::test(app = sources)]
+async fn source_column_shows_only_in_tables_with_a_source(app: Application) {
+    app.get("/forever").await.assert_ok().assert_see_in_order(&[
+        ">Head</h2>",
+        "Plain Hood",
+        ">Legs</h2>",
+        ">Source</th>",
+        "PvP - Rank 12",
+        ">Feet</h2>",
+        "The League of Arathor - Revered",
+        "Leatherworking",
+        ">Finger</h2>",
+        "Brood of Nozdormu - Neutral",
+    ]);
+
+    app.get("/forever?slot=head")
+        .await
+        .assert_ok()
+        .assert_see("Plain Hood")
+        .assert_dont_see_html(">Source</th>");
 }
 
 #[laravel::test]
@@ -403,6 +510,7 @@ async fn ignores_unknown_filter_values(app: Application) {
         "effect=equip-flying",
         "effect=equip-swim-speed:9",
         "bonus=target-murlocs",
+        "source=rank-12",
     ] {
         app.get(format!("/forever?{query}"))
             .await

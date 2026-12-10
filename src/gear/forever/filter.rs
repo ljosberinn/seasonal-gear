@@ -16,6 +16,8 @@ pub struct ForeverFilter {
     pub stats: Vec<&'static ForeverStat>,
     pub effect: Option<Threshold>,
     pub bonus: Option<Threshold>,
+    /// A source choice such as `rank-12`, which [`super::ForeverCatalog::has_source_option`] knows.
+    pub source: Option<String>,
     /// Orders the matches within each slot rather than narrowing them, so counts and resets leave
     /// it out.
     pub sort: Option<Sort<ForeverColumn>>,
@@ -73,6 +75,7 @@ impl ForeverFilter {
             && self.stats.is_empty()
             && self.effect.is_none()
             && self.bonus.is_none()
+            && self.source.is_none()
             && self.min_level.is_none()
             && self.max_level.is_none()
             && self.min_item_level.is_none()

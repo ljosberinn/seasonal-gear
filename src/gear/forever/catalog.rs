@@ -1,5 +1,5 @@
 use std::cmp::Ordering;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use indexmap::IndexMap;
 use laravel::config::Section;
@@ -8,6 +8,7 @@ use laravel::container::singleton;
 use serde::Deserialize;
 
 use super::effect::{BONUS_KINDS, OUTCOMES, TRIGGERS, parse_key};
+use super::source::{self, Reputation};
 use super::{ForeverClass, ForeverColumn, ForeverFilter, ForeverStat, Threshold, format_value, slug};
 use crate::config::Forever;
 use crate::gear::catalog::type_label;
@@ -32,6 +33,7 @@ pub struct ForeverCatalog {
     items: Vec<Item>,
     effect_options: Vec<OptionGroup>,
     bonus_options: Vec<OptionGroup>,
+    source_options: Vec<OptionGroup>,
     effect_thresholds: Thresholds,
     bonus_thresholds: Thresholds,
 }
@@ -66,8 +68,13 @@ pub struct Item {
     /// Effect category key => the effect's value, for categories with a unit.
     pub effect_categories: IndexMap<String, Option<f64>>,
     pub conditional_bonuses: Vec<Bonus>,
+    pub honor_rank: Option<u8>,
+    pub reputation: Option<Reputation>,
+    pub profession: Option<String>,
     #[serde(skip)]
     bonus_keys: IndexMap<String, Option<f64>>,
+    #[serde(skip)]
+    source_keys: HashSet<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -104,10 +111,12 @@ pub struct ForeverCounts {
     pub stats: HashMap<&'static str, u32>,
     pub effects: HashMap<String, u32>,
     pub bonuses: HashMap<String, u32>,
+    pub sources: HashMap<String, u32>,
     pub any_slot: u32,
     pub any_stat: u32,
     pub any_effect: u32,
     pub any_bonus: u32,
+    pub any_source: u32,
 }
 
 impl From<Dataset> for ForeverCatalog {
@@ -116,10 +125,12 @@ impl From<Dataset> for ForeverCatalog {
 
         for item in &mut items {
             item.bonus_keys = bonus_keys(&item.conditional_bonuses);
+            item.source_keys = source::keys(item);
         }
 
         let effect_options = effect_options(&items);
         let bonus_options = bonus_options(&items);
+        let source_options = source::options(&items);
 
         Self {
             build: dataset.build,
@@ -129,6 +140,7 @@ impl From<Dataset> for ForeverCatalog {
             items,
             effect_options,
             bonus_options,
+            source_options,
         }
     }
 }
@@ -146,6 +158,7 @@ impl ForeverCatalog {
                     && has_stats(item, &filter.stats)
                     && matches_threshold(&item.effect_categories, filter.effect.as_ref())
                     && matches_threshold(&item.bonus_keys, filter.bonus.as_ref())
+                    && matches_source(item, filter.source.as_deref())
                     && matches_class(item, filter.class)
             })
             .collect();
@@ -183,12 +196,21 @@ impl ForeverCatalog {
         &self.bonus_options
     }
 
+    /// Honor ranks, reputations and professions; see [`source::options`].
+    pub fn source_options(&self) -> &[OptionGroup] {
+        &self.source_options
+    }
+
     pub fn has_effect_option(&self, value: &str) -> bool {
         has_option(&self.effect_options, value)
     }
 
     pub fn has_bonus_option(&self, value: &str) -> bool {
         has_option(&self.bonus_options, value)
+    }
+
+    pub fn has_source_option(&self, value: &str) -> bool {
+        has_option(&self.source_options, value)
     }
 
     /// Stats are AND-ed, so a stat counts the items that also have every already picked stat.
@@ -204,13 +226,26 @@ impl ForeverCatalog {
             let matches_stats = has_stats(item, &filter.stats);
             let matches_effect = matches_threshold(&item.effect_categories, filter.effect.as_ref());
             let matches_bonus = matches_threshold(&item.bonus_keys, filter.bonus.as_ref());
+            let matches_source = matches_source(item, filter.source.as_deref());
 
-            if matches_stats && matches_effect && matches_bonus {
+            if matches_stats && matches_effect && matches_bonus && matches_source {
                 counts.any_slot += 1;
                 *counts.slots.entry(item.slot).or_default() += 1;
             }
 
             if !matches_slot {
+                continue;
+            }
+
+            if matches_stats && matches_effect && matches_bonus {
+                counts.any_source += 1;
+
+                for key in &item.source_keys {
+                    *counts.sources.entry(key.clone()).or_default() += 1;
+                }
+            }
+
+            if !matches_source {
                 continue;
             }
 
@@ -295,6 +330,10 @@ fn matches_levels(item: &Item, filter: &ForeverFilter) -> bool {
         && filter.max_level.is_none_or(|max| level <= max)
         && filter.min_item_level.is_none_or(|min| item.item_level >= min)
         && filter.max_item_level.is_none_or(|max| item.item_level <= max)
+}
+
+fn matches_source(item: &Item, picked: Option<&str>) -> bool {
+    picked.is_none_or(|picked| item.source_keys.contains(picked))
 }
 
 fn matches_threshold(values: &IndexMap<String, Option<f64>>, picked: Option<&Threshold>) -> bool {

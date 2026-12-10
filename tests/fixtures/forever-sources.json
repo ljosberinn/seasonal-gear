@@ -1,0 +1,195 @@
+{
+    "build": "1.60.1.71346",
+    "ratingsPerPercent": {
+        "dodge": 12,
+        "parry": 15,
+        "block": 5,
+        "hit": 10,
+        "crit": 14,
+        "haste": 10,
+        "expertise": 10
+    },
+    "items": [
+        {
+            "id": 16442,
+            "name": "Marshal's Silk Leggings",
+            "quality": 4,
+            "itemLevel": 71,
+            "requiredLevel": 60,
+            "inventoryType": 7,
+            "slot": "legs",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 10
+            },
+            "effects": [],
+            "effectCategories": {},
+            "conditionalBonuses": [],
+            "honorRank": 12
+        },
+        {
+            "id": 16414,
+            "name": "Knight-Captain's Silk Leggings",
+            "quality": 4,
+            "itemLevel": 68,
+            "requiredLevel": 58,
+            "inventoryType": 7,
+            "slot": "legs",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 10
+            },
+            "effects": [],
+            "effectCategories": {},
+            "conditionalBonuses": [],
+            "honorRank": 8
+        },
+        {
+            "id": 20041,
+            "name": "Highlander's Plate Girdle",
+            "quality": 4,
+            "itemLevel": 63,
+            "requiredLevel": 58,
+            "inventoryType": 6,
+            "slot": "waist",
+            "classId": 4,
+            "subclassId": 4,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 10
+            },
+            "effects": [],
+            "effectCategories": {},
+            "conditionalBonuses": [],
+            "reputation": {
+                "faction": "The League of Arathor",
+                "standing": 5,
+                "pvp": true
+            }
+        },
+        {
+            "id": 20048,
+            "name": "Highlander's Plate Greaves",
+            "quality": 4,
+            "itemLevel": 63,
+            "requiredLevel": 58,
+            "inventoryType": 8,
+            "slot": "feet",
+            "classId": 4,
+            "subclassId": 4,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 10
+            },
+            "effects": [],
+            "effectCategories": {},
+            "conditionalBonuses": [],
+            "reputation": {
+                "faction": "The League of Arathor",
+                "standing": 6,
+                "pvp": true
+            }
+        },
+        {
+            "id": 234016,
+            "name": "Signet Ring of the Bronze Dragonflight",
+            "quality": 4,
+            "itemLevel": 60,
+            "requiredLevel": 60,
+            "inventoryType": 11,
+            "slot": "finger",
+            "classId": 4,
+            "subclassId": 0,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 10
+            },
+            "effects": [],
+            "effectCategories": {},
+            "conditionalBonuses": [],
+            "reputation": {
+                "faction": "Brood of Nozdormu",
+                "standing": 3,
+                "pvp": false
+            }
+        },
+        {
+            "id": 16984,
+            "name": "Black Dragonscale Boots",
+            "quality": 4,
+            "itemLevel": 61,
+            "requiredLevel": 56,
+            "inventoryType": 8,
+            "slot": "feet",
+            "classId": 4,
+            "subclassId": 3,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 10
+            },
+            "effects": [],
+            "effectCategories": {},
+            "conditionalBonuses": [],
+            "profession": "Leatherworking"
+        },
+        {
+            "id": 12773,
+            "name": "Ornate Thorium Handaxe",
+            "quality": 4,
+            "itemLevel": 55,
+            "requiredLevel": 50,
+            "inventoryType": 13,
+            "slot": "main-hand",
+            "classId": 2,
+            "subclassId": 0,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 10
+            },
+            "effects": [],
+            "effectCategories": {},
+            "conditionalBonuses": [],
+            "profession": "Blacksmithing"
+        },
+        {
+            "id": 275000,
+            "name": "Zarmok's Plated Signet",
+            "quality": 4,
+            "itemLevel": 45,
+            "requiredLevel": 40,
+            "inventoryType": 11,
+            "slot": "finger",
+            "classId": 4,
+            "subclassId": 0,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 10
+            },
+            "effects": [],
+            "effectCategories": {},
+            "conditionalBonuses": []
+        },
+        {
+            "id": 1449,
+            "name": "Plain Hood",
+            "quality": 4,
+            "itemLevel": 24,
+            "requiredLevel": 0,
+            "inventoryType": 1,
+            "slot": "head",
+            "classId": 4,
+            "subclassId": 1,
+            "allowableClass": -1,
+            "stats": {
+                "sta": 10
+            },
+            "effects": [],
+            "effectCategories": {},
+            "conditionalBonuses": []
+        }
+    ]
+}

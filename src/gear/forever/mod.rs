@@ -5,6 +5,7 @@ mod catalog;
 mod classes;
 mod effect;
 mod filter;
+mod source;
 mod stat;
 
 use crate::support::slug;
@@ -13,6 +14,7 @@ pub use catalog::{ANY_BONUS, FilterOption, ForeverCatalog, ForeverCounts, Item, 
 pub use classes::{FOREVER_CLASSES, ForeverClass};
 pub use effect::OUTCOMES;
 pub use filter::{ForeverColumn, ForeverFilter, MAX_LEVEL, Threshold};
+pub use source::label as source_label;
 pub use stat::{ForeverStat, GROUPS, PRIMARY_GROUPS};
 
 pub fn decimal(value: f64) -> String {

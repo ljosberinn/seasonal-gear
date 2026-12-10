@@ -51,12 +51,15 @@ pub const TABLES: [&str; 31] = [
 /// CASC file data IDs of the game tables the stat formula needs.
 pub const GAME_TABLES: [(&str, u32); 2] = [("stamina", 1_980_632), ("combat_ratings", 1_391_670)];
 
-pub const FOREVER_TABLES: [&str; 15] = [
+pub const FOREVER_TABLES: [&str; 18] = [
+    "Faction",
     "Item",
     "ItemEffect",
     "ItemSparse",
     "ItemXItemEffect",
     "RandPropPoints",
+    "SkillLine",
+    "SkillLineAbility",
     "Spell",
     "SpellAuraOptions",
     "SpellDescriptionVariables",
