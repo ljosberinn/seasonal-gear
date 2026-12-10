@@ -43,6 +43,8 @@ const STANDINGS: [&str; EXALTED as usize + 1] = [
 ];
 
 const CRAFTED: &str = "crafted";
+/// Items with none of the sources above, which come from drops, quests, vendors and the like.
+const UNKNOWN: &str = "unknown";
 
 #[derive(Debug, Deserialize)]
 pub struct Reputation {
@@ -100,15 +102,18 @@ fn standing_key(faction: &str, standing: u8) -> String {
     format!("{}:{}", faction_key(faction), slug(standing_name(standing)))
 }
 
-/// PvP choices are the honor ranks, then the battleground factions; Reputation and Crafted
-/// follow. A faction or "Any profession" choice heads the indented choices it narrows down to.
+/// PvP choices are the honor ranks, then the battleground factions; Reputation, Crafted and the
+/// items without a known source follow. A faction or "Any profession" choice heads the indented
+/// choices it narrows down to.
 pub fn options(items: &[Item]) -> Vec<OptionGroup> {
     let mut ranks = BTreeSet::new();
     let mut pvp_factions: BTreeMap<&str, BTreeSet<u8>> = BTreeMap::new();
     let mut factions: BTreeMap<&str, BTreeSet<u8>> = BTreeMap::new();
     let mut professions = BTreeSet::new();
+    let mut has_unknown = false;
 
     for item in items {
+        has_unknown |= label(item).is_none();
         ranks.extend(item.honor_rank);
 
         if let Some(reputation) = &item.reputation {
@@ -151,14 +156,27 @@ pub fn options(items: &[Item]) -> Vec<OptionGroup> {
             .collect()
     };
 
-    [("PvP", pvp), ("Reputation", reputation), ("Crafted", crafted)]
-        .into_iter()
-        .filter(|(_, options)| !options.is_empty())
-        .map(|(label, options)| OptionGroup {
-            label: label.to_owned(),
-            options,
+    let unknown: Vec<FilterOption> = has_unknown
+        .then(|| FilterOption {
+            value: UNKNOWN.to_owned(),
+            label: "No known source".to_owned(),
         })
-        .collect()
+        .into_iter()
+        .collect();
+
+    [
+        ("PvP", pvp),
+        ("Reputation", reputation),
+        ("Crafted", crafted),
+        ("Other", unknown),
+    ]
+    .into_iter()
+    .filter(|(_, options)| !options.is_empty())
+    .map(|(label, options)| OptionGroup {
+        label: label.to_owned(),
+        options,
+    })
+    .collect()
 }
 
 fn faction_options(factions: BTreeMap<&str, BTreeSet<u8>>) -> Vec<FilterOption> {
@@ -194,6 +212,10 @@ pub fn keys(item: &Item) -> HashSet<String> {
     if let Some(profession) = &item.profession {
         keys.insert(CRAFTED.to_owned());
         keys.insert(format!("{CRAFTED}:{}", slug(profession)));
+    }
+
+    if keys.is_empty() {
+        keys.insert(UNKNOWN.to_owned());
     }
 
     keys

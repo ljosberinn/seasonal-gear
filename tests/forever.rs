@@ -186,6 +186,8 @@ async fn source_select_offers_ranks_and_battleground_factions_then_reputations_a
             "Any profession (2)",
             "Blacksmithing (1)",
             "Leatherworking (1)",
+            r#"<optgroup label="Other">"#,
+            "No known source (2)",
         ])
         .assert_see_html(r#"<option value="faction-the-league-of-arathor:honored">&nbsp;&nbsp;&nbsp;The League of Arathor - Honored (1)</option>"#)
         .assert_see_html(r#"<option value="rank-12">Rank 12 - Marshal / General (2)</option>"#);
@@ -219,6 +221,15 @@ async fn source_filter_takes_lower_ranks_and_standings_too(app: Application) {
         .assert_see("Black Dragonscale Boots")
         .assert_dont_see("Ornate Thorium Handaxe")
         .assert_dont_see("Zarmok");
+
+    app.get("/forever?source=unknown")
+        .await
+        .assert_ok()
+        .assert_see("Zarmok")
+        .assert_see("Plain Hood")
+        .assert_dont_see("Silk Leggings")
+        .assert_dont_see("Highlander")
+        .assert_dont_see("Black Dragonscale Boots");
 }
 
 #[laravel::test(app = sources)]
