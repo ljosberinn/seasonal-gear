@@ -184058,6 +184058,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278502,
+      "name": "Stillwind's Bindings",
+      "quality": 4,
+      "itemLevel": 75,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 13,
+        "sta": 14,
+        "hit": 10,
+        "swords": 1
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278503,
       "name": "Boots of Hidden Tracks",
       "quality": 4,
