@@ -182367,6 +182367,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278390,
+      "name": "Godhunter Grips",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 14,
+        "str": 17,
+        "int": 8,
+        "sta": 18,
+        "attack-power-versus-beasts": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278392,
       "name": "Grovemender's Cinch",
       "quality": 4,
@@ -182446,6 +182468,27 @@
         "sta": 14,
         "healing": 33,
         "spell-damage": 11
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278408,
+      "name": "Chaps of Faded Reverie",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 19,
+        "healing": 62,
+        "spell-damage": 21,
+        "mp5": 10
       },
       "effects": [],
       "effectCategories": {},
