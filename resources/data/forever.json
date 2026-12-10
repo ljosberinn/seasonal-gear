@@ -74134,6 +74134,34 @@
       "conditionalBonuses": []
     },
     {
+      "id": 17067,
+      "name": "Ancient Cornerstone Grimoire",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 23,
+      "slot": "off-hand",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "int": 14,
+        "spi": 7,
+        "sta": 8,
+        "spell-power": 20
+      },
+      "effects": [
+        {
+          "trigger": "use",
+          "text": "Summons a Skeleton that will protect you for 1 min. (15 Min Cooldown)"
+        }
+      ],
+      "effectCategories": {
+        "use-summon": null
+      },
+      "conditionalBonuses": []
+    },
+    {
       "id": 17073,
       "name": "Earthshaker",
       "quality": 4,
@@ -176849,6 +176877,61 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278228,
+      "name": "Halberd of Regret",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 6,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 10,
+        "str": 16,
+        "sta": 30,
+        "defense": 10,
+        "shadow-resistance": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278229,
+      "name": "Soulrip Staff",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 10,
+      "allowableClass": -1,
+      "stats": {
+        "int": 15,
+        "spi": 31,
+        "sta": 21
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Chance on harmful spell cast to deal 82 to 114 Shadow damage to the target and drain 98 Mana. Deals 3 times as much damage to Undead. (1s cooldown)"
+        }
+      ],
+      "effectCategories": {
+        "cast-damage": null
+      },
+      "conditionalBonuses": [
+        {
+          "kind": "target",
+          "condition": "Undead",
+          "multiplier": 3.0
+        }
+      ]
+    },
+    {
       "id": 278237,
       "name": "Mask of Festering Madness",
       "quality": 4,
@@ -177475,6 +177558,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278428,
+      "name": "Cincture of Possession",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 13,
+        "sta": 16,
+        "spell-power": 7,
+        "spell-penetration": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278430,
       "name": "Rothide Handguards",
       "quality": 4,
@@ -177681,6 +177785,26 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278463,
+      "name": "Shriekstep Slippers",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 18,
+        "hit": 12,
+        "shadow-damage": 34
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278468,
       "name": "Premier Grand Marshal's Barricade",
       "quality": 4,
@@ -177796,6 +177920,32 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278504,
+      "name": "Gharalis' Nightmare",
+      "quality": 4,
+      "itemLevel": 75,
+      "requiredLevel": 60,
+      "inventoryType": 2,
+      "slot": "neck",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "attack-power-versus-undead": 42,
+        "spell-damage-versus-undead": 23
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Reduces the hit chance of Charm effects against you by 10%."
+        }
+      ],
+      "effectCategories": {
+        "equip-cc-resistance": 10.0
+      },
+      "conditionalBonuses": []
+    },
+    {
       "id": 278508,
       "name": "Last Seer's Handwraps",
       "quality": 4,
@@ -177854,6 +178004,28 @@
         "sta": 18,
         "hit": 10,
         "spell-power": 20
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278511,
+      "name": "Kaldorei Resistance Leggings",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 12,
+        "str": 23,
+        "int": 16,
+        "sta": 24,
+        "attack-power-versus-demons": 30
       },
       "effects": [],
       "effectCategories": {},
@@ -178208,6 +178380,28 @@
           "multiplier": 2.0
         }
       ]
+    },
+    {
+      "id": 278657,
+      "name": "Deepwell Armguards",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "int": 10,
+        "sta": 13,
+        "healing": 26,
+        "spell-damage": 9,
+        "mp5": 4
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
     },
     {
       "id": 278666,
@@ -178822,6 +179016,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 279484,
+      "name": "Shawl of the Seventh Vision",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 15,
+        "sta": 26,
+        "hit": 10,
+        "shadow-damage": 37
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 279485,
       "name": "Gloves of Unbound Thought",
       "quality": 4,
@@ -178879,6 +179094,28 @@
         "sta": 15,
         "healing": 29,
         "spell-damage": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 279492,
+      "name": "Boots of Gentle Rain",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "int": 16,
+        "sta": 15,
+        "healing": 33,
+        "spell-damage": 11,
+        "mp5": 6
       },
       "effects": [],
       "effectCategories": {},
