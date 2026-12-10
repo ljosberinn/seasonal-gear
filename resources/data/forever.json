@@ -186411,6 +186411,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 279482,
+      "name": "Mantle of Malignant Ascension",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 11,
+        "sta": 15,
+        "crit": 14,
+        "spell-power": 25
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 279484,
       "name": "Shawl of the Seventh Vision",
       "quality": 4,
