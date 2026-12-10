@@ -180739,6 +180739,29 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278219,
+      "name": "Featherstorm Longbow",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 15,
+      "slot": "ranged",
+      "classId": 2,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {},
+      "effects": [
+        {
+          "trigger": "hit",
+          "text": "Strike your ranged target with a Storm Shot for 85 to 125 Nature damage."
+        }
+      ],
+      "effectCategories": {
+        "hit-damage": null
+      },
+      "conditionalBonuses": []
+    },
+    {
       "id": 278220,
       "name": "Stormwraith's Talon",
       "quality": 4,
@@ -181440,6 +181463,34 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278268,
+      "name": "Girdle of Living Granite",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "int": 15,
+        "haste": 20,
+        "healing": 37,
+        "spell-damage": 12
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increases healing done by up to 18 and damage done by up to 6 for all magical spells and effects while in Mountainous areas."
+        }
+      ],
+      "effectCategories": {
+        "equip-stats": null
+      },
+      "conditionalBonuses": []
+    },
+    {
       "id": 278269,
       "name": "Basaltus' Seal",
       "quality": 4,
@@ -181515,6 +181566,28 @@
         "spi": 14,
         "healing": 57,
         "spell-damage": 19
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278273,
+      "name": "Roostkeeper's Visage",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "str": 21,
+        "sta": 31,
+        "defense": 10,
+        "expertise": 9,
+        "nature-resistance": 10
       },
       "effects": [],
       "effectCategories": {},
@@ -182273,6 +182346,50 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278392,
+      "name": "Grovemender's Cinch",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "int": 18,
+        "sta": 10,
+        "crit": 14,
+        "healing": 40,
+        "spell-damage": 13
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278410,
+      "name": "Spaulders of the King's Hunt",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 14,
+        "int": 14,
+        "spi": 9,
+        "sta": 18,
+        "hit": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278412,
       "name": "Cloak of the Unerring",
       "quality": 4,
@@ -182919,6 +183036,49 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278455,
+      "name": "Footwraps of Serenity",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 17,
+        "sta": 21,
+        "crit": 14,
+        "healing": 20,
+        "spell-damage": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278458,
+      "name": "Bracers of Natural Order",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 8,
+        "str": 15,
+        "int": 11,
+        "sta": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278463,
       "name": "Shriekstep Slippers",
       "quality": 4,
@@ -183077,6 +183237,26 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278499,
+      "name": "Kindred Bands",
+      "quality": 4,
+      "itemLevel": 75,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 19,
+        "int": 16,
+        "sta": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278500,
       "name": "Convergence Plate",
       "quality": 4,
@@ -183176,6 +183356,34 @@
       ],
       "effectCategories": {
         "equip-cc-resistance": 10.0
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278506,
+      "name": "Ring of Root and Star",
+      "quality": 4,
+      "itemLevel": 75,
+      "requiredLevel": 60,
+      "inventoryType": 11,
+      "slot": "finger",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 7,
+        "str": 11,
+        "sta": 15,
+        "defense": 4
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "When struck in combat you inflict 3 Nature and 3 Arcane damage to the attacker."
+        }
+      ],
+      "effectCategories": {
+        "struck-damage": null
       },
       "conditionalBonuses": []
     },
@@ -194549,6 +194757,31 @@
       },
       "effects": [],
       "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 284042,
+      "name": "Eluvi'tor",
+      "quality": 4,
+      "itemLevel": 52,
+      "requiredLevel": 55,
+      "inventoryType": 21,
+      "slot": "main-hand",
+      "classId": 2,
+      "subclassId": 7,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 8
+      },
+      "effects": [
+        {
+          "trigger": "use",
+          "text": "Invoke the will of the Shen'dorei, increasing Spirit by 25 and allowing 100% of total Health regeneration to work during combat for 20 sec. (3 Min Cooldown)"
+        }
+      ],
+      "effectCategories": {
+        "use-stats": null
+      },
       "conditionalBonuses": []
     },
     {
