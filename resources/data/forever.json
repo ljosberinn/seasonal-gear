@@ -177475,6 +177475,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278430,
+      "name": "Rothide Handguards",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 14,
+        "sta": 18,
+        "healing": 37,
+        "spell-damage": 12,
+        "shadow-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278431,
       "name": "Pauldrons of the Hollow God",
       "quality": 4,
