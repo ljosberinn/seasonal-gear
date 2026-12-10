@@ -189673,6 +189673,38 @@
       ]
     },
     {
+      "id": 280207,
+      "name": "Amalgamation Splitter",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 13,
+      "slot": "one-hand",
+      "classId": 2,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 13,
+        "sta": 9
+      },
+      "effects": [
+        {
+          "trigger": "hit",
+          "text": "Split the target in two, inflicting 70 Shadow damage over 5 sec. Deals 3 times as much damage if applied while in front of the target."
+        }
+      ],
+      "effectCategories": {
+        "hit-dot": null
+      },
+      "conditionalBonuses": [
+        {
+          "kind": "area",
+          "condition": "Front of the target",
+          "multiplier": 3.0
+        }
+      ]
+    },
+    {
       "id": 280209,
       "name": "Gloves of Stolen Divinity",
       "quality": 4,
