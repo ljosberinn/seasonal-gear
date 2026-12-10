@@ -182581,6 +182581,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278411,
+      "name": "Legplates of Predatory Instinct",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 23,
+        "int": 15,
+        "sta": 21,
+        "hit": 14,
+        "spell-power": 13
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278412,
       "name": "Cloak of the Unerring",
       "quality": 4,
@@ -189694,6 +189716,28 @@
         "str": 20,
         "sta": 20,
         "spell-power": 22
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280211,
+      "name": "Bracers of Borrowed Power",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 8,
+        "str": 15,
+        "int": 8,
+        "sta": 11,
+        "holy-damage": 11
       },
       "effects": [],
       "effectCategories": {},
