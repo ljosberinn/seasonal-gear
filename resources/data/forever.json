@@ -181480,6 +181480,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278272,
+      "name": "Belt of Restorative Gales",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 14,
+        "spi": 14,
+        "healing": 57,
+        "spell-damage": 19
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278274,
       "name": "Summitrider Footpads",
       "quality": 4,
@@ -182039,6 +182060,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278317,
+      "name": "Shroud of Vitality",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 16,
+      "slot": "back",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 7,
+        "spi": 14,
+        "sta": 8,
+        "healing": 35,
+        "spell-damage": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278318,
       "name": "Headdress of Enduring Faith",
       "quality": 4,
@@ -182076,6 +182119,28 @@
         "sta": 27,
         "crit": 14,
         "frost-resistance": 17
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278321,
+      "name": "Snowdrift Bindings",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "int": 12,
+        "sta": 18,
+        "crit": 7,
+        "healing": 18,
+        "spell-damage": 6
       },
       "effects": [],
       "effectCategories": {},
