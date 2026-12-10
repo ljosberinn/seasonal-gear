@@ -183557,6 +183557,46 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278486,
+      "name": "Mortal King Legguards",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 14,
+        "str": 25,
+        "sta": 24,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278487,
+      "name": "Wild God's Favor",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 12,
+      "slot": "trinket",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "nature-resistance": 20,
+        "attack-power-versus-beasts": 81
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278496,
       "name": "Starbreaker Gauntlets",
       "quality": 4,
@@ -189149,6 +189189,27 @@
           "multiplier": 3.0
         }
       ]
+    },
+    {
+      "id": 280210,
+      "name": "Ritualforged Breastplate",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 19,
+        "str": 20,
+        "sta": 20,
+        "spell-power": 22
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
     },
     {
       "id": 280310,
