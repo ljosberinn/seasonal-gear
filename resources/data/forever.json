@@ -183535,6 +183535,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278497,
+      "name": "Cord of Ancient Burden",
+      "quality": 4,
+      "itemLevel": 75,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 15,
+        "str": 7,
+        "sta": 26,
+        "defense": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278499,
       "name": "Kindred Bands",
       "quality": 4,
@@ -186106,6 +186127,26 @@
         "sta": 11,
         "crit": 14,
         "spell-power": 16
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 279495,
+      "name": "Leggings of Overwhelming Power",
+      "quality": 4,
+      "itemLevel": 75,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 18,
+        "sta": 15,
+        "shadow-damage": 54
       },
       "effects": [],
       "effectCategories": {},
