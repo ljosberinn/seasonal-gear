@@ -183534,6 +183534,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278459,
+      "name": "Direclaw Greaves",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 24,
+        "int": 8,
+        "crit": 14,
+        "holy-damage": 20
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278461,
       "name": "Secare'alas, Edge of Shattering Skies",
       "quality": 4,
