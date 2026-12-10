@@ -3,7 +3,7 @@ use laravel::foundation::ApplicationBuilder;
 use laravel::http::layer;
 use tower_http::compression::CompressionLayer;
 
-use crate::http::middleware::{cache_static_files, collapse_html_whitespace};
+use crate::http::middleware::{block_crawlers, cache_static_files, collapse_html_whitespace};
 use crate::{routes, view};
 
 pub fn configure() -> ApplicationBuilder {
@@ -29,6 +29,7 @@ pub fn configure() -> ApplicationBuilder {
             // No CDN sits in front of Cloud Run to compress for us. First, so it compresses the
             // body the other middleware produce.
             middleware.append(layer(CompressionLayer::new()));
+            middleware.append(block_crawlers);
             middleware.append(cache_static_files);
             middleware.append(collapse_html_whitespace);
         })
