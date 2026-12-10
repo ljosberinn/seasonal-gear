@@ -183639,6 +183639,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278498,
+      "name": "Astraea's Promise",
+      "quality": 4,
+      "itemLevel": 75,
+      "requiredLevel": 60,
+      "inventoryType": 11,
+      "slot": "finger",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 19,
+        "sta": 10,
+        "healing": 40,
+        "spell-damage": 13
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278499,
       "name": "Kindred Bands",
       "quality": 4,
@@ -183759,6 +183780,27 @@
       "effectCategories": {
         "equip-cc-resistance": 10.0
       },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278505,
+      "name": "Shackles of Lost Sisters",
+      "quality": 4,
+      "itemLevel": 75,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 13,
+        "sta": 15,
+        "healing": 42,
+        "spell-damage": 14
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": []
     },
     {
