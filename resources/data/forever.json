@@ -180779,6 +180779,58 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278223,
+      "name": "Fang of the Forlorn",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 21,
+      "slot": "main-hand",
+      "classId": 2,
+      "subclassId": 15,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 12,
+        "sta": 13
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increases healing done by up to 18 and damage done by up to 6 for all magical spells and effects while in Snowy areas."
+        }
+      ],
+      "effectCategories": {
+        "equip-stats": null
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278224,
+      "name": "Yjn'raathma, Sword of the Still Wind",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 13,
+      "slot": "one-hand",
+      "classId": 2,
+      "subclassId": 7,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 10,
+        "sta": 8
+      },
+      "effects": [
+        {
+          "trigger": "hit",
+          "text": "Blasts a target for 84 Frost damage. In Snowy areas, also deals an additional 1 to 167 Fire damage."
+        }
+      ],
+      "effectCategories": {
+        "hit-damage": null
+      },
+      "conditionalBonuses": []
+    },
+    {
       "id": 278226,
       "name": "Wand of Forgotten Wails",
       "quality": 4,
@@ -181449,6 +181501,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278275,
+      "name": "Cuirass of the Broken Oath",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 26,
+        "int": 16,
+        "sta": 24,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278277,
       "name": "Huntmaster's Gauntlets",
       "quality": 4,
@@ -181465,6 +181538,92 @@
         "int": 11,
         "sta": 15,
         "spell-power": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278280,
+      "name": "Tempestwing Circlet",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 27,
+        "sta": 20,
+        "crit": 21,
+        "spell-power": 9
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278294,
+      "name": "Dusksong Dungarees",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 26,
+        "sta": 20,
+        "crit": 14,
+        "shadow-resistance": 17
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278296,
+      "name": "Aerieguard Breastplate",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "int": 31,
+        "spi": 17,
+        "sta": 22,
+        "healing": 22,
+        "spell-damage": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278297,
+      "name": "Thundercrest Pauldrons",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 10,
+        "str": 24,
+        "sta": 16,
+        "defense": 7,
+        "hit": 10
       },
       "effects": [],
       "effectCategories": {},
@@ -181675,6 +181834,27 @@
         "healing": 31,
         "spell-damage": 10,
         "mp5": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278307,
+      "name": "Starshaper Vestments",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 31,
+        "sta": 21,
+        "crit": 14,
+        "spell-power": 18
       },
       "effects": [],
       "effectCategories": {},
@@ -182547,6 +182727,50 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278451,
+      "name": "Crown of Vigilance",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "int": 27,
+        "spi": 17,
+        "sta": 19,
+        "healing": 35,
+        "spell-damage": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278453,
+      "name": "Whisperchain Amulet",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 2,
+      "slot": "neck",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 10,
+        "crit": 14,
+        "healing": 20,
+        "spell-damage": 7,
+        "shadow-resistance": 13
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278463,
       "name": "Shriekstep Slippers",
       "quality": 4,
@@ -183089,6 +183313,50 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278541,
+      "name": "Vest of Unshackled Beasts",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 25,
+        "sta": 23,
+        "spell-power": 18,
+        "spell-penetration": 5,
+        "spell-damage-versus-humanoids": 11
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278542,
+      "name": "Dreamsap Wristguards",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 10,
+        "spi": 11,
+        "sta": 7,
+        "hit": 10,
+        "spell-power": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278544,
       "name": "Wildfang Chainmail",
       "quality": 4,
@@ -183134,6 +183402,29 @@
       "effectCategories": {
         "equip-stats": null
       },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278547,
+      "name": "Nighthunt Signet",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 11,
+      "slot": "finger",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 9,
+        "str": 9,
+        "int": 12,
+        "sta": 10,
+        "spell-power": 6,
+        "spell-penetration": 2
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": []
     },
     {
@@ -183495,6 +183786,27 @@
         "healing": 26,
         "spell-damage": 9,
         "mp5": 4
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278658,
+      "name": "Crystalline Rampart",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 14,
+      "slot": "off-hand",
+      "classId": 4,
+      "subclassId": 6,
+      "allowableClass": -1,
+      "stats": {
+        "int": 11,
+        "sta": 14,
+        "hit": 5,
+        "spell-power": 18
       },
       "effects": [],
       "effectCategories": {},
@@ -185056,6 +185368,28 @@
         "sta": 15,
         "healing": 66,
         "spell-damage": 22
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 279497,
+      "name": "Warbelt of the Wildlord",
+      "quality": 4,
+      "itemLevel": 75,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 12,
+        "str": 26,
+        "int": 8,
+        "sta": 18,
+        "spell-power": 9
       },
       "effects": [],
       "effectCategories": {},
