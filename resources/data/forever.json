@@ -183423,6 +183423,26 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278454,
+      "name": "Astralthorn Dagger",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 21,
+      "slot": "main-hand",
+      "classId": 2,
+      "subclassId": 15,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 6,
+        "spell-penetration": 5,
+        "spell-damage-versus-elementals": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278455,
       "name": "Footwraps of Serenity",
       "quality": 4,
