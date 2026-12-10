@@ -182474,6 +182474,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278407,
+      "name": "Gloves of Flourishing Grace",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 13,
+        "sta": 23,
+        "crit": 14,
+        "healing": 26,
+        "spell-damage": 9
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278408,
       "name": "Chaps of Faded Reverie",
       "quality": 4,
@@ -183291,6 +183313,27 @@
         "crit": 14,
         "healing": 20,
         "spell-damage": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278457,
+      "name": "Starsong Circlet",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 16,
+        "sta": 25,
+        "spell-power": 28,
+        "spell-penetration": 5
       },
       "effects": [],
       "effectCategories": {},
