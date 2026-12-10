@@ -78,10 +78,10 @@ fn standing_name(standing: u8) -> &'static str {
     STANDINGS.get(usize::from(standing)).copied().unwrap_or_default()
 }
 
-/// What the item's source column shows.
+/// What the item's source column shows; ranks leave out their titles to keep the column narrow.
 pub fn label(item: &Item) -> Option<String> {
     item.honor_rank
-        .map(honor_rank_label)
+        .map(|rank| format!("PvP - Rank {rank}"))
         .or_else(|| {
             item.reputation
                 .as_ref()

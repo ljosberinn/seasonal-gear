@@ -254,7 +254,7 @@ async fn source_column_shows_only_in_tables_with_a_source(app: Application) {
         "Plain Hood",
         ">Legs</h2>",
         ">Source</th>",
-        "Rank 12 - Marshal / General",
+        "PvP - Rank 12",
         ">Feet</h2>",
         "The League of Arathor - Revered",
         "Leatherworking",
