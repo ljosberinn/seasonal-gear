@@ -182411,6 +182411,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278393,
+      "name": "Primeval Beast Girdle",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "int": 10,
+        "sta": 17,
+        "defense": 7,
+        "holy-damage": 34
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278394,
       "name": "Drake Root Pauldrons",
       "quality": 4,
@@ -182511,6 +182532,27 @@
         "healing": 62,
         "spell-damage": 21,
         "mp5": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278409,
+      "name": "Ashleaf Treads",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "str": 15,
+        "sta": 25,
+        "defense": 7,
+        "hit": 11
       },
       "effects": [],
       "effectCategories": {},
@@ -183110,6 +183152,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278443,
+      "name": "Leggings of Ancient Council",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "int": 14,
+        "sta": 24,
+        "crit": 21,
+        "spell-power": 23
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278444,
       "name": "Boots of Emerald Lightning",
       "quality": 4,
@@ -183167,6 +183230,27 @@
         "sta": 15,
         "defense": 7,
         "expertise": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278447,
+      "name": "Sacred Glade Talwar",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 13,
+      "slot": "one-hand",
+      "classId": 2,
+      "subclassId": 7,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 9,
+        "str": 8,
+        "sta": 5,
+        "swords": 1
       },
       "effects": [],
       "effectCategories": {},
@@ -183337,6 +183421,33 @@
       },
       "effects": [],
       "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278456,
+      "name": "Rootbinder's Boots",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 10,
+        "spi": 10,
+        "sta": 20
+      },
+      "effects": [
+        {
+          "trigger": "use",
+          "text": "Call upon nature's protection for 10 sec. The first enemy to strike you with a melee attack becomes Rooted for 10 sec. (6 Min Cooldown)"
+        }
+      ],
+      "effectCategories": {
+        "use-other": null
+      },
       "conditionalBonuses": []
     },
     {
@@ -183594,6 +183705,34 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278477,
+      "name": "Sorlandris, Branch of a Thousand Shapes",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 10,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 24,
+        "str": 15,
+        "int": 15,
+        "sta": 18
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increased Feral Combat +1."
+        }
+      ],
+      "effectCategories": {
+        "equip-skill": 1.0
+      },
+      "conditionalBonuses": []
+    },
+    {
       "id": 278480,
       "name": "Foreststalker Treads",
       "quality": 4,
@@ -183618,6 +183757,27 @@
       "effectCategories": {
         "equip-stealth": 1.0
       },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278481,
+      "name": "Final Bloom Spaulders",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 19,
+        "healing": 53,
+        "spell-damage": 18,
+        "mp5": 4
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": []
     },
     {
@@ -184082,6 +184242,28 @@
         "spi": 10,
         "sta": 17,
         "spell-power": 26
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278522,
+      "name": "Footpads of the Sisterhood",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 11,
+        "spi": 21,
+        "sta": 15,
+        "healing": 33,
+        "spell-damage": 11
       },
       "effects": [],
       "effectCategories": {},
@@ -186185,6 +186367,33 @@
       },
       "effects": [],
       "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 279488,
+      "name": "Nightsaber Leggings",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 27,
+        "sta": 28,
+        "hit": 10
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increases your effective stealth level by 1. This effect is doubled at Night."
+        }
+      ],
+      "effectCategories": {
+        "equip-stealth": 1.0
+      },
       "conditionalBonuses": []
     },
     {
@@ -189315,6 +189524,34 @@
       },
       "effects": [],
       "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280213,
+      "name": "Darkened Apotheosis Signet",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 11,
+      "slot": "finger",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "int": 8,
+        "sta": 9,
+        "healing": 37,
+        "spell-damage": 12
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Reduces the hit chance of Fear effects against you by 5%."
+        }
+      ],
+      "effectCategories": {
+        "equip-cc-resistance": 5.0
+      },
       "conditionalBonuses": []
     },
     {
@@ -203525,6 +203762,25 @@
       "allowableClass": -1,
       "stats": {
         "str": 6
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 291869,
+      "name": "Wild God's Blessing",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 12,
+      "slot": "trinket",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "nature-resistance": 20,
+        "spell-damage-versus-beasts": 47
       },
       "effects": [],
       "effectCategories": {},
