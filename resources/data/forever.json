@@ -182125,6 +182125,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278314,
+      "name": "Chain of the Dark Elder",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 19,
+        "str": 27,
+        "int": 17,
+        "spell-power": 19
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278315,
       "name": "Helm of the Unbreakable",
       "quality": 4,
@@ -182362,6 +182383,69 @@
         "crit": 14,
         "healing": 40,
         "spell-damage": 13
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278394,
+      "name": "Drake Root Pauldrons",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 15,
+        "str": 18,
+        "sta": 15,
+        "parry": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278395,
+      "name": "Band of the Bound Wyrm",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 11,
+      "slot": "finger",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 15,
+        "hit": 12,
+        "spell-power": 14,
+        "spell-damage-versus-demons": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278405,
+      "name": "Despair's End",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 23,
+      "slot": "off-hand",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "int": 13,
+        "sta": 14,
+        "healing": 33,
+        "spell-damage": 11
       },
       "effects": [],
       "effectCategories": {},
@@ -182693,6 +182777,26 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278429,
+      "name": "Dreambound Husk",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "str": 31,
+        "sta": 25,
+        "defense": 11
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278430,
       "name": "Rothide Handguards",
       "quality": 4,
@@ -182898,6 +183002,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278441,
+      "name": "Dreamless Sky Epaulets",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 18,
+        "sta": 13,
+        "hit": 10,
+        "spell-power": 20
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278442,
       "name": "Sunken Spaulders",
       "quality": 4,
@@ -182920,6 +183045,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278444,
+      "name": "Boots of Emerald Lightning",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 21,
+        "int": 15,
+        "sta": 15,
+        "hit": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278445,
       "name": "Vambraces of Bound Spirit",
       "quality": 4,
@@ -182935,6 +183081,28 @@
         "sta": 18,
         "defense": 4,
         "parry": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278448,
+      "name": "Lucid Slumber Leggings",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 17,
+        "spi": 27,
+        "sta": 19,
+        "healing": 35,
+        "spell-damage": 12
       },
       "effects": [],
       "effectCategories": {},
@@ -183014,6 +183182,34 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278452,
+      "name": "Warplate of Burden",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 20,
+        "str": 30,
+        "spi": 15,
+        "crit": 14
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increases Strength by 8 while carrying a full inventory."
+        }
+      ],
+      "effectCategories": {
+        "equip-other": null
+      },
+      "conditionalBonuses": []
+    },
+    {
       "id": 278453,
       "name": "Whisperchain Amulet",
       "quality": 4,
@@ -183079,6 +183275,43 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278461,
+      "name": "Secare'alas, Edge of Shattering Skies",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 13,
+      "slot": "one-hand",
+      "classId": 2,
+      "subclassId": 15,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 8,
+        "hit": 10
+      },
+      "effects": [
+        {
+          "trigger": "hit",
+          "text": "Deal 51 to 71 Nature damage to the target. Deals 3 times as much damage to Dragonkin and Winged enemies."
+        }
+      ],
+      "effectCategories": {
+        "hit-damage": null
+      },
+      "conditionalBonuses": [
+        {
+          "kind": "target",
+          "condition": "Dragonkin",
+          "multiplier": 3.0
+        },
+        {
+          "kind": "target",
+          "condition": "Winged",
+          "multiplier": 3.0
+        }
+      ]
+    },
+    {
       "id": 278463,
       "name": "Shriekstep Slippers",
       "quality": 4,
@@ -183093,6 +183326,28 @@
         "spi": 18,
         "hit": 12,
         "shadow-damage": 34
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278464,
+      "name": "Gloves of Bitter Service",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "str": 18,
+        "spi": 8,
+        "sta": 14,
+        "defense": 9,
+        "hit": 10
       },
       "effects": [],
       "effectCategories": {},
@@ -183141,6 +183396,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278473,
+      "name": "Sky-Shorn Bracers",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 14,
+        "int": 12,
+        "sta": 13,
+        "attack-power-versus-dragonkin": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278474,
       "name": "Legplates of Mourning",
       "quality": 4,
@@ -183157,6 +183433,28 @@
         "healing": 31,
         "spell-damage": 10,
         "mp5": 8
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278475,
+      "name": "Gorget of Remorse",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 2,
+      "slot": "neck",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "str": 16,
+        "spi": 5,
+        "sta": 13,
+        "hit": 5,
+        "expertise": 5
       },
       "effects": [],
       "effectCategories": {},
@@ -183385,6 +183683,27 @@
       "effectCategories": {
         "struck-damage": null
       },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278507,
+      "name": "Dream Prison Shackles",
+      "quality": 4,
+      "itemLevel": 75,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 17,
+        "defense": 5,
+        "hit": 9,
+        "spell-power": 20
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": []
     },
     {
@@ -185674,6 +185993,27 @@
         "sta": 17,
         "spell-power": 18,
         "spell-penetration": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 279490,
+      "name": "Vanguard Greathelm",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "int": 10,
+        "sta": 32,
+        "defense": 7,
+        "spell-power": 28
       },
       "effects": [],
       "effectCategories": {},
