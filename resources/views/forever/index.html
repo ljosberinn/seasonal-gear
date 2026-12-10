@@ -36,6 +36,7 @@
             {% endcall %}
 
             {% for name, label, active, any_count, groups in [
+                ("source", "Source", source_active, any_source_count, source_groups),
                 ("effect", "Effect", effect_active, any_effect_count, effect_groups),
                 ("bonus", "Conditional Bonus", bonus_active, any_bonus_count, bonus_groups),
             ] %}
@@ -105,6 +106,9 @@
                             {% if section.shows_type %}
                                 {{ table.sortable_th("Type", sort_headers.type, "w-28") }}
                             {% endif %}
+                            {% if section.shows_source %}
+                                <th class="w-64 px-3 py-2">Source</th>
+                            {% endif %}
                             {{ table.sortable_th("Item Level", sort_headers.item_level, "w-24 text-right") }}
                             {{ table.sortable_th("Req. Level", sort_headers.required_level, "w-24 text-right") }}
                             <th class="px-3 py-2">Stats</th>
@@ -121,6 +125,9 @@
                                 </td>
                                 {% if section.shows_type %}
                                     <td class="px-3 py-2 whitespace-nowrap max-sm:p-0 max-sm:empty:hidden">{{ row.type_label }}</td>
+                                {% endif %}
+                                {% if section.shows_source %}
+                                    <td class="px-3 py-2 max-sm:p-0 max-sm:empty:hidden">{% if row.source %}{{ row.source }}{% endif %}</td>
                                 {% endif %}
                                 <td class="px-3 py-2 text-right tabular-nums max-sm:p-0"><span class="text-gray-500 sm:hidden dark:text-gray-400">Item Level</span> {{ row.item_level }}</td>
                                 <td class="px-3 py-2 text-right tabular-nums max-sm:p-0"><span class="text-gray-500 sm:hidden dark:text-gray-400">Req. Level</span> {{ row.required_level }}</td>

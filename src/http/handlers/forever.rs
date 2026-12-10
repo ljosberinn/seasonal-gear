@@ -8,7 +8,7 @@ use serde::Serialize;
 use super::gear::unique;
 use crate::gear::forever::{
     FOREVER_CLASSES, ForeverCatalog, ForeverClass, ForeverCounts, ForeverFilter, ForeverStat, GROUPS, Item, MAX_LEVEL,
-    OptionGroup, PRIMARY_GROUPS, Threshold,
+    OptionGroup, PRIMARY_GROUPS, Threshold, source_label,
 };
 use crate::gear::{Preview, Slot, plural};
 use crate::http::query::Query;
@@ -62,6 +62,10 @@ fn filter(catalog: &ForeverCatalog, query: &Query) -> ForeverFilter {
             .value("bonus")
             .filter(|option| catalog.has_bonus_option(option))
             .map(Threshold::parse),
+        source: query
+            .value("source")
+            .filter(|option| catalog.has_source_option(option))
+            .map(str::to_owned),
         sort: sort::parse(query),
     }
 }
@@ -97,6 +101,9 @@ struct Page {
     any_slot_count: u32,
     slot_active: bool,
     slots: Vec<SelectOption>,
+    any_source_count: u32,
+    source_active: bool,
+    source_groups: Vec<SelectGroup>,
     any_effect_count: u32,
     effect_active: bool,
     effect_groups: Vec<SelectGroup>,
@@ -183,6 +190,7 @@ struct StatChip {
 struct Section {
     label: &'static str,
     shows_type: bool,
+    shows_source: bool,
     rows: Vec<Row>,
 }
 
@@ -192,6 +200,7 @@ struct Row {
     name: String,
     name_class: String,
     type_label: &'static str,
+    source: Option<String>,
     item_level: u32,
     required_level: String,
     stats: Vec<StatText>,
@@ -264,12 +273,23 @@ impl Page {
                     indented: false,
                 })
                 .collect(),
+            any_source_count: counts.any_source,
+            source_active: filter.source.is_some(),
+            source_groups: select_groups(catalog.source_options(), &counts.sources, filter.source.as_deref()),
             any_effect_count: counts.any_effect,
             effect_active: filter.effect.is_some(),
-            effect_groups: select_groups(catalog.effect_options(), &counts.effects, filter.effect.as_ref()),
+            effect_groups: select_groups(
+                catalog.effect_options(),
+                &counts.effects,
+                filter.effect.as_ref().map(|picked| picked.option.as_str()),
+            ),
             any_bonus_count: counts.any_bonus,
             bonus_active: filter.bonus.is_some(),
-            bonus_groups: select_groups(catalog.bonus_options(), &counts.bonuses, filter.bonus.as_ref()),
+            bonus_groups: select_groups(
+                catalog.bonus_options(),
+                &counts.bonuses,
+                filter.bonus.as_ref().map(|picked| picked.option.as_str()),
+            ),
             ranges: [
                 Range {
                     legend: "Required Level",
@@ -350,7 +370,7 @@ fn class_options(filter: &ForeverFilter, query: &Query, path: &str) -> Vec<Class
 fn select_groups(
     groups: &[OptionGroup],
     counts: &std::collections::HashMap<String, u32>,
-    picked: Option<&Threshold>,
+    picked: Option<&str>,
 ) -> Vec<SelectGroup> {
     groups
         .iter()
@@ -363,7 +383,7 @@ fn select_groups(
                     value: option.value.clone(),
                     label: option.label.clone(),
                     count: counts.get(&option.value).copied().unwrap_or_default(),
-                    selected: picked.is_some_and(|picked| picked.option == option.value),
+                    selected: picked == Some(option.value.as_str()),
                     indented: option.value.contains(':'),
                 })
                 .collect(),
@@ -404,6 +424,7 @@ fn sections(items: &[&Item], filter: &ForeverFilter, catalog: &ForeverCatalog) -
             _ => sections.push(Section {
                 label: item.slot.label(),
                 shows_type: false,
+                shows_source: false,
                 rows: vec![row],
             }),
         }
@@ -411,6 +432,7 @@ fn sections(items: &[&Item], filter: &ForeverFilter, catalog: &ForeverCatalog) -
 
     for section in &mut sections {
         section.shows_type = section.rows.iter().any(|row| !row.type_label.is_empty());
+        section.shows_source = section.rows.iter().any(|row| row.source.is_some());
     }
 
     sections
@@ -430,6 +452,7 @@ fn row(item: &Item, filter: &ForeverFilter, catalog: &ForeverCatalog) -> Row {
         name: item.name.clone(),
         name_class: format!("font-medium group-hover:underline{quality}"),
         type_label: item.type_label(),
+        source: source_label(item),
         item_level: item.item_level,
         required_level: match item.required_level {
             0 => "—".to_owned(),

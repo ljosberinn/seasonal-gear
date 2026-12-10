@@ -11,6 +11,19 @@ pub type Item<'a> = (i64, &'a str, i64, i64, i64, i64, i64, i64, i64, &'a [(i64,
 /// An item effect: item ID, trigger type, spell ID and cooldown in milliseconds.
 pub type ItemEffect = (i64, i64, i64, i64);
 
+/// What the import reads an item's source from.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Sources<'a> {
+    /// Item ID, `RequiredPVPRank`, `MinFactionID` and `MinReputation`.
+    pub requirements: &'a [(i64, i64, i64, i64)],
+    /// ID, name and parent faction ID.
+    pub factions: &'a [(i64, &'a str, i64)],
+    /// ID, display name and category ID.
+    pub skill_lines: &'a [(i64, &'a str, i64)],
+    /// Spell ID and skill line ID.
+    pub recipes: &'a [(i64, i64)],
+}
+
 #[derive(Clone, Debug, Default)]
 pub struct Spell {
     pub id: i64,
@@ -34,6 +47,8 @@ pub struct SpellEffect {
     pub aura: i64,
     pub trigger_spell: i64,
     pub targets: (i64, i64),
+    /// The item a create item effect (24) makes.
+    pub item_type: i64,
 }
 
 pub fn points(points: f64) -> SpellEffect {
@@ -45,6 +60,7 @@ pub fn points(points: f64) -> SpellEffect {
         aura: 0,
         trigger_spell: 0,
         targets: (1, 0),
+        item_type: 0,
     }
 }
 
@@ -76,6 +92,16 @@ impl Exports {
     }
 
     pub fn write(&self, items: &[Item<'_>], effects: &[ItemEffect], spells: &[Spell]) {
+        self.write_with_sources(items, effects, spells, Sources::default());
+    }
+
+    pub fn write_with_sources(
+        &self,
+        items: &[Item<'_>],
+        effects: &[ItemEffect],
+        spells: &[Spell],
+        sources: Sources<'_>,
+    ) {
         let mut sparse_header: Vec<String> = [
             "ID",
             "Display_lang",
@@ -84,6 +110,9 @@ impl Exports {
             "RequiredLevel",
             "InventoryType",
             "AllowableClass",
+            "RequiredPVPRank",
+            "MinFactionID",
+            "MinReputation",
         ]
         .map(String::from)
         .to_vec();
@@ -100,6 +129,12 @@ impl Exports {
             items
         {
             item_rows.push(strings([id, class, subclass]));
+            let (_, rank, faction, standing) = sources
+                .requirements
+                .iter()
+                .copied()
+                .find(|(item, ..)| item == id)
+                .unwrap_or_default();
             let mut row = vec![
                 id.to_string(),
                 (*name).to_owned(),
@@ -108,6 +143,9 @@ impl Exports {
                 required_level.to_string(),
                 inventory_type.to_string(),
                 allowable_class.to_string(),
+                rank.to_string(),
+                faction.to_string(),
+                standing.to_string(),
             ];
 
             for index in 0..10 {
@@ -141,6 +179,7 @@ impl Exports {
         );
         self.write_effects(effects);
         self.write_spells(spells);
+        self.write_sources(sources);
 
         std::fs::write(
             Db2Directory::game_table_path(&self.directory, "combat_ratings_by_level"),
@@ -174,6 +213,28 @@ impl Exports {
         self.csv("ItemXItemEffect", &link_rows);
     }
 
+    fn write_sources(&self, sources: Sources<'_>) {
+        let mut faction_rows = vec![strings(["ID", "Name_lang", "ParentFactionID"])];
+        let mut skill_line_rows = vec![strings(["ID", "DisplayName_lang", "CategoryID"])];
+        let mut recipe_rows = vec![strings(["ID", "SkillLine", "Spell"])];
+
+        for (id, name, parent) in sources.factions {
+            faction_rows.push(vec![id.to_string(), (*name).to_owned(), parent.to_string()]);
+        }
+
+        for (id, name, category) in sources.skill_lines {
+            skill_line_rows.push(vec![id.to_string(), (*name).to_owned(), category.to_string()]);
+        }
+
+        for (index, (spell, skill_line)) in (1_i64..).zip(sources.recipes) {
+            recipe_rows.push(strings([index, *skill_line, *spell]));
+        }
+
+        self.csv("Faction", &faction_rows);
+        self.csv("SkillLine", &skill_line_rows);
+        self.csv("SkillLineAbility", &recipe_rows);
+    }
+
     fn write_spells(&self, spells: &[Spell]) {
         let mut spell_rows = vec![strings(["ID", "Description_lang"])];
         let mut effect_rows = vec![strings([
@@ -183,6 +244,7 @@ impl Exports {
             "Effect",
             "EffectAura",
             "EffectTriggerSpell",
+            "EffectItemType",
             "EffectAuraPeriod",
             "EffectChainAmplitude",
             "EffectChainTargets",
@@ -229,6 +291,7 @@ impl Exports {
                     effect.effect.to_string(),
                     effect.aura.to_string(),
                     effect.trigger_spell.to_string(),
+                    effect.item_type.to_string(),
                     effect.period.to_string(),
                     "1".to_owned(),
                     "0".to_owned(),
