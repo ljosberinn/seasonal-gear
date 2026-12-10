@@ -181567,6 +181567,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278303,
+      "name": "Shattering Star Girdle",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 16,
+        "sta": 24,
+        "hit": 5,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278304,
       "name": "Prism of Duality",
       "quality": 4,
@@ -181633,6 +181654,26 @@
         "healing": 31,
         "spell-damage": 10,
         "mp5": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278308,
+      "name": "Moonsplitter Cord",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 24,
+        "crit": 14,
+        "spell-penetration": 6
       },
       "effects": [],
       "effectCategories": {},
@@ -181741,6 +181782,56 @@
         "healing": 24,
         "spell-damage": 8,
         "frost-resistance": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278316,
+      "name": "Froststride Sabatons",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "int": 15,
+        "sta": 21,
+        "healing": 29,
+        "spell-damage": 10
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Movement speed increased by 3% in Snowy areas."
+        }
+      ],
+      "effectCategories": {
+        "equip-run-speed": 3.0
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278318,
+      "name": "Headdress of Enduring Faith",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 15,
+        "spi": 29,
+        "sta": 22,
+        "healing": 31,
+        "spell-damage": 10
       },
       "effects": [],
       "effectCategories": {},
@@ -182837,6 +182928,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278526,
+      "name": "Pauldrons of Zin-Azshari",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 21,
+        "int": 13,
+        "sta": 13,
+        "spell-power": 18
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278538,
       "name": "Oath of Elune",
       "quality": 4,
@@ -183514,6 +183626,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278669,
+      "name": "Blackmaw Chopper",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 31,
+        "int": 14,
+        "sta": 22,
+        "hit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278914,
       "name": "Crystalheart Skullcap",
       "quality": 4,
@@ -183626,6 +183759,27 @@
         "str": 16,
         "expertise": 10,
         "spell-power": 19
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278927,
+      "name": "Purified Loop",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 11,
+      "slot": "finger",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "int": 8,
+        "sta": 13,
+        "defense": 6,
+        "holy-damage": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -183923,6 +184077,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278947,
+      "name": "Hands of the Ancestors",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 16,
+        "spi": 16,
+        "healing": 53,
+        "spell-damage": 18
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278958,
       "name": "Greatbear Legguards",
       "quality": 4,
@@ -183939,6 +184114,26 @@
         "sta": 27,
         "defense": 10,
         "expertise": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278959,
+      "name": "Skyhowl Spaulder",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "int": 16,
+        "spell-power": 28,
+        "spell-penetration": 5
       },
       "effects": [],
       "effectCategories": {},
@@ -184655,6 +184850,27 @@
         "str": 24,
         "sta": 27,
         "crit": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 279487,
+      "name": "Shoulders of the First Priestess",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 24,
+        "sta": 16,
+        "healing": 35,
+        "spell-damage": 12
       },
       "effects": [],
       "effectCategories": {},
@@ -188201,6 +188417,274 @@
         "agi": 27,
         "sta": 20,
         "hit": 15,
+        "crit": 14,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280882,
+      "name": "Demonheart Spaulders",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 13,
+        "sta": 14,
+        "hit": 10,
+        "crit": 14,
+        "spell-power": 14,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280883,
+      "name": "Demonheart Robes",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 16,
+        "sta": 21,
+        "hit": 20,
+        "spell-power": 20,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280886,
+      "name": "Demonheart Leggings",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 20,
+        "spi": 11,
+        "sta": 17,
+        "hit": 12,
+        "spell-power": 21,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280887,
+      "name": "Demonheart Skullcap",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 17,
+        "sta": 20,
+        "hit": 11,
+        "spell-power": 21,
+        "spell-penetration": 4,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280888,
+      "name": "Demonheart Gloves",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 15,
+        "sta": 16,
+        "crit": 14,
+        "spell-power": 14,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280889,
+      "name": "Demonheart Boots",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 16,
+        "sta": 21,
+        "spell-power": 18,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280893,
+      "name": "Wildstalker's Gauntlets",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 16,
+        "int": 13,
+        "spi": 8,
+        "sta": 12,
+        "crit": 14,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280894,
+      "name": "Wildstalker's Greaves",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 16,
+        "int": 11,
+        "spi": 13,
+        "sta": 12,
+        "hit": 10,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280895,
+      "name": "Wildstalker's Legguards",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 21,
+        "int": 20,
+        "sta": 19,
+        "crit": 14,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280896,
+      "name": "Wildstalker's Breastplate",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 27,
+        "int": 15,
+        "sta": 20,
+        "crit": 14,
+        "nature-resistance": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280897,
+      "name": "Wildstalker's Spaulders",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 24,
+        "int": 8,
+        "sta": 11,
+        "crit": 14,
+        "nature-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280898,
+      "name": "Wildstalker's Helm",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 21,
+        "int": 19,
+        "sta": 20,
         "crit": 14,
         "nature-resistance": 10
       },
