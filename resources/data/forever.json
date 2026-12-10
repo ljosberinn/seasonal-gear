@@ -180779,6 +180779,26 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278222,
+      "name": "Beastbreaker",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 13,
+      "slot": "one-hand",
+      "classId": 2,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 7,
+        "ap": 18,
+        "attack-power-versus-beasts": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278223,
       "name": "Fang of the Forlorn",
       "quality": 4,
@@ -181601,6 +181621,28 @@
         "sta": 20,
         "crit": 14,
         "shadow-resistance": 17
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278295,
+      "name": "Girdle of Soothing Winds",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "int": 24,
+        "sta": 15,
+        "crit": 14,
+        "healing": 15,
+        "spell-damage": 5
       },
       "effects": [],
       "effectCategories": {},
@@ -183345,6 +183387,27 @@
         "int": 13,
         "sta": 13,
         "spell-power": 18
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278537,
+      "name": "Great-Horn Gauntlets",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 21,
+        "sta": 21,
+        "hit": 10,
+        "attack-power-versus-beasts": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -185477,6 +185540,27 @@
       "effectCategories": {
         "equip-threat-increase": 2.0
       },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 279494,
+      "name": "Vambraces of Echoing Stone",
+      "quality": 4,
+      "itemLevel": 75,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "int": 12,
+        "sta": 11,
+        "crit": 14,
+        "spell-power": 16
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": []
     },
     {
