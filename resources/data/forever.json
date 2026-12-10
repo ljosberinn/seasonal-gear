@@ -182863,6 +182863,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278427,
+      "name": "Worldspine Maul",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 5,
+      "allowableClass": -1,
+      "stats": {
+        "str": 21,
+        "sta": 31,
+        "crit": 14,
+        "spell-power": 17
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278428,
       "name": "Cincture of Possession",
       "quality": 4,
@@ -183730,6 +183751,27 @@
       "effectCategories": {
         "equip-skill": 1.0
       },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278478,
+      "name": "Temerabor, Greatsword of Reckoning",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 8,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 19,
+        "str": 30,
+        "sta": 19,
+        "attack-power-versus-humanoids": 27
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": []
     },
     {
