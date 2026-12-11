@@ -189635,6 +189635,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 280205,
+      "name": "Cloak of Wild Majesty",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 16,
+      "slot": "back",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 10,
+        "sta": 12,
+        "haste": 10,
+        "healing": 31,
+        "spell-damage": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 280206,
       "name": "Abysswalker Greathammer",
       "quality": 4,
