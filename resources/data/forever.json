@@ -183926,6 +183926,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278488,
+      "name": "Thaloruun, Crown of the Wild King",
+      "quality": 4,
+      "itemLevel": 75,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 15,
+        "str": 28,
+        "sta": 20,
+        "crit": 21,
+        "expertise": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278495,
       "name": "King's Covenant",
       "quality": 4,
