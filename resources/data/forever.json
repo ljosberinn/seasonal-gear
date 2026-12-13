@@ -189749,6 +189749,27 @@
       ]
     },
     {
+      "id": 280208,
+      "name": "Bracers of the Unmade King",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 11,
+        "sta": 14,
+        "spell-power": 13,
+        "spell-penetration": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 280209,
       "name": "Gloves of Stolen Divinity",
       "quality": 4,
