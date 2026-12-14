@@ -166722,7 +166722,7 @@
       "inventoryType": 1,
       "slot": "head",
       "classId": 4,
-      "subclassId": 1,
+      "subclassId": 0,
       "allowableClass": -1,
       "stats": {},
       "effects": [
