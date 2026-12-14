@@ -1,5 +1,5 @@
 {
-  "build": "1.60.1.71346",
+  "build": "1.60.1.71427",
   "ratingsPerPercent": {
     "dodge": 12.0,
     "parry": 15.0,
@@ -148949,6 +148949,73 @@
       },
       "effects": [],
       "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 266151,
+      "name": "Twisted Bough of the World Tree",
+      "quality": 4,
+      "itemLevel": 62,
+      "requiredLevel": 60,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 10,
+      "allowableClass": 1104,
+      "stats": {
+        "int": 36,
+        "spi": 15,
+        "sta": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 266152,
+      "name": "Bough of the World Tree",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 10,
+      "allowableClass": 1104,
+      "stats": {
+        "int": 38,
+        "spi": 15,
+        "sta": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 266153,
+      "name": "Taldramir, the Whispering Wood",
+      "quality": 5,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 10,
+      "allowableClass": 1104,
+      "stats": {
+        "int": 38,
+        "spi": 15,
+        "sta": 10
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Your healing spells have a chance to bestow a wisp onto your target which heals them for 720 health over 18 sec. If brought below 20% health, it flourishes to instantly heal for its remaining potential. (10s cooldown)"
+        }
+      ],
+      "effectCategories": {
+        "equip-other": null
+      },
       "conditionalBonuses": []
     },
     {
