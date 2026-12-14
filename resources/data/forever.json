@@ -180820,7 +180820,7 @@
       "effects": [
         {
           "trigger": "hit",
-          "text": "Strike your ranged target with a Storm Shot for 85 to 125 Nature damage."
+          "text": "Strike your ranged target with a Storm Shot for 90 to 134 Nature damage."
         }
       ],
       "effectCategories": {
@@ -183096,7 +183096,7 @@
       "effects": [
         {
           "trigger": "equip",
-          "text": "+36 Attack Power. In Haunted areas, gain an additional 12 Attack Power."
+          "text": "+38 Attack Power. In Haunted areas, gain an additional 12 Attack Power."
         }
       ],
       "effectCategories": {
@@ -183481,7 +183481,7 @@
       "effects": [
         {
           "trigger": "equip",
-          "text": "Increases Strength by 8 while carrying a full inventory."
+          "text": "Increases Strength by 10 while carrying a full inventory."
         }
       ],
       "effectCategories": {
