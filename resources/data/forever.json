@@ -183022,6 +183022,25 @@
       "conditionalBonuses": []
     },
     {
+      "id": 279499,
+      "name": "Paradox Band",
+      "quality": 4,
+      "itemLevel": 75,
+      "requiredLevel": 60,
+      "inventoryType": 11,
+      "slot": "finger",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 10,
+        "arcane-damage": 37
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 279511,
       "name": "Rootsilk Cuffs",
       "quality": 4,
