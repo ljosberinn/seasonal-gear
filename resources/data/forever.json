@@ -459,8 +459,7 @@
       "allowableClass": -1,
       "stats": {
         "crit": 14,
-        "ap": 20,
-        "attack-power-versus-undead": 30
+        "ap": 10
       },
       "effects": [
         {
@@ -533,7 +532,9 @@
       "classId": 2,
       "subclassId": 1,
       "allowableClass": -1,
-      "stats": {},
+      "stats": {
+        "str": 15
+      },
       "effects": [
         {
           "trigger": "hit",
@@ -607,8 +608,9 @@
       "subclassId": 10,
       "allowableClass": -1,
       "stats": {
-        "int": 11,
-        "spi": 11
+        "int": 20,
+        "spi": 10,
+        "hit": 15
       },
       "effects": [],
       "effectCategories": {},
@@ -2177,8 +2179,8 @@
       "subclassId": 0,
       "allowableClass": -1,
       "stats": {
-        "spi": 8,
-        "sta": 14
+        "sta": 15,
+        "hp5": 12
       },
       "effects": [
         {
@@ -9375,6 +9377,24 @@
       "stats": {
         "str": 2,
         "sta": 1
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 3334,
+      "name": "Farmer's Shovel",
+      "quality": 2,
+      "itemLevel": 10,
+      "requiredLevel": 5,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 5,
+      "allowableClass": -1,
+      "stats": {
+        "str": 1
       },
       "effects": [],
       "effectCategories": {},
@@ -19237,7 +19257,8 @@
       "subclassId": 2,
       "allowableClass": -1,
       "stats": {
-        "agi": 5
+        "agi": 5,
+        "spi": 7
       },
       "effects": [],
       "effectCategories": {},
@@ -22898,9 +22919,8 @@
       "subclassId": 0,
       "allowableClass": -1,
       "stats": {
-        "spi": 5,
         "sta": 3,
-        "spell-penetration": 1
+        "spell-penetration": 2
       },
       "effects": [],
       "effectCategories": {},
@@ -23114,7 +23134,7 @@
     {
       "id": 6481,
       "name": "Dagmire Gauntlets",
-      "quality": 3,
+      "quality": 2,
       "itemLevel": 23,
       "requiredLevel": 0,
       "inventoryType": 10,
@@ -23123,9 +23143,8 @@
       "subclassId": 3,
       "allowableClass": -1,
       "stats": {
-        "agi": 3,
-        "str": 5,
-        "int": 4
+        "agi": 2,
+        "str": 5
       },
       "effects": [],
       "effectCategories": {},
@@ -24627,7 +24646,7 @@
     {
       "id": 6749,
       "name": "Tiger Band",
-      "quality": 3,
+      "quality": 2,
       "itemLevel": 32,
       "requiredLevel": 0,
       "inventoryType": 11,
@@ -24636,8 +24655,8 @@
       "subclassId": 0,
       "allowableClass": -1,
       "stats": {
-        "str": 7,
-        "spi": 7
+        "str": 5,
+        "spi": 5
       },
       "effects": [],
       "effectCategories": {},
@@ -39850,6 +39869,31 @@
       },
       "effects": [],
       "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 10750,
+      "name": "Lifeforce Dirk",
+      "quality": 3,
+      "itemLevel": 54,
+      "requiredLevel": 0,
+      "inventoryType": 13,
+      "slot": "one-hand",
+      "classId": 2,
+      "subclassId": 15,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 11
+      },
+      "effects": [
+        {
+          "trigger": "hit",
+          "text": "Heals wielder of 42 damage."
+        }
+      ],
+      "effectCategories": {
+        "hit-heal": null
+      },
       "conditionalBonuses": []
     },
     {
@@ -74584,7 +74628,7 @@
     {
       "id": 17039,
       "name": "Skullbreaker",
-      "quality": 3,
+      "quality": 2,
       "itemLevel": 38,
       "requiredLevel": 0,
       "inventoryType": 21,
@@ -74593,8 +74637,8 @@
       "subclassId": 4,
       "allowableClass": -1,
       "stats": {
-        "int": 7,
-        "sta": 5
+        "int": 5,
+        "sta": 3
       },
       "effects": [],
       "effectCategories": {},
@@ -82889,6 +82933,24 @@
       "allowableClass": -1,
       "stats": {
         "sta": 1
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 18611,
+      "name": "Gnarlpine Leggings",
+      "quality": 2,
+      "itemLevel": 9,
+      "requiredLevel": 4,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 1
       },
       "effects": [],
       "effectCategories": {},
@@ -136315,7 +136377,7 @@
     {
       "id": 251485,
       "name": "Edward's Knife",
-      "quality": 3,
+      "quality": 2,
       "itemLevel": 24,
       "requiredLevel": 0,
       "inventoryType": 13,
@@ -136324,8 +136386,8 @@
       "subclassId": 15,
       "allowableClass": -1,
       "stats": {
-        "agi": 4,
-        "sta": 4
+        "agi": 2,
+        "sta": 2
       },
       "effects": [],
       "effectCategories": {},
@@ -145248,7 +145310,7 @@
     {
       "id": 270023,
       "name": "Tanned Shoulderpads",
-      "quality": 3,
+      "quality": 2,
       "itemLevel": 27,
       "requiredLevel": 0,
       "inventoryType": 3,
@@ -145257,9 +145319,8 @@
       "subclassId": 2,
       "allowableClass": -1,
       "stats": {
-        "sta": 9,
-        "healing": 9,
-        "spell-damage": 3
+        "str": 3,
+        "int": 6
       },
       "effects": [],
       "effectCategories": {},
@@ -145556,7 +145617,7 @@
     {
       "id": 270042,
       "name": "Technician's Bracers",
-      "quality": 3,
+      "quality": 2,
       "itemLevel": 32,
       "requiredLevel": 0,
       "inventoryType": 9,
@@ -145565,9 +145626,9 @@
       "subclassId": 2,
       "allowableClass": -1,
       "stats": {
-        "str": 5,
-        "int": 6,
-        "sta": 5
+        "str": 4,
+        "int": 4,
+        "sta": 4
       },
       "effects": [],
       "effectCategories": {},
@@ -149234,7 +149295,7 @@
     },
     {
       "id": 271938,
-      "name": "Guerilla's Jagged Mace",
+      "name": "Guerrilla's Jagged Mace",
       "quality": 3,
       "itemLevel": 43,
       "requiredLevel": 38,
@@ -159289,6 +159350,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 273052,
+      "name": "Ponderous Orb",
+      "quality": 3,
+      "itemLevel": 35,
+      "requiredLevel": 30,
+      "inventoryType": 23,
+      "slot": "off-hand",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "int": 2,
+        "spi": 8,
+        "healing": 11,
+        "spell-damage": 4
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 273053,
       "name": "Tendonscraper Dagger",
       "quality": 3,
@@ -159345,6 +159427,34 @@
       },
       "effects": [],
       "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 273084,
+      "name": "Cloak of Hermitic Bliss",
+      "quality": 3,
+      "itemLevel": 22,
+      "requiredLevel": 17,
+      "inventoryType": 16,
+      "slot": "back",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {},
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Movement speed reduced by 25%."
+        },
+        {
+          "trigger": "equip",
+          "text": "Swim speed increased by 33%."
+        }
+      ],
+      "effectCategories": {
+        "equip-other": null,
+        "equip-swim-speed": 78.0
+      },
       "conditionalBonuses": []
     },
     {
@@ -162185,7 +162295,7 @@
       "inventoryType": 1,
       "slot": "head",
       "classId": 4,
-      "subclassId": 0,
+      "subclassId": 1,
       "allowableClass": -1,
       "stats": {},
       "effects": [
@@ -164474,7 +164584,7 @@
     {
       "id": 274078,
       "name": "Boar Signet",
-      "quality": 3,
+      "quality": 2,
       "itemLevel": 32,
       "requiredLevel": 0,
       "inventoryType": 11,
@@ -164483,8 +164593,8 @@
       "subclassId": 0,
       "allowableClass": -1,
       "stats": {
-        "spi": 7,
-        "sta": 7
+        "sta": 5,
+        "block": 5
       },
       "effects": [],
       "effectCategories": {},
@@ -174598,7 +174708,7 @@
     },
     {
       "id": 277065,
-      "name": "Al'aketh Belt",
+      "name": "Al'Aketh Belt",
       "quality": 2,
       "itemLevel": 9,
       "requiredLevel": 4,
@@ -176547,6 +176657,32 @@
       },
       "effects": [],
       "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278208,
+      "name": "Seed of Eternity",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 12,
+      "slot": "trinket",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 10,
+        "defense": 10
+      },
+      "effects": [
+        {
+          "trigger": "use",
+          "text": "Increases healing received by up to 252 for 20 sec. (6 Min Cooldown)"
+        }
+      ],
+      "effectCategories": {
+        "use-other": null
+      },
       "conditionalBonuses": []
     },
     {
@@ -178804,6 +178940,32 @@
       },
       "effects": [],
       "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278419,
+      "name": "Old Gloomlurker Eye",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 12,
+      "slot": "trinket",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "nature-resistance": 15,
+        "spell-damage-versus-elementals": 35
+      },
+      "effects": [
+        {
+          "trigger": "use",
+          "text": "Increases your effective stealth detection level by 4 for 10 sec. (5 Min Cooldown)"
+        }
+      ],
+      "effectCategories": {
+        "use-stealth-detection": 4.0
+      },
       "conditionalBonuses": []
     },
     {
@@ -183243,7 +183405,7 @@
       "allowableClass": -1,
       "stats": {
         "str": 4,
-        "spi": 7,
+        "int": 7,
         "sta": 11
       },
       "effects": [],
@@ -184269,7 +184431,7 @@
     {
       "id": 279900,
       "name": "Deepgrave Trousers",
-      "quality": 3,
+      "quality": 2,
       "itemLevel": 17,
       "requiredLevel": 1,
       "inventoryType": 7,
@@ -184279,7 +184441,6 @@
       "allowableClass": -1,
       "stats": {
         "agi": 3,
-        "str": 7,
         "spi": 3
       },
       "effects": [],
@@ -195699,15 +195860,16 @@
       "id": 286745,
       "name": "Furlfeather Ring",
       "quality": 2,
-      "itemLevel": 12,
-      "requiredLevel": 7,
+      "itemLevel": 14,
+      "requiredLevel": 9,
       "inventoryType": 11,
       "slot": "finger",
       "classId": 4,
       "subclassId": 0,
       "allowableClass": -1,
       "stats": {
-        "healing": 1
+        "healing": 2,
+        "spell-damage": 1
       },
       "effects": [],
       "effectCategories": {},
@@ -195744,6 +195906,24 @@
       "allowableClass": -1,
       "stats": {
         "agi": 1
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 286749,
+      "name": "Wrathroot",
+      "quality": 2,
+      "itemLevel": 10,
+      "requiredLevel": 5,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 10,
+      "allowableClass": -1,
+      "stats": {
+        "int": 1
       },
       "effects": [],
       "effectCategories": {},
@@ -195789,15 +195969,15 @@
       "id": 286752,
       "name": "Igleggings",
       "quality": 2,
-      "itemLevel": 12,
-      "requiredLevel": 7,
+      "itemLevel": 14,
+      "requiredLevel": 9,
       "inventoryType": 7,
       "slot": "legs",
       "classId": 4,
       "subclassId": 2,
       "allowableClass": -1,
       "stats": {
-        "int": 2
+        "int": 3
       },
       "effects": [],
       "effectCategories": {},
@@ -195843,8 +196023,8 @@
       "id": 286755,
       "name": "Helm Splitter",
       "quality": 2,
-      "itemLevel": 11,
-      "requiredLevel": 6,
+      "itemLevel": 13,
+      "requiredLevel": 8,
       "inventoryType": 13,
       "slot": "one-hand",
       "classId": 2,
@@ -195852,6 +196032,25 @@
       "allowableClass": -1,
       "stats": {
         "str": 1
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 286977,
+      "name": "Sword of the Fallen",
+      "quality": 3,
+      "itemLevel": 23,
+      "requiredLevel": 18,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 8,
+      "allowableClass": -1,
+      "stats": {
+        "str": 6,
+        "int": 9
       },
       "effects": [],
       "effectCategories": {},
