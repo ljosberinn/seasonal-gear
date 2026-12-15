@@ -151618,7 +151618,7 @@
       "id": 272452,
       "name": "Premier High Warlord's Blade",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 13,
       "slot": "one-hand",
@@ -151626,9 +151626,9 @@
       "subclassId": 7,
       "allowableClass": -1,
       "stats": {
-        "sta": 2,
-        "crit": 14,
-        "ap": 24
+        "sta": 14,
+        "crit": 7,
+        "ap": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -152515,7 +152515,7 @@
       "id": 272498,
       "name": "Premier Warlord's Magus Cowl",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -152524,7 +152524,7 @@
       "allowableClass": 128,
       "stats": {
         "int": 15,
-        "sta": 37,
+        "sta": 38,
         "crit": 14,
         "spell-power": 14
       },
@@ -152536,7 +152536,7 @@
       "id": 272499,
       "name": "Premier General's Magus Trousers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -152544,10 +152544,10 @@
       "subclassId": 1,
       "allowableClass": 128,
       "stats": {
-        "int": 17,
-        "sta": 34,
+        "int": 18,
+        "sta": 35,
         "crit": 7,
-        "spell-power": 18
+        "spell-power": 19
       },
       "effects": [],
       "effectCategories": {},
@@ -152557,7 +152557,7 @@
       "id": 272500,
       "name": "Premier Warlord's Magus Raiment",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 20,
       "slot": "chest",
@@ -152565,10 +152565,10 @@
       "subclassId": 1,
       "allowableClass": 128,
       "stats": {
-        "int": 12,
-        "sta": 34,
-        "crit": 14,
-        "spell-power": 18
+        "int": 13,
+        "sta": 35,
+        "crit": 15,
+        "spell-power": 19
       },
       "effects": [],
       "effectCategories": {},
@@ -152578,7 +152578,7 @@
       "id": 272501,
       "name": "Premier General's Magus Amice",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -152587,7 +152587,7 @@
       "allowableClass": 128,
       "stats": {
         "int": 17,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 12
       },
       "effects": [],
@@ -152598,7 +152598,7 @@
       "id": 272502,
       "name": "Premier Legionnaire's Magus Sash",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -152607,7 +152607,7 @@
       "allowableClass": 128,
       "stats": {
         "int": 15,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 14
       },
       "effects": [],
@@ -152618,7 +152618,7 @@
       "id": 272503,
       "name": "Premier Legionnaire's Magus Cuffs",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -152627,7 +152627,7 @@
       "allowableClass": 128,
       "stats": {
         "int": 10,
-        "sta": 20,
+        "sta": 21,
         "spell-power": 12
       },
       "effects": [],
@@ -152638,7 +152638,7 @@
       "id": 272504,
       "name": "Premier Centurion's Magus Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -152647,7 +152647,7 @@
       "allowableClass": 128,
       "stats": {
         "int": 15,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 14
       },
       "effects": [],
@@ -152658,7 +152658,7 @@
       "id": 272505,
       "name": "Premier Champion's Magus Handguards",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -152667,7 +152667,7 @@
       "allowableClass": 128,
       "stats": {
         "int": 15,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 14
       },
       "effects": [
@@ -152685,7 +152685,7 @@
       "id": 272506,
       "name": "Premier Warlord's Mortarplate Armor",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -152693,9 +152693,9 @@
       "subclassId": 4,
       "allowableClass": 1,
       "stats": {
-        "str": 21,
-        "sta": 34,
-        "crit": 14
+        "str": 22,
+        "sta": 35,
+        "crit": 15
       },
       "effects": [],
       "effectCategories": {},
@@ -152705,7 +152705,7 @@
       "id": 272507,
       "name": "Premier Warlord's Mortarplate Headpiece",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -152714,8 +152714,8 @@
       "allowableClass": 1,
       "stats": {
         "str": 18,
-        "sta": 34,
-        "armor": 70,
+        "sta": 35,
+        "armor": 71,
         "crit": 14
       },
       "effects": [],
@@ -152726,7 +152726,7 @@
       "id": 272508,
       "name": "Premier General's Mortarplate Leggings",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -152734,9 +152734,9 @@
       "subclassId": 4,
       "allowableClass": 1,
       "stats": {
-        "agi": 13,
-        "str": 21,
-        "sta": 34
+        "agi": 14,
+        "str": 22,
+        "sta": 35
       },
       "effects": [],
       "effectCategories": {},
@@ -152746,7 +152746,7 @@
       "id": 272509,
       "name": "Premier General's Mortarplate Shoulders",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -152755,7 +152755,7 @@
       "allowableClass": 1,
       "stats": {
         "str": 14,
-        "sta": 26,
+        "sta": 27,
         "crit": 14
       },
       "effects": [],
@@ -152766,7 +152766,7 @@
       "id": 272510,
       "name": "Premier Centurion's Mortarplate Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -152774,9 +152774,9 @@
       "subclassId": 4,
       "allowableClass": 1,
       "stats": {
-        "agi": 11,
+        "agi": 12,
         "str": 13,
-        "sta": 28
+        "sta": 29
       },
       "effects": [],
       "effectCategories": {},
@@ -152786,7 +152786,7 @@
       "id": 272511,
       "name": "Premier Legionnaire's Mortarplate Armguards",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -152795,7 +152795,7 @@
       "allowableClass": 1,
       "stats": {
         "str": 13,
-        "sta": 21
+        "sta": 22
       },
       "effects": [],
       "effectCategories": {},
@@ -152805,7 +152805,7 @@
       "id": 272512,
       "name": "Premier Legionnaire's Mortarplate Girdle",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -152815,7 +152815,7 @@
       "stats": {
         "agi": 10,
         "str": 17,
-        "sta": 26
+        "sta": 27
       },
       "effects": [],
       "effectCategories": {},
@@ -152825,7 +152825,7 @@
       "id": 272513,
       "name": "Premier Champion's Mortarplate Gauntlets",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -152835,7 +152835,7 @@
       "stats": {
         "agi": 14,
         "str": 14,
-        "sta": 26
+        "sta": 27
       },
       "effects": [
         {
@@ -152852,7 +152852,7 @@
       "id": 272514,
       "name": "Premier Warlord's Dragonhide Hauberk",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -152860,10 +152860,10 @@
       "subclassId": 2,
       "allowableClass": 1024,
       "stats": {
-        "str": 12,
+        "str": 13,
         "int": 8,
-        "sta": 37,
-        "crit": 14
+        "sta": 39,
+        "crit": 15
       },
       "effects": [],
       "effectCategories": {},
@@ -152873,7 +152873,7 @@
       "id": 272515,
       "name": "Premier Warlord's Dragonhide Helmet",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -152882,9 +152882,9 @@
       "allowableClass": 1024,
       "stats": {
         "agi": 9,
-        "str": 18,
-        "sta": 37,
-        "armor": 50
+        "str": 19,
+        "sta": 38,
+        "armor": 51
       },
       "effects": [],
       "effectCategories": {},
@@ -152894,7 +152894,7 @@
       "id": 272516,
       "name": "Premier General's Dragonhide Epaulets",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -152905,8 +152905,8 @@
         "agi": 8,
         "str": 12,
         "int": 6,
-        "sta": 28,
-        "armor": 40
+        "sta": 29,
+        "armor": 41
       },
       "effects": [],
       "effectCategories": {},
@@ -152916,7 +152916,7 @@
       "id": 272517,
       "name": "Premier General's Dragonhide Leggings",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -152925,9 +152925,9 @@
       "allowableClass": 1024,
       "stats": {
         "agi": 11,
-        "str": 17,
-        "sta": 34,
-        "dodge": 12
+        "str": 18,
+        "sta": 35,
+        "dodge": 13
       },
       "effects": [],
       "effectCategories": {},
@@ -152937,7 +152937,7 @@
       "id": 272518,
       "name": "Premier Legionnaire's Dragonhide Bracers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -152947,7 +152947,7 @@
       "stats": {
         "agi": 7,
         "str": 12,
-        "sta": 20
+        "sta": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -152957,7 +152957,7 @@
       "id": 272519,
       "name": "Premier Centurion's Dragonhide Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -152968,7 +152968,7 @@
         "agi": 10,
         "str": 14,
         "int": 8,
-        "sta": 26
+        "sta": 27
       },
       "effects": [],
       "effectCategories": {},
@@ -152978,7 +152978,7 @@
       "id": 272520,
       "name": "Premier Champion's Dragonhide Gloves",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -152988,8 +152988,8 @@
       "stats": {
         "agi": 10,
         "str": 16,
-        "sta": 26,
-        "armor": 40
+        "sta": 27,
+        "armor": 41
       },
       "effects": [
         {
@@ -153006,7 +153006,7 @@
       "id": 272521,
       "name": "Premier Legionnaire's Dragonhide Belt",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -153017,7 +153017,7 @@
         "agi": 10,
         "str": 14,
         "int": 8,
-        "sta": 26
+        "sta": 27
       },
       "effects": [],
       "effectCategories": {},
@@ -153027,7 +153027,7 @@
       "id": 272522,
       "name": "Premier Legionnaire's Shadowhide Girdle",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -153037,7 +153037,7 @@
       "stats": {
         "agi": 17,
         "str": 10,
-        "sta": 26
+        "sta": 27
       },
       "effects": [],
       "effectCategories": {},
@@ -153047,7 +153047,7 @@
       "id": 272523,
       "name": "Premier Centurion's Shadowhide Treads",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -153055,9 +153055,9 @@
       "subclassId": 2,
       "allowableClass": 8,
       "stats": {
-        "agi": 20,
-        "sta": 26,
-        "armor": 40
+        "agi": 21,
+        "sta": 27,
+        "armor": 41
       },
       "effects": [
         {
@@ -153074,7 +153074,7 @@
       "id": 272524,
       "name": "Premier Legionnaire's Shadowhide Armsplints",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -153083,7 +153083,7 @@
       "allowableClass": 8,
       "stats": {
         "agi": 13,
-        "sta": 21
+        "sta": 22
       },
       "effects": [],
       "effectCategories": {},
@@ -153093,7 +153093,7 @@
       "id": 272525,
       "name": "Premier Champion's Shadowhide Mitts",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -153101,9 +153101,9 @@
       "subclassId": 2,
       "allowableClass": 8,
       "stats": {
-        "sta": 26,
+        "sta": 27,
         "crit": 14,
-        "ap": 28
+        "ap": 29
       },
       "effects": [],
       "effectCategories": {},
@@ -153113,7 +153113,7 @@
       "id": 272526,
       "name": "Premier Warlord's Shadowhide Helm",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -153121,7 +153121,7 @@
       "subclassId": 2,
       "allowableClass": 8,
       "stats": {
-        "sta": 37,
+        "sta": 38,
         "dodge": 12,
         "crit": 14,
         "ap": 16
@@ -153134,7 +153134,7 @@
       "id": 272527,
       "name": "Premier General's Shadowhide Spaulders",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -153142,9 +153142,9 @@
       "subclassId": 2,
       "allowableClass": 8,
       "stats": {
-        "sta": 26,
+        "sta": 27,
         "crit": 14,
-        "ap": 28
+        "ap": 29
       },
       "effects": [],
       "effectCategories": {},
@@ -153154,7 +153154,7 @@
       "id": 272528,
       "name": "Premier Warlord's Shadowhide Breastplate",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -153162,9 +153162,9 @@
       "subclassId": 2,
       "allowableClass": 8,
       "stats": {
-        "sta": 37,
-        "crit": 14,
-        "ap": 32
+        "sta": 39,
+        "crit": 15,
+        "ap": 33
       },
       "effects": [],
       "effectCategories": {},
@@ -153174,7 +153174,7 @@
       "id": 272529,
       "name": "Premier General's Shadowhide Legguards",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -153182,9 +153182,9 @@
       "subclassId": 2,
       "allowableClass": 8,
       "stats": {
-        "agi": 17,
-        "sta": 37,
-        "dodge": 12
+        "agi": 18,
+        "sta": 39,
+        "dodge": 13
       },
       "effects": [],
       "effectCategories": {},
@@ -153194,7 +153194,7 @@
       "id": 272530,
       "name": "Premier Warlord's Chain Chestpiece",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -153202,10 +153202,10 @@
       "subclassId": 3,
       "allowableClass": 4,
       "stats": {
-        "agi": 18,
-        "int": 12,
-        "sta": 34,
-        "ap": 24
+        "agi": 19,
+        "int": 13,
+        "sta": 35,
+        "ap": 25
       },
       "effects": [],
       "effectCategories": {},
@@ -153215,7 +153215,7 @@
       "id": 272531,
       "name": "Premier Warlord's Chain Helmet",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -153225,8 +153225,8 @@
       "stats": {
         "agi": 18,
         "int": 12,
-        "sta": 34,
-        "ap": 24
+        "sta": 35,
+        "ap": 25
       },
       "effects": [],
       "effectCategories": {},
@@ -153236,7 +153236,7 @@
       "id": 272532,
       "name": "Premier General's Chain Legguards",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -153244,10 +153244,10 @@
       "subclassId": 3,
       "allowableClass": 4,
       "stats": {
-        "agi": 17,
-        "int": 12,
-        "sta": 34,
-        "dodge": 12
+        "agi": 18,
+        "int": 13,
+        "sta": 35,
+        "dodge": 13
       },
       "effects": [],
       "effectCategories": {},
@@ -153257,7 +153257,7 @@
       "id": 272533,
       "name": "Premier General's Chain Shoulders",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -153266,8 +153266,8 @@
       "allowableClass": 4,
       "stats": {
         "agi": 17,
-        "sta": 26,
-        "ap": 18
+        "sta": 27,
+        "ap": 19
       },
       "effects": [],
       "effectCategories": {},
@@ -153277,7 +153277,7 @@
       "id": 272534,
       "name": "Premier Centurion's Chain Sabatons",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -153287,8 +153287,8 @@
       "stats": {
         "agi": 14,
         "int": 7,
-        "sta": 26,
-        "ap": 18
+        "sta": 27,
+        "ap": 19
       },
       "effects": [],
       "effectCategories": {},
@@ -153298,7 +153298,7 @@
       "id": 272535,
       "name": "Premier Legionnaire's Chain Wristguards",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -153307,7 +153307,7 @@
       "allowableClass": 4,
       "stats": {
         "int": 10,
-        "sta": 21,
+        "sta": 22,
         "ap": 12
       },
       "effects": [],
@@ -153318,7 +153318,7 @@
       "id": 272536,
       "name": "Premier Champion's Chain Gloves",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -153328,8 +153328,8 @@
       "stats": {
         "agi": 10,
         "int": 10,
-        "sta": 27,
-        "ap": 18
+        "sta": 28,
+        "ap": 19
       },
       "effects": [
         {
@@ -153346,7 +153346,7 @@
       "id": 272537,
       "name": "Premier Legionnaire's Chain Girdle",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -153356,7 +153356,7 @@
       "stats": {
         "agi": 17,
         "int": 10,
-        "sta": 26
+        "sta": 27
       },
       "effects": [],
       "effectCategories": {},
@@ -153366,7 +153366,7 @@
       "id": 272538,
       "name": "Premier Centurion's Linked Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -153376,7 +153376,7 @@
       "stats": {
         "str": 13,
         "int": 10,
-        "sta": 21,
+        "sta": 22,
         "spell-power": 12
       },
       "effects": [
@@ -153394,7 +153394,7 @@
       "id": 272539,
       "name": "Premier Champion's Linked Gauntlets",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -153404,7 +153404,7 @@
       "stats": {
         "str": 11,
         "int": 10,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 14
       },
       "effects": [],
@@ -153415,7 +153415,7 @@
       "id": 272540,
       "name": "Premier Legionnaire's Linked Waistband",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -153425,7 +153425,7 @@
       "stats": {
         "str": 15,
         "int": 12,
-        "sta": 26
+        "sta": 27
       },
       "effects": [],
       "effectCategories": {},
@@ -153435,7 +153435,7 @@
       "id": 272541,
       "name": "Premier Legionnaire's Linked Bracers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -153445,7 +153445,7 @@
       "stats": {
         "str": 12,
         "int": 7,
-        "sta": 20
+        "sta": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -153455,7 +153455,7 @@
       "id": 272542,
       "name": "Premier Warlord's Linked Armor",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -153463,10 +153463,10 @@
       "subclassId": 3,
       "allowableClass": 64,
       "stats": {
-        "str": 16,
+        "str": 17,
         "int": 11,
-        "sta": 34,
-        "crit": 14
+        "sta": 35,
+        "crit": 15
       },
       "effects": [],
       "effectCategories": {},
@@ -153476,7 +153476,7 @@
       "id": 272543,
       "name": "Premier Warlord's Linked Helm",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -153486,7 +153486,7 @@
       "stats": {
         "str": 16,
         "int": 11,
-        "sta": 34,
+        "sta": 35,
         "crit": 14
       },
       "effects": [],
@@ -153497,7 +153497,7 @@
       "id": 272544,
       "name": "Premier General's Linked Leggings",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -153505,10 +153505,10 @@
       "subclassId": 3,
       "allowableClass": 64,
       "stats": {
-        "str": 18,
+        "str": 19,
         "int": 10,
-        "sta": 34,
-        "dodge": 12
+        "sta": 35,
+        "dodge": 13
       },
       "effects": [],
       "effectCategories": {},
@@ -153518,7 +153518,7 @@
       "id": 272545,
       "name": "Premier General's Linked Spaulders",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -153528,7 +153528,7 @@
       "stats": {
         "str": 12,
         "int": 8,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 14
       },
       "effects": [],
@@ -153666,7 +153666,7 @@
       "id": 272554,
       "name": "Premier Centurion's Felweave Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -153674,9 +153674,9 @@
       "subclassId": 1,
       "allowableClass": 256,
       "stats": {
-        "int": 12,
-        "sta": 26,
-        "spell-power": 18
+        "int": 13,
+        "sta": 27,
+        "spell-power": 19
       },
       "effects": [],
       "effectCategories": {},
@@ -153686,7 +153686,7 @@
       "id": 272555,
       "name": "Premier Legionnaire's Felweave Bracers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -153695,7 +153695,7 @@
       "allowableClass": 256,
       "stats": {
         "int": 10,
-        "sta": 20,
+        "sta": 21,
         "spell-power": 12
       },
       "effects": [],
@@ -153706,7 +153706,7 @@
       "id": 272556,
       "name": "Premier Champion's Felweave Gloves",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -153715,7 +153715,7 @@
       "allowableClass": 256,
       "stats": {
         "int": 17,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 12
       },
       "effects": [
@@ -153733,7 +153733,7 @@
       "id": 272557,
       "name": "Premier Legionnaire's Felweave Belt",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -153742,7 +153742,7 @@
       "allowableClass": 256,
       "stats": {
         "int": 17,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 12
       },
       "effects": [],
@@ -153753,7 +153753,7 @@
       "id": 272558,
       "name": "Premier General's Felweave Mantle",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -153762,7 +153762,7 @@
       "allowableClass": 256,
       "stats": {
         "int": 12,
-        "sta": 26,
+        "sta": 27,
         "crit": 7,
         "spell-power": 14
       },
@@ -153774,7 +153774,7 @@
       "id": 272559,
       "name": "Premier Warlord's Felweave Hood",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -153783,8 +153783,8 @@
       "allowableClass": 256,
       "stats": {
         "int": 20,
-        "sta": 34,
-        "armor": 40,
+        "sta": 35,
+        "armor": 41,
         "spell-power": 16
       },
       "effects": [],
@@ -153795,7 +153795,7 @@
       "id": 272560,
       "name": "Premier Warlord's Felweave Robe",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 20,
       "slot": "chest",
@@ -153803,10 +153803,10 @@
       "subclassId": 1,
       "allowableClass": 256,
       "stats": {
-        "int": 12,
-        "sta": 34,
+        "int": 13,
+        "sta": 35,
         "crit": 7,
-        "spell-power": 23
+        "spell-power": 24
       },
       "effects": [],
       "effectCategories": {},
@@ -153816,7 +153816,7 @@
       "id": 272561,
       "name": "Premier General's Felweave Pants",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -153824,9 +153824,9 @@
       "subclassId": 1,
       "allowableClass": 256,
       "stats": {
-        "int": 20,
-        "sta": 34,
-        "spell-power": 18
+        "int": 21,
+        "sta": 35,
+        "spell-power": 19
       },
       "effects": [],
       "effectCategories": {},
@@ -154003,7 +154003,7 @@
       "id": 272570,
       "name": "Premier Centurion's Satin Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -154012,8 +154012,8 @@
       "allowableClass": 16,
       "stats": {
         "int": 13,
-        "sta": 26,
-        "spell-power": 19
+        "sta": 27,
+        "spell-power": 20
       },
       "effects": [],
       "effectCategories": {},
@@ -154023,7 +154023,7 @@
       "id": 272571,
       "name": "Premier Legionnaire's Satin Bracers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -154032,7 +154032,7 @@
       "allowableClass": 16,
       "stats": {
         "int": 10,
-        "sta": 20,
+        "sta": 21,
         "spell-power": 12
       },
       "effects": [],
@@ -154043,7 +154043,7 @@
       "id": 272572,
       "name": "Premier Champion's Satin Gloves",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -154052,7 +154052,7 @@
       "allowableClass": 16,
       "stats": {
         "int": 15,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 14
       },
       "effects": [
@@ -154070,7 +154070,7 @@
       "id": 272573,
       "name": "Premier Legionnaire's Satin Cinch",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -154079,7 +154079,7 @@
       "allowableClass": 16,
       "stats": {
         "int": 17,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 11
       },
       "effects": [],
@@ -154090,7 +154090,7 @@
       "id": 272574,
       "name": "Premier General's Satin Mantle",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -154099,7 +154099,7 @@
       "allowableClass": 16,
       "stats": {
         "int": 14,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 16
       },
       "effects": [],
@@ -154110,7 +154110,7 @@
       "id": 272575,
       "name": "Premier Warlord's Satin Cowl",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -154119,7 +154119,7 @@
       "allowableClass": 16,
       "stats": {
         "int": 17,
-        "sta": 34,
+        "sta": 35,
         "crit": 7,
         "spell-power": 19
       },
@@ -154131,7 +154131,7 @@
       "id": 272576,
       "name": "Premier Warlord's Satin Robes",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 20,
       "slot": "chest",
@@ -154139,10 +154139,10 @@
       "subclassId": 1,
       "allowableClass": 16,
       "stats": {
-        "int": 16,
-        "sta": 34,
-        "armor": 40,
-        "spell-power": 21
+        "int": 17,
+        "sta": 35,
+        "armor": 42,
+        "spell-power": 22
       },
       "effects": [],
       "effectCategories": {},
@@ -154152,7 +154152,7 @@
       "id": 272577,
       "name": "Premier General's Satin Leggings",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -154160,10 +154160,10 @@
       "subclassId": 1,
       "allowableClass": 16,
       "stats": {
-        "int": 18,
-        "sta": 34,
+        "int": 19,
+        "sta": 35,
         "crit": 7,
-        "spell-power": 18
+        "spell-power": 19
       },
       "effects": [],
       "effectCategories": {},
@@ -154291,7 +154291,7 @@
       "id": 272591,
       "name": "Premier High Warlord's Shield Wall",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 14,
       "slot": "off-hand",
@@ -154299,8 +154299,8 @@
       "subclassId": 6,
       "allowableClass": -1,
       "stats": {
-        "str": 9,
-        "sta": 21
+        "str": 11,
+        "sta": 19
       },
       "effects": [
         {
@@ -154317,7 +154317,7 @@
       "id": 272592,
       "name": "Premier High Warlord's Cleaver",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 13,
       "slot": "one-hand",
@@ -154325,9 +154325,9 @@
       "subclassId": 0,
       "allowableClass": -1,
       "stats": {
-        "sta": 2,
-        "crit": 14,
-        "ap": 24
+        "sta": 14,
+        "crit": 7,
+        "ap": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -154337,7 +154337,7 @@
       "id": 272593,
       "name": "Premier High Warlord's Battle Axe",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 17,
       "slot": "two-hand",
@@ -154345,8 +154345,8 @@
       "subclassId": 1,
       "allowableClass": -1,
       "stats": {
-        "str": 23,
-        "sta": 35,
+        "str": 19,
+        "sta": 36,
         "crit": 14
       },
       "effects": [],
@@ -154357,7 +154357,7 @@
       "id": 272594,
       "name": "Premier High Warlord's Recurve",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 15,
       "slot": "ranged",
@@ -154365,8 +154365,8 @@
       "subclassId": 2,
       "allowableClass": -1,
       "stats": {
-        "sta": 6,
-        "ap": 32
+        "sta": 10,
+        "ap": 20
       },
       "effects": [],
       "effectCategories": {},
@@ -154376,7 +154376,7 @@
       "id": 272595,
       "name": "Premier High Warlord's Crossbow",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 26,
       "slot": "ranged",
@@ -154384,8 +154384,8 @@
       "subclassId": 18,
       "allowableClass": -1,
       "stats": {
-        "sta": 6,
-        "ap": 32
+        "sta": 10,
+        "ap": 20
       },
       "effects": [],
       "effectCategories": {},
@@ -154395,7 +154395,7 @@
       "id": 272596,
       "name": "Premier High Warlord's Razor",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 13,
       "slot": "one-hand",
@@ -154403,9 +154403,9 @@
       "subclassId": 15,
       "allowableClass": -1,
       "stats": {
-        "sta": 2,
-        "crit": 14,
-        "ap": 24
+        "sta": 14,
+        "crit": 7,
+        "ap": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -154415,7 +154415,7 @@
       "id": 272597,
       "name": "Premier High Warlord's Right Claw",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 21,
       "slot": "main-hand",
@@ -154423,9 +154423,9 @@
       "subclassId": 13,
       "allowableClass": -1,
       "stats": {
-        "sta": 2,
-        "crit": 14,
-        "ap": 24
+        "sta": 14,
+        "crit": 7,
+        "ap": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -154435,7 +154435,7 @@
       "id": 272598,
       "name": "Premier High Warlord's Left Claw",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 22,
       "slot": "off-hand",
@@ -154443,9 +154443,9 @@
       "subclassId": 13,
       "allowableClass": -1,
       "stats": {
-        "sta": 3,
-        "crit": 19,
-        "ap": 33
+        "sta": 19,
+        "crit": 9,
+        "ap": 28
       },
       "effects": [],
       "effectCategories": {},
@@ -154455,7 +154455,7 @@
       "id": 272599,
       "name": "Premier High Warlord's Street Sweeper",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 26,
       "slot": "ranged",
@@ -154463,8 +154463,8 @@
       "subclassId": 3,
       "allowableClass": -1,
       "stats": {
-        "sta": 6,
-        "ap": 32
+        "sta": 10,
+        "ap": 20
       },
       "effects": [],
       "effectCategories": {},
@@ -154474,7 +154474,7 @@
       "id": 272600,
       "name": "Premier High Warlord's Bludgeon",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 13,
       "slot": "one-hand",
@@ -154482,9 +154482,9 @@
       "subclassId": 4,
       "allowableClass": -1,
       "stats": {
-        "sta": 2,
-        "crit": 14,
-        "ap": 24
+        "sta": 14,
+        "crit": 7,
+        "ap": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -154494,7 +154494,7 @@
       "id": 272601,
       "name": "Premier High Warlord's Pulverizer",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 17,
       "slot": "two-hand",
@@ -154502,8 +154502,8 @@
       "subclassId": 5,
       "allowableClass": -1,
       "stats": {
-        "str": 23,
-        "sta": 35,
+        "str": 19,
+        "sta": 36,
         "crit": 14
       },
       "effects": [],
@@ -154514,7 +154514,7 @@
       "id": 272602,
       "name": "Premier High Warlord's Pig Sticker",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 17,
       "slot": "two-hand",
@@ -154522,8 +154522,8 @@
       "subclassId": 6,
       "allowableClass": -1,
       "stats": {
-        "str": 23,
-        "sta": 35,
+        "str": 19,
+        "sta": 36,
         "crit": 14
       },
       "effects": [],
@@ -154534,7 +154534,7 @@
       "id": 272603,
       "name": "Premier High Warlord's War Staff",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 17,
       "slot": "two-hand",
@@ -154542,9 +154542,9 @@
       "subclassId": 10,
       "allowableClass": -1,
       "stats": {
-        "int": 20,
-        "sta": 36,
-        "spell-penetration": 5
+        "int": 18,
+        "sta": 37,
+        "spell-penetration": 10
       },
       "effects": [],
       "effectCategories": {},
@@ -154554,7 +154554,7 @@
       "id": 272604,
       "name": "Premier High Warlord's Greatsword",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 17,
       "slot": "two-hand",
@@ -154562,8 +154562,8 @@
       "subclassId": 8,
       "allowableClass": -1,
       "stats": {
-        "str": 23,
-        "sta": 35,
+        "str": 19,
+        "sta": 36,
         "crit": 14
       },
       "effects": [],
@@ -155252,7 +155252,7 @@
       "id": 272681,
       "name": "Premier High Warlord's Battle Mace",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 21,
       "slot": "main-hand",
@@ -155261,8 +155261,8 @@
       "allowableClass": -1,
       "stats": {
         "int": 7,
-        "sta": 12,
-        "mp5": 5
+        "sta": 14,
+        "mp5": 4
       },
       "effects": [],
       "effectCategories": {},
@@ -155272,7 +155272,7 @@
       "id": 272682,
       "name": "Premier High Warlord's Destroyer",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 17,
       "slot": "two-hand",
@@ -155280,10 +155280,10 @@
       "subclassId": 5,
       "allowableClass": -1,
       "stats": {
-        "str": 15,
-        "int": 24,
-        "sta": 25,
-        "spell-power": 24
+        "str": 14,
+        "int": 21,
+        "sta": 26,
+        "spell-power": 25
       },
       "effects": [],
       "effectCategories": {},
@@ -155293,7 +155293,7 @@
       "id": 272683,
       "name": "Premier High Warlord's Spellblade",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 21,
       "slot": "main-hand",
@@ -155301,9 +155301,9 @@
       "subclassId": 15,
       "allowableClass": -1,
       "stats": {
-        "int": 7,
-        "sta": 8,
-        "crit": 14
+        "int": 11,
+        "sta": 14,
+        "crit": 7
       },
       "effects": [],
       "effectCategories": {},
@@ -155313,7 +155313,7 @@
       "id": 272684,
       "name": "Premier High Warlord's Quickblade",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 13,
       "slot": "one-hand",
@@ -155321,9 +155321,9 @@
       "subclassId": 7,
       "allowableClass": -1,
       "stats": {
-        "sta": 2,
-        "crit": 14,
-        "ap": 24
+        "sta": 14,
+        "crit": 7,
+        "ap": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -155333,7 +155333,7 @@
       "id": 272685,
       "name": "Premier High Warlord's Tome of Destruction",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 23,
       "slot": "off-hand",
@@ -155341,9 +155341,9 @@
       "subclassId": 0,
       "allowableClass": -1,
       "stats": {
-        "int": 14,
-        "sta": 15,
-        "spell-power": 18
+        "int": 12,
+        "sta": 19,
+        "spell-power": 15
       },
       "effects": [],
       "effectCategories": {},
@@ -155353,7 +155353,7 @@
       "id": 272686,
       "name": "Premier High Warlord's Tome of Mending",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 23,
       "slot": "off-hand",
@@ -155361,11 +155361,11 @@
       "subclassId": 0,
       "allowableClass": -1,
       "stats": {
-        "int": 13,
-        "spi": 13,
-        "sta": 13,
-        "healing": 28,
-        "spell-damage": 9
+        "int": 12,
+        "spi": 12,
+        "sta": 12,
+        "healing": 18,
+        "spell-damage": 6
       },
       "effects": [],
       "effectCategories": {},
@@ -155375,7 +155375,7 @@
       "id": 272693,
       "name": "Premier Grand Marshal's Longsword",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 13,
       "slot": "one-hand",
@@ -155383,9 +155383,9 @@
       "subclassId": 7,
       "allowableClass": -1,
       "stats": {
-        "sta": 2,
-        "crit": 14,
-        "ap": 24
+        "sta": 14,
+        "crit": 7,
+        "ap": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -156398,7 +156398,7 @@
       "id": 272746,
       "name": "Premier Knight-Champion's Silk Footwraps",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -156407,7 +156407,7 @@
       "allowableClass": 128,
       "stats": {
         "int": 15,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 14
       },
       "effects": [],
@@ -156418,7 +156418,7 @@
       "id": 272747,
       "name": "Premier Knight-Captain's Silk Bracers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -156427,7 +156427,7 @@
       "allowableClass": 128,
       "stats": {
         "int": 10,
-        "sta": 20,
+        "sta": 21,
         "spell-power": 12
       },
       "effects": [],
@@ -156438,7 +156438,7 @@
       "id": 272748,
       "name": "Premier Knight-Captain's Silk Sash",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -156447,7 +156447,7 @@
       "allowableClass": 128,
       "stats": {
         "int": 15,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 14
       },
       "effects": [],
@@ -156458,7 +156458,7 @@
       "id": 272749,
       "name": "Premier Lieutenant Commander's Silk Gloves",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -156467,7 +156467,7 @@
       "allowableClass": 128,
       "stats": {
         "int": 15,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 14
       },
       "effects": [
@@ -156485,7 +156485,7 @@
       "id": 272750,
       "name": "Premier Field Marshal's Silk Coronet",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -156494,7 +156494,7 @@
       "allowableClass": 128,
       "stats": {
         "int": 15,
-        "sta": 37,
+        "sta": 38,
         "crit": 14,
         "spell-power": 14
       },
@@ -156506,7 +156506,7 @@
       "id": 272751,
       "name": "Premier Marshal's Silk Leggings",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -156514,10 +156514,10 @@
       "subclassId": 1,
       "allowableClass": 128,
       "stats": {
-        "int": 17,
-        "sta": 34,
+        "int": 18,
+        "sta": 35,
         "crit": 7,
-        "spell-power": 18
+        "spell-power": 19
       },
       "effects": [],
       "effectCategories": {},
@@ -156527,7 +156527,7 @@
       "id": 272752,
       "name": "Premier Field Marshal's Silk Vestments",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 20,
       "slot": "chest",
@@ -156535,10 +156535,10 @@
       "subclassId": 1,
       "allowableClass": 128,
       "stats": {
-        "int": 12,
-        "sta": 34,
-        "crit": 14,
-        "spell-power": 18
+        "int": 13,
+        "sta": 35,
+        "crit": 15,
+        "spell-power": 19
       },
       "effects": [],
       "effectCategories": {},
@@ -156548,7 +156548,7 @@
       "id": 272753,
       "name": "Premier Marshal's Silk Spaulders",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -156557,7 +156557,7 @@
       "allowableClass": 128,
       "stats": {
         "int": 17,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 12
       },
       "effects": [],
@@ -156568,7 +156568,7 @@
       "id": 272754,
       "name": "Premier Knight-Captain's Beasthide Bracers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -156578,7 +156578,7 @@
       "stats": {
         "agi": 7,
         "str": 12,
-        "sta": 20
+        "sta": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -156588,7 +156588,7 @@
       "id": 272755,
       "name": "Premier Knight-Champion's Leather Footguards",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -156596,9 +156596,9 @@
       "subclassId": 2,
       "allowableClass": 8,
       "stats": {
-        "agi": 20,
-        "sta": 26,
-        "armor": 40
+        "agi": 21,
+        "sta": 27,
+        "armor": 41
       },
       "effects": [
         {
@@ -156615,7 +156615,7 @@
       "id": 272756,
       "name": "Premier Knight-Captain's Beasthide Waistguard",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -156626,7 +156626,7 @@
         "agi": 10,
         "str": 14,
         "int": 8,
-        "sta": 26
+        "sta": 27
       },
       "effects": [],
       "effectCategories": {},
@@ -156636,7 +156636,7 @@
       "id": 272757,
       "name": "Premier Lieutenant Commander's Beasthide Gauntlets",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -156646,8 +156646,8 @@
       "stats": {
         "agi": 10,
         "str": 16,
-        "sta": 26,
-        "armor": 40
+        "sta": 27,
+        "armor": 41
       },
       "effects": [
         {
@@ -156664,7 +156664,7 @@
       "id": 272758,
       "name": "Premier Marshal's Beasthide Spaulders",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -156675,8 +156675,8 @@
         "agi": 8,
         "str": 12,
         "int": 6,
-        "sta": 28,
-        "armor": 40
+        "sta": 29,
+        "armor": 41
       },
       "effects": [],
       "effectCategories": {},
@@ -156686,7 +156686,7 @@
       "id": 272759,
       "name": "Premier Marshal's Beasthide Legguards",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -156695,9 +156695,9 @@
       "allowableClass": 1024,
       "stats": {
         "agi": 11,
-        "str": 17,
-        "sta": 34,
-        "dodge": 12
+        "str": 18,
+        "sta": 35,
+        "dodge": 13
       },
       "effects": [],
       "effectCategories": {},
@@ -156707,7 +156707,7 @@
       "id": 272760,
       "name": "Premier Field Marshal's Beasthide Helmet",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -156717,8 +156717,8 @@
       "stats": {
         "agi": 9,
         "str": 18,
-        "sta": 37,
-        "armor": 50
+        "sta": 38,
+        "armor": 51
       },
       "effects": [],
       "effectCategories": {},
@@ -156728,7 +156728,7 @@
       "id": 272761,
       "name": "Premier Field Marshal's Beasthide Breastplate",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -156736,10 +156736,10 @@
       "subclassId": 2,
       "allowableClass": 1024,
       "stats": {
-        "str": 12,
+        "str": 13,
         "int": 8,
-        "sta": 37,
-        "crit": 14
+        "sta": 39,
+        "crit": 15
       },
       "effects": [],
       "effectCategories": {},
@@ -156749,7 +156749,7 @@
       "id": 272762,
       "name": "Premier Field Marshal's Leather Chestpiece",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -156757,9 +156757,9 @@
       "subclassId": 2,
       "allowableClass": 8,
       "stats": {
-        "sta": 37,
-        "crit": 14,
-        "ap": 32
+        "sta": 39,
+        "crit": 15,
+        "ap": 33
       },
       "effects": [],
       "effectCategories": {},
@@ -156769,7 +156769,7 @@
       "id": 272763,
       "name": "Premier Lieutenant Commander's Leather Handgrips",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -156777,9 +156777,9 @@
       "subclassId": 2,
       "allowableClass": 8,
       "stats": {
-        "sta": 26,
+        "sta": 27,
         "crit": 14,
-        "ap": 28
+        "ap": 29
       },
       "effects": [],
       "effectCategories": {},
@@ -156789,7 +156789,7 @@
       "id": 272764,
       "name": "Premier Field Marshal's Leather Mask",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -156797,7 +156797,7 @@
       "subclassId": 2,
       "allowableClass": 8,
       "stats": {
-        "sta": 37,
+        "sta": 38,
         "dodge": 12,
         "crit": 14,
         "ap": 16
@@ -156810,7 +156810,7 @@
       "id": 272765,
       "name": "Premier Marshal's Leather Leggings",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -156818,9 +156818,9 @@
       "subclassId": 2,
       "allowableClass": 8,
       "stats": {
-        "agi": 17,
-        "sta": 37,
-        "dodge": 12
+        "agi": 18,
+        "sta": 39,
+        "dodge": 13
       },
       "effects": [],
       "effectCategories": {},
@@ -156830,7 +156830,7 @@
       "id": 272766,
       "name": "Premier Marshal's Leather Epaulets",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -156838,9 +156838,9 @@
       "subclassId": 2,
       "allowableClass": 8,
       "stats": {
-        "sta": 26,
+        "sta": 27,
         "crit": 14,
-        "ap": 28
+        "ap": 29
       },
       "effects": [],
       "effectCategories": {},
@@ -156850,7 +156850,7 @@
       "id": 272767,
       "name": "Premier Knight-Captain's Leather Cinch",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -156860,7 +156860,7 @@
       "stats": {
         "agi": 17,
         "str": 10,
-        "sta": 26
+        "sta": 27
       },
       "effects": [],
       "effectCategories": {},
@@ -156870,7 +156870,7 @@
       "id": 272768,
       "name": "Premier Knight-Champion's Beasthide Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -156881,7 +156881,7 @@
         "agi": 10,
         "str": 14,
         "int": 8,
-        "sta": 26
+        "sta": 27
       },
       "effects": [],
       "effectCategories": {},
@@ -156891,7 +156891,7 @@
       "id": 272769,
       "name": "Premier Knight-Captain's Leather Armsplints",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -156900,7 +156900,7 @@
       "allowableClass": 8,
       "stats": {
         "agi": 13,
-        "sta": 21
+        "sta": 22
       },
       "effects": [],
       "effectCategories": {},
@@ -156910,7 +156910,7 @@
       "id": 272770,
       "name": "Premier Knight-Captain's Chainmail Bracers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -156919,7 +156919,7 @@
       "allowableClass": 4,
       "stats": {
         "int": 10,
-        "sta": 21,
+        "sta": 22,
         "ap": 12
       },
       "effects": [],
@@ -156930,7 +156930,7 @@
       "id": 272771,
       "name": "Premier Knight-Champion's Chainmail Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -156940,8 +156940,8 @@
       "stats": {
         "agi": 14,
         "int": 7,
-        "sta": 26,
-        "ap": 18
+        "sta": 27,
+        "ap": 19
       },
       "effects": [],
       "effectCategories": {},
@@ -156951,7 +156951,7 @@
       "id": 272772,
       "name": "Premier Lieutenant Commander's Chainmail Grips",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -156961,8 +156961,8 @@
       "stats": {
         "agi": 10,
         "int": 10,
-        "sta": 27,
-        "ap": 18
+        "sta": 28,
+        "ap": 19
       },
       "effects": [
         {
@@ -156979,7 +156979,7 @@
       "id": 272773,
       "name": "Premier Knight-Captain's Chainmail Girdle",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -156989,7 +156989,7 @@
       "stats": {
         "agi": 17,
         "int": 10,
-        "sta": 26
+        "sta": 27
       },
       "effects": [],
       "effectCategories": {},
@@ -156999,7 +156999,7 @@
       "id": 272774,
       "name": "Premier Field Marshal's Chainmail Helm",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -157009,8 +157009,8 @@
       "stats": {
         "agi": 18,
         "int": 12,
-        "sta": 34,
-        "ap": 24
+        "sta": 35,
+        "ap": 25
       },
       "effects": [],
       "effectCategories": {},
@@ -157020,7 +157020,7 @@
       "id": 272775,
       "name": "Premier Field Marshal's Chainmail Breastplate",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -157028,10 +157028,10 @@
       "subclassId": 3,
       "allowableClass": 4,
       "stats": {
-        "agi": 18,
-        "int": 12,
-        "sta": 34,
-        "ap": 24
+        "agi": 19,
+        "int": 13,
+        "sta": 35,
+        "ap": 25
       },
       "effects": [],
       "effectCategories": {},
@@ -157041,7 +157041,7 @@
       "id": 272776,
       "name": "Premier Marshal's Chainmail Legguards",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -157049,10 +157049,10 @@
       "subclassId": 3,
       "allowableClass": 4,
       "stats": {
-        "agi": 17,
-        "int": 12,
-        "sta": 34,
-        "dodge": 12
+        "agi": 18,
+        "int": 13,
+        "sta": 35,
+        "dodge": 13
       },
       "effects": [],
       "effectCategories": {},
@@ -157062,7 +157062,7 @@
       "id": 272777,
       "name": "Premier Marshal's Chainmail Spaulders",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -157071,8 +157071,8 @@
       "allowableClass": 4,
       "stats": {
         "agi": 17,
-        "sta": 26,
-        "ap": 18
+        "sta": 27,
+        "ap": 19
       },
       "effects": [],
       "effectCategories": {},
@@ -157082,7 +157082,7 @@
       "id": 272778,
       "name": "Premier Knight-Captain's Chevalier Armguards",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -157092,7 +157092,7 @@
       "stats": {
         "str": 12,
         "int": 7,
-        "sta": 20
+        "sta": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -157102,7 +157102,7 @@
       "id": 272779,
       "name": "Premier Knight-Captain's Chevalier Belt",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -157112,7 +157112,7 @@
       "stats": {
         "str": 17,
         "int": 10,
-        "sta": 26
+        "sta": 27
       },
       "effects": [],
       "effectCategories": {},
@@ -157122,7 +157122,7 @@
       "id": 272780,
       "name": "Premier Lieutenant Commander's Chevalier Gloves",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -157132,7 +157132,7 @@
       "stats": {
         "str": 13,
         "int": 7,
-        "sta": 26,
+        "sta": 27,
         "crit": 7,
         "spell-power": 7
       },
@@ -157151,7 +157151,7 @@
       "id": 272781,
       "name": "Premier Knight-Champion's Chevalier Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -157161,7 +157161,7 @@
       "stats": {
         "str": 12,
         "int": 8,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 14
       },
       "effects": [],
@@ -157172,7 +157172,7 @@
       "id": 272782,
       "name": "Premier Field Marshal's Chevalier Chestplate",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -157180,10 +157180,10 @@
       "subclassId": 4,
       "allowableClass": 2,
       "stats": {
-        "str": 15,
-        "int": 12,
-        "sta": 34,
-        "crit": 14
+        "str": 16,
+        "int": 13,
+        "sta": 35,
+        "crit": 15
       },
       "effects": [],
       "effectCategories": {},
@@ -157193,7 +157193,7 @@
       "id": 272783,
       "name": "Premier Field Marshal's Chevalier Faceguard",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -157203,7 +157203,7 @@
       "stats": {
         "str": 12,
         "int": 8,
-        "sta": 34,
+        "sta": 35,
         "crit": 14,
         "spell-power": 14
       },
@@ -157215,7 +157215,7 @@
       "id": 272784,
       "name": "Premier Marshal's Chevalier Legplates",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -157223,10 +157223,10 @@
       "subclassId": 4,
       "allowableClass": 2,
       "stats": {
-        "str": 15,
-        "sta": 34,
-        "crit": 14,
-        "spell-power": 14
+        "str": 16,
+        "sta": 35,
+        "crit": 15,
+        "spell-power": 15
       },
       "effects": [],
       "effectCategories": {},
@@ -157236,7 +157236,7 @@
       "id": 272785,
       "name": "Premier Marshal's Chevalier Pauldrons",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -157246,7 +157246,7 @@
       "stats": {
         "str": 12,
         "int": 8,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 14
       },
       "effects": [],
@@ -157257,7 +157257,7 @@
       "id": 272786,
       "name": "Premier Field Marshal's Plate Armor",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -157265,9 +157265,9 @@
       "subclassId": 4,
       "allowableClass": 1,
       "stats": {
-        "str": 21,
-        "sta": 34,
-        "crit": 14
+        "str": 22,
+        "sta": 35,
+        "crit": 15
       },
       "effects": [],
       "effectCategories": {},
@@ -157277,7 +157277,7 @@
       "id": 272787,
       "name": "Premier Field Marshal's Plate Helm",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -157286,8 +157286,8 @@
       "allowableClass": 1,
       "stats": {
         "str": 18,
-        "sta": 34,
-        "armor": 70,
+        "sta": 35,
+        "armor": 71,
         "crit": 14
       },
       "effects": [],
@@ -157298,7 +157298,7 @@
       "id": 272788,
       "name": "Premier Marshal's Plate Legguards",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -157306,9 +157306,9 @@
       "subclassId": 4,
       "allowableClass": 1,
       "stats": {
-        "agi": 13,
-        "str": 21,
-        "sta": 34
+        "agi": 14,
+        "str": 22,
+        "sta": 35
       },
       "effects": [],
       "effectCategories": {},
@@ -157318,7 +157318,7 @@
       "id": 272789,
       "name": "Premier Marshal's Plate Shoulderguards",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -157327,7 +157327,7 @@
       "allowableClass": 1,
       "stats": {
         "str": 14,
-        "sta": 26,
+        "sta": 27,
         "crit": 14
       },
       "effects": [],
@@ -157338,7 +157338,7 @@
       "id": 272790,
       "name": "Premier Knight-Captain's Plate Bracers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -157347,7 +157347,7 @@
       "allowableClass": 1,
       "stats": {
         "str": 13,
-        "sta": 21
+        "sta": 22
       },
       "effects": [],
       "effectCategories": {},
@@ -157357,7 +157357,7 @@
       "id": 272791,
       "name": "Premier Knight-Captain's Plate Girdle",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -157367,7 +157367,7 @@
       "stats": {
         "agi": 10,
         "str": 17,
-        "sta": 26
+        "sta": 27
       },
       "effects": [],
       "effectCategories": {},
@@ -157377,7 +157377,7 @@
       "id": 272792,
       "name": "Premier Knight-Champion's Plate Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -157385,9 +157385,9 @@
       "subclassId": 4,
       "allowableClass": 1,
       "stats": {
-        "agi": 11,
+        "agi": 12,
         "str": 13,
-        "sta": 28
+        "sta": 29
       },
       "effects": [],
       "effectCategories": {},
@@ -157397,7 +157397,7 @@
       "id": 272793,
       "name": "Premier Lieutenant Commander's Plate Gauntlets",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -157407,7 +157407,7 @@
       "stats": {
         "agi": 14,
         "str": 14,
-        "sta": 26
+        "sta": 27
       },
       "effects": [
         {
@@ -157551,7 +157551,7 @@
       "id": 272802,
       "name": "Premier Field Marshal's Dreadweave Coronal",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -157560,8 +157560,8 @@
       "allowableClass": 256,
       "stats": {
         "int": 20,
-        "sta": 34,
-        "armor": 40,
+        "sta": 35,
+        "armor": 41,
         "spell-power": 16
       },
       "effects": [],
@@ -157572,7 +157572,7 @@
       "id": 272803,
       "name": "Premier Marshal's Dreadweave Leggings",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -157580,9 +157580,9 @@
       "subclassId": 1,
       "allowableClass": 256,
       "stats": {
-        "int": 20,
-        "sta": 34,
-        "spell-power": 18
+        "int": 21,
+        "sta": 35,
+        "spell-power": 19
       },
       "effects": [],
       "effectCategories": {},
@@ -157592,7 +157592,7 @@
       "id": 272804,
       "name": "Premier Marshal's Dreadweave Shoulders",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -157601,7 +157601,7 @@
       "allowableClass": 256,
       "stats": {
         "int": 12,
-        "sta": 26,
+        "sta": 27,
         "crit": 7,
         "spell-power": 14
       },
@@ -157613,7 +157613,7 @@
       "id": 272805,
       "name": "Premier Field Marshal's Dreadweave Robe",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 20,
       "slot": "chest",
@@ -157621,10 +157621,10 @@
       "subclassId": 1,
       "allowableClass": 256,
       "stats": {
-        "int": 12,
-        "sta": 34,
+        "int": 13,
+        "sta": 35,
         "crit": 7,
-        "spell-power": 23
+        "spell-power": 24
       },
       "effects": [],
       "effectCategories": {},
@@ -157634,7 +157634,7 @@
       "id": 272806,
       "name": "Premier Knight-Captain's Dreadweave Cuffs",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -157643,7 +157643,7 @@
       "allowableClass": 256,
       "stats": {
         "int": 10,
-        "sta": 20,
+        "sta": 21,
         "spell-power": 12
       },
       "effects": [],
@@ -157654,7 +157654,7 @@
       "id": 272807,
       "name": "Premier Knight-Champion's Dreadweave Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -157663,8 +157663,8 @@
       "allowableClass": 256,
       "stats": {
         "int": 12,
-        "sta": 26,
-        "spell-power": 18
+        "sta": 27,
+        "spell-power": 19
       },
       "effects": [],
       "effectCategories": {},
@@ -157674,7 +157674,7 @@
       "id": 272808,
       "name": "Premier Lieutenant Commander's Dreadweave Gloves",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -157683,7 +157683,7 @@
       "allowableClass": 256,
       "stats": {
         "int": 17,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 12
       },
       "effects": [
@@ -157701,7 +157701,7 @@
       "id": 272809,
       "name": "Premier Knight-Captain's Dreadweave Sash",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -157710,7 +157710,7 @@
       "allowableClass": 256,
       "stats": {
         "int": 17,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 12
       },
       "effects": [],
@@ -157888,7 +157888,7 @@
       "id": 272818,
       "name": "Premier Field Marshal's Voidcloth Headdress",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -157897,7 +157897,7 @@
       "allowableClass": 16,
       "stats": {
         "int": 17,
-        "sta": 34,
+        "sta": 35,
         "crit": 7,
         "spell-power": 19
       },
@@ -157909,7 +157909,7 @@
       "id": 272819,
       "name": "Premier Marshal's Voidcloth Pants",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -157917,10 +157917,10 @@
       "subclassId": 1,
       "allowableClass": 16,
       "stats": {
-        "int": 18,
-        "sta": 34,
+        "int": 19,
+        "sta": 35,
         "crit": 7,
-        "spell-power": 18
+        "spell-power": 19
       },
       "effects": [],
       "effectCategories": {},
@@ -157930,7 +157930,7 @@
       "id": 272820,
       "name": "Premier Marshal's Voidcloth Mantle",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -157939,7 +157939,7 @@
       "allowableClass": 16,
       "stats": {
         "int": 14,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 16
       },
       "effects": [],
@@ -157950,7 +157950,7 @@
       "id": 272821,
       "name": "Premier Field Marshal's Voidcloth Vestments",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 20,
       "slot": "chest",
@@ -157958,10 +157958,10 @@
       "subclassId": 1,
       "allowableClass": 16,
       "stats": {
-        "int": 16,
-        "sta": 34,
-        "armor": 40,
-        "spell-power": 21
+        "int": 17,
+        "sta": 35,
+        "armor": 42,
+        "spell-power": 22
       },
       "effects": [],
       "effectCategories": {},
@@ -157971,7 +157971,7 @@
       "id": 272822,
       "name": "Premier Knight-Captain's Voidcloth Bracers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -157980,7 +157980,7 @@
       "allowableClass": 16,
       "stats": {
         "int": 10,
-        "sta": 20,
+        "sta": 21,
         "spell-power": 12
       },
       "effects": [],
@@ -157991,7 +157991,7 @@
       "id": 272823,
       "name": "Premier Knight-Champion's Voidcloth Sandals",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -158000,8 +158000,8 @@
       "allowableClass": 16,
       "stats": {
         "int": 13,
-        "sta": 26,
-        "spell-power": 19
+        "sta": 27,
+        "spell-power": 20
       },
       "effects": [],
       "effectCategories": {},
@@ -158011,7 +158011,7 @@
       "id": 272824,
       "name": "Premier Lieutenant Commander's Voidcloth Gloves",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -158020,7 +158020,7 @@
       "allowableClass": 16,
       "stats": {
         "int": 15,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 14
       },
       "effects": [
@@ -158038,7 +158038,7 @@
       "id": 272825,
       "name": "Premier Knight-Captain's Voidcloth Sash",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -158047,7 +158047,7 @@
       "allowableClass": 16,
       "stats": {
         "int": 17,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 11
       },
       "effects": [],
@@ -158138,7 +158138,7 @@
       "id": 272838,
       "name": "Premier Grand Marshal's Aegis",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 14,
       "slot": "off-hand",
@@ -158146,8 +158146,8 @@
       "subclassId": 6,
       "allowableClass": -1,
       "stats": {
-        "str": 9,
-        "sta": 21
+        "str": 11,
+        "sta": 19
       },
       "effects": [
         {
@@ -158164,7 +158164,7 @@
       "id": 272839,
       "name": "Premier Grand Marshal's Handaxe",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 13,
       "slot": "one-hand",
@@ -158172,9 +158172,9 @@
       "subclassId": 0,
       "allowableClass": -1,
       "stats": {
-        "sta": 2,
-        "crit": 14,
-        "ap": 24
+        "sta": 14,
+        "crit": 7,
+        "ap": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -158184,7 +158184,7 @@
       "id": 272840,
       "name": "Premier Grand Marshal's Sunderer",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 17,
       "slot": "two-hand",
@@ -158192,8 +158192,8 @@
       "subclassId": 1,
       "allowableClass": -1,
       "stats": {
-        "str": 23,
-        "sta": 35,
+        "str": 19,
+        "sta": 36,
         "crit": 14
       },
       "effects": [],
@@ -158204,7 +158204,7 @@
       "id": 272841,
       "name": "Premier Grand Marshal's Bullseye",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 15,
       "slot": "ranged",
@@ -158212,8 +158212,8 @@
       "subclassId": 2,
       "allowableClass": -1,
       "stats": {
-        "sta": 6,
-        "ap": 32
+        "sta": 10,
+        "ap": 20
       },
       "effects": [],
       "effectCategories": {},
@@ -158223,7 +158223,7 @@
       "id": 272842,
       "name": "Premier Grand Marshal's Repeater",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 26,
       "slot": "ranged",
@@ -158231,8 +158231,8 @@
       "subclassId": 18,
       "allowableClass": -1,
       "stats": {
-        "sta": 6,
-        "ap": 32
+        "sta": 10,
+        "ap": 20
       },
       "effects": [],
       "effectCategories": {},
@@ -158242,7 +158242,7 @@
       "id": 272843,
       "name": "Premier Grand Marshal's Dirk",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 13,
       "slot": "one-hand",
@@ -158250,9 +158250,9 @@
       "subclassId": 15,
       "allowableClass": -1,
       "stats": {
-        "sta": 2,
-        "crit": 14,
-        "ap": 24
+        "sta": 14,
+        "crit": 7,
+        "ap": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -158262,7 +158262,7 @@
       "id": 272844,
       "name": "Premier Grand Marshal's Right Hand Blade",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 21,
       "slot": "main-hand",
@@ -158270,9 +158270,9 @@
       "subclassId": 13,
       "allowableClass": -1,
       "stats": {
-        "sta": 2,
-        "crit": 14,
-        "ap": 24
+        "sta": 14,
+        "crit": 7,
+        "ap": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -158282,7 +158282,7 @@
       "id": 272845,
       "name": "Premier Grand Marshal's Left Hand Blade",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 22,
       "slot": "off-hand",
@@ -158290,9 +158290,9 @@
       "subclassId": 13,
       "allowableClass": -1,
       "stats": {
-        "sta": 3,
-        "crit": 19,
-        "ap": 33
+        "sta": 19,
+        "crit": 9,
+        "ap": 28
       },
       "effects": [],
       "effectCategories": {},
@@ -158302,7 +158302,7 @@
       "id": 272846,
       "name": "Premier Grand Marshal's Hand Cannon",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 26,
       "slot": "ranged",
@@ -158310,8 +158310,8 @@
       "subclassId": 3,
       "allowableClass": -1,
       "stats": {
-        "sta": 6,
-        "ap": 32
+        "sta": 10,
+        "ap": 20
       },
       "effects": [],
       "effectCategories": {},
@@ -158321,7 +158321,7 @@
       "id": 272847,
       "name": "Premier Grand Marshal's Punisher",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 13,
       "slot": "one-hand",
@@ -158329,9 +158329,9 @@
       "subclassId": 4,
       "allowableClass": -1,
       "stats": {
-        "sta": 2,
-        "crit": 14,
-        "ap": 24
+        "sta": 14,
+        "crit": 7,
+        "ap": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -158341,7 +158341,7 @@
       "id": 272848,
       "name": "Premier Grand Marshal's Battle Hammer",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 17,
       "slot": "two-hand",
@@ -158349,8 +158349,8 @@
       "subclassId": 5,
       "allowableClass": -1,
       "stats": {
-        "str": 23,
-        "sta": 35,
+        "str": 19,
+        "sta": 36,
         "crit": 14
       },
       "effects": [],
@@ -158361,7 +158361,7 @@
       "id": 272849,
       "name": "Premier Grand Marshal's Glaive",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 17,
       "slot": "two-hand",
@@ -158369,8 +158369,8 @@
       "subclassId": 6,
       "allowableClass": -1,
       "stats": {
-        "str": 23,
-        "sta": 35,
+        "str": 19,
+        "sta": 36,
         "crit": 14
       },
       "effects": [],
@@ -158381,7 +158381,7 @@
       "id": 272850,
       "name": "Premier Grand Marshal's Stave",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 17,
       "slot": "two-hand",
@@ -158389,9 +158389,9 @@
       "subclassId": 10,
       "allowableClass": -1,
       "stats": {
-        "int": 20,
-        "sta": 36,
-        "spell-penetration": 5
+        "int": 18,
+        "sta": 37,
+        "spell-penetration": 10
       },
       "effects": [],
       "effectCategories": {},
@@ -158401,7 +158401,7 @@
       "id": 272851,
       "name": "Premier Grand Marshal's Claymore",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 17,
       "slot": "two-hand",
@@ -158409,8 +158409,8 @@
       "subclassId": 8,
       "allowableClass": -1,
       "stats": {
-        "str": 23,
-        "sta": 35,
+        "str": 19,
+        "sta": 36,
         "crit": 14
       },
       "effects": [],
@@ -158508,7 +158508,7 @@
       "id": 272856,
       "name": "Premier Grand Marshal's Mageblade",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 21,
       "slot": "main-hand",
@@ -158516,9 +158516,9 @@
       "subclassId": 15,
       "allowableClass": -1,
       "stats": {
-        "int": 7,
-        "sta": 8,
-        "crit": 14
+        "int": 11,
+        "sta": 14,
+        "crit": 7
       },
       "effects": [],
       "effectCategories": {},
@@ -158528,7 +158528,7 @@
       "id": 272857,
       "name": "Premier Grand Marshal's Warhammer",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 21,
       "slot": "main-hand",
@@ -158537,8 +158537,8 @@
       "allowableClass": -1,
       "stats": {
         "int": 7,
-        "sta": 12,
-        "mp5": 5
+        "sta": 14,
+        "mp5": 4
       },
       "effects": [],
       "effectCategories": {},
@@ -158548,7 +158548,7 @@
       "id": 272858,
       "name": "Premier Grand Marshal's Demolisher",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 17,
       "slot": "two-hand",
@@ -158556,10 +158556,10 @@
       "subclassId": 5,
       "allowableClass": -1,
       "stats": {
-        "str": 15,
-        "int": 24,
-        "sta": 25,
-        "spell-power": 24
+        "str": 14,
+        "int": 21,
+        "sta": 26,
+        "spell-power": 25
       },
       "effects": [],
       "effectCategories": {},
@@ -158569,7 +158569,7 @@
       "id": 272859,
       "name": "Premier Grand Marshal's Swiftblade",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 13,
       "slot": "one-hand",
@@ -158577,9 +158577,9 @@
       "subclassId": 7,
       "allowableClass": -1,
       "stats": {
-        "sta": 2,
-        "crit": 14,
-        "ap": 24
+        "sta": 14,
+        "crit": 7,
+        "ap": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -159670,7 +159670,7 @@
       "id": 273327,
       "name": "Premier Knight-Captain's Luminous Armguards",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -159679,8 +159679,8 @@
       "allowableClass": 2,
       "stats": {
         "int": 12,
-        "sta": 20,
-        "healing": 18,
+        "sta": 21,
+        "healing": 19,
         "spell-damage": 6
       },
       "effects": [],
@@ -159691,7 +159691,7 @@
       "id": 273328,
       "name": "Premier Knight-Captain's Luminous Belt",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -159700,8 +159700,8 @@
       "allowableClass": 2,
       "stats": {
         "int": 11,
-        "sta": 26,
-        "healing": 24,
+        "sta": 27,
+        "healing": 25,
         "spell-damage": 8,
         "mp5": 4
       },
@@ -159713,7 +159713,7 @@
       "id": 273329,
       "name": "Premier Lieutenant Commander's Luminous Gloves",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -159722,8 +159722,8 @@
       "allowableClass": 2,
       "stats": {
         "int": 12,
-        "sta": 28,
-        "healing": 26,
+        "sta": 29,
+        "healing": 27,
         "spell-damage": 8
       },
       "effects": [
@@ -159741,7 +159741,7 @@
       "id": 273330,
       "name": "Premier Knight-Champion's Luminous Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -159750,8 +159750,8 @@
       "allowableClass": 2,
       "stats": {
         "int": 11,
-        "sta": 26,
-        "healing": 26,
+        "sta": 27,
+        "healing": 27,
         "spell-damage": 8,
         "mp5": 4
       },
@@ -159763,7 +159763,7 @@
       "id": 273331,
       "name": "Premier Field Marshal's Luminous Chestplate",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -159771,10 +159771,10 @@
       "subclassId": 4,
       "allowableClass": 2,
       "stats": {
-        "int": 13,
-        "sta": 33,
+        "int": 14,
+        "sta": 34,
         "crit": 7,
-        "healing": 33,
+        "healing": 34,
         "spell-damage": 11,
         "mp5": 5
       },
@@ -159786,7 +159786,7 @@
       "id": 273332,
       "name": "Premier Field Marshal's Luminous Faceguard",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -159795,8 +159795,8 @@
       "allowableClass": 2,
       "stats": {
         "int": 15,
-        "sta": 34,
-        "healing": 29,
+        "sta": 35,
+        "healing": 30,
         "spell-damage": 10,
         "mp5": 5
       },
@@ -159808,7 +159808,7 @@
       "id": 273333,
       "name": "Premier Marshal's Luminous Legplates",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -159816,10 +159816,10 @@
       "subclassId": 4,
       "allowableClass": 2,
       "stats": {
-        "int": 18,
-        "sta": 34,
+        "int": 19,
+        "sta": 35,
         "crit": 7,
-        "healing": 33,
+        "healing": 34,
         "spell-damage": 11
       },
       "effects": [],
@@ -159830,7 +159830,7 @@
       "id": 273334,
       "name": "Premier Marshal's Luminous Pauldrons",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -159839,8 +159839,8 @@
       "allowableClass": 2,
       "stats": {
         "int": 12,
-        "sta": 26,
-        "healing": 24,
+        "sta": 27,
+        "healing": 25,
         "spell-damage": 8,
         "mp5": 4
       },
@@ -159852,7 +159852,7 @@
       "id": 273336,
       "name": "Premier Centurion's Mail Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -159861,7 +159861,7 @@
       "allowableClass": 64,
       "stats": {
         "int": 10,
-        "sta": 21,
+        "sta": 22,
         "crit": 14,
         "spell-power": 10
       },
@@ -159880,7 +159880,7 @@
       "id": 273337,
       "name": "Premier Champion's Mail Gauntlets",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -159889,8 +159889,8 @@
       "allowableClass": 64,
       "stats": {
         "int": 14,
-        "sta": 26,
-        "spell-power": 16
+        "sta": 27,
+        "spell-power": 17
       },
       "effects": [],
       "effectCategories": {},
@@ -159900,7 +159900,7 @@
       "id": 273338,
       "name": "Premier Legionnaire's Mail Waistband",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -159908,8 +159908,8 @@
       "subclassId": 3,
       "allowableClass": 64,
       "stats": {
-        "int": 18,
-        "sta": 28,
+        "int": 19,
+        "sta": 29,
         "spell-power": 14
       },
       "effects": [],
@@ -159920,7 +159920,7 @@
       "id": 273339,
       "name": "Premier Legionnaire's Mail Bracers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -159929,7 +159929,7 @@
       "allowableClass": 64,
       "stats": {
         "int": 10,
-        "sta": 20,
+        "sta": 21,
         "spell-power": 12
       },
       "effects": [],
@@ -159940,7 +159940,7 @@
       "id": 273340,
       "name": "Premier Warlord's Mail Armor",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -159948,10 +159948,10 @@
       "subclassId": 3,
       "allowableClass": 64,
       "stats": {
-        "int": 14,
-        "sta": 34,
-        "crit": 14,
-        "spell-power": 16
+        "int": 15,
+        "sta": 35,
+        "crit": 15,
+        "spell-power": 17
       },
       "effects": [],
       "effectCategories": {},
@@ -159961,7 +159961,7 @@
       "id": 273341,
       "name": "Premier Warlord's Mail Helm",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -159970,7 +159970,7 @@
       "allowableClass": 64,
       "stats": {
         "int": 14,
-        "sta": 34,
+        "sta": 35,
         "crit": 14,
         "spell-power": 16
       },
@@ -159982,7 +159982,7 @@
       "id": 273342,
       "name": "Premier General's Mail Leggings",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -159990,10 +159990,10 @@
       "subclassId": 3,
       "allowableClass": 64,
       "stats": {
-        "int": 14,
-        "sta": 34,
-        "crit": 14,
-        "spell-power": 16
+        "int": 15,
+        "sta": 35,
+        "crit": 15,
+        "spell-power": 17
       },
       "effects": [],
       "effectCategories": {},
@@ -160003,7 +160003,7 @@
       "id": 273343,
       "name": "Premier General's Mail Spaulders",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -160012,7 +160012,7 @@
       "allowableClass": 64,
       "stats": {
         "int": 12,
-        "sta": 28,
+        "sta": 29,
         "spell-power": 14
       },
       "effects": [],
@@ -160023,7 +160023,7 @@
       "id": 273344,
       "name": "Premier Centurion's Ringmail Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -160032,8 +160032,8 @@
       "allowableClass": 64,
       "stats": {
         "int": 14,
-        "sta": 21,
-        "healing": 31,
+        "sta": 22,
+        "healing": 32,
         "spell-damage": 10
       },
       "effects": [
@@ -160051,7 +160051,7 @@
       "id": 273345,
       "name": "Premier Champion's Ringmail Gauntlets",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -160061,8 +160061,8 @@
       "stats": {
         "int": 10,
         "spi": 11,
-        "sta": 26,
-        "healing": 26,
+        "sta": 27,
+        "healing": 27,
         "spell-damage": 8
       },
       "effects": [],
@@ -160073,7 +160073,7 @@
       "id": 273346,
       "name": "Premier Legionnaire's Ringmail Waistband",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -160083,8 +160083,8 @@
       "stats": {
         "int": 12,
         "spi": 11,
-        "sta": 26,
-        "healing": 22,
+        "sta": 27,
+        "healing": 23,
         "spell-damage": 7
       },
       "effects": [],
@@ -160095,7 +160095,7 @@
       "id": 273347,
       "name": "Premier Legionnaire's Ringmail Bracers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -160104,8 +160104,8 @@
       "allowableClass": 64,
       "stats": {
         "int": 12,
-        "sta": 20,
-        "healing": 18,
+        "sta": 21,
+        "healing": 19,
         "spell-damage": 6
       },
       "effects": [],
@@ -160116,7 +160116,7 @@
       "id": 273348,
       "name": "Premier Warlord's Ringmail Armor",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -160124,10 +160124,10 @@
       "subclassId": 3,
       "allowableClass": 64,
       "stats": {
-        "int": 14,
-        "sta": 34,
-        "crit": 14,
-        "healing": 31,
+        "int": 15,
+        "sta": 35,
+        "crit": 15,
+        "healing": 32,
         "spell-damage": 10
       },
       "effects": [],
@@ -160138,7 +160138,7 @@
       "id": 273349,
       "name": "Premier Warlord's Ringmail Helm",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -160148,8 +160148,8 @@
       "stats": {
         "int": 11,
         "spi": 10,
-        "sta": 37,
-        "healing": 33,
+        "sta": 38,
+        "healing": 34,
         "spell-damage": 11
       },
       "effects": [],
@@ -160160,7 +160160,7 @@
       "id": 273350,
       "name": "Premier General's Ringmail Leggings",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -160168,10 +160168,10 @@
       "subclassId": 3,
       "allowableClass": 64,
       "stats": {
-        "int": 14,
-        "sta": 34,
-        "crit": 14,
-        "healing": 31,
+        "int": 15,
+        "sta": 35,
+        "crit": 15,
+        "healing": 32,
         "spell-damage": 10
       },
       "effects": [],
@@ -160182,7 +160182,7 @@
       "id": 273351,
       "name": "Premier General's Ringmail Spaulders",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -160192,8 +160192,8 @@
       "stats": {
         "int": 13,
         "spi": 9,
-        "sta": 26,
-        "healing": 22,
+        "sta": 27,
+        "healing": 23,
         "spell-damage": 7
       },
       "effects": [],
@@ -160978,7 +160978,7 @@
       "id": 273389,
       "name": "Premier Knight-Captain's Lunarhide Bracers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -160987,7 +160987,7 @@
       "allowableClass": 1024,
       "stats": {
         "int": 10,
-        "sta": 21,
+        "sta": 22,
         "spell-power": 7
       },
       "effects": [],
@@ -160998,7 +160998,7 @@
       "id": 273390,
       "name": "Premier Knight-Captain's Lunarhide Waistguard",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -161007,7 +161007,7 @@
       "allowableClass": 1024,
       "stats": {
         "int": 14,
-        "sta": 28,
+        "sta": 29,
         "spell-power": 11
       },
       "effects": [],
@@ -161018,7 +161018,7 @@
       "id": 273391,
       "name": "Premier Lieutenant Commander's Lunarhide Gauntlets",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -161027,8 +161027,8 @@
       "allowableClass": 1024,
       "stats": {
         "int": 14,
-        "sta": 28,
-        "spell-power": 11
+        "sta": 29,
+        "spell-power": 12
       },
       "effects": [
         {
@@ -161045,7 +161045,7 @@
       "id": 273392,
       "name": "Premier Marshal's Lunarhide Spaulders",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -161054,8 +161054,8 @@
       "allowableClass": 1024,
       "stats": {
         "int": 11,
-        "sta": 28,
-        "armor": 70,
+        "sta": 29,
+        "armor": 72,
         "spell-power": 11
       },
       "effects": [],
@@ -161066,7 +161066,7 @@
       "id": 273393,
       "name": "Premier Marshal's Lunarhide Legguards",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -161074,10 +161074,10 @@
       "subclassId": 2,
       "allowableClass": 1024,
       "stats": {
-        "int": 15,
-        "sta": 34,
-        "crit": 14,
-        "spell-power": 14
+        "int": 16,
+        "sta": 35,
+        "crit": 15,
+        "spell-power": 15
       },
       "effects": [],
       "effectCategories": {},
@@ -161087,7 +161087,7 @@
       "id": 273394,
       "name": "Premier Field Marshal's Lunarhide Helmet",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -161096,7 +161096,7 @@
       "allowableClass": 1024,
       "stats": {
         "int": 18,
-        "sta": 37,
+        "sta": 38,
         "spell-power": 13
       },
       "effects": [],
@@ -161107,7 +161107,7 @@
       "id": 273395,
       "name": "Premier Field Marshal's Lunarhide Breastplate",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -161115,10 +161115,10 @@
       "subclassId": 2,
       "allowableClass": 1024,
       "stats": {
-        "int": 15,
-        "sta": 34,
-        "crit": 14,
-        "spell-power": 14
+        "int": 16,
+        "sta": 35,
+        "crit": 15,
+        "spell-power": 15
       },
       "effects": [],
       "effectCategories": {},
@@ -161128,7 +161128,7 @@
       "id": 273396,
       "name": "Premier Knight-Champion's Lunarhide Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -161137,7 +161137,7 @@
       "allowableClass": 1024,
       "stats": {
         "int": 14,
-        "sta": 28,
+        "sta": 29,
         "spell-power": 11
       },
       "effects": [],
@@ -161148,7 +161148,7 @@
       "id": 273397,
       "name": "Premier Knight-Captain's Dreamhide Bracers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -161157,8 +161157,8 @@
       "allowableClass": 1024,
       "stats": {
         "int": 12,
-        "sta": 20,
-        "healing": 18,
+        "sta": 21,
+        "healing": 19,
         "spell-damage": 6
       },
       "effects": [],
@@ -161169,7 +161169,7 @@
       "id": 273398,
       "name": "Premier Knight-Captain's Dreamhide Waistguard",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -161179,8 +161179,8 @@
       "stats": {
         "int": 12,
         "spi": 12,
-        "sta": 26,
-        "healing": 18,
+        "sta": 27,
+        "healing": 19,
         "spell-damage": 6
       },
       "effects": [],
@@ -161191,7 +161191,7 @@
       "id": 273399,
       "name": "Premier Lieutenant Commander's Dreamhide Gauntlets",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -161201,8 +161201,8 @@
       "stats": {
         "int": 14,
         "spi": 8,
-        "sta": 26,
-        "healing": 22,
+        "sta": 27,
+        "healing": 23,
         "spell-damage": 7
       },
       "effects": [
@@ -161220,7 +161220,7 @@
       "id": 273400,
       "name": "Premier Marshal's Dreamhide Spaulders",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -161230,8 +161230,8 @@
       "stats": {
         "int": 10,
         "spi": 7,
-        "sta": 28,
-        "healing": 22,
+        "sta": 29,
+        "healing": 23,
         "spell-damage": 7
       },
       "effects": [],
@@ -161242,7 +161242,7 @@
       "id": 273401,
       "name": "Premier Marshal's Dreamhide Legguards",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -161250,10 +161250,10 @@
       "subclassId": 2,
       "allowableClass": 1024,
       "stats": {
-        "int": 14,
+        "int": 15,
         "spi": 5,
-        "sta": 37,
-        "healing": 33,
+        "sta": 39,
+        "healing": 34,
         "spell-damage": 11
       },
       "effects": [],
@@ -161264,7 +161264,7 @@
       "id": 273402,
       "name": "Premier Field Marshal's Dreamhide Helmet",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -161274,8 +161274,8 @@
       "stats": {
         "int": 14,
         "spi": 13,
-        "sta": 34,
-        "healing": 33,
+        "sta": 35,
+        "healing": 34,
         "spell-damage": 11
       },
       "effects": [],
@@ -161286,7 +161286,7 @@
       "id": 273403,
       "name": "Premier Field Marshal's Dreamhide Breastplate",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -161294,11 +161294,11 @@
       "subclassId": 2,
       "allowableClass": 1024,
       "stats": {
-        "int": 12,
+        "int": 13,
         "spi": 8,
-        "sta": 34,
-        "healing": 44,
-        "spell-damage": 15
+        "sta": 35,
+        "healing": 46,
+        "spell-damage": 16
       },
       "effects": [],
       "effectCategories": {},
@@ -161308,7 +161308,7 @@
       "id": 273404,
       "name": "Premier Knight-Champion's Dreamhide Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -161318,8 +161318,8 @@
       "stats": {
         "int": 14,
         "spi": 8,
-        "sta": 26,
-        "healing": 22,
+        "sta": 27,
+        "healing": 23,
         "spell-damage": 7
       },
       "effects": [],
@@ -161330,7 +161330,7 @@
       "id": 273405,
       "name": "Premier Warlord's Wyrmhide Hauberk",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -161338,10 +161338,10 @@
       "subclassId": 2,
       "allowableClass": 1024,
       "stats": {
-        "int": 15,
-        "sta": 34,
-        "crit": 14,
-        "spell-power": 14
+        "int": 16,
+        "sta": 35,
+        "crit": 15,
+        "spell-power": 15
       },
       "effects": [],
       "effectCategories": {},
@@ -161351,7 +161351,7 @@
       "id": 273406,
       "name": "Premier Warlord's Wyrmhide Helmet",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -161360,7 +161360,7 @@
       "allowableClass": 1024,
       "stats": {
         "int": 18,
-        "sta": 37,
+        "sta": 38,
         "spell-power": 13
       },
       "effects": [],
@@ -161371,7 +161371,7 @@
       "id": 273407,
       "name": "Premier General's Wyrmhide Epaulets",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -161380,8 +161380,8 @@
       "allowableClass": 1024,
       "stats": {
         "int": 11,
-        "sta": 28,
-        "armor": 70,
+        "sta": 29,
+        "armor": 72,
         "spell-power": 11
       },
       "effects": [],
@@ -161392,7 +161392,7 @@
       "id": 273408,
       "name": "Premier General's Wyrmhide Leggings",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -161400,10 +161400,10 @@
       "subclassId": 2,
       "allowableClass": 1024,
       "stats": {
-        "int": 15,
-        "sta": 34,
-        "crit": 14,
-        "spell-power": 14
+        "int": 16,
+        "sta": 35,
+        "crit": 15,
+        "spell-power": 15
       },
       "effects": [],
       "effectCategories": {},
@@ -161413,7 +161413,7 @@
       "id": 273409,
       "name": "Premier Legionnaire's Wyrmhide Bracers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -161422,7 +161422,7 @@
       "allowableClass": 1024,
       "stats": {
         "int": 10,
-        "sta": 21,
+        "sta": 22,
         "spell-power": 7
       },
       "effects": [],
@@ -161433,7 +161433,7 @@
       "id": 273410,
       "name": "Premier Centurion's Wyrmhide Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -161442,7 +161442,7 @@
       "allowableClass": 1024,
       "stats": {
         "int": 14,
-        "sta": 28,
+        "sta": 29,
         "spell-power": 11
       },
       "effects": [],
@@ -161453,7 +161453,7 @@
       "id": 273411,
       "name": "Premier Champion's Wyrmhide Gloves",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -161462,8 +161462,8 @@
       "allowableClass": 1024,
       "stats": {
         "int": 14,
-        "sta": 28,
-        "spell-power": 11
+        "sta": 29,
+        "spell-power": 12
       },
       "effects": [
         {
@@ -161480,7 +161480,7 @@
       "id": 273412,
       "name": "Premier Legionnaire's Wyrmhide Belt",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -161489,7 +161489,7 @@
       "allowableClass": 1024,
       "stats": {
         "int": 14,
-        "sta": 28,
+        "sta": 29,
         "spell-power": 11
       },
       "effects": [],
@@ -161500,7 +161500,7 @@
       "id": 273413,
       "name": "Premier Warlord's Kodohide Hauberk",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -161508,11 +161508,11 @@
       "subclassId": 2,
       "allowableClass": 1024,
       "stats": {
-        "int": 12,
+        "int": 13,
         "spi": 8,
-        "sta": 34,
-        "healing": 44,
-        "spell-damage": 15
+        "sta": 35,
+        "healing": 46,
+        "spell-damage": 16
       },
       "effects": [],
       "effectCategories": {},
@@ -161522,7 +161522,7 @@
       "id": 273414,
       "name": "Premier Warlord's Kodohide Helmet",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -161532,8 +161532,8 @@
       "stats": {
         "int": 14,
         "spi": 13,
-        "sta": 34,
-        "healing": 33,
+        "sta": 35,
+        "healing": 34,
         "spell-damage": 11
       },
       "effects": [],
@@ -161544,7 +161544,7 @@
       "id": 273415,
       "name": "Premier General's Kodohide Epaulets",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -161554,8 +161554,8 @@
       "stats": {
         "int": 10,
         "spi": 7,
-        "sta": 28,
-        "healing": 22,
+        "sta": 29,
+        "healing": 23,
         "spell-damage": 7
       },
       "effects": [],
@@ -161566,7 +161566,7 @@
       "id": 273416,
       "name": "Premier General's Kodohide Leggings",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -161574,10 +161574,10 @@
       "subclassId": 2,
       "allowableClass": 1024,
       "stats": {
-        "int": 14,
+        "int": 15,
         "spi": 5,
-        "sta": 37,
-        "healing": 33,
+        "sta": 39,
+        "healing": 34,
         "spell-damage": 11
       },
       "effects": [],
@@ -161588,7 +161588,7 @@
       "id": 273417,
       "name": "Premier Legionnaire's Kodohide Bracers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -161597,8 +161597,8 @@
       "allowableClass": 1024,
       "stats": {
         "int": 12,
-        "sta": 20,
-        "healing": 18,
+        "sta": 21,
+        "healing": 19,
         "spell-damage": 6
       },
       "effects": [],
@@ -161609,7 +161609,7 @@
       "id": 273418,
       "name": "Premier Centurion's Kodohide Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -161619,8 +161619,8 @@
       "stats": {
         "int": 14,
         "spi": 8,
-        "sta": 26,
-        "healing": 22,
+        "sta": 27,
+        "healing": 23,
         "spell-damage": 7
       },
       "effects": [],
@@ -161631,7 +161631,7 @@
       "id": 273419,
       "name": "Premier Champion's Kodohide Gloves",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -161641,8 +161641,8 @@
       "stats": {
         "int": 14,
         "spi": 8,
-        "sta": 26,
-        "healing": 22,
+        "sta": 27,
+        "healing": 23,
         "spell-damage": 7
       },
       "effects": [
@@ -161660,7 +161660,7 @@
       "id": 273420,
       "name": "Premier Legionnaire's Kodohide Belt",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -161670,8 +161670,8 @@
       "stats": {
         "int": 12,
         "spi": 12,
-        "sta": 26,
-        "healing": 18,
+        "sta": 27,
+        "healing": 19,
         "spell-damage": 6
       },
       "effects": [],
@@ -161682,7 +161682,7 @@
       "id": 273421,
       "name": "Premier Field Marshal's Mooncloth Headdress",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -161692,8 +161692,8 @@
       "stats": {
         "int": 14,
         "spi": 13,
-        "sta": 34,
-        "healing": 33,
+        "sta": 35,
+        "healing": 34,
         "spell-damage": 11
       },
       "effects": [],
@@ -161704,7 +161704,7 @@
       "id": 273422,
       "name": "Premier Marshal's Mooncloth Pants",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -161712,10 +161712,10 @@
       "subclassId": 1,
       "allowableClass": 16,
       "stats": {
-        "int": 17,
+        "int": 18,
         "spi": 8,
-        "sta": 34,
-        "healing": 33,
+        "sta": 35,
+        "healing": 34,
         "spell-damage": 11
       },
       "effects": [],
@@ -161726,7 +161726,7 @@
       "id": 273423,
       "name": "Premier Marshal's Mooncloth Mantle",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -161736,8 +161736,8 @@
       "stats": {
         "int": 10,
         "spi": 10,
-        "sta": 26,
-        "healing": 26,
+        "sta": 27,
+        "healing": 27,
         "spell-damage": 9
       },
       "effects": [],
@@ -161748,7 +161748,7 @@
       "id": 273424,
       "name": "Premier Field Marshal's Mooncloth Vestments",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 20,
       "slot": "chest",
@@ -161756,11 +161756,11 @@
       "subclassId": 1,
       "allowableClass": 16,
       "stats": {
-        "int": 14,
+        "int": 15,
         "spi": 9,
-        "sta": 34,
-        "healing": 40,
-        "spell-damage": 13
+        "sta": 35,
+        "healing": 42,
+        "spell-damage": 14
       },
       "effects": [],
       "effectCategories": {},
@@ -161770,7 +161770,7 @@
       "id": 273425,
       "name": "Premier Knight-Captain's Mooncloth Bracers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -161779,8 +161779,8 @@
       "allowableClass": 16,
       "stats": {
         "int": 12,
-        "sta": 20,
-        "healing": 18,
+        "sta": 21,
+        "healing": 19,
         "spell-damage": 6
       },
       "effects": [],
@@ -161791,7 +161791,7 @@
       "id": 273426,
       "name": "Premier Knight-Champion's Mooncloth Sandals",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -161801,8 +161801,8 @@
       "stats": {
         "int": 12,
         "spi": 11,
-        "sta": 26,
-        "healing": 22,
+        "sta": 27,
+        "healing": 23,
         "spell-damage": 7
       },
       "effects": [],
@@ -161813,7 +161813,7 @@
       "id": 273427,
       "name": "Premier Lieutenant Commander's Mooncloth Gloves",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -161821,9 +161821,9 @@
       "subclassId": 1,
       "allowableClass": 16,
       "stats": {
-        "int": 12,
-        "sta": 28,
-        "healing": 26,
+        "int": 13,
+        "sta": 29,
+        "healing": 27,
         "spell-damage": 9
       },
       "effects": [
@@ -161841,7 +161841,7 @@
       "id": 273428,
       "name": "Premier Knight-Captain's Mooncloth Sash",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -161851,8 +161851,8 @@
       "stats": {
         "int": 12,
         "spi": 11,
-        "sta": 26,
-        "healing": 22,
+        "sta": 27,
+        "healing": 23,
         "spell-damage": 7
       },
       "effects": [],
@@ -161863,7 +161863,7 @@
       "id": 273429,
       "name": "Premier Centurion's Silken Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -161873,8 +161873,8 @@
       "stats": {
         "int": 12,
         "spi": 11,
-        "sta": 26,
-        "healing": 22,
+        "sta": 27,
+        "healing": 23,
         "spell-damage": 7
       },
       "effects": [],
@@ -161885,7 +161885,7 @@
       "id": 273430,
       "name": "Premier Legionnaire's Silken Bracers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -161894,8 +161894,8 @@
       "allowableClass": 16,
       "stats": {
         "int": 12,
-        "sta": 20,
-        "healing": 18,
+        "sta": 21,
+        "healing": 19,
         "spell-damage": 6
       },
       "effects": [],
@@ -161906,7 +161906,7 @@
       "id": 273431,
       "name": "Premier Champion's Silken Gloves",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -161914,9 +161914,9 @@
       "subclassId": 1,
       "allowableClass": 16,
       "stats": {
-        "int": 12,
-        "sta": 28,
-        "healing": 26,
+        "int": 13,
+        "sta": 29,
+        "healing": 27,
         "spell-damage": 9
       },
       "effects": [
@@ -161934,7 +161934,7 @@
       "id": 273432,
       "name": "Premier Legionnaire's Silken Cinch",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -161944,8 +161944,8 @@
       "stats": {
         "int": 12,
         "spi": 11,
-        "sta": 26,
-        "healing": 22,
+        "sta": 27,
+        "healing": 23,
         "spell-damage": 7
       },
       "effects": [],
@@ -161956,7 +161956,7 @@
       "id": 273433,
       "name": "Premier General's Silken Mantle",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -161966,8 +161966,8 @@
       "stats": {
         "int": 10,
         "spi": 10,
-        "sta": 26,
-        "healing": 26,
+        "sta": 27,
+        "healing": 27,
         "spell-damage": 9
       },
       "effects": [],
@@ -161978,7 +161978,7 @@
       "id": 273434,
       "name": "Premier Warlord's Silken Cowl",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -161988,8 +161988,8 @@
       "stats": {
         "int": 14,
         "spi": 13,
-        "sta": 34,
-        "healing": 33,
+        "sta": 35,
+        "healing": 34,
         "spell-damage": 11
       },
       "effects": [],
@@ -162000,7 +162000,7 @@
       "id": 273435,
       "name": "Premier Warlord's Silken Robes",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 20,
       "slot": "chest",
@@ -162008,11 +162008,11 @@
       "subclassId": 1,
       "allowableClass": 16,
       "stats": {
-        "int": 14,
+        "int": 15,
         "spi": 9,
-        "sta": 34,
-        "healing": 40,
-        "spell-damage": 13
+        "sta": 35,
+        "healing": 42,
+        "spell-damage": 14
       },
       "effects": [],
       "effectCategories": {},
@@ -162022,7 +162022,7 @@
       "id": 273436,
       "name": "Premier General's Silken Leggings",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -162030,10 +162030,10 @@
       "subclassId": 1,
       "allowableClass": 16,
       "stats": {
-        "int": 17,
+        "int": 18,
         "spi": 8,
-        "sta": 34,
-        "healing": 33,
+        "sta": 35,
+        "healing": 34,
         "spell-damage": 11
       },
       "effects": [],
@@ -164941,7 +164941,7 @@
       "id": 274183,
       "name": "Premier Knight-Champion's Flatmail Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -164951,7 +164951,7 @@
       "stats": {
         "str": 13,
         "int": 10,
-        "sta": 21,
+        "sta": 22,
         "spell-power": 12
       },
       "effects": [
@@ -164969,7 +164969,7 @@
       "id": 274184,
       "name": "Premier Lieutenant Commander's Flatmail Gauntlets",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -164979,7 +164979,7 @@
       "stats": {
         "str": 11,
         "int": 10,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 14
       },
       "effects": [],
@@ -164990,7 +164990,7 @@
       "id": 274185,
       "name": "Premier Knight-Captain's Flatmail Waistband",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -165000,7 +165000,7 @@
       "stats": {
         "str": 15,
         "int": 12,
-        "sta": 26
+        "sta": 27
       },
       "effects": [],
       "effectCategories": {},
@@ -165010,7 +165010,7 @@
       "id": 274186,
       "name": "Premier Knight-Captain's Flatmail Bracers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -165020,7 +165020,7 @@
       "stats": {
         "str": 12,
         "int": 7,
-        "sta": 20
+        "sta": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -165030,7 +165030,7 @@
       "id": 274187,
       "name": "Premier Field Marshal's Flatmail Armor",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -165038,10 +165038,10 @@
       "subclassId": 3,
       "allowableClass": 64,
       "stats": {
-        "str": 16,
+        "str": 17,
         "int": 11,
-        "sta": 34,
-        "crit": 14
+        "sta": 35,
+        "crit": 15
       },
       "effects": [],
       "effectCategories": {},
@@ -165051,7 +165051,7 @@
       "id": 274188,
       "name": "Premier Field Marshal's Flatmail Helm",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -165061,7 +165061,7 @@
       "stats": {
         "str": 16,
         "int": 11,
-        "sta": 34,
+        "sta": 35,
         "crit": 14
       },
       "effects": [],
@@ -165072,7 +165072,7 @@
       "id": 274189,
       "name": "Premier Marshal's Flatmail Leggings",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -165080,10 +165080,10 @@
       "subclassId": 3,
       "allowableClass": 64,
       "stats": {
-        "str": 18,
+        "str": 19,
         "int": 10,
-        "sta": 34,
-        "dodge": 12
+        "sta": 35,
+        "dodge": 13
       },
       "effects": [],
       "effectCategories": {},
@@ -165093,7 +165093,7 @@
       "id": 274190,
       "name": "Premier Marshal's Flatmail Spaulders",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -165103,7 +165103,7 @@
       "stats": {
         "str": 12,
         "int": 8,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 14
       },
       "effects": [],
@@ -165245,7 +165245,7 @@
       "id": 274198,
       "name": "Premier Knight-Champion's Scalemail Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -165254,7 +165254,7 @@
       "allowableClass": 64,
       "stats": {
         "int": 10,
-        "sta": 21,
+        "sta": 22,
         "crit": 14,
         "spell-power": 10
       },
@@ -165273,7 +165273,7 @@
       "id": 274199,
       "name": "Premier Lieutenant Commander's Scalemail Gauntlets",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -165282,8 +165282,8 @@
       "allowableClass": 64,
       "stats": {
         "int": 14,
-        "sta": 26,
-        "spell-power": 16
+        "sta": 27,
+        "spell-power": 17
       },
       "effects": [],
       "effectCategories": {},
@@ -165293,7 +165293,7 @@
       "id": 274200,
       "name": "Premier Knight-Captain's Scalemail Waistband",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -165301,8 +165301,8 @@
       "subclassId": 3,
       "allowableClass": 64,
       "stats": {
-        "int": 18,
-        "sta": 28,
+        "int": 19,
+        "sta": 29,
         "spell-power": 14
       },
       "effects": [],
@@ -165313,7 +165313,7 @@
       "id": 274201,
       "name": "Premier Knight-Captain's Scalemail Bracers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -165322,7 +165322,7 @@
       "allowableClass": 64,
       "stats": {
         "int": 10,
-        "sta": 20,
+        "sta": 21,
         "spell-power": 12
       },
       "effects": [],
@@ -165333,7 +165333,7 @@
       "id": 274202,
       "name": "Premier Field Marshal's Scalemail Armor",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -165341,10 +165341,10 @@
       "subclassId": 3,
       "allowableClass": 64,
       "stats": {
-        "int": 14,
-        "sta": 34,
-        "crit": 14,
-        "spell-power": 16
+        "int": 15,
+        "sta": 35,
+        "crit": 15,
+        "spell-power": 17
       },
       "effects": [],
       "effectCategories": {},
@@ -165354,7 +165354,7 @@
       "id": 274203,
       "name": "Premier Field Marshal's Scalemail Helm",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -165363,7 +165363,7 @@
       "allowableClass": 64,
       "stats": {
         "int": 14,
-        "sta": 34,
+        "sta": 35,
         "crit": 14,
         "spell-power": 16
       },
@@ -165375,7 +165375,7 @@
       "id": 274204,
       "name": "Premier Marshal's Scalemail Leggings",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -165383,10 +165383,10 @@
       "subclassId": 3,
       "allowableClass": 64,
       "stats": {
-        "int": 14,
-        "sta": 34,
-        "crit": 14,
-        "spell-power": 16
+        "int": 15,
+        "sta": 35,
+        "crit": 15,
+        "spell-power": 17
       },
       "effects": [],
       "effectCategories": {},
@@ -165396,7 +165396,7 @@
       "id": 274205,
       "name": "Premier Marshal's Scalemail Spaulders",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -165405,7 +165405,7 @@
       "allowableClass": 64,
       "stats": {
         "int": 12,
-        "sta": 28,
+        "sta": 29,
         "spell-power": 14
       },
       "effects": [],
@@ -165416,7 +165416,7 @@
       "id": 274206,
       "name": "Premier Knight-Champion's Linkmail Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -165425,8 +165425,8 @@
       "allowableClass": 64,
       "stats": {
         "int": 14,
-        "sta": 21,
-        "healing": 31,
+        "sta": 22,
+        "healing": 32,
         "spell-damage": 10
       },
       "effects": [
@@ -165444,7 +165444,7 @@
       "id": 274207,
       "name": "Premier Lieutenant Commander's Linkmail Gauntlets",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -165454,8 +165454,8 @@
       "stats": {
         "int": 10,
         "spi": 11,
-        "sta": 26,
-        "healing": 26,
+        "sta": 27,
+        "healing": 27,
         "spell-damage": 8
       },
       "effects": [],
@@ -165466,7 +165466,7 @@
       "id": 274208,
       "name": "Premier Knight-Captain's Linkmail Waistband",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -165476,8 +165476,8 @@
       "stats": {
         "int": 12,
         "spi": 11,
-        "sta": 26,
-        "healing": 22,
+        "sta": 27,
+        "healing": 23,
         "spell-damage": 7
       },
       "effects": [],
@@ -165488,7 +165488,7 @@
       "id": 274209,
       "name": "Premier Knight-Captain's Linkmail Bracers",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -165497,8 +165497,8 @@
       "allowableClass": 64,
       "stats": {
         "int": 12,
-        "sta": 20,
-        "healing": 18,
+        "sta": 21,
+        "healing": 19,
         "spell-damage": 6
       },
       "effects": [],
@@ -165509,7 +165509,7 @@
       "id": 274210,
       "name": "Premier Field Marshal's Linkmail Armor",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -165517,10 +165517,10 @@
       "subclassId": 3,
       "allowableClass": 64,
       "stats": {
-        "int": 14,
-        "sta": 34,
-        "crit": 14,
-        "healing": 31,
+        "int": 15,
+        "sta": 35,
+        "crit": 15,
+        "healing": 32,
         "spell-damage": 10
       },
       "effects": [],
@@ -165531,7 +165531,7 @@
       "id": 274211,
       "name": "Premier Field Marshal's Linkmail Helm",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -165541,8 +165541,8 @@
       "stats": {
         "int": 11,
         "spi": 10,
-        "sta": 37,
-        "healing": 33,
+        "sta": 38,
+        "healing": 34,
         "spell-damage": 11
       },
       "effects": [],
@@ -165553,7 +165553,7 @@
       "id": 274212,
       "name": "Premier Marshal's Linkmail Leggings",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -165561,10 +165561,10 @@
       "subclassId": 3,
       "allowableClass": 64,
       "stats": {
-        "int": 14,
-        "sta": 34,
-        "crit": 14,
-        "healing": 31,
+        "int": 15,
+        "sta": 35,
+        "crit": 15,
+        "healing": 32,
         "spell-damage": 10
       },
       "effects": [],
@@ -165575,7 +165575,7 @@
       "id": 274213,
       "name": "Premier Marshal's Linkmail Spaulders",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -165585,8 +165585,8 @@
       "stats": {
         "int": 13,
         "spi": 9,
-        "sta": 26,
-        "healing": 22,
+        "sta": 27,
+        "healing": 23,
         "spell-damage": 7
       },
       "effects": [],
@@ -166012,7 +166012,7 @@
       "id": 274234,
       "name": "Premier Legionnaire's Scaled Armguards",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -166022,7 +166022,7 @@
       "stats": {
         "str": 12,
         "int": 7,
-        "sta": 20
+        "sta": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -166032,7 +166032,7 @@
       "id": 274235,
       "name": "Premier Legionnaire's Scaled Belt",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -166042,7 +166042,7 @@
       "stats": {
         "str": 17,
         "int": 10,
-        "sta": 26
+        "sta": 27
       },
       "effects": [],
       "effectCategories": {},
@@ -166052,7 +166052,7 @@
       "id": 274236,
       "name": "Premier Champion's Scaled Gloves",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -166062,7 +166062,7 @@
       "stats": {
         "str": 13,
         "int": 7,
-        "sta": 26,
+        "sta": 27,
         "crit": 7,
         "spell-power": 7
       },
@@ -166081,7 +166081,7 @@
       "id": 274237,
       "name": "Premier Centurion's Scaled Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -166091,7 +166091,7 @@
       "stats": {
         "str": 12,
         "int": 8,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 14
       },
       "effects": [],
@@ -166102,7 +166102,7 @@
       "id": 274238,
       "name": "Premier Warlord's Scaled Chestplate",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -166110,10 +166110,10 @@
       "subclassId": 4,
       "allowableClass": 2,
       "stats": {
-        "str": 15,
-        "int": 12,
-        "sta": 34,
-        "crit": 14
+        "str": 16,
+        "int": 13,
+        "sta": 35,
+        "crit": 15
       },
       "effects": [],
       "effectCategories": {},
@@ -166123,7 +166123,7 @@
       "id": 274239,
       "name": "Premier Warlord's Scaled Faceguard",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -166133,7 +166133,7 @@
       "stats": {
         "str": 12,
         "int": 8,
-        "sta": 34,
+        "sta": 35,
         "crit": 14,
         "spell-power": 14
       },
@@ -166145,7 +166145,7 @@
       "id": 274240,
       "name": "Premier General's Scaled Legplates",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -166153,10 +166153,10 @@
       "subclassId": 4,
       "allowableClass": 2,
       "stats": {
-        "str": 15,
-        "sta": 34,
-        "crit": 14,
-        "spell-power": 14
+        "str": 16,
+        "sta": 35,
+        "crit": 15,
+        "spell-power": 15
       },
       "effects": [],
       "effectCategories": {},
@@ -166166,7 +166166,7 @@
       "id": 274241,
       "name": "Premier General's Scaled Pauldrons",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -166176,7 +166176,7 @@
       "stats": {
         "str": 12,
         "int": 8,
-        "sta": 26,
+        "sta": 27,
         "spell-power": 14
       },
       "effects": [],
@@ -166274,7 +166274,7 @@
       "id": 274248,
       "name": "Premier Legionnaire's Lamellar Armguards",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 9,
       "slot": "wrist",
@@ -166283,8 +166283,8 @@
       "allowableClass": 2,
       "stats": {
         "int": 12,
-        "sta": 20,
-        "healing": 18,
+        "sta": 21,
+        "healing": 19,
         "spell-damage": 6
       },
       "effects": [],
@@ -166295,7 +166295,7 @@
       "id": 274249,
       "name": "Premier Legionnaire's Lamellar Belt",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 6,
       "slot": "waist",
@@ -166304,8 +166304,8 @@
       "allowableClass": 2,
       "stats": {
         "int": 11,
-        "sta": 26,
-        "healing": 24,
+        "sta": 27,
+        "healing": 25,
         "spell-damage": 8,
         "mp5": 4
       },
@@ -166317,7 +166317,7 @@
       "id": 274250,
       "name": "Premier Champion's Lamellar Gloves",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 10,
       "slot": "hands",
@@ -166326,8 +166326,8 @@
       "allowableClass": 2,
       "stats": {
         "int": 12,
-        "sta": 28,
-        "healing": 26,
+        "sta": 29,
+        "healing": 27,
         "spell-damage": 8
       },
       "effects": [
@@ -166345,7 +166345,7 @@
       "id": 274251,
       "name": "Premier Centurion's Lamellar Boots",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 8,
       "slot": "feet",
@@ -166354,8 +166354,8 @@
       "allowableClass": 2,
       "stats": {
         "int": 11,
-        "sta": 26,
-        "healing": 26,
+        "sta": 27,
+        "healing": 27,
         "spell-damage": 8,
         "mp5": 4
       },
@@ -166367,7 +166367,7 @@
       "id": 274252,
       "name": "Premier Warlord's Lamellar Chestplate",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
@@ -166375,10 +166375,10 @@
       "subclassId": 4,
       "allowableClass": 2,
       "stats": {
-        "int": 13,
-        "sta": 33,
+        "int": 14,
+        "sta": 34,
         "crit": 7,
-        "healing": 33,
+        "healing": 34,
         "spell-damage": 11,
         "mp5": 5
       },
@@ -166390,7 +166390,7 @@
       "id": 274253,
       "name": "Premier Warlord's Lamellar Faceguard",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -166399,8 +166399,8 @@
       "allowableClass": 2,
       "stats": {
         "int": 15,
-        "sta": 34,
-        "healing": 29,
+        "sta": 35,
+        "healing": 30,
         "spell-damage": 10,
         "mp5": 5
       },
@@ -166412,7 +166412,7 @@
       "id": 274254,
       "name": "Premier General's Lamellar Legplates",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 7,
       "slot": "legs",
@@ -166420,10 +166420,10 @@
       "subclassId": 4,
       "allowableClass": 2,
       "stats": {
-        "int": 18,
-        "sta": 34,
+        "int": 19,
+        "sta": 35,
         "crit": 7,
-        "healing": 33,
+        "healing": 34,
         "spell-damage": 11
       },
       "effects": [],
@@ -166434,7 +166434,7 @@
       "id": 274255,
       "name": "Premier General's Lamellar Pauldrons",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 3,
       "slot": "shoulder",
@@ -166443,8 +166443,8 @@
       "allowableClass": 2,
       "stats": {
         "int": 12,
-        "sta": 26,
-        "healing": 24,
+        "sta": 27,
+        "healing": 25,
         "spell-damage": 8,
         "mp5": 4
       },
@@ -171541,7 +171541,7 @@
       "id": 275981,
       "name": "Warden's Signet of Ferocity",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 11,
       "slot": "finger",
@@ -171549,9 +171549,9 @@
       "subclassId": 0,
       "allowableClass": -1,
       "stats": {
-        "sta": 14,
+        "sta": 15,
         "hit": 10,
-        "ap": 34
+        "ap": 35
       },
       "effects": [],
       "effectCategories": {},
@@ -171566,7 +171566,7 @@
       "id": 275982,
       "name": "Warden's Signet of Brilliance",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 11,
       "slot": "finger",
@@ -171574,9 +171574,9 @@
       "subclassId": 0,
       "allowableClass": -1,
       "stats": {
-        "sta": 12,
+        "sta": 13,
         "crit": 14,
-        "spell-power": 17
+        "spell-power": 18
       },
       "effects": [],
       "effectCategories": {},
@@ -171591,7 +171591,7 @@
       "id": 275983,
       "name": "Warden's Signet of Resolve",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 11,
       "slot": "finger",
@@ -171599,10 +171599,10 @@
       "subclassId": 0,
       "allowableClass": -1,
       "stats": {
-        "spi": 14,
+        "spi": 15,
         "sta": 10,
-        "healing": 37,
-        "spell-damage": 12
+        "healing": 39,
+        "spell-damage": 13
       },
       "effects": [],
       "effectCategories": {},
@@ -171617,7 +171617,7 @@
       "id": 275984,
       "name": "Warden's Signet of Vigilance",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 11,
       "slot": "finger",
@@ -171625,7 +171625,7 @@
       "subclassId": 0,
       "allowableClass": -1,
       "stats": {
-        "sta": 18,
+        "sta": 19,
         "defense": 8,
         "expertise": 10
       },
@@ -176483,7 +176483,7 @@
       "id": 278157,
       "name": "Premier Grand Marshal's Tome of Restoration",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 23,
       "slot": "off-hand",
@@ -176491,11 +176491,11 @@
       "subclassId": 0,
       "allowableClass": -1,
       "stats": {
-        "int": 13,
-        "spi": 13,
-        "sta": 13,
-        "healing": 28,
-        "spell-damage": 9
+        "int": 12,
+        "spi": 12,
+        "sta": 12,
+        "healing": 18,
+        "spell-damage": 6
       },
       "effects": [],
       "effectCategories": {},
@@ -176505,7 +176505,7 @@
       "id": 278158,
       "name": "Premier Grand Marshal's Tome of Power",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 23,
       "slot": "off-hand",
@@ -176513,9 +176513,9 @@
       "subclassId": 0,
       "allowableClass": -1,
       "stats": {
-        "int": 14,
-        "sta": 15,
-        "spell-power": 18
+        "int": 12,
+        "sta": 19,
+        "spell-power": 15
       },
       "effects": [],
       "effectCategories": {},
@@ -179880,7 +179880,7 @@
       "id": 278468,
       "name": "Premier Grand Marshal's Barricade",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 14,
       "slot": "off-hand",
@@ -179888,8 +179888,8 @@
       "subclassId": 6,
       "allowableClass": -1,
       "stats": {
-        "int": 9,
-        "sta": 21,
+        "int": 12,
+        "sta": 19,
         "healing": 18,
         "spell-damage": 6
       },
@@ -179901,7 +179901,7 @@
       "id": 278469,
       "name": "Premier High Warlord's Barricade",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 68,
       "requiredLevel": 60,
       "inventoryType": 14,
       "slot": "off-hand",
@@ -179909,8 +179909,8 @@
       "subclassId": 6,
       "allowableClass": -1,
       "stats": {
-        "int": 9,
-        "sta": 21,
+        "int": 12,
+        "sta": 19,
         "healing": 18,
         "spell-damage": 6
       },
@@ -186176,7 +186176,7 @@
       "id": 280450,
       "name": "Manaflare Robes",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 72,
       "requiredLevel": 60,
       "inventoryType": 20,
       "slot": "chest",
@@ -186184,11 +186184,11 @@
       "subclassId": 1,
       "allowableClass": 128,
       "stats": {
-        "int": 15,
-        "sta": 21,
-        "hit": 11,
-        "crit": 14,
-        "spell-power": 20,
+        "int": 16,
+        "sta": 23,
+        "hit": 12,
+        "crit": 15,
+        "spell-power": 21,
         "nature-resistance": 10
       },
       "effects": [],
@@ -186289,7 +186289,7 @@
       "id": 280455,
       "name": "Manaflare Crown",
       "quality": 4,
-      "itemLevel": 68,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -186297,10 +186297,10 @@
       "subclassId": 1,
       "allowableClass": 128,
       "stats": {
-        "int": 21,
-        "sta": 18,
-        "crit": 14,
-        "spell-power": 27,
+        "int": 22,
+        "sta": 19,
+        "crit": 15,
+        "spell-power": 28,
         "nature-resistance": 10
       },
       "effects": [],
@@ -186538,7 +186538,7 @@
       "id": 280877,
       "name": "Grimstitch Mask",
       "quality": 4,
-      "itemLevel": 68,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -186549,7 +186549,7 @@
         "agi": 21,
         "str": 18,
         "sta": 22,
-        "hit": 16,
+        "hit": 17,
         "nature-resistance": 10
       },
       "effects": [],
@@ -186626,7 +186626,7 @@
       "id": 280883,
       "name": "Demonheart Robes",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 72,
       "requiredLevel": 60,
       "inventoryType": 20,
       "slot": "chest",
@@ -186634,10 +186634,10 @@
       "subclassId": 1,
       "allowableClass": 256,
       "stats": {
-        "int": 16,
-        "sta": 21,
-        "hit": 20,
-        "spell-power": 20,
+        "int": 17,
+        "sta": 23,
+        "hit": 21,
+        "spell-power": 21,
         "nature-resistance": 10
       },
       "effects": [],
@@ -186671,7 +186671,7 @@
       "id": 280887,
       "name": "Demonheart Skullcap",
       "quality": 4,
-      "itemLevel": 68,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -186682,7 +186682,7 @@
         "int": 18,
         "sta": 21,
         "hit": 11,
-        "spell-power": 21,
+        "spell-power": 22,
         "spell-penetration": 4,
         "nature-resistance": 10
       },
@@ -186849,7 +186849,7 @@
       "id": 280898,
       "name": "Wildstalker's Helm",
       "quality": 4,
-      "itemLevel": 68,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -186857,10 +186857,10 @@
       "subclassId": 3,
       "allowableClass": 4,
       "stats": {
-        "agi": 21,
-        "int": 19,
-        "sta": 20,
-        "crit": 14,
+        "agi": 22,
+        "int": 20,
+        "sta": 21,
+        "crit": 15,
         "nature-resistance": 10
       },
       "effects": [],
@@ -186980,7 +186980,7 @@
       "id": 280904,
       "name": "Helm of Glory",
       "quality": 4,
-      "itemLevel": 68,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -186989,8 +186989,8 @@
       "allowableClass": 1,
       "stats": {
         "str": 30,
-        "sta": 20,
-        "crit": 14,
+        "sta": 21,
+        "crit": 15,
         "haste": 10,
         "nature-resistance": 10
       },
@@ -187113,7 +187113,7 @@
       "id": 280910,
       "name": "Greathelm of Glory",
       "quality": 4,
-      "itemLevel": 68,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -187121,10 +187121,10 @@
       "subclassId": 4,
       "allowableClass": 1,
       "stats": {
-        "str": 16,
+        "str": 17,
         "sta": 32,
         "defense": 11,
-        "expertise": 12,
+        "expertise": 13,
         "nature-resistance": 10
       },
       "effects": [],
@@ -187135,7 +187135,7 @@
       "id": 280912,
       "name": "Robes of Conviction",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 72,
       "requiredLevel": 60,
       "inventoryType": 20,
       "slot": "chest",
@@ -187143,12 +187143,12 @@
       "subclassId": 1,
       "allowableClass": 16,
       "stats": {
-        "int": 15,
-        "spi": 15,
-        "sta": 20,
-        "crit": 14,
-        "healing": 37,
-        "spell-damage": 12,
+        "int": 16,
+        "spi": 16,
+        "sta": 22,
+        "crit": 15,
+        "healing": 39,
+        "spell-damage": 13,
         "nature-resistance": 10
       },
       "effects": [],
@@ -187251,7 +187251,7 @@
       "id": 280918,
       "name": "Halo of Conviction",
       "quality": 4,
-      "itemLevel": 68,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -187260,10 +187260,10 @@
       "allowableClass": 16,
       "stats": {
         "int": 21,
-        "spi": 14,
+        "spi": 15,
         "sta": 22,
-        "healing": 40,
-        "spell-damage": 13,
+        "healing": 41,
+        "spell-damage": 14,
         "nature-resistance": 10
       },
       "effects": [],
@@ -187274,7 +187274,7 @@
       "id": 280919,
       "name": "Garb of Conviction",
       "quality": 4,
-      "itemLevel": 65,
+      "itemLevel": 72,
       "requiredLevel": 60,
       "inventoryType": 20,
       "slot": "chest",
@@ -187282,10 +187282,10 @@
       "subclassId": 1,
       "allowableClass": 16,
       "stats": {
-        "int": 16,
-        "sta": 21,
-        "hit": 17,
-        "spell-power": 23,
+        "int": 17,
+        "sta": 23,
+        "hit": 19,
+        "spell-power": 24,
         "nature-resistance": 10
       },
       "effects": [],
@@ -187386,7 +187386,7 @@
       "id": 280924,
       "name": "Crown of Conviction",
       "quality": 4,
-      "itemLevel": 68,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -187394,10 +187394,10 @@
       "subclassId": 1,
       "allowableClass": 16,
       "stats": {
-        "int": 17,
+        "int": 18,
         "sta": 21,
-        "hit": 12,
-        "spell-power": 27,
+        "hit": 13,
+        "spell-power": 28,
         "nature-resistance": 10
       },
       "effects": [],
@@ -187523,7 +187523,7 @@
       "id": 280930,
       "name": "Justice Crown",
       "quality": 4,
-      "itemLevel": 68,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -187531,10 +187531,10 @@
       "subclassId": 4,
       "allowableClass": 2,
       "stats": {
-        "str": 21,
-        "int": 20,
-        "sta": 17,
-        "spell-power": 19,
+        "str": 22,
+        "int": 21,
+        "sta": 18,
+        "spell-power": 20,
         "nature-resistance": 10
       },
       "effects": [],
@@ -187662,7 +187662,7 @@
       "id": 280936,
       "name": "Justice Headpiece",
       "quality": 4,
-      "itemLevel": 68,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -187671,10 +187671,10 @@
       "allowableClass": 2,
       "stats": {
         "int": 21,
-        "spi": 14,
-        "sta": 21,
-        "healing": 40,
-        "spell-damage": 13,
+        "spi": 15,
+        "sta": 22,
+        "healing": 41,
+        "spell-damage": 14,
         "nature-resistance": 10
       },
       "effects": [],
@@ -187685,7 +187685,7 @@
       "id": 280937,
       "name": "Justice Greathelm",
       "quality": 4,
-      "itemLevel": 68,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -187693,11 +187693,11 @@
       "subclassId": 4,
       "allowableClass": 2,
       "stats": {
-        "int": 20,
+        "int": 21,
         "sta": 28,
         "defense": 7,
         "block": 10,
-        "spell-power": 20,
+        "spell-power": 21,
         "nature-resistance": 10
       },
       "effects": [],
@@ -187937,7 +187937,7 @@
       "id": 280951,
       "name": "Spiritcaller Helmet",
       "quality": 4,
-      "itemLevel": 68,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -187946,9 +187946,9 @@
       "allowableClass": 64,
       "stats": {
         "int": 18,
-        "spi": 16,
+        "spi": 17,
         "sta": 21,
-        "healing": 33,
+        "healing": 34,
         "spell-damage": 11,
         "mp5": 5,
         "nature-resistance": 10
@@ -188076,7 +188076,7 @@
       "id": 280957,
       "name": "Spiritcaller Crown",
       "quality": 4,
-      "itemLevel": 68,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -188085,10 +188085,10 @@
       "allowableClass": 64,
       "stats": {
         "str": 21,
-        "int": 12,
+        "int": 13,
         "sta": 22,
         "expertise": 8,
-        "spell-power": 20,
+        "spell-power": 21,
         "nature-resistance": 10
       },
       "effects": [],
@@ -188209,7 +188209,7 @@
       "id": 280963,
       "name": "Spiritcaller Headdress",
       "quality": 4,
-      "itemLevel": 68,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -188217,10 +188217,10 @@
       "subclassId": 3,
       "allowableClass": 64,
       "stats": {
-        "int": 12,
+        "int": 13,
         "sta": 22,
         "hit": 10,
-        "spell-power": 23,
+        "spell-power": 24,
         "spell-penetration": 5,
         "nature-resistance": 10
       },
@@ -188348,7 +188348,7 @@
       "id": 280977,
       "name": "Grovekeeper Cover",
       "quality": 4,
-      "itemLevel": 68,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -188357,9 +188357,9 @@
       "allowableClass": 1024,
       "stats": {
         "int": 18,
-        "spi": 16,
+        "spi": 17,
         "sta": 21,
-        "healing": 33,
+        "healing": 34,
         "spell-damage": 11,
         "mp5": 5,
         "nature-resistance": 10
@@ -188372,7 +188372,7 @@
       "id": 280986,
       "name": "Grovekeeper Headdress",
       "quality": 4,
-      "itemLevel": 68,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -188380,10 +188380,10 @@
       "subclassId": 2,
       "allowableClass": 1024,
       "stats": {
-        "str": 18,
+        "str": 19,
         "sta": 25,
         "defense": 11,
-        "dodge": 12,
+        "dodge": 13,
         "nature-resistance": 10
       },
       "effects": [],
@@ -188511,7 +188511,7 @@
       "id": 280992,
       "name": "Grovekeeper Antlers",
       "quality": 4,
-      "itemLevel": 68,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -188519,10 +188519,10 @@
       "subclassId": 2,
       "allowableClass": 1024,
       "stats": {
-        "agi": 14,
-        "str": 21,
-        "int": 19,
-        "sta": 20,
+        "agi": 15,
+        "str": 22,
+        "int": 20,
+        "sta": 21,
         "nature-resistance": 10
       },
       "effects": [],
@@ -188643,7 +188643,7 @@
       "id": 280998,
       "name": "Grovekeeper Cowl",
       "quality": 4,
-      "itemLevel": 68,
+      "itemLevel": 70,
       "requiredLevel": 60,
       "inventoryType": 1,
       "slot": "head",
@@ -188652,10 +188652,10 @@
       "allowableClass": 1024,
       "stats": {
         "int": 21,
-        "spi": 13,
-        "sta": 23,
+        "spi": 14,
+        "sta": 24,
         "hit": 10,
-        "spell-power": 18,
+        "spell-power": 19,
         "nature-resistance": 10
       },
       "effects": [],
