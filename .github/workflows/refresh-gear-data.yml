@@ -184,9 +184,28 @@ jobs:
             echo "Dataset unchanged."
             exit 0
           fi
-          message="Refresh gear data for builds $(jq -r .build resources/data/gear.json) and $(jq -r .build resources/data/forever.json)"
-          if [ -f resources/data/ptr.json ]; then
-            message="$message, PTR $(jq -r .build resources/data/ptr.json)"
+          # Names only the datasets this commit changes.
+          refreshed=()
+          removed=()
+          for dataset in gear:Retail forever:Forever ptr:PTR; do
+            file="resources/data/${dataset%%:*}.json"
+            label="${dataset#*:}"
+            if git diff --cached --quiet -- "$file"; then
+              continue
+            elif [ -f "$file" ]; then
+              refreshed+=("$label $(jq -r .build "$file")")
+            else
+              removed+=("$label")
+            fi
+          done
+          join() { local out=$1; shift; for part; do out+=", $part"; done; echo "$out"; }
+          if [ ${#refreshed[@]} -gt 0 ]; then
+            message="Refresh gear data for $(join "${refreshed[@]}")"
+            if [ ${#removed[@]} -gt 0 ]; then
+              message="$message, remove $(join "${removed[@]}")"
+            fi
+          else
+            message="Remove $(join "${removed[@]}") gear data"
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
