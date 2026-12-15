@@ -1,5 +1,5 @@
 {
-  "build": "12.2.0.71371",
+  "build": "12.2.0.71509",
   "season": {
     "slug": "midnight-season-3",
     "name": "Midnight Season 3"
@@ -5985,61 +5985,6 @@
       "itemSet": null
     },
     {
-      "id": 193812,
-      "name": "Fierce Boreal Armguards",
-      "slot": "wrist",
-      "inventoryType": 9,
-      "classId": 4,
-      "subclassId": 3,
-      "quality": 3,
-      "allowableClass": -1,
-      "specs": [],
-      "primaries": [
-        "agi",
-        "int"
-      ],
-      "secondaries": {
-        "haste": 4100,
-        "mastery": 2900
-      },
-      "choiceStats": false,
-      "itemLevel": 380,
-      "tracks": {
-        "adventurer": {
-          "bonusList": 12870,
-          "itemLevel": 328
-        },
-        "veteran": {
-          "bonusList": 12878,
-          "itemLevel": 341
-        },
-        "champion": {
-          "bonusList": 12886,
-          "itemLevel": 354
-        },
-        "hero": {
-          "bonusList": 12894,
-          "itemLevel": 367
-        },
-        "myth": {
-          "bonusList": 12902,
-          "itemLevel": 380
-        }
-      },
-      "defaultBonusLists": [],
-      "stats": {
-        "primary": 163,
-        "sta": 3720,
-        "haste": 78,
-        "mastery": 55
-      },
-      "sockets": 0,
-      "onUse": false,
-      "onEquip": false,
-      "embellished": false,
-      "itemSet": null
-    },
-    {
       "id": 193813,
       "name": "Excavated Earthen Wristslabs",
       "slot": "wrist",
@@ -6149,179 +6094,6 @@
       "itemSet": null
     },
     {
-      "id": 193815,
-      "name": "Homeland Raid Horn",
-      "slot": "trinket",
-      "inventoryType": 12,
-      "classId": 4,
-      "subclassId": 0,
-      "quality": 3,
-      "allowableClass": -1,
-      "specs": [
-        70,
-        71,
-        72,
-        103,
-        251,
-        252,
-        255,
-        259,
-        260,
-        261,
-        263,
-        269,
-        577,
-        1453
-      ],
-      "primaries": [
-        "agi",
-        "str"
-      ],
-      "secondaries": {},
-      "choiceStats": false,
-      "itemLevel": 380,
-      "tracks": {
-        "adventurer": {
-          "bonusList": 12870,
-          "itemLevel": 328
-        },
-        "veteran": {
-          "bonusList": 12878,
-          "itemLevel": 341
-        },
-        "champion": {
-          "bonusList": 12886,
-          "itemLevel": 354
-        },
-        "hero": {
-          "bonusList": 12894,
-          "itemLevel": 367
-        },
-        "myth": {
-          "bonusList": 12902,
-          "itemLevel": 380
-        }
-      },
-      "defaultBonusLists": [],
-      "stats": {
-        "primary": 275
-      },
-      "sockets": 0,
-      "onUse": true,
-      "onEquip": false,
-      "embellished": false,
-      "itemSet": null
-    },
-    {
-      "id": 193816,
-      "name": "Lost Hero's Waist Wrap",
-      "slot": "waist",
-      "inventoryType": 6,
-      "classId": 4,
-      "subclassId": 1,
-      "quality": 3,
-      "allowableClass": -1,
-      "specs": [],
-      "primaries": [
-        "int"
-      ],
-      "secondaries": {
-        "mastery": 4550,
-        "haste": 2450
-      },
-      "choiceStats": false,
-      "itemLevel": 380,
-      "tracks": {
-        "adventurer": {
-          "bonusList": 12870,
-          "itemLevel": 328
-        },
-        "veteran": {
-          "bonusList": 12878,
-          "itemLevel": 341
-        },
-        "champion": {
-          "bonusList": 12886,
-          "itemLevel": 354
-        },
-        "hero": {
-          "bonusList": 12894,
-          "itemLevel": 367
-        },
-        "myth": {
-          "bonusList": 12902,
-          "itemLevel": 380
-        }
-      },
-      "defaultBonusLists": [],
-      "stats": {
-        "primary": 217,
-        "sta": 4960,
-        "mastery": 116,
-        "haste": 63
-      },
-      "sockets": 0,
-      "onUse": false,
-      "onEquip": false,
-      "embellished": false,
-      "itemSet": null
-    },
-    {
-      "id": 193817,
-      "name": "Treads of the Swift",
-      "slot": "feet",
-      "inventoryType": 8,
-      "classId": 4,
-      "subclassId": 2,
-      "quality": 3,
-      "allowableClass": -1,
-      "specs": [],
-      "primaries": [
-        "agi",
-        "int"
-      ],
-      "secondaries": {
-        "mastery": 4400,
-        "crit": 2600
-      },
-      "choiceStats": false,
-      "itemLevel": 380,
-      "tracks": {
-        "adventurer": {
-          "bonusList": 12870,
-          "itemLevel": 328
-        },
-        "veteran": {
-          "bonusList": 12878,
-          "itemLevel": 341
-        },
-        "champion": {
-          "bonusList": 12886,
-          "itemLevel": 354
-        },
-        "hero": {
-          "bonusList": 12894,
-          "itemLevel": 367
-        },
-        "myth": {
-          "bonusList": 12902,
-          "itemLevel": 380
-        }
-      },
-      "defaultBonusLists": [],
-      "stats": {
-        "primary": 217,
-        "sta": 4960,
-        "mastery": 112,
-        "crit": 66
-      },
-      "sockets": 0,
-      "onUse": false,
-      "onEquip": false,
-      "embellished": false,
-      "itemSet": null
-    },
-    {
       "id": 193818,
       "name": "Rock Shovelers",
       "slot": "hands",
@@ -6369,116 +6141,6 @@
         "sta": 4960,
         "mastery": 105,
         "haste": 74
-      },
-      "sockets": 0,
-      "onUse": false,
-      "onEquip": false,
-      "embellished": false,
-      "itemSet": null
-    },
-    {
-      "id": 193819,
-      "name": "Old Seafarer's Headpiece",
-      "slot": "head",
-      "inventoryType": 1,
-      "classId": 4,
-      "subclassId": 4,
-      "quality": 3,
-      "allowableClass": -1,
-      "specs": [],
-      "primaries": [
-        "str",
-        "int"
-      ],
-      "secondaries": {
-        "haste": 4550,
-        "crit": 2450
-      },
-      "choiceStats": false,
-      "itemLevel": 380,
-      "tracks": {
-        "adventurer": {
-          "bonusList": 12870,
-          "itemLevel": 328
-        },
-        "veteran": {
-          "bonusList": 12878,
-          "itemLevel": 341
-        },
-        "champion": {
-          "bonusList": 12886,
-          "itemLevel": 354
-        },
-        "hero": {
-          "bonusList": 12894,
-          "itemLevel": 367
-        },
-        "myth": {
-          "bonusList": 12902,
-          "itemLevel": 380
-        }
-      },
-      "defaultBonusLists": [],
-      "stats": {
-        "primary": 289,
-        "sta": 6613,
-        "haste": 155,
-        "crit": 83
-      },
-      "sockets": 0,
-      "onUse": false,
-      "onEquip": false,
-      "embellished": false,
-      "itemSet": null
-    },
-    {
-      "id": 193820,
-      "name": "Stout Shield",
-      "slot": "off-hand",
-      "inventoryType": 14,
-      "classId": 4,
-      "subclassId": 6,
-      "quality": 3,
-      "allowableClass": -1,
-      "specs": [],
-      "primaries": [
-        "str",
-        "int"
-      ],
-      "secondaries": {
-        "crit": 4100,
-        "mastery": 2900
-      },
-      "choiceStats": false,
-      "itemLevel": 380,
-      "tracks": {
-        "adventurer": {
-          "bonusList": 12870,
-          "itemLevel": 328
-        },
-        "veteran": {
-          "bonusList": 12878,
-          "itemLevel": 341
-        },
-        "champion": {
-          "bonusList": 12886,
-          "itemLevel": 354
-        },
-        "hero": {
-          "bonusList": 12894,
-          "itemLevel": 367
-        },
-        "myth": {
-          "bonusList": 12902,
-          "itemLevel": 380
-        }
-      },
-      "defaultBonusLists": [],
-      "stats": {
-        "primary": 662,
-        "sta": 3720,
-        "crit": 78,
-        "mastery": 55
       },
       "sockets": 0,
       "onUse": false,
@@ -114284,6 +113946,53 @@
       "onEquip": false,
       "embellished": false,
       "itemSet": null
+    },
+    {
+      "id": 293718,
+      "name": "Eye of the Oracle",
+      "slot": "finger",
+      "inventoryType": 11,
+      "classId": 4,
+      "subclassId": 0,
+      "quality": 2,
+      "allowableClass": -1,
+      "specs": [],
+      "primaries": [],
+      "secondaries": {
+        "crit": 9000,
+        "haste": 8500
+      },
+      "choiceStats": false,
+      "itemLevel": 367,
+      "tracks": {
+        "adventurer": {
+          "bonusList": 12870,
+          "itemLevel": 328
+        },
+        "veteran": {
+          "bonusList": 12878,
+          "itemLevel": 341
+        },
+        "champion": {
+          "bonusList": 12886,
+          "itemLevel": 354
+        },
+        "hero": {
+          "bonusList": 12894,
+          "itemLevel": 367
+        }
+      },
+      "defaultBonusLists": [],
+      "stats": {
+        "sta": 3207,
+        "crit": 247,
+        "haste": 233
+      },
+      "sockets": 1,
+      "onUse": false,
+      "onEquip": false,
+      "embellished": false,
+      "itemSet": null
     }
   ],
   "sources": [
@@ -115242,15 +114951,6 @@
       "itemLevel": 380
     },
     {
-      "itemId": 193812,
-      "type": "dungeon",
-      "instanceId": 1197,
-      "instance": "Uldaman: Legacy of Tyr",
-      "encounterId": 2475,
-      "encounter": "The Lost Dwarves",
-      "itemLevel": 380
-    },
-    {
       "itemId": 193813,
       "type": "dungeon",
       "instanceId": 1197,
@@ -115269,57 +114969,12 @@
       "itemLevel": 380
     },
     {
-      "itemId": 193815,
-      "type": "dungeon",
-      "instanceId": 1197,
-      "instance": "Uldaman: Legacy of Tyr",
-      "encounterId": 2475,
-      "encounter": "The Lost Dwarves",
-      "itemLevel": 380
-    },
-    {
-      "itemId": 193816,
-      "type": "dungeon",
-      "instanceId": 1197,
-      "instance": "Uldaman: Legacy of Tyr",
-      "encounterId": 2475,
-      "encounter": "The Lost Dwarves",
-      "itemLevel": 380
-    },
-    {
-      "itemId": 193817,
-      "type": "dungeon",
-      "instanceId": 1197,
-      "instance": "Uldaman: Legacy of Tyr",
-      "encounterId": 2475,
-      "encounter": "The Lost Dwarves",
-      "itemLevel": 380
-    },
-    {
       "itemId": 193818,
       "type": "dungeon",
       "instanceId": 1197,
       "instance": "Uldaman: Legacy of Tyr",
       "encounterId": 2487,
       "encounter": "Bromach",
-      "itemLevel": 380
-    },
-    {
-      "itemId": 193819,
-      "type": "dungeon",
-      "instanceId": 1197,
-      "instance": "Uldaman: Legacy of Tyr",
-      "encounterId": 2475,
-      "encounter": "The Lost Dwarves",
-      "itemLevel": 380
-    },
-    {
-      "itemId": 193820,
-      "type": "dungeon",
-      "instanceId": 1197,
-      "instance": "Uldaman: Legacy of Tyr",
-      "encounterId": 2475,
-      "encounter": "The Lost Dwarves",
       "itemLevel": 380
     },
     {
@@ -134179,6 +133834,15 @@
     },
     {
       "itemId": 291852,
+      "type": "world",
+      "instanceId": null,
+      "instance": null,
+      "encounterId": null,
+      "encounter": null,
+      "itemLevel": 367
+    },
+    {
+      "itemId": 293718,
       "type": "world",
       "instanceId": null,
       "instance": null,
