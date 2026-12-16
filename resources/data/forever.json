@@ -185612,6 +185612,29 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278608,
+      "name": "Demonhide Harness",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 13,
+        "spi": 20,
+        "sta": 23,
+        "crit": 14,
+        "healing": 44,
+        "spell-damage": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278611,
       "name": "Legguards of Bitter Cold",
       "quality": 4,
@@ -187054,6 +187077,28 @@
         "int": 16,
         "crit": 21,
         "spell-power": 25
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278972,
+      "name": "Hood of Fractured Halls",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 20,
+        "str": 22,
+        "int": 11,
+        "sta": 17,
+        "hit": 17
       },
       "effects": [],
       "effectCategories": {},
