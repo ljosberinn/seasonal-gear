@@ -121650,6 +121650,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 227042,
+      "name": "Champion's Plate Shoulders",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 1,
+      "stats": {
+        "str": 17,
+        "sta": 27,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
       "id": 227043,
       "name": "Champion's Plate Helm",
       "quality": 3,
@@ -121694,6 +121715,27 @@
       "honorRank": 10
     },
     {
+      "id": 227045,
+      "name": "Lieutenant Commander's Plate Shoulders",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 1,
+      "stats": {
+        "str": 17,
+        "sta": 27,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
       "id": 227046,
       "name": "Knight-Captain's Plate Hauberk",
       "quality": 3,
@@ -121708,6 +121750,48 @@
         "str": 21,
         "sta": 35,
         "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227047,
+      "name": "Knight-Captain's Plate Leggings",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 1,
+      "stats": {
+        "str": 12,
+        "sta": 26,
+        "crit": 28
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227048,
+      "name": "Legionnaire's Plate Leggings",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 1,
+      "stats": {
+        "str": 12,
+        "sta": 26,
+        "crit": 28
       },
       "effects": [],
       "effectCategories": {},
@@ -121763,6 +121847,48 @@
       "honorRank": 7
     },
     {
+      "id": 227051,
+      "name": "Blood Guard's Plate Greaves",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 1,
+      "stats": {
+        "agi": 9,
+        "str": 10,
+        "sta": 35
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
+      "id": 227052,
+      "name": "Knight-Lieutenant's Plate Greaves",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 1,
+      "stats": {
+        "agi": 9,
+        "str": 10,
+        "sta": 35
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
       "id": 227053,
       "name": "Knight-Lieutenant's Plate Gauntlets",
       "quality": 3,
@@ -121790,6 +121916,29 @@
       "honorRank": 7
     },
     {
+      "id": 227054,
+      "name": "Lieutenant Commander's Leather Shoulders",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "sta": 26,
+        "armor": 50,
+        "hit": 10,
+        "crit": 14,
+        "ap": 22
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
       "id": 227055,
       "name": "Lieutenant Commander's Leather Helm",
       "quality": 3,
@@ -121806,6 +121955,29 @@
         "hit": 10,
         "crit": 14,
         "ap": 36
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
+      "id": 227056,
+      "name": "Champion's Leather Shoulders",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "sta": 26,
+        "armor": 50,
+        "hit": 10,
+        "crit": 14,
+        "ap": 22
       },
       "effects": [],
       "effectCategories": {},
@@ -121859,6 +122031,29 @@
       "honorRank": 8
     },
     {
+      "id": 227059,
+      "name": "Legionnaire's Leather Legguards",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "sta": 33,
+        "armor": 60,
+        "hit": 10,
+        "crit": 14,
+        "ap": 34
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
       "id": 227060,
       "name": "Legionnaire's Leather Chestpiece",
       "quality": 3,
@@ -121882,6 +122077,57 @@
       "honorRank": 8
     },
     {
+      "id": 227061,
+      "name": "Knight-Captain's Leather Legguards",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "sta": 33,
+        "armor": 60,
+        "hit": 10,
+        "crit": 14,
+        "ap": 34
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227062,
+      "name": "Blood Guard's Leather Walkers",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "sta": 27,
+        "armor": 40,
+        "ap": 28
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increases the duration of your Sprint ability by 3 sec."
+        }
+      ],
+      "effectCategories": {
+        "equip-ability-modifier": null
+      },
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
       "id": 227063,
       "name": "Blood Guard's Leather Grips",
       "quality": 3,
@@ -121900,6 +122146,34 @@
       },
       "effects": [],
       "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
+      "id": 227064,
+      "name": "Knight-Lieutenant's Leather Walkers",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "sta": 27,
+        "armor": 40,
+        "ap": 28
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increases the duration of your Sprint ability by 3 sec."
+        }
+      ],
+      "effectCategories": {
+        "equip-ability-modifier": null
+      },
       "conditionalBonuses": [],
       "honorRank": 7
     },
@@ -121970,6 +122244,48 @@
       "honorRank": 10
     },
     {
+      "id": 227068,
+      "name": "Lieutenant Commander's Chain Shoulders",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 18,
+        "sta": 20,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
+      "id": 227069,
+      "name": "Champion's Chain Shoulders",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 18,
+        "sta": 20,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
       "id": 227070,
       "name": "Knight-Captain's Chain Hauberk",
       "quality": 3,
@@ -122014,6 +122330,70 @@
       "honorRank": 8
     },
     {
+      "id": 227072,
+      "name": "Knight-Captain's Chain Legguards",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 16,
+        "int": 6,
+        "sta": 20,
+        "crit": 28
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227073,
+      "name": "Legionnaire's Chain Legguards",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 16,
+        "int": 6,
+        "sta": 20,
+        "crit": 28
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227074,
+      "name": "Blood Guard's Chain Greaves",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 20,
+        "sta": 29
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
       "id": 227075,
       "name": "Blood Guard's Chain Vices",
       "quality": 3,
@@ -122037,6 +122417,26 @@
       "effectCategories": {
         "equip-ability-modifier": null
       },
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
+      "id": 227076,
+      "name": "Knight-Lieutenant's Chain Greaves",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 20,
+        "sta": 29
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 7
     },
@@ -122066,6 +122466,52 @@
       },
       "conditionalBonuses": [],
       "honorRank": 7
+    },
+    {
+      "id": 227078,
+      "name": "Champion's Chain Pauldrons",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 9,
+        "str": 9,
+        "sta": 20,
+        "crit": 14,
+        "ap": 20
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
+      "id": 227079,
+      "name": "Legionnaire's Chain Legplates",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 10,
+        "str": 9,
+        "sta": 20,
+        "crit": 28,
+        "ap": 20
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
     },
     {
       "id": 227080,
@@ -122120,6 +122566,28 @@
       "honorRank": 7
     },
     {
+      "id": 227082,
+      "name": "Blood Guard's Chain Sabatons",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 10,
+        "str": 10,
+        "sta": 29,
+        "ap": 22
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
       "id": 227083,
       "name": "Legionnaire's Chain Armor",
       "quality": 3,
@@ -122127,6 +122595,52 @@
       "requiredLevel": 60,
       "inventoryType": 5,
       "slot": "chest",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 10,
+        "str": 9,
+        "sta": 20,
+        "crit": 28,
+        "ap": 20
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227084,
+      "name": "Lieutenant Commander's Chain Pauldrons",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 9,
+        "str": 9,
+        "sta": 20,
+        "crit": 14,
+        "ap": 20
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
+      "id": 227085,
+      "name": "Knight-Captain's Chain Legplates",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
       "classId": 4,
       "subclassId": 3,
       "allowableClass": 4,
@@ -122195,6 +122709,28 @@
       "honorRank": 7
     },
     {
+      "id": 227088,
+      "name": "Knight-Lieutenant's Chain Sabatons",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 10,
+        "str": 10,
+        "sta": 29,
+        "ap": 22
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
       "id": 227089,
       "name": "Knight-Captain's Chain Armor",
       "quality": 3,
@@ -122240,6 +122776,50 @@
       "honorRank": 10
     },
     {
+      "id": 227091,
+      "name": "Lieutenant Commander's Dreadweave Spaulders",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 13,
+        "sta": 26,
+        "crit": 14,
+        "spell-power": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
+      "id": 227092,
+      "name": "Champion's Dreadweave Spaulders",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 13,
+        "sta": 26,
+        "crit": 14,
+        "spell-power": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
       "id": 227093,
       "name": "Lieutenant Commander's Dreadweave Cowl",
       "quality": 3,
@@ -122260,6 +122840,111 @@
       "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 10
+    },
+    {
+      "id": 227094,
+      "name": "Legionnaire's Dreadweave Tunic",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 20,
+        "sta": 30,
+        "spell-power": 25
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227095,
+      "name": "Knight-Captain's Dreadweave Legguards",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 13,
+        "sta": 32,
+        "spell-power": 28
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227096,
+      "name": "Knight-Captain's Dreadweave Tunic",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 20,
+        "sta": 30,
+        "spell-power": 25
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227097,
+      "name": "Legionnaire's Dreadweave Legguards",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 13,
+        "sta": 32,
+        "spell-power": 28
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227098,
+      "name": "Blood Guard's Dreadweave Walkers",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 13,
+        "sta": 26,
+        "spell-power": 18
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
     },
     {
       "id": 227099,
@@ -122318,6 +123003,51 @@
       "honorRank": 7
     },
     {
+      "id": 227101,
+      "name": "Knight-Lieutenant's Dreadweave Walkers",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 13,
+        "sta": 26,
+        "spell-power": 18
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
+      "id": 227102,
+      "name": "Lieutenant Commander's Silk Mantle",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 11,
+        "spi": 4,
+        "sta": 21,
+        "armor": 60,
+        "crit": 14,
+        "spell-power": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
       "id": 227103,
       "name": "Lieutenant Commander's Silk Cowl",
       "quality": 3,
@@ -122335,6 +123065,30 @@
         "armor": 60,
         "crit": 14,
         "spell-power": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
+      "id": 227104,
+      "name": "Champion's Silk Mantle",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 11,
+        "spi": 4,
+        "sta": 21,
+        "armor": 60,
+        "crit": 14,
+        "spell-power": 15
       },
       "effects": [],
       "effectCategories": {},
@@ -122366,6 +123120,124 @@
       "honorRank": 10
     },
     {
+      "id": 227106,
+      "name": "Legionnaire's Silk Tunic",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 17,
+        "spi": 5,
+        "sta": 27,
+        "armor": 60,
+        "crit": 14,
+        "spell-power": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227107,
+      "name": "Legionnaire's Silk Legguards",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 17,
+        "spi": 5,
+        "sta": 27,
+        "armor": 60,
+        "crit": 14,
+        "spell-power": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227108,
+      "name": "Knight-Captain's Silk Tunic",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 17,
+        "spi": 5,
+        "sta": 27,
+        "armor": 60,
+        "crit": 14,
+        "spell-power": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227109,
+      "name": "Knight-Captain's Silk Legguards",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 17,
+        "spi": 5,
+        "sta": 27,
+        "armor": 60,
+        "crit": 14,
+        "spell-power": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227110,
+      "name": "Blood Guard's Silk Walkers",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 10,
+        "sta": 23,
+        "armor": 40,
+        "spell-power": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
       "id": 227111,
       "name": "Blood Guard's Silk Handwraps",
       "quality": 3,
@@ -122391,6 +123263,28 @@
       "effectCategories": {
         "equip-ability-modifier": null
       },
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
+      "id": 227112,
+      "name": "Knight-Lieutenant's Silk Walkers",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 10,
+        "sta": 23,
+        "armor": 40,
+        "spell-power": 21
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 7
     },
@@ -122505,6 +123399,52 @@
       "honorRank": 10
     },
     {
+      "id": 227119,
+      "name": "Lieutenant Commander's Satin Mantle",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 12,
+        "spi": 14,
+        "sta": 21,
+        "armor": 40,
+        "healing": 31
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
+      "id": 227120,
+      "name": "Champion's Satin Mantle",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 12,
+        "spi": 14,
+        "sta": 21,
+        "armor": 40,
+        "healing": 31
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
       "id": 227121,
       "name": "Lieutenant Commander's Satin Hood",
       "quality": 3,
@@ -122526,6 +123466,98 @@
       "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 10
+    },
+    {
+      "id": 227122,
+      "name": "Knight-Captain's Satin Tunic",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 15,
+        "spi": 14,
+        "sta": 29,
+        "armor": 60,
+        "healing": 40
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227123,
+      "name": "Legionnaire's Satin Legguards",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 15,
+        "spi": 14,
+        "sta": 29,
+        "armor": 60,
+        "healing": 40
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227124,
+      "name": "Legionnaire's Satin Tunic",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 15,
+        "spi": 14,
+        "sta": 29,
+        "armor": 60,
+        "healing": 40
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227125,
+      "name": "Knight-Captain's Satin Legguards",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 15,
+        "spi": 14,
+        "sta": 29,
+        "armor": 60,
+        "healing": 40
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
     },
     {
       "id": 227126,
@@ -122557,6 +123589,27 @@
       "honorRank": 7
     },
     {
+      "id": 227127,
+      "name": "Blood Guard's Satin Walkers",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 15,
+        "sta": 26,
+        "healing": 26
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
       "id": 227128,
       "name": "Knight-Lieutenant's Satin Handwraps",
       "quality": 3,
@@ -122584,6 +123637,73 @@
       },
       "conditionalBonuses": [],
       "honorRank": 7
+    },
+    {
+      "id": 227129,
+      "name": "Knight-Lieutenant's Satin Walkers",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 15,
+        "sta": 26,
+        "healing": 26
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
+      "id": 227130,
+      "name": "Champion's Satin Epaulets",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 12,
+        "sta": 21,
+        "armor": 40,
+        "spell-power": 16,
+        "mp5": 6
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
+      "id": 227131,
+      "name": "Legionnaire's Satin Leggings",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 15,
+        "sta": 29,
+        "armor": 60,
+        "spell-power": 21,
+        "mp5": 6
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
     },
     {
       "id": 227132,
@@ -122638,6 +123758,96 @@
       "honorRank": 7
     },
     {
+      "id": 227134,
+      "name": "Blood Guard's Satin Treads",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 15,
+        "sta": 26,
+        "spell-power": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
+      "id": 227135,
+      "name": "Legionnaire's Satin Robe",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 15,
+        "sta": 29,
+        "armor": 60,
+        "spell-power": 21,
+        "mp5": 6
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227136,
+      "name": "Lieutenant Commander's Satin Epaulets",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 12,
+        "sta": 21,
+        "armor": 40,
+        "spell-power": 16,
+        "mp5": 6
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
+      "id": 227137,
+      "name": "Knight-Captain's Satin Leggings",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 15,
+        "sta": 29,
+        "armor": 60,
+        "spell-power": 21,
+        "mp5": 6
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
       "id": 227138,
       "name": "Lieutenant Commander's Satin Crown",
       "quality": 3,
@@ -122690,6 +123900,50 @@
       "honorRank": 7
     },
     {
+      "id": 227140,
+      "name": "Knight-Lieutenant's Satin Treads",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 15,
+        "sta": 26,
+        "spell-power": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
+      "id": 227141,
+      "name": "Knight-Captain's Satin Robe",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 15,
+        "sta": 29,
+        "armor": 60,
+        "spell-power": 21,
+        "mp5": 6
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
       "id": 227142,
       "name": "Knight-Captain's Lamellar Breastplate",
       "quality": 3,
@@ -122703,6 +123957,28 @@
       "stats": {
         "str": 16,
         "sta": 27,
+        "crit": 14,
+        "spell-power": 25
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227143,
+      "name": "Knight-Captain's Lamellar Leggings",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "str": 17,
+        "sta": 26,
         "crit": 14,
         "spell-power": 25
       },
@@ -122734,6 +124010,50 @@
       "honorRank": 10
     },
     {
+      "id": 227145,
+      "name": "Lieutenant Commander's Lamellar Shoulders",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "str": 14,
+        "int": 8,
+        "sta": 21,
+        "spell-power": 20
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
+      "id": 227146,
+      "name": "Knight-Lieutenant's Lamellar Sabatons",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "str": 12,
+        "sta": 18,
+        "crit": 14,
+        "spell-power": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
       "id": 227147,
       "name": "Knight-Lieutenant's Lamellar Gauntlets",
       "quality": 3,
@@ -122762,6 +124082,28 @@
       "honorRank": 7
     },
     {
+      "id": 227148,
+      "name": "Lieutenant Commander's Lamellar Pauldrons",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "int": 14,
+        "sta": 21,
+        "healing": 37,
+        "mp5": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
       "id": 227149,
       "name": "Lieutenant Commander's Lamellar Helmet",
       "quality": 3,
@@ -122782,6 +124124,28 @@
       "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 10
+    },
+    {
+      "id": 227150,
+      "name": "Knight-Captain's Lamellar Legguards",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "int": 18,
+        "sta": 26,
+        "healing": 46,
+        "mp5": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
     },
     {
       "id": 227151,
@@ -122834,6 +124198,51 @@
       "honorRank": 7
     },
     {
+      "id": 227153,
+      "name": "Knight-Lieutenant's Lamellar Greaves",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "int": 12,
+        "sta": 18,
+        "healing": 29,
+        "mp5": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
+      "id": 227154,
+      "name": "Champion's Mail Pauldrons",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "str": 13,
+        "int": 5,
+        "sta": 24,
+        "hit": 10,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
       "id": 227155,
       "name": "Champion's Mail Headguard",
       "quality": 3,
@@ -122854,6 +124263,28 @@
       "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 10
+    },
+    {
+      "id": 227156,
+      "name": "Legionnaire's Mail Legguards",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "str": 22,
+        "sta": 27,
+        "hit": 10,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
     },
     {
       "id": 227157,
@@ -122878,6 +124309,34 @@
       "honorRank": 8
     },
     {
+      "id": 227158,
+      "name": "Blood Guard's Mail Greaves",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "str": 14,
+        "sta": 21,
+        "hit": 10
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increases the speed of your Ghost Wolf ability by 15%."
+        }
+      ],
+      "effectCategories": {
+        "equip-ability-modifier": null
+      },
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
       "id": 227159,
       "name": "Blood Guard's Mail Vices",
       "quality": 3,
@@ -122898,6 +124357,50 @@
       "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 7
+    },
+    {
+      "id": 227160,
+      "name": "Champion's Mail Spaulders",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "int": 10,
+        "sta": 24,
+        "crit": 14,
+        "spell-power": 18
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
+      "id": 227161,
+      "name": "Legionnaire's Mail Leggings",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "int": 17,
+        "sta": 27,
+        "crit": 14,
+        "spell-power": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
     },
     {
       "id": 227162,
@@ -122944,6 +124447,34 @@
       "honorRank": 7
     },
     {
+      "id": 227164,
+      "name": "Blood Guard's Mail Sabatons",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "int": 12,
+        "sta": 21,
+        "spell-power": 15
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increases the speed of your Ghost Wolf ability by 15%."
+        }
+      ],
+      "effectCategories": {
+        "equip-ability-modifier": null
+      },
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
       "id": 227165,
       "name": "Legionnaire's Mail Breastplate",
       "quality": 3,
@@ -122959,6 +124490,51 @@
         "sta": 27,
         "crit": 14,
         "spell-power": 20
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227166,
+      "name": "Champion's Mail Epaulets",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "int": 10,
+        "sta": 24,
+        "crit": 14,
+        "healing": 29,
+        "mp5": 2
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
+      "id": 227167,
+      "name": "Legionnaire's Mail Pants",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "int": 17,
+        "sta": 27,
+        "crit": 14,
+        "healing": 40
       },
       "effects": [],
       "effectCategories": {},
@@ -123011,6 +124587,34 @@
       "honorRank": 7
     },
     {
+      "id": 227170,
+      "name": "Blood Guard's Mail Boots",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "int": 12,
+        "sta": 21,
+        "healing": 29
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increases the speed of your Ghost Wolf ability by 15%."
+        }
+      ],
+      "effectCategories": {
+        "equip-ability-modifier": null
+      },
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
       "id": 227171,
       "name": "Legionnaire's Mail Chestguard",
       "quality": 3,
@@ -123031,6 +124635,30 @@
       "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 8
+    },
+    {
+      "id": 227172,
+      "name": "Lieutenant Commander's Dragonhide Shoulders",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "agi": 6,
+        "str": 12,
+        "int": 12,
+        "sta": 18,
+        "armor": 70,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
     },
     {
       "id": 227173,
@@ -123081,6 +124709,30 @@
       "honorRank": 10
     },
     {
+      "id": 227175,
+      "name": "Champion's Dragonhide Shoulders",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "agi": 6,
+        "str": 12,
+        "int": 12,
+        "sta": 18,
+        "armor": 70,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
       "id": 227176,
       "name": "Knight-Captain's Dragonhide Chestpiece",
       "quality": 3,
@@ -123097,6 +124749,56 @@
         "int": 13,
         "sta": 23,
         "armor": 30,
+        "hit": 10,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227177,
+      "name": "Legionnaire's Dragonhide Leggings",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "agi": 12,
+        "str": 12,
+        "int": 12,
+        "sta": 18,
+        "armor": 110,
+        "hit": 10,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227178,
+      "name": "Knight-Captain's Dragonhide Leggings",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "agi": 12,
+        "str": 12,
+        "int": 12,
+        "sta": 18,
+        "armor": 110,
         "hit": 10,
         "crit": 14
       },
@@ -123160,6 +124862,54 @@
       "honorRank": 7
     },
     {
+      "id": 227181,
+      "name": "Blood Guard's Dragonhide Treads",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "agi": 9,
+        "str": 11,
+        "int": 4,
+        "sta": 20,
+        "armor": 40,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
+      "id": 227182,
+      "name": "Knight-Lieutenant's Dragonhide Treads",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "agi": 9,
+        "str": 11,
+        "int": 4,
+        "sta": 20,
+        "armor": 40,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
       "id": 227183,
       "name": "Knight-Lieutenant's Dragonhide Grips",
       "quality": 3,
@@ -123187,6 +124937,54 @@
       },
       "conditionalBonuses": [],
       "honorRank": 7
+    },
+    {
+      "id": 227184,
+      "name": "Champion's Dragonhide Spaulders",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 11,
+        "spi": 8,
+        "sta": 21,
+        "armor": 60,
+        "crit": 14,
+        "spell-power": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
+      "id": 227185,
+      "name": "Legionnaire's Dragonhide Pants",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 17,
+        "spi": 8,
+        "sta": 27,
+        "armor": 50,
+        "crit": 14,
+        "spell-power": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
     },
     {
       "id": 227186,
@@ -123241,6 +125039,28 @@
       "honorRank": 7
     },
     {
+      "id": 227188,
+      "name": "Blood Guard's Dragonhide Boots",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 10,
+        "spi": 4,
+        "sta": 23,
+        "spell-power": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
       "id": 227189,
       "name": "Legionnaire's Dragonhide Armor",
       "quality": 3,
@@ -123255,6 +125075,52 @@
         "int": 17,
         "spi": 8,
         "sta": 26,
+        "crit": 14,
+        "spell-power": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227190,
+      "name": "Lieutenant Commander's Dragonhide Spaulders",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 11,
+        "spi": 8,
+        "sta": 21,
+        "crit": 14,
+        "spell-power": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
+      "id": 227191,
+      "name": "Knight-Captain's Dragonhide Pants",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 17,
+        "spi": 8,
+        "sta": 27,
         "crit": 14,
         "spell-power": 21
       },
@@ -123316,6 +125182,28 @@
       "honorRank": 7
     },
     {
+      "id": 227194,
+      "name": "Knight-Lieutenant's Dragonhide Boots",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 10,
+        "spi": 4,
+        "sta": 23,
+        "spell-power": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
+    },
+    {
       "id": 227195,
       "name": "Knight-Captain's Dragonhide Armor",
       "quality": 3,
@@ -123359,6 +125247,27 @@
       "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 8
+    },
+    {
+      "id": 227197,
+      "name": "Knight-Lieutenant's Dragonhide Greaves",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 15,
+        "sta": 26,
+        "healing": 26
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
     },
     {
       "id": 227198,
@@ -123411,6 +125320,50 @@
       "honorRank": 10
     },
     {
+      "id": 227200,
+      "name": "Knight-Captain's Dragonhide Legguards",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 16,
+        "spi": 15,
+        "sta": 29,
+        "healing": 46
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227201,
+      "name": "Lieutenant Commander's Dragonhide Pauldrons",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 13,
+        "spi": 14,
+        "sta": 21,
+        "healing": 31
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
       "id": 227202,
       "name": "Legionnaire's Dragonhide Tunic",
       "quality": 3,
@@ -123431,6 +125384,27 @@
       "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 8
+    },
+    {
+      "id": 227203,
+      "name": "Blood Guard's Dragonhide Greaves",
+      "quality": 3,
+      "itemLevel": 66,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 15,
+        "sta": 26,
+        "healing": 26
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 7
     },
     {
       "id": 227204,
@@ -123476,6 +125450,50 @@
         "spi": 15,
         "sta": 30,
         "healing": 40
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 10
+    },
+    {
+      "id": 227206,
+      "name": "Legionnaire's Dragonhide Legguards",
+      "quality": 3,
+      "itemLevel": 68,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 16,
+        "spi": 15,
+        "sta": 29,
+        "healing": 46
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 8
+    },
+    {
+      "id": 227207,
+      "name": "Champion's Dragonhide Pauldrons",
+      "quality": 3,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 13,
+        "spi": 14,
+        "sta": 21,
+        "healing": 31
       },
       "effects": [],
       "effectCategories": {},
@@ -123751,6 +125769,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 227862,
+      "name": "Incandescent Mooncloth Boots",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 14,
+        "spi": 14,
+        "sta": 12,
+        "healing": 44
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 227888,
       "name": "Argent Elite Shoulders",
       "quality": 4,
@@ -123929,6 +125968,29 @@
       "honorRank": 13
     },
     {
+      "id": 231531,
+      "name": "General's Plate Boots",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 1,
+      "stats": {
+        "agi": 12,
+        "str": 18,
+        "sta": 36,
+        "armor": 40,
+        "hit": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
       "id": 231532,
       "name": "General's Plate Gauntlets",
       "quality": 4,
@@ -123956,6 +126018,51 @@
       },
       "conditionalBonuses": [],
       "honorRank": 12
+    },
+    {
+      "id": 231533,
+      "name": "General's Plate Leggings",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 1,
+      "stats": {
+        "str": 20,
+        "sta": 42,
+        "armor": 40,
+        "hit": 10,
+        "crit": 28
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231534,
+      "name": "Warlord's Plate Shoulders",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 1,
+      "stats": {
+        "agi": 16,
+        "str": 18,
+        "sta": 34,
+        "hit": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
     },
     {
       "id": 231535,
@@ -124003,6 +126110,28 @@
       "honorRank": 13
     },
     {
+      "id": 231537,
+      "name": "Field Marshal's Plate Shoulderguards",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 1,
+      "stats": {
+        "agi": 16,
+        "str": 18,
+        "sta": 34,
+        "hit": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
       "id": 231538,
       "name": "Field Marshal's Plate Helm",
       "quality": 4,
@@ -124023,6 +126152,52 @@
       "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 13
+    },
+    {
+      "id": 231539,
+      "name": "Marshal's Plate Boots",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 1,
+      "stats": {
+        "agi": 12,
+        "str": 18,
+        "sta": 36,
+        "armor": 40,
+        "hit": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231540,
+      "name": "Marshal's Plate Legguards",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 1,
+      "stats": {
+        "str": 20,
+        "sta": 42,
+        "armor": 40,
+        "hit": 10,
+        "crit": 28
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
     },
     {
       "id": 231541,
@@ -124122,6 +126297,79 @@
       "honorRank": 13
     },
     {
+      "id": 231546,
+      "name": "Marshal's Leather Footguards",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "agi": 22,
+        "sta": 37,
+        "armor": 40
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increases the duration of your Sprint ability by 3 sec."
+        }
+      ],
+      "effectCategories": {
+        "equip-ability-modifier": null
+      },
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231547,
+      "name": "Field Marshal's Leather Epaulets",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "agi": 21,
+        "sta": 40,
+        "armor": 50,
+        "hit": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231548,
+      "name": "Marshal's Leather Leggings",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "agi": 27,
+        "sta": 40,
+        "armor": 50,
+        "hit": 20,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
       "id": 231549,
       "name": "Warlord's Leather Breastplate",
       "quality": 4,
@@ -124143,6 +126391,56 @@
       "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 13
+    },
+    {
+      "id": 231551,
+      "name": "Warlord's Leather Spaulders",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "agi": 21,
+        "sta": 40,
+        "armor": 50,
+        "hit": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231552,
+      "name": "General's Leather Treads",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "agi": 22,
+        "sta": 37,
+        "armor": 40
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increases the duration of your Sprint ability by 3 sec."
+        }
+      ],
+      "effectCategories": {
+        "equip-ability-modifier": null
+      },
+      "conditionalBonuses": [],
+      "honorRank": 12
     },
     {
       "id": 231553,
@@ -124168,6 +126466,29 @@
       "honorRank": 13
     },
     {
+      "id": 231554,
+      "name": "General's Leather Legguards",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "agi": 27,
+        "sta": 40,
+        "armor": 50,
+        "hit": 20,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
       "id": 231555,
       "name": "General's Leather Mitts",
       "quality": 4,
@@ -124183,6 +126504,56 @@
         "sta": 34,
         "armor": 60,
         "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231557,
+      "name": "Field Marshal's Chain Pauldrons",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 13,
+        "str": 13,
+        "int": 10,
+        "sta": 31,
+        "armor": 50,
+        "hit": 10,
+        "ap": 28
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231558,
+      "name": "Marshal's Chain Legplates",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 17,
+        "str": 18,
+        "int": 12,
+        "sta": 40,
+        "armor": 50,
+        "crit": 14,
+        "ap": 36
       },
       "effects": [],
       "effectCategories": {},
@@ -124218,6 +126589,31 @@
       "effectCategories": {
         "equip-ability-modifier": null
       },
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231561,
+      "name": "Marshal's Chain Sabatons",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 13,
+        "str": 13,
+        "int": 9,
+        "sta": 30,
+        "armor": 50,
+        "hit": 10,
+        "ap": 28
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 12
     },
@@ -124272,6 +126668,56 @@
       "honorRank": 13
     },
     {
+      "id": 231564,
+      "name": "General's Chain Sabatons",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 13,
+        "str": 13,
+        "int": 9,
+        "sta": 30,
+        "armor": 50,
+        "hit": 10,
+        "ap": 28
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231565,
+      "name": "Warlord's Chain Pauldrons",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 13,
+        "str": 13,
+        "int": 10,
+        "sta": 31,
+        "armor": 50,
+        "hit": 10,
+        "ap": 28
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
       "id": 231566,
       "name": "Warlord's Chain Armor",
       "quality": 4,
@@ -124295,6 +126741,31 @@
       "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 13
+    },
+    {
+      "id": 231567,
+      "name": "General's Chain Legplates",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 17,
+        "str": 18,
+        "int": 12,
+        "sta": 40,
+        "armor": 50,
+        "crit": 14,
+        "ap": 36
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
     },
     {
       "id": 231568,
@@ -124354,6 +126825,29 @@
       "honorRank": 12
     },
     {
+      "id": 231570,
+      "name": "General's Chain Greaves",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 26,
+        "int": 9,
+        "sta": 30,
+        "armor": 50,
+        "hit": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
       "id": 231571,
       "name": "Warlord's Chain Helm",
       "quality": 4,
@@ -124370,6 +126864,29 @@
         "sta": 42,
         "armor": 50,
         "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231572,
+      "name": "Warlord's Chain Shoulders",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 26,
+        "int": 10,
+        "sta": 31,
+        "armor": 50,
+        "hit": 10
       },
       "effects": [],
       "effectCategories": {},
@@ -124398,6 +126915,29 @@
       "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 13
+    },
+    {
+      "id": 231574,
+      "name": "General's Chain Legguards",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 34,
+        "int": 12,
+        "sta": 40,
+        "armor": 50,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
     },
     {
       "id": 231575,
@@ -124430,6 +126970,52 @@
       "honorRank": 12
     },
     {
+      "id": 231576,
+      "name": "Field Marshal's Chain Shoulders",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 26,
+        "int": 10,
+        "sta": 31,
+        "armor": 50,
+        "hit": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231577,
+      "name": "Marshal's Chain Legguards",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 34,
+        "int": 12,
+        "sta": 40,
+        "armor": 50,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
       "id": 231578,
       "name": "Marshal's Chain Vices",
       "quality": 4,
@@ -124456,6 +127042,29 @@
       "effectCategories": {
         "equip-ability-modifier": null
       },
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231579,
+      "name": "Marshal's Chain Greaves",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 26,
+        "int": 9,
+        "sta": 30,
+        "armor": 50,
+        "hit": 10
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 12
     },
@@ -124506,6 +127115,50 @@
       "honorRank": 13
     },
     {
+      "id": 231582,
+      "name": "Field Marshal's Dreadweave Robe",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 24,
+        "sta": 45,
+        "armor": 40,
+        "spell-power": 32
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231583,
+      "name": "Field Marshal's Dreadweave Shoulders",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 17,
+        "sta": 36,
+        "armor": 30,
+        "spell-power": 25
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
       "id": 231584,
       "name": "Field Marshal's Coronal",
       "quality": 4,
@@ -124526,6 +127179,28 @@
       "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 13
+    },
+    {
+      "id": 231585,
+      "name": "Marshal's Dreadweave Boots",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 13,
+        "sta": 33,
+        "armor": 60,
+        "spell-power": 26
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
     },
     {
       "id": 231586,
@@ -124552,6 +127227,50 @@
       "effectCategories": {
         "equip-ability-modifier": null
       },
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231587,
+      "name": "Marshal's Dreadweave Leggings",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 19,
+        "sta": 42,
+        "armor": 40,
+        "spell-power": 37
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231588,
+      "name": "General's Dreadweave Pants",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 19,
+        "sta": 42,
+        "armor": 40,
+        "spell-power": 37
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 12
     },
@@ -124604,6 +127323,168 @@
       "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 13
+    },
+    {
+      "id": 231591,
+      "name": "Warlord's Dreadweave Robe",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 24,
+        "sta": 45,
+        "armor": 40,
+        "spell-power": 32
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231592,
+      "name": "Warlord's Dreadweave Mantle",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 17,
+        "sta": 36,
+        "armor": 30,
+        "spell-power": 25
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231593,
+      "name": "General's Dreadweave Boots",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 13,
+        "sta": 33,
+        "armor": 60,
+        "spell-power": 26
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231594,
+      "name": "Warlord's Silk Amice",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 15,
+        "spi": 5,
+        "sta": 31,
+        "armor": 50,
+        "spell-power": 25,
+        "spell-penetration": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231595,
+      "name": "General's Silk Trousers",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 20,
+        "spi": 10,
+        "sta": 39,
+        "armor": 60,
+        "crit": 14,
+        "spell-power": 30
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231596,
+      "name": "Warlord's Silk Raiment",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 17,
+        "spi": 6,
+        "sta": 42,
+        "armor": 70,
+        "crit": 14,
+        "spell-power": 33
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231597,
+      "name": "General's Silk Boots",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 14,
+        "spi": 6,
+        "sta": 34,
+        "armor": 40,
+        "hit": 10,
+        "spell-power": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
     },
     {
       "id": 231599,
@@ -124690,6 +127571,54 @@
       "honorRank": 13
     },
     {
+      "id": 231602,
+      "name": "Field Marshal's Silk Spaulders",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 15,
+        "spi": 5,
+        "sta": 31,
+        "armor": 50,
+        "spell-power": 25,
+        "spell-penetration": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231603,
+      "name": "Field Marshal's Silk Vestments",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 17,
+        "spi": 6,
+        "sta": 42,
+        "armor": 70,
+        "crit": 14,
+        "spell-power": 33
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
       "id": 231604,
       "name": "Field Marshal's Coronet",
       "quality": 4,
@@ -124712,6 +127641,54 @@
       "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 13
+    },
+    {
+      "id": 231605,
+      "name": "Marshal's Silk Leggings",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 20,
+        "spi": 10,
+        "sta": 39,
+        "armor": 60,
+        "crit": 14,
+        "spell-power": 30
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231606,
+      "name": "Marshal's Silk Footwraps",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 14,
+        "spi": 6,
+        "sta": 34,
+        "armor": 40,
+        "hit": 10,
+        "spell-power": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
     },
     {
       "id": 231608,
@@ -124774,6 +127751,73 @@
       "honorRank": 12
     },
     {
+      "id": 231610,
+      "name": "General's Satin Treads",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 18,
+        "sta": 31,
+        "armor": 50,
+        "spell-power": 23
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231611,
+      "name": "Warlord's Satin Epaulets",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 20,
+        "sta": 33,
+        "armor": 60,
+        "spell-power": 25
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231612,
+      "name": "Warlord's Satin Robes",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 28,
+        "sta": 45,
+        "armor": 70,
+        "spell-power": 33,
+        "mp5": 4
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
       "id": 231613,
       "name": "General's Satin Grips",
       "quality": 4,
@@ -124799,6 +127843,29 @@
       "effectCategories": {
         "equip-ability-modifier": null
       },
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231614,
+      "name": "General's Satin Leggings",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 21,
+        "sta": 45,
+        "armor": 70,
+        "spell-power": 32,
+        "mp5": 4
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 12
     },
@@ -124878,6 +127945,96 @@
       "honorRank": 12
     },
     {
+      "id": 231618,
+      "name": "Field Marshal's Satin Robe",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 28,
+        "sta": 45,
+        "armor": 70,
+        "spell-power": 33,
+        "mp5": 4
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231619,
+      "name": "Marshal's Satin Leggings",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 21,
+        "sta": 45,
+        "armor": 70,
+        "spell-power": 32,
+        "mp5": 4
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231620,
+      "name": "Marshal's Satin Treads",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 18,
+        "sta": 31,
+        "armor": 50,
+        "spell-power": 23
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231621,
+      "name": "Field Marshal's Satin Epaulets",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 20,
+        "sta": 33,
+        "armor": 60,
+        "spell-power": 25
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
       "id": 231622,
       "name": "Field Marshal's Satin Hood",
       "quality": 4,
@@ -124932,6 +128089,170 @@
       "honorRank": 12
     },
     {
+      "id": 231624,
+      "name": "Field Marshal's Satin Tunic",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 28,
+        "spi": 9,
+        "sta": 45,
+        "armor": 70,
+        "spell-power": 21,
+        "healing": 41
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231626,
+      "name": "Marshal's Satin Legguards",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 21,
+        "spi": 9,
+        "sta": 45,
+        "armor": 70,
+        "spell-power": 20,
+        "healing": 39
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231627,
+      "name": "Marshal's Satin Walkers",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 18,
+        "sta": 31,
+        "armor": 50,
+        "spell-power": 15,
+        "healing": 29
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231628,
+      "name": "Field Marshal's Satin Mantle",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 20,
+        "sta": 33,
+        "armor": 60,
+        "spell-power": 16,
+        "healing": 30
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231630,
+      "name": "General's Satin Walkers",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 18,
+        "sta": 31,
+        "armor": 50,
+        "spell-power": 15,
+        "healing": 29
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231631,
+      "name": "Warlord's Satin Mantle",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 20,
+        "sta": 33,
+        "armor": 60,
+        "spell-power": 16,
+        "healing": 30
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231632,
+      "name": "Warlord's Satin Tunic",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 28,
+        "spi": 9,
+        "sta": 45,
+        "armor": 70,
+        "spell-power": 21,
+        "healing": 41
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
       "id": 231633,
       "name": "General's Satin Handwraps",
       "quality": 4,
@@ -124962,6 +128283,30 @@
       "honorRank": 12
     },
     {
+      "id": 231634,
+      "name": "General's Satin Legguards",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 21,
+        "spi": 9,
+        "sta": 45,
+        "armor": 70,
+        "spell-power": 20,
+        "healing": 39
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
       "id": 231635,
       "name": "Warlord's Satin Hood",
       "quality": 4,
@@ -124984,6 +128329,29 @@
       "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 13
+    },
+    {
+      "id": 231639,
+      "name": "Marshal's Lamellar Legguards",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "int": 20,
+        "sta": 46,
+        "crit": 14,
+        "spell-power": 17,
+        "healing": 34
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
     },
     {
       "id": 231640,
@@ -125064,6 +128432,73 @@
       "honorRank": 12
     },
     {
+      "id": 231645,
+      "name": "Field Marshal's Lamellar Pauldrons",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "int": 16,
+        "sta": 39,
+        "spell-power": 14,
+        "healing": 28
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231646,
+      "name": "Marshal's Lamellar Greaves",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "int": 16,
+        "sta": 43,
+        "spell-power": 11,
+        "healing": 22
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231647,
+      "name": "Marshal's Lamellar Leggings",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "str": 20,
+        "int": 20,
+        "sta": 30,
+        "crit": 14,
+        "spell-power": 27
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
       "id": 231648,
       "name": "Field Marshal's Lamellar Headguard",
       "quality": 4,
@@ -125139,6 +128574,50 @@
       "honorRank": 12
     },
     {
+      "id": 231651,
+      "name": "Field Marshal's Lamellar Shoulders",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "str": 21,
+        "int": 15,
+        "sta": 30,
+        "spell-power": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231652,
+      "name": "Marshal's Lamellar Sabatons",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": 2,
+      "stats": {
+        "str": 18,
+        "int": 14,
+        "sta": 31,
+        "spell-power": 13
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
       "id": 231653,
       "name": "Warlord's Mail Hauberk",
       "quality": 4,
@@ -125153,6 +128632,29 @@
         "str": 22,
         "int": 13,
         "sta": 52,
+        "hit": 10,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231654,
+      "name": "Warlord's Mail Pauldrons",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "str": 17,
+        "int": 10,
+        "sta": 31,
         "hit": 10,
         "crit": 14
       },
@@ -125185,6 +128687,35 @@
       "honorRank": 12
     },
     {
+      "id": 231656,
+      "name": "General's Mail Greaves",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "str": 17,
+        "int": 12,
+        "sta": 30,
+        "hit": 10
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increases the speed of your Ghost Wolf ability by 15%."
+        }
+      ],
+      "effectCategories": {
+        "equip-ability-modifier": null
+      },
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
       "id": 231657,
       "name": "Warlord's Mail Headguard",
       "quality": 4,
@@ -125200,6 +128731,51 @@
         "int": 26,
         "sta": 52,
         "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231658,
+      "name": "General's Mail Legguards",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "str": 28,
+        "int": 10,
+        "sta": 42,
+        "hit": 10,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231659,
+      "name": "Warlord's Mail Spaulders",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "int": 16,
+        "sta": 27,
+        "crit": 14,
+        "spell-power": 21
       },
       "effects": [],
       "effectCategories": {},
@@ -125225,6 +128801,34 @@
       },
       "effects": [],
       "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231661,
+      "name": "General's Mail Sabatons",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "int": 17,
+        "sta": 30,
+        "spell-power": 20
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increases the speed of your Ghost Wolf ability by 15%."
+        }
+      ],
+      "effectCategories": {
+        "equip-ability-modifier": null
+      },
       "conditionalBonuses": [],
       "honorRank": 12
     },
@@ -125273,6 +128877,51 @@
       "honorRank": 13
     },
     {
+      "id": 231664,
+      "name": "General's Mail Leggings",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "int": 24,
+        "sta": 36,
+        "crit": 14,
+        "spell-power": 28
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231665,
+      "name": "Warlord's Mail Epaulets",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "int": 16,
+        "sta": 30,
+        "crit": 14,
+        "spell-power": 13,
+        "healing": 24
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
       "id": 231666,
       "name": "General's Mail Gloves",
       "quality": 4,
@@ -125292,6 +128941,35 @@
       },
       "effects": [],
       "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231667,
+      "name": "General's Mail Boots",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "int": 16,
+        "sta": 28,
+        "spell-power": 14,
+        "healing": 26
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increases the speed of your Ghost Wolf ability by 15%."
+        }
+      ],
+      "effectCategories": {
+        "equip-ability-modifier": null
+      },
       "conditionalBonuses": [],
       "honorRank": 12
     },
@@ -125340,6 +129018,100 @@
       "effectCategories": {},
       "conditionalBonuses": [],
       "honorRank": 13
+    },
+    {
+      "id": 231670,
+      "name": "General's Mail Pants",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 64,
+      "stats": {
+        "int": 21,
+        "sta": 43,
+        "crit": 14,
+        "spell-power": 16,
+        "healing": 30
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231671,
+      "name": "General's Dragonhide Greaves",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 20,
+        "spi": 10,
+        "sta": 30,
+        "armor": 40,
+        "spell-damage": 11
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231672,
+      "name": "Warlord's Dragonhide Pauldrons",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 20,
+        "spi": 10,
+        "sta": 30,
+        "armor": 50,
+        "spell-power": 11,
+        "healing": 22
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231673,
+      "name": "General's Dragonhide Legguards",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 16,
+        "spi": 14,
+        "sta": 52,
+        "armor": 30,
+        "spell-power": 15,
+        "healing": 29
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
     },
     {
       "id": 231674,
@@ -125499,6 +129271,149 @@
       "honorRank": 13
     },
     {
+      "id": 231680,
+      "name": "General's Dragonhide Pants",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 14,
+        "spi": 10,
+        "sta": 45,
+        "armor": 30,
+        "crit": 14,
+        "spell-power": 27
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231681,
+      "name": "Warlord's Dragonhide Spaulders",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 14,
+        "sta": 30,
+        "armor": 50,
+        "crit": 14,
+        "spell-power": 23
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231682,
+      "name": "General's Dragonhide Boots",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 14,
+        "spi": 12,
+        "sta": 30,
+        "armor": 40,
+        "spell-power": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231683,
+      "name": "General's Dragonhide Treads",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "agi": 10,
+        "str": 14,
+        "int": 10,
+        "sta": 30,
+        "armor": 40,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231684,
+      "name": "Warlord's Dragonhide Shoulders",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "agi": 12,
+        "str": 14,
+        "int": 10,
+        "sta": 30,
+        "armor": 50,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231685,
+      "name": "General's Dragonhide Leggings",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "agi": 15,
+        "str": 20,
+        "int": 9,
+        "sta": 45,
+        "armor": 30,
+        "hit": 10,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
       "id": 231686,
       "name": "Warlord's Dragonhide Chestpiece",
       "quality": 4,
@@ -125627,6 +129542,79 @@
       "honorRank": 13
     },
     {
+      "id": 231691,
+      "name": "Marshal's Dragonhide Leggings",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "agi": 15,
+        "str": 20,
+        "int": 9,
+        "sta": 45,
+        "armor": 30,
+        "hit": 10,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231692,
+      "name": "Marshal's Dragonhide Treads",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "agi": 10,
+        "str": 14,
+        "int": 10,
+        "sta": 30,
+        "armor": 40,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231693,
+      "name": "Field Marshal's Dragonhide Shoulders",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "agi": 12,
+        "str": 14,
+        "int": 10,
+        "sta": 30,
+        "armor": 50,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
       "id": 231694,
       "name": "Marshal's Dragonhide Grips",
       "quality": 4,
@@ -125696,6 +129684,76 @@
         "spi": 10,
         "sta": 46,
         "armor": 40,
+        "crit": 14,
+        "spell-power": 23
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231697,
+      "name": "Marshal's Dragonhide Pants",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 14,
+        "spi": 10,
+        "sta": 45,
+        "armor": 30,
+        "crit": 14,
+        "spell-power": 27
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231698,
+      "name": "Marshal's Dragonhide Boots",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 14,
+        "spi": 12,
+        "sta": 30,
+        "armor": 40,
+        "spell-power": 21
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231699,
+      "name": "Field Marshal's Dragonhide Spaulders",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 14,
+        "sta": 30,
+        "armor": 50,
         "crit": 14,
         "spell-power": 23
       },
@@ -125776,6 +129834,77 @@
         "armor": 40,
         "spell-power": 15,
         "healing": 29
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 13
+    },
+    {
+      "id": 231703,
+      "name": "Marshal's Dragonhide Legguards",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 16,
+        "spi": 14,
+        "sta": 52,
+        "armor": 30,
+        "spell-power": 15,
+        "healing": 29
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231704,
+      "name": "Marshal's Dragonhide Greaves",
+      "quality": 4,
+      "itemLevel": 71,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 20,
+        "spi": 10,
+        "sta": 30,
+        "armor": 40,
+        "spell-damage": 11
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "honorRank": 12
+    },
+    {
+      "id": 231705,
+      "name": "Field Marshal's Dragonhide Pauldrons",
+      "quality": 4,
+      "itemLevel": 74,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 20,
+        "spi": 10,
+        "sta": 30,
+        "armor": 50,
+        "spell-power": 11,
+        "healing": 22
       },
       "effects": [],
       "effectCategories": {},
@@ -127363,6 +131492,63 @@
       "honorRank": 14
     },
     {
+      "id": 234563,
+      "name": "High Warlord's Tome of Destruction",
+      "quality": 4,
+      "itemLevel": 80,
+      "requiredLevel": 60,
+      "inventoryType": 23,
+      "slot": "off-hand",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "int": 13,
+        "sta": 24,
+        "spell-power": 25
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Reduces all damage taken from players and their pets by 5%. This effect cannot be combined from multiple sources."
+        }
+      ],
+      "effectCategories": {
+        "equip-other": null
+      },
+      "conditionalBonuses": [],
+      "honorRank": 14
+    },
+    {
+      "id": 234564,
+      "name": "High Warlord's Tome of Mending",
+      "quality": 4,
+      "itemLevel": 80,
+      "requiredLevel": 60,
+      "inventoryType": 23,
+      "slot": "off-hand",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "int": 14,
+        "sta": 23,
+        "spell-power": 15,
+        "healing": 29
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Reduces all damage taken from players and their pets by 5%. This effect cannot be combined from multiple sources."
+        }
+      ],
+      "effectCategories": {
+        "equip-other": null
+      },
+      "conditionalBonuses": [],
+      "honorRank": 14
+    },
+    {
       "id": 234565,
       "name": "Grand Marshal's Claymore",
       "quality": 4,
@@ -127937,6 +132123,63 @@
       "honorRank": 14
     },
     {
+      "id": 234589,
+      "name": "Grand Marshal's Tome of Power",
+      "quality": 4,
+      "itemLevel": 80,
+      "requiredLevel": 60,
+      "inventoryType": 23,
+      "slot": "off-hand",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "int": 13,
+        "sta": 24,
+        "spell-power": 25
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Reduces all damage taken from players and their pets by 5%. This effect cannot be combined from multiple sources."
+        }
+      ],
+      "effectCategories": {
+        "equip-other": null
+      },
+      "conditionalBonuses": [],
+      "honorRank": 14
+    },
+    {
+      "id": 234590,
+      "name": "Grand Marshal's Tome of Restoration",
+      "quality": 4,
+      "itemLevel": 80,
+      "requiredLevel": 60,
+      "inventoryType": 23,
+      "slot": "off-hand",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "int": 14,
+        "sta": 23,
+        "spell-power": 15,
+        "healing": 29
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Reduces all damage taken from players and their pets by 5%. This effect cannot be combined from multiple sources."
+        }
+      ],
+      "effectCategories": {
+        "equip-other": null
+      },
+      "conditionalBonuses": [],
+      "honorRank": 14
+    },
+    {
       "id": 234819,
       "name": "Demonic Gauntlet",
       "quality": 4,
@@ -128424,6 +132667,71 @@
       "conditionalBonuses": []
     },
     {
+      "id": 237815,
+      "name": "Sentinel's Silk Leggings",
+      "quality": 4,
+      "itemLevel": 78,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 10,
+        "sta": 39,
+        "armor": 100,
+        "crit": 28,
+        "spell-power": 32
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 237817,
+      "name": "Sentinel's Lizardhide Pants",
+      "quality": 4,
+      "itemLevel": 78,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 10,
+        "sta": 39,
+        "armor": 100,
+        "crit": 28,
+        "spell-power": 32
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 237818,
+      "name": "Sentinel's Leather Pants",
+      "quality": 4,
+      "itemLevel": 78,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 27,
+        "sta": 39,
+        "armor": 100,
+        "crit": 28
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 237819,
       "name": "Sentinel's Chain Leggings",
       "quality": 4,
@@ -128438,6 +132746,71 @@
         "agi": 35,
         "sta": 26,
         "hit": 10,
+        "crit": 28
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 237820,
+      "name": "Outrider's Silk Leggings",
+      "quality": 4,
+      "itemLevel": 78,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 10,
+        "sta": 39,
+        "armor": 100,
+        "crit": 28,
+        "spell-power": 32
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 237821,
+      "name": "Outrider's Lizardhide Pants",
+      "quality": 4,
+      "itemLevel": 78,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 10,
+        "sta": 39,
+        "armor": 100,
+        "crit": 28,
+        "spell-power": 32
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 237822,
+      "name": "Outrider's Leather Pants",
+      "quality": 4,
+      "itemLevel": 78,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 27,
+        "sta": 39,
+        "armor": 100,
         "crit": 28
       },
       "effects": [],
@@ -144751,6 +149124,24 @@
       "conditionalBonuses": []
     },
     {
+      "id": 269027,
+      "name": "Sonya's Darkened Glaive",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 13,
+      "slot": "one-hand",
+      "classId": 2,
+      "subclassId": 7,
+      "allowableClass": -1,
+      "stats": {
+        "sta": -11
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 269501,
       "name": "Elven Chain Wristguards",
       "quality": 2,
@@ -148950,6 +153341,31 @@
       }
     },
     {
+      "id": 271923,
+      "name": "Expeditionary's Cape",
+      "quality": 3,
+      "itemLevel": 33,
+      "requiredLevel": 28,
+      "inventoryType": 16,
+      "slot": "back",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 8,
+        "spi": 3,
+        "sta": 4
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "reputation": {
+        "faction": "Theramore Expeditionary Force",
+        "standing": 5,
+        "pvp": true
+      }
+    },
+    {
       "id": 271924,
       "name": "Rebels' Rugged Reaper",
       "quality": 3,
@@ -150169,6 +154585,31 @@
         "int": 11,
         "spi": 4,
         "sta": 6
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": [],
+      "reputation": {
+        "faction": "Darkspear Raiders",
+        "standing": 5,
+        "pvp": true
+      }
+    },
+    {
+      "id": 272078,
+      "name": "Darkspear Raider's Cloak",
+      "quality": 3,
+      "itemLevel": 33,
+      "requiredLevel": 28,
+      "inventoryType": 16,
+      "slot": "back",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 8,
+        "spi": 3,
+        "sta": 4
       },
       "effects": [],
       "effectCategories": {},
@@ -181089,6 +185530,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278556,
+      "name": "Sayaadstep Sandals",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 25,
+        "spi": 11,
+        "sta": 12,
+        "healing": 37,
+        "spell-damage": 13
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278567,
       "name": "Stromgarde Hood",
       "quality": 2,
@@ -181459,6 +185922,35 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278665,
+      "name": "Riftbite",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 13,
+      "slot": "one-hand",
+      "classId": 2,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {},
+      "effects": [
+        {
+          "trigger": "hit",
+          "text": "Deal 58 to 82 Arcane damage to the target. Deals 3 times as much damage if the target is casting."
+        }
+      ],
+      "effectCategories": {
+        "hit-damage": null
+      },
+      "conditionalBonuses": [
+        {
+          "kind": "situation",
+          "condition": "If the target is casting",
+          "multiplier": 3.0
+        }
+      ]
+    },
+    {
       "id": 278666,
       "name": "Crystalstring Hornbow",
       "quality": 4,
@@ -181542,6 +186034,90 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278670,
+      "name": "Edge of Obsession",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 13,
+      "slot": "one-hand",
+      "classId": 2,
+      "subclassId": 15,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 14,
+        "sta": 6,
+        "attack-power-versus-demons": 33
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278671,
+      "name": "Parallax",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 10,
+      "allowableClass": -1,
+      "stats": {
+        "int": 25,
+        "sta": 27,
+        "haste": 20,
+        "mp5": 4
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278678,
+      "name": "Drazhuul, Harvester of Empires",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 6,
+      "allowableClass": -1,
+      "stats": {
+        "str": 25,
+        "sta": 16,
+        "hit": 16,
+        "attack-power-versus-demons": 75
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278913,
+      "name": "Umbrinoth's Heart",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 2,
+      "slot": "neck",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "int": 10,
+        "spi": 11,
+        "sta": 12,
+        "healing": 40,
+        "spell-damage": 13
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278914,
       "name": "Crystalheart Skullcap",
       "quality": 4,
@@ -181557,6 +186133,28 @@
         "spi": 23,
         "healing": 55,
         "spell-damage": 18
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278916,
+      "name": "Waistguard of Hidden Splendor",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "int": 9,
+        "sta": 7,
+        "crit": 28,
+        "healing": 29,
+        "spell-damage": 10
       },
       "effects": [],
       "effectCategories": {},
@@ -181655,6 +186253,27 @@
         "int": 10,
         "expertise": 10,
         "spell-power": 19
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278925,
+      "name": "Skullforged Pauldrons",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 22,
+        "int": 20,
+        "sta": 11,
+        "attack-power-versus-demons": 33
       },
       "effects": [],
       "effectCategories": {},
@@ -181898,6 +186517,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278937,
+      "name": "Flickerstep Treads",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "str": 22,
+        "int": 18,
+        "sta": 14,
+        "attack-power-versus-elementals": 33
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278938,
       "name": "Venomclasp Gauntlets",
       "quality": 4,
@@ -181953,6 +186593,48 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278940,
+      "name": "Circlet of Preserved Moments",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 26,
+        "healing": 86,
+        "spell-damage": 29
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278941,
+      "name": "Songwood Grasps",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 12,
+        "sta": 12,
+        "hit": 19,
+        "haste": 10,
+        "spell-power": 19
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278942,
       "name": "Gravesilk Mantle",
       "quality": 4,
@@ -181969,6 +186651,95 @@
         "healing": 33,
         "spell-damage": 11,
         "mp5": 4
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278943,
+      "name": "Bracers of Elsewhere",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "int": 8,
+        "sta": 11,
+        "spell-power": 15,
+        "spell-penetration": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278944,
+      "name": "Waistguard of the Inexorable",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 19,
+        "sta": 17,
+        "attack-power-versus-humanoids": 51
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Reduces the hit chance of Root and Snare effects against you by 10%."
+        }
+      ],
+      "effectCategories": {
+        "equip-cc-resistance": 10.0
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278945,
+      "name": "The Uncertain Circle",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 11,
+      "slot": "finger",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 20,
+        "sta": 12,
+        "expertise": 9
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278946,
+      "name": "Deepburn Mantle",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 11,
+        "hit": 15,
+        "crit": 14,
+        "spell-power": 26
       },
       "effects": [],
       "effectCategories": {},
@@ -181993,6 +186764,32 @@
       },
       "effects": [],
       "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278957,
+      "name": "Buriza-Do Kyanon",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 26,
+      "slot": "ranged",
+      "classId": 2,
+      "subclassId": 18,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 8
+      },
+      "effects": [
+        {
+          "trigger": "hit",
+          "text": "Deal 48 to 60 Frost damage and slow movement speed by 40% for 5 sec. Strikes up to 2 additional nearby enemies, may strike the original target multiple times."
+        }
+      ],
+      "effectCategories": {
+        "hit-damage": null,
+        "hit-slow": null
+      },
       "conditionalBonuses": []
     },
     {
@@ -182095,6 +186892,342 @@
         "agi": 18,
         "sta": 10,
         "hit": 13
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278964,
+      "name": "Darlissa's Embrace",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 19,
+        "spell-power": 30,
+        "spell-penetration": 6,
+        "spell-damage-versus-demons": 35
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278965,
+      "name": "Lover's Guile",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 21,
+        "str": 12,
+        "sta": 16,
+        "hit": 12
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Reduces the hit chance of Charm effects against you by 5%."
+        }
+      ],
+      "effectCategories": {
+        "equip-cc-resistance": 5.0
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278966,
+      "name": "Footpads of Secret Trysts",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "int": 10,
+        "spi": 20,
+        "sta": 11,
+        "crit": 14,
+        "spell-power": 19
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278967,
+      "name": "Kilt of Eternal Devotion",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "int": 27,
+        "spi": 12,
+        "sta": 16,
+        "crit": 14,
+        "healing": 44,
+        "spell-damage": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278968,
+      "name": "Mantle of Desire",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 29,
+        "int": 12,
+        "haste": 10,
+        "spell-power": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278970,
+      "name": "Legwraps of Gathering Flame",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 17,
+        "sta": 25,
+        "crit": 14
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Increases healing done by up to 44 and damage done by up to 15 for all magical spells and effects. When you have not moved for 5 sec, this effect is doubled."
+        }
+      ],
+      "effectCategories": {
+        "equip-stats": null
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278971,
+      "name": "Gloves of Distant Self",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 16,
+        "crit": 21,
+        "spell-power": 25
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278975,
+      "name": "Inverted Stopwatch",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 12,
+      "slot": "trinket",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "haste": 15
+      },
+      "effects": [
+        {
+          "trigger": "use",
+          "text": "Increases movement speed while walking backwards by 200% for 12 sec. (5 Min Cooldown)"
+        }
+      ],
+      "effectCategories": {
+        "use-run-speed": 100.0
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278976,
+      "name": "Footpads of Final Judgment",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 19,
+        "sta": 8,
+        "spell-power": 21,
+        "spell-damage-versus-humanoids": 30
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278977,
+      "name": "Nightwarden Bindings",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 19,
+        "sta": 10,
+        "hit": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278978,
+      "name": "Bracers of Unending Watch",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "int": 10,
+        "sta": 12,
+        "haste": 13,
+        "healing": 29,
+        "spell-damage": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278979,
+      "name": "Warden's Resolve",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 20,
+        "sta": 29,
+        "defense": 10,
+        "block-value": 30
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278980,
+      "name": "Hunter's Trophy",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 2,
+      "slot": "neck",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 12,
+        "sta": 11,
+        "hit": 16,
+        "attack-power-versus-humanoids": 33
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278981,
+      "name": "Signet of Darkhallow",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 11,
+      "slot": "finger",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "int": 9,
+        "sta": 9,
+        "hit": 12,
+        "spell-power": 16,
+        "spell-penetration": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278988,
+      "name": "Legionmaster's Handgrips",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 12,
+        "hit": 12,
+        "crit": 14,
+        "spell-power": 23,
+        "spell-penetration": 4
       },
       "effects": [],
       "effectCategories": {},
@@ -183022,6 +188155,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 279498,
+      "name": "Locket of Forbidden Love",
+      "quality": 4,
+      "itemLevel": 75,
+      "requiredLevel": 60,
+      "inventoryType": 2,
+      "slot": "neck",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 10,
+        "sta": 10,
+        "crit": 21,
+        "expertise": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 279499,
       "name": "Paradox Band",
       "quality": 4,
@@ -183035,6 +188189,28 @@
       "stats": {
         "sta": 10,
         "arcane-damage": 37
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 279503,
+      "name": "Talons of the Iron Raven",
+      "quality": 4,
+      "itemLevel": 75,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 10,
+        "str": 20,
+        "sta": 12,
+        "defense": 7,
+        "expertise": 20
       },
       "effects": [],
       "effectCategories": {},
@@ -185977,6 +191153,59 @@
       ]
     },
     {
+      "id": 280207,
+      "name": "Amalgamation Splitter",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 13,
+      "slot": "one-hand",
+      "classId": 2,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 14,
+        "sta": 9
+      },
+      "effects": [
+        {
+          "trigger": "hit",
+          "text": "Split the target in two, inflicting 70 Shadow damage over 5 sec. Deals 3 times as much damage if applied while in front of the target."
+        }
+      ],
+      "effectCategories": {
+        "hit-dot": null
+      },
+      "conditionalBonuses": [
+        {
+          "kind": "area",
+          "condition": "Front of the target",
+          "multiplier": 3.0
+        }
+      ]
+    },
+    {
+      "id": 280208,
+      "name": "Bracers of the Unmade King",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 12,
+        "sta": 13,
+        "spell-power": 18,
+        "spell-penetration": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 280209,
       "name": "Gloves of Stolen Divinity",
       "quality": 4,
@@ -186043,6 +191272,26 @@
         "int": 9,
         "sta": 12,
         "holy-damage": 13
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280212,
+      "name": "Band of Fallen Ambition",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 11,
+      "slot": "finger",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 14,
+        "str": 16,
+        "hit": 16
       },
       "effects": [],
       "effectCategories": {},
@@ -197814,6 +203063,1629 @@
       "conditionalBonuses": []
     },
     {
+      "id": 288358,
+      "name": "Gnoll Greataxe",
+      "quality": 4,
+      "itemLevel": 40,
+      "requiredLevel": 1,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "str": 7,
+        "sta": 6,
+        "crit": 18
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288823,
+      "name": "Arcanist Crown",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 13,
+        "spi": 5,
+        "sta": 8,
+        "hit": 5,
+        "spell-power": 10,
+        "fire-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288824,
+      "name": "Arcanist Leggings",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 11,
+        "spi": 5,
+        "sta": 9,
+        "crit": 7,
+        "spell-power": 10,
+        "shadow-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288825,
+      "name": "Arcanist Mantle",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 10,
+        "spi": 3,
+        "sta": 5,
+        "spell-power": 7,
+        "mp5": 2,
+        "shadow-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288826,
+      "name": "Arcanist Robes",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 12,
+        "spi": 5,
+        "sta": 9,
+        "spell-power": 11,
+        "fire-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288827,
+      "name": "Arcanist Bindings",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 7,
+        "spi": 3,
+        "sta": 4,
+        "spell-power": 6,
+        "mp5": 1
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288828,
+      "name": "Arcanist Boots",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 7,
+        "spi": 6,
+        "sta": 6,
+        "crit": 7,
+        "spell-power": 6,
+        "shadow-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288829,
+      "name": "Arcanist Gloves",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 8,
+        "spi": 5,
+        "sta": 7,
+        "spell-power": 7,
+        "mp5": 2,
+        "fire-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288830,
+      "name": "Arcanist Belt",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 128,
+      "stats": {
+        "int": 10,
+        "spi": 5,
+        "sta": 6,
+        "spell-power": 7,
+        "fire-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288831,
+      "name": "Felheart Slippers",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 6,
+        "sta": 12,
+        "spell-power": 9,
+        "shadow-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288832,
+      "name": "Felheart Bracers",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 5,
+        "spi": 4,
+        "sta": 9,
+        "spell-power": 6
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288833,
+      "name": "Felheart Gloves",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 8,
+        "spi": 4,
+        "sta": 9,
+        "crit": 7,
+        "spell-power": 5,
+        "fire-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288834,
+      "name": "Felheart Belt",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 8,
+        "spi": 4,
+        "sta": 9,
+        "spell-power": 10,
+        "fire-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288835,
+      "name": "Felheart Shoulder Pads",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 8,
+        "spi": 3,
+        "sta": 12,
+        "spell-power": 5,
+        "shadow-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288836,
+      "name": "Felheart Horns",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 10,
+        "spi": 5,
+        "sta": 13,
+        "spell-power": 10,
+        "fire-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288837,
+      "name": "Felheart Robes",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 10,
+        "sta": 15,
+        "hit": 5,
+        "spell-power": 6,
+        "fire-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288838,
+      "name": "Felheart Pants",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 256,
+      "stats": {
+        "int": 9,
+        "spi": 5,
+        "sta": 10,
+        "spell-power": 15,
+        "shadow-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288839,
+      "name": "Boots of Prophecy",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 9,
+        "spi": 8,
+        "sta": 8,
+        "healing": 9,
+        "shadow-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288840,
+      "name": "Gloves of Prophecy",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 8,
+        "spi": 8,
+        "sta": 5,
+        "healing": 9,
+        "mp5": 3,
+        "fire-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288841,
+      "name": "Circlet of Prophecy",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 13,
+        "spi": 10,
+        "sta": 8,
+        "spell-power": 6,
+        "fire-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288842,
+      "name": "Pants of Prophecy",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 12,
+        "spi": 10,
+        "sta": 9,
+        "healing": 11,
+        "mp5": 3,
+        "shadow-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288843,
+      "name": "Robes of Prophecy",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 13,
+        "spi": 8,
+        "sta": 10,
+        "healing": 11,
+        "fire-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288844,
+      "name": "Mantle of Prophecy",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 12,
+        "spi": 5,
+        "sta": 6,
+        "spell-power": 5,
+        "shadow-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288845,
+      "name": "Girdle of Prophecy",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 11,
+        "spi": 5,
+        "sta": 5,
+        "spell-power": 5,
+        "mp5": 2,
+        "fire-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288846,
+      "name": "Vambraces of Prophecy",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": 16,
+      "stats": {
+        "int": 7,
+        "spi": 5,
+        "sta": 4,
+        "healing": 12,
+        "mp5": 1
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288847,
+      "name": "Nightslayer Chestpiece",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "agi": 14,
+        "str": 5,
+        "sta": 10,
+        "crit": 7,
+        "fire-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288848,
+      "name": "Nightslayer Cover",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "agi": 10,
+        "str": 3,
+        "sta": 9,
+        "crit": 14,
+        "fire-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288849,
+      "name": "Nightslayer Pants",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "agi": 16,
+        "str": 5,
+        "sta": 7,
+        "crit": 7,
+        "shadow-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288850,
+      "name": "Nightslayer Shoulder Pads",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "agi": 13,
+        "str": 1,
+        "sta": 6,
+        "hit": 5,
+        "shadow-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288851,
+      "name": "Nightslayer Boots",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "agi": 13,
+        "sta": 9,
+        "shadow-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288852,
+      "name": "Nightslayer Bracelets",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "agi": 10,
+        "sta": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288853,
+      "name": "Nightslayer Gloves",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "agi": 9,
+        "str": 6,
+        "sta": 8,
+        "hit": 5,
+        "fire-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288854,
+      "name": "Nightslayer Belt",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 8,
+      "stats": {
+        "agi": 8,
+        "str": 5,
+        "sta": 9,
+        "crit": 7,
+        "fire-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288855,
+      "name": "Cenarion Belt",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 11,
+        "spi": 5,
+        "sta": 5,
+        "spell-power": 5,
+        "mp5": 2,
+        "fire-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288856,
+      "name": "Cenarion Boots",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 6,
+        "spi": 8,
+        "sta": 8,
+        "healing": 9,
+        "mp5": 1,
+        "shadow-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288857,
+      "name": "Cenarion Bracers",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 7,
+        "spi": 6,
+        "sta": 6,
+        "spell-power": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288858,
+      "name": "Cenarion Gloves",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 9,
+        "spi": 8,
+        "sta": 8,
+        "healing": 9,
+        "fire-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288859,
+      "name": "Cenarion Vestments",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 12,
+        "spi": 8,
+        "sta": 11,
+        "healing": 11,
+        "mp5": 1,
+        "fire-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288860,
+      "name": "Cenarion Helm",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 14,
+        "spi": 6,
+        "sta": 13,
+        "spell-power": 6,
+        "fire-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288861,
+      "name": "Cenarion Leggings",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 9,
+        "spi": 10,
+        "sta": 9,
+        "crit": 7,
+        "healing": 11,
+        "mp5": 2,
+        "shadow-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288862,
+      "name": "Cenarion Spaulders",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 1024,
+      "stats": {
+        "int": 10,
+        "spi": 5,
+        "sta": 6,
+        "healing": 9,
+        "mp5": 2,
+        "shadow-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288863,
+      "name": "Earthfury Boots",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 64,
+      "stats": {
+        "int": 5,
+        "spi": 11,
+        "sta": 8,
+        "healing": 9,
+        "shadow-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288864,
+      "name": "Earthfury Belt",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 64,
+      "stats": {
+        "int": 10,
+        "spi": 3,
+        "sta": 6,
+        "healing": 9,
+        "mp5": 2,
+        "fire-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288865,
+      "name": "Earthfury Gauntlets",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 64,
+      "stats": {
+        "int": 6,
+        "spi": 8,
+        "sta": 7,
+        "crit": 7,
+        "spell-power": 5,
+        "fire-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288866,
+      "name": "Earthfury Bracers",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 64,
+      "stats": {
+        "int": 8,
+        "spi": 5,
+        "sta": 5,
+        "spell-power": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288867,
+      "name": "Earthfury Vestments",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 20,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 64,
+      "stats": {
+        "int": 13,
+        "spi": 6,
+        "sta": 8,
+        "crit": 7,
+        "healing": 11,
+        "fire-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288868,
+      "name": "Earthfury Helmet",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 64,
+      "stats": {
+        "int": 11,
+        "spi": 6,
+        "sta": 12,
+        "healing": 11,
+        "mp5": 3,
+        "fire-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288869,
+      "name": "Earthfury Legguards",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 64,
+      "stats": {
+        "int": 9,
+        "spi": 10,
+        "sta": 9,
+        "spell-power": 6,
+        "mp5": 3,
+        "shadow-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288870,
+      "name": "Earthfury Epaulets",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 64,
+      "stats": {
+        "int": 9,
+        "spi": 5,
+        "sta": 8,
+        "healing": 9,
+        "mp5": 2,
+        "shadow-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288871,
+      "name": "Giantstalker's Breastplate",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 13,
+        "int": 5,
+        "sta": 11,
+        "crit": 7,
+        "fire-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288872,
+      "name": "Giantstalker's Helmet",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 11,
+        "int": 7,
+        "spi": 4,
+        "sta": 11,
+        "crit": 7,
+        "fire-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288873,
+      "name": "Giantstalker's Leggings",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 16,
+        "int": 3,
+        "spi": 4,
+        "sta": 7,
+        "crit": 7,
+        "shadow-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288874,
+      "name": "Giantstalker's Epaulets",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 12,
+        "int": 3,
+        "spi": 5,
+        "sta": 7,
+        "hit": 5,
+        "shadow-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288875,
+      "name": "Giantstalker's Boots",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 14,
+        "spi": 3,
+        "sta": 7,
+        "shadow-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288876,
+      "name": "Giantstalker's Bracers",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 10,
+        "int": 3,
+        "spi": 2,
+        "sta": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288877,
+      "name": "Giantstalker's Belt",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 9,
+        "int": 5,
+        "spi": 2,
+        "sta": 8,
+        "crit": 7,
+        "fire-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288878,
+      "name": "Giantstalker's Gloves",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": 4,
+      "stats": {
+        "agi": 9,
+        "sta": 6,
+        "hit": 10,
+        "fire-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288879,
+      "name": "Lawbringer Chestguard",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 2,
+      "stats": {
+        "str": 4,
+        "int": 10,
+        "spi": 6,
+        "sta": 13,
+        "healing": 11,
+        "fire-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288880,
+      "name": "Lawbringer Helm",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 2,
+      "stats": {
+        "str": 4,
+        "int": 12,
+        "spi": 5,
+        "sta": 10,
+        "healing": 11,
+        "mp5": 2,
+        "fire-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288881,
+      "name": "Lawbringer Legplates",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 2,
+      "stats": {
+        "str": 3,
+        "int": 9,
+        "spi": 9,
+        "sta": 12,
+        "healing": 11,
+        "mp5": 1,
+        "shadow-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288882,
+      "name": "Lawbringer Spaulders",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 2,
+      "stats": {
+        "str": 5,
+        "int": 8,
+        "spi": 4,
+        "sta": 11,
+        "healing": 9,
+        "shadow-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288883,
+      "name": "Lawbringer Bracers",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 2,
+      "stats": {
+        "str": 5,
+        "int": 4,
+        "spi": 5,
+        "sta": 5,
+        "mp5": 2
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288884,
+      "name": "Lawbringer Belt",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 2,
+      "stats": {
+        "str": 6,
+        "int": 10,
+        "spi": 4,
+        "sta": 8,
+        "healing": 9,
+        "fire-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288885,
+      "name": "Lawbringer Boots",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 2,
+      "stats": {
+        "str": 3,
+        "int": 6,
+        "spi": 5,
+        "sta": 10,
+        "healing": 9,
+        "mp5": 1,
+        "shadow-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288886,
+      "name": "Lawbringer Gauntlets",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 2,
+      "stats": {
+        "str": 5,
+        "int": 8,
+        "spi": 7,
+        "sta": 8,
+        "healing": 9,
+        "fire-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288887,
+      "name": "Bracers of Might",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 1,
+      "stats": {
+        "str": 5,
+        "sta": 11
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288888,
+      "name": "Sabatons of Might",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 1,
+      "stats": {
+        "str": 8,
+        "sta": 13,
+        "defense": 3,
+        "shadow-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288889,
+      "name": "Gauntlets of Might",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 1,
+      "stats": {
+        "str": 11,
+        "sta": 8,
+        "defense": 3,
+        "hit": 5,
+        "fire-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288890,
+      "name": "Belt of Might",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 1,
+      "stats": {
+        "str": 10,
+        "sta": 8,
+        "defense": 3,
+        "dodge": 6,
+        "fire-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288891,
+      "name": "Breastplate of Might",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 1,
+      "stats": {
+        "str": 10,
+        "sta": 14,
+        "defense": 3,
+        "block": 7,
+        "fire-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288892,
+      "name": "Helm of Might",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 1,
+      "slot": "head",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 1,
+      "stats": {
+        "str": 7,
+        "sta": 17,
+        "defense": 3,
+        "dodge": 6,
+        "fire-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288893,
+      "name": "Legplates of Might",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 1,
+      "stats": {
+        "str": 12,
+        "sta": 11,
+        "defense": 3,
+        "parry": 7,
+        "shadow-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288894,
+      "name": "Pauldrons of Might",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": 1,
+      "stats": {
+        "str": 8,
+        "sta": 11,
+        "defense": 3,
+        "block": 5,
+        "shadow-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 288900,
       "name": "Earthshaker",
       "quality": 4,
@@ -197836,6 +204708,529 @@
       "effectCategories": {
         "hit-crowd-control": null
       },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288901,
+      "name": "Spinal Reaper",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "ap": 15
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Restores 150 mana or 20 rage when you kill a target that gives experience; this effect cannot occur more than once every 10 seconds. (10s cooldown)"
+        }
+      ],
+      "effectCategories": {
+        "kill-restore-power": null
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288902,
+      "name": "Hyperthermically Insulated Lava Dredger",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 5,
+      "allowableClass": -1,
+      "stats": {
+        "int": 11,
+        "sta": 12,
+        "mp5": 4,
+        "fire-resistance": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288903,
+      "name": "Shadowstrike",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 6,
+      "allowableClass": -1,
+      "stats": {},
+      "effects": [
+        {
+          "trigger": "hit",
+          "text": "Steals 100 to 180 life from target enemy."
+        },
+        {
+          "trigger": "use",
+          "text": "Transforms Shadowstrike into Thunderstrike. (1 Min Cooldown)"
+        }
+      ],
+      "effectCategories": {
+        "hit-life-steal": null,
+        "use-other": null
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288904,
+      "name": "Bonereaver's Edge",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 8,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 7,
+        "crit": 6
+      },
+      "effects": [
+        {
+          "trigger": "hit",
+          "text": "Your attacks ignore 700 of your enemies' armor for 10 sec. This effect stacks up to 3 times."
+        }
+      ],
+      "effectCategories": {
+        "hit-stats": null
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288905,
+      "name": "Obsidian Edged Blade",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 8,
+      "allowableClass": -1,
+      "stats": {
+        "str": 20,
+        "two-handed-swords": 4
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288906,
+      "name": "Staff of Dominance",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 17,
+      "slot": "two-hand",
+      "classId": 2,
+      "subclassId": 10,
+      "allowableClass": -1,
+      "stats": {
+        "int": 17,
+        "spi": 7,
+        "sta": 8,
+        "crit": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288907,
+      "name": "Gutgore Ripper",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 13,
+      "slot": "one-hand",
+      "classId": 2,
+      "subclassId": 15,
+      "allowableClass": -1,
+      "stats": {},
+      "effects": [
+        {
+          "trigger": "hit",
+          "text": "Sends a shadowy bolt at the enemy causing 75 Shadow damage and lowering all stats by 25 for 30 sec."
+        }
+      ],
+      "effectCategories": {
+        "hit-damage": null,
+        "hit-weaken": null
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288908,
+      "name": "Aurastone Hammer",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 13,
+      "slot": "one-hand",
+      "classId": 2,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "int": 5,
+        "sta": 5,
+        "mp5": 2
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288909,
+      "name": "Perdition's Blade",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 13,
+      "slot": "one-hand",
+      "classId": 2,
+      "subclassId": 15,
+      "allowableClass": -1,
+      "stats": {},
+      "effects": [
+        {
+          "trigger": "hit",
+          "text": "Blasts a target for 40 to 56 Fire damage."
+        }
+      ],
+      "effectCategories": {
+        "hit-damage": null
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288910,
+      "name": "Sorcerous Dagger",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 21,
+      "slot": "main-hand",
+      "classId": 2,
+      "subclassId": 15,
+      "allowableClass": -1,
+      "stats": {
+        "int": 9,
+        "sta": 4
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288911,
+      "name": "Striker's Mark",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 15,
+      "slot": "ranged",
+      "classId": 2,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "hit": 4,
+        "ap": 10
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288913,
+      "name": "Blastershot Launcher",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 26,
+      "slot": "ranged",
+      "classId": 2,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 3,
+        "crit": 6
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288914,
+      "name": "Crimson Shocker",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 26,
+      "slot": "ranged",
+      "classId": 2,
+      "subclassId": 19,
+      "allowableClass": -1,
+      "stats": {
+        "int": 5,
+        "fire-resistance": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288915,
+      "name": "Azuresong Mageblade",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 21,
+      "slot": "main-hand",
+      "classId": 2,
+      "subclassId": 7,
+      "allowableClass": -1,
+      "stats": {
+        "int": 6,
+        "sta": 3,
+        "crit": 7
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288916,
+      "name": "Drillborer Disk",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 14,
+      "slot": "off-hand",
+      "classId": 4,
+      "subclassId": 6,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 5,
+        "block": 5,
+        "block-value": 11
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "When struck in combat inflicts 3 Arcane damage to the attacker."
+        }
+      ],
+      "effectCategories": {
+        "struck-damage": null
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288917,
+      "name": "Fire Runed Grimoire",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 23,
+      "slot": "off-hand",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "int": 10,
+        "sta": 6,
+        "spell-power": 5
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288918,
+      "name": "Malistar's Defender",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 14,
+      "slot": "off-hand",
+      "classId": 4,
+      "subclassId": 6,
+      "allowableClass": -1,
+      "stats": {
+        "int": 5,
+        "sta": 4,
+        "mp5": 4
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288919,
+      "name": "Band of Accuria",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 11,
+      "slot": "finger",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 7,
+        "sta": 4,
+        "hit": 9
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288920,
+      "name": "Medallion of Steadfast Might",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 2,
+      "slot": "neck",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "str": 4,
+        "sta": 6,
+        "defense": 4,
+        "dodge": 6
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288921,
+      "name": "Cloak of the Shrouded Mists",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 16,
+      "slot": "back",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 10,
+        "sta": 5,
+        "fire-resistance": 3,
+        "nature-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288922,
+      "name": "Dragon's Blood Cape",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 16,
+      "slot": "back",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "str": 4,
+        "sta": 10,
+        "armor": 27,
+        "fire-resistance": 2,
+        "shadow-resistance": 2,
+        "arcane-resistance": 2
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288923,
+      "name": "Choker of Enlightenment",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 2,
+      "slot": "neck",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "int": 5,
+        "spi": 5,
+        "sta": 4,
+        "spell-power": 9
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288924,
+      "name": "Seal of the Archmagus",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 11,
+      "slot": "finger",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "int": 5,
+        "spi": 5,
+        "sta": 5,
+        "mp5": 1,
+        "fire-resistance": 3,
+        "frost-resistance": 3,
+        "shadow-resistance": 3,
+        "nature-resistance": 3,
+        "arcane-resistance": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 288925,
+      "name": "Fireproof Cloak",
+      "quality": 4,
+      "itemLevel": 30,
+      "requiredLevel": 1,
+      "inventoryType": 16,
+      "slot": "back",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 4,
+        "spi": 4,
+        "sta": 5,
+        "fire-resistance": 8
+      },
+      "effects": [],
+      "effectCategories": {},
       "conditionalBonuses": []
     },
     {
@@ -198099,6 +205494,32 @@
       ],
       "effectCategories": {
         "use-other": null
+      },
+      "conditionalBonuses": []
+    },
+    {
+      "id": 289302,
+      "name": "Quel'Serrar",
+      "quality": 4,
+      "itemLevel": 40,
+      "requiredLevel": 1,
+      "inventoryType": 21,
+      "slot": "main-hand",
+      "classId": 2,
+      "subclassId": 7,
+      "allowableClass": 3,
+      "stats": {
+        "sta": 7
+      },
+      "effects": [
+        {
+          "trigger": "hit",
+          "text": "Grants the wielder 13 Defense, 300 Armor, 30 Attack Power, and 36 additional Attack Power against Dragonkin for 10 sec."
+        }
+      ],
+      "effectCategories": {
+        "hit-skill": 13.0,
+        "hit-stats": null
       },
       "conditionalBonuses": []
     },
