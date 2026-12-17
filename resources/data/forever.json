@@ -187235,6 +187235,26 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278974,
+      "name": "Dreadbound Sabatons",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 8,
+      "slot": "feet",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 15,
+        "defense": 7,
+        "spell-power": 34
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278975,
       "name": "Inverted Stopwatch",
       "quality": 4,
@@ -187401,6 +187421,29 @@
         "spi": -10,
         "crit": 14,
         "haste": 18
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278986,
+      "name": "Defiance Waistcord",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 12,
+        "spi": 19,
+        "sta": 11,
+        "crit": 14,
+        "healing": 33,
+        "spell-damage": 11
       },
       "effects": [],
       "effectCategories": {},
@@ -191769,6 +191812,31 @@
       },
       "effects": [],
       "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 280573,
+      "name": "Right Tusk of Umbrinoth",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 12,
+      "slot": "trinket",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "expertise": 11
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Melee and ranged attacks against Demons have a chance to deal 368 to 416 Shadowflame damage."
+        }
+      ],
+      "effectCategories": {
+        "hit-damage": null
+      },
       "conditionalBonuses": []
     },
     {
