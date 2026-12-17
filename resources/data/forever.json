@@ -186324,6 +186324,29 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278923,
+      "name": "Grips of Tortured Worlds",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 23,
+        "spi": -15,
+        "sta": 15,
+        "crit": 21,
+        "healing": 33,
+        "spell-damage": 11
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278924,
       "name": "Mooncrusher Handguards",
       "quality": 4,
