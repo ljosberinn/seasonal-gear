@@ -177431,6 +177431,39 @@
       "conditionalBonuses": []
     },
     {
+      "id": 276786,
+      "name": "Quel'Shalla, the Perfect Darkness",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 13,
+      "slot": "one-hand",
+      "classId": 2,
+      "subclassId": 7,
+      "allowableClass": -1,
+      "stats": {
+        "sta": -11,
+        "crit": 14,
+        "ap": 20
+      },
+      "effects": [
+        {
+          "trigger": "hit",
+          "text": "Increases Attack Power by 60 for 10 sec. This effect is doubled against Demons."
+        }
+      ],
+      "effectCategories": {
+        "hit-stats": null
+      },
+      "conditionalBonuses": [
+        {
+          "kind": "target",
+          "condition": "Demons",
+          "multiplier": 2.0
+        }
+      ]
+    },
+    {
       "id": 276877,
       "name": "Brewmancer Nightcap",
       "quality": 3,
