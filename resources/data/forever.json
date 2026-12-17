@@ -186493,6 +186493,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278926,
+      "name": "Fallen World Girdle",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "sta": 22,
+        "defense": 9,
+        "block-value": 23,
+        "spell-power": 9
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278927,
       "name": "Purified Loop",
       "quality": 4,
