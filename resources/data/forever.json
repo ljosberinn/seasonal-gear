@@ -186286,6 +186286,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278917,
+      "name": "Drape of the Black March",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 16,
+      "slot": "back",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 6,
+        "sta": 8,
+        "crit": 21,
+        "healing": 26,
+        "spell-damage": 9
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278918,
       "name": "Gemcutter's Grips",
       "quality": 4,
@@ -186378,6 +186400,27 @@
         "int": 10,
         "expertise": 10,
         "spell-power": 19
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278922,
+      "name": "Legion Commander Mantle",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 1,
+      "allowableClass": -1,
+      "stats": {
+        "int": 19,
+        "sta": 15,
+        "healing": 48,
+        "spell-damage": 16
       },
       "effects": [],
       "effectCategories": {},
@@ -187295,6 +187338,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278973,
+      "name": "Warhide Vest",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 29,
+        "int": 22,
+        "sta": 20,
+        "attack-power-versus-demons": 33
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278974,
       "name": "Dreadbound Sabatons",
       "quality": 4,
@@ -187529,6 +187593,31 @@
       },
       "effects": [],
       "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278990,
+      "name": "Left Tusk of Umbrinoth",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 12,
+      "slot": "trinket",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {
+        "hit": 11
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Harmful spell casts against Demons have a chance to deal 368 to 416 Shadowflame damage."
+        }
+      ],
+      "effectCategories": {
+        "cast-damage": null
+      },
       "conditionalBonuses": []
     },
     {
