@@ -185668,6 +185668,27 @@
       ]
     },
     {
+      "id": 278613,
+      "name": "Pit Lord Pauldrons",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 22,
+        "sta": 16,
+        "defense": 8,
+        "expertise": 16
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278614,
       "name": "Strataspike",
       "quality": 4,
@@ -185727,6 +185748,27 @@
         "sta": 14,
         "crit": 14,
         "expertise": 9
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278655,
+      "name": "Felclaw Gauntlets",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 22,
+        "int": 14,
+        "sta": 15,
+        "attack-power-versus-humanoids": 45
       },
       "effects": [],
       "effectCategories": {},
@@ -186827,6 +186869,28 @@
         "int": 15,
         "sta": 15,
         "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278956,
+      "name": "Doomseer Breastplate",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 5,
+      "slot": "chest",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "spi": 29,
+        "sta": 13,
+        "crit": 14,
+        "healing": 59,
+        "spell-damage": 20
       },
       "effects": [],
       "effectCategories": {},
