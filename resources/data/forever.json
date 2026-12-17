@@ -186282,6 +186282,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278924,
+      "name": "Mooncrusher Handguards",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 10,
+      "slot": "hands",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "str": 17,
+        "sta": 22,
+        "defense": 8,
+        "armor": 60,
+        "expertise": 11
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278925,
       "name": "Skullforged Pauldrons",
       "quality": 4,
@@ -186790,6 +186812,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278951,
+      "name": "Darklash Girdle",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 3,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 22,
+        "int": 15,
+        "sta": 15,
+        "crit": 14
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278957,
       "name": "Buriza-Do Kyanon",
       "quality": 4,
@@ -187251,6 +187294,26 @@
         "hit": 12,
         "spell-power": 16,
         "spell-penetration": 3
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
+      "id": 278985,
+      "name": "Felbrand",
+      "quality": 4,
+      "itemLevel": 70,
+      "requiredLevel": 60,
+      "inventoryType": 21,
+      "slot": "main-hand",
+      "classId": 2,
+      "subclassId": 7,
+      "allowableClass": -1,
+      "stats": {
+        "spi": -10,
+        "crit": 14,
+        "haste": 18
       },
       "effects": [],
       "effectCategories": {},
