@@ -186204,6 +186204,33 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278915,
+      "name": "Pauldrons of Shattered Summits",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 23,
+        "hit": 11,
+        "crit": 21
+      },
+      "effects": [
+        {
+          "trigger": "equip",
+          "text": "Strength increased by 6 in Mountainous areas."
+        }
+      ],
+      "effectCategories": {
+        "equip-stats": null
+      },
+      "conditionalBonuses": []
+    },
+    {
       "id": 278916,
       "name": "Waistguard of Hidden Splendor",
       "quality": 4,
