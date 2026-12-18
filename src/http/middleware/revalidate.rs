@@ -4,7 +4,9 @@ use laravel::prelude::*;
 
 use crate::config::Deployment;
 
-const CACHE_CONTROL: &str = "public, max-age=0, must-revalidate";
+/// Hosting's CDN keeps pages at the edge until the next production deploy, whose Hosting release
+/// purges it. The day only bounds how long a deploy whose release failed serves stale pages.
+const CACHE_CONTROL: &str = "public, max-age=0, must-revalidate, s-maxage=86400";
 
 /// Pages only change when a deployment ships new data or code, which browsers can't see, so they
 /// revalidate every time. One tag per deployment names every page's current version, so a

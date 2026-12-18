@@ -7,11 +7,11 @@ fn deployed() -> Application {
 }
 
 #[laravel::test(app = deployed)]
-async fn pages_are_tagged_with_the_deployment_and_revalidated_by_browsers(app: Application) {
+async fn pages_are_tagged_with_the_deployment_cached_on_the_cdn_and_revalidated_by_browsers(app: Application) {
     app.get("/retail")
         .await
         .assert_ok()
-        .assert_header("cache-control", "public, max-age=0, must-revalidate")
+        .assert_header("cache-control", "public, max-age=0, must-revalidate, s-maxage=86400")
         .assert_header("etag", "W/\"seasonal-gear-00042-abc\"")
         .assert_header_missing("set-cookie");
 
@@ -20,7 +20,7 @@ async fn pages_are_tagged_with_the_deployment_and_revalidated_by_browsers(app: A
         .await
         .assert_status(304)
         .assert_header("etag", "W/\"seasonal-gear-00042-abc\"")
-        .assert_header("cache-control", "public, max-age=0, must-revalidate");
+        .assert_header("cache-control", "public, max-age=0, must-revalidate, s-maxage=86400");
 }
 
 #[laravel::test(app = deployed)]
@@ -42,7 +42,7 @@ async fn pages_are_not_tagged_outside_a_deployment(app: Application) {
     app.get("/retail")
         .await
         .assert_ok()
-        .assert_header("cache-control", "public, max-age=0, must-revalidate")
+        .assert_header("cache-control", "public, max-age=0, must-revalidate, s-maxage=86400")
         .assert_header_missing("etag");
 }
 

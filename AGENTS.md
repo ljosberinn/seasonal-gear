@@ -37,7 +37,8 @@ The `laravel` CLI 0.3 fails on Windows with "application has no binary" after bu
 
 ## Deploy and data
 
-- Cloud Run service `seasonal-gear` in project `seasonal-gear`, region `us-east1`. Firebase Hosting (`firebase.json`) forwards every request to it; a change to `firebase.json` needs `npx firebase-tools deploy --only hosting`, a Cloud Run deploy doesn't. The app compresses its own responses.
+- Cloud Run service `seasonal-gear` in project `seasonal-gear`, region `us-east1`. Firebase Hosting (`firebase.json`) forwards every request to it. The app compresses its own responses.
+- Hosting's CDN keeps pages for a day (`s-maxage`), so production deploys release Hosting after Cloud Run, which purges that cache and ships `firebase.json`. Anything that changes the serving revision without a Hosting release leaves stale pages at the edge.
 - `.github/workflows/deploy.yml` deploys the newest `main` on push, when called, and by hand. Pull requests from this repository get a preview at `https://pr-<n>---seasonal-gear-184700642941.us-east1.run.app`.
 - A preview deploy pins production traffic to the revision then serving and leaves the preview's image on the service; production deploys move traffic back to the latest revision. A manual `gcloud run services update` after a preview builds its revision from the preview's image.
 - Pages carry a weak ETag of the Cloud Run revision (`K_REVISION`), so a page may only change with a deploy. Locally they get none.
