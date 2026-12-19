@@ -187001,6 +187001,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278948,
+      "name": "Destructive Bindings",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 11,
+        "str": 12,
+        "sta": 11,
+        "hit": 11,
+        "haste": 11
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278951,
       "name": "Darklash Girdle",
       "quality": 4,
