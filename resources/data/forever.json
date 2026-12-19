@@ -187639,6 +187639,28 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278989,
+      "name": "Worldbreaker Belt",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 6,
+      "slot": "waist",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 27,
+        "int": 8,
+        "sta": 8,
+        "crit": 7,
+        "spell-power": 13
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278990,
       "name": "Left Tusk of Umbrinoth",
       "quality": 4,
