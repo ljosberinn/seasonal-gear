@@ -187617,6 +187617,27 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278987,
+      "name": "Doomwarden Spaulders",
+      "quality": 4,
+      "itemLevel": 72,
+      "requiredLevel": 60,
+      "inventoryType": 3,
+      "slot": "shoulder",
+      "classId": 4,
+      "subclassId": 2,
+      "allowableClass": -1,
+      "stats": {
+        "str": 17,
+        "sta": 24,
+        "defense": 9,
+        "expertise": 12
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278988,
       "name": "Legionmaster's Handgrips",
       "quality": 4,
