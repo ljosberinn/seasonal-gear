@@ -200716,6 +200716,29 @@
       "conditionalBonuses": []
     },
     {
+      "id": 286014,
+      "name": "Ravenlock's War Horn",
+      "quality": 4,
+      "itemLevel": 65,
+      "requiredLevel": 60,
+      "inventoryType": 12,
+      "slot": "trinket",
+      "classId": 4,
+      "subclassId": 0,
+      "allowableClass": -1,
+      "stats": {},
+      "effects": [
+        {
+          "trigger": "use",
+          "text": "Summon Loren Ravenlock to assist you in battle against Umbrinoth. (5 Min Cooldown)"
+        }
+      ],
+      "effectCategories": {
+        "use-other": null
+      },
+      "conditionalBonuses": []
+    },
+    {
       "id": 286408,
       "name": "Sword of Mourning",
       "quality": 3,
