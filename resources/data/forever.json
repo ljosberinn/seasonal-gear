@@ -186194,6 +186194,26 @@
       "conditionalBonuses": []
     },
     {
+      "id": 278685,
+      "name": "Armplates of Dominion",
+      "quality": 4,
+      "itemLevel": 75,
+      "requiredLevel": 60,
+      "inventoryType": 9,
+      "slot": "wrist",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "str": 23,
+        "sta": 10,
+        "expertise": 11
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 278913,
       "name": "Umbrinoth's Heart",
       "quality": 4,
