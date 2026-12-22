@@ -63115,6 +63115,26 @@
       "conditionalBonuses": []
     },
     {
+      "id": 14867,
+      "name": "Warleader's Leggings",
+      "quality": 2,
+      "itemLevel": 62,
+      "requiredLevel": 57,
+      "inventoryType": 7,
+      "slot": "legs",
+      "classId": 4,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "agi": 7,
+        "str": 15,
+        "sta": 18
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 14868,
       "name": "Warleader's Shoulders",
       "quality": 2,
