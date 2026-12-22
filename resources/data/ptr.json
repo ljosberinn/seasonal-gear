@@ -1,5 +1,5 @@
 {
-  "build": "12.2.0.71569",
+  "build": "12.2.0.71601",
   "season": {
     "slug": "midnight-season-3",
     "name": "Midnight Season 3"
@@ -644,6 +644,7 @@
       "allowableClass": -1,
       "specs": [
         103,
+        104,
         253,
         254,
         255,
@@ -651,8 +652,10 @@
         260,
         261,
         263,
+        268,
         269,
-        577
+        577,
+        581
       ],
       "primaries": [],
       "secondaries": {
@@ -100824,7 +100827,7 @@
         "haste": 2365
       },
       "choiceStats": false,
-      "itemLevel": 380,
+      "itemLevel": 389,
       "tracks": {
         "veteran": {
           "bonusList": 12878,
@@ -100839,16 +100842,17 @@
           "itemLevel": 367
         },
         "myth": {
-          "bonusList": 12902,
-          "itemLevel": 380
+          "bonusList": 13955,
+          "itemLevel": 389,
+          "aboveCap": true
         }
       },
       "defaultBonusLists": [],
       "stats": {
-        "primary": 843,
-        "sta": 3307,
-        "crit": 79,
-        "haste": 40
+        "primary": 917,
+        "sta": 3666,
+        "crit": 81,
+        "haste": 41
       },
       "sockets": 0,
       "onUse": false,
@@ -111671,7 +111675,7 @@
     },
     {
       "id": 288633,
-      "name": "Remains of Lombercrysh",
+      "name": "Eye of Lombercrysh",
       "slot": "neck",
       "inventoryType": 2,
       "classId": 4,
@@ -112779,7 +112783,7 @@
     },
     {
       "id": 288655,
-      "name": "Sleepless Crag's Toothpick",
+      "name": "The Unsleeping Crag's Toothpick",
       "slot": "two-hand",
       "inventoryType": 17,
       "classId": 2,
@@ -113664,7 +113668,7 @@
         "crit": 2245
       },
       "choiceStats": false,
-      "itemLevel": 380,
+      "itemLevel": 389,
       "tracks": {
         "veteran": {
           "bonusList": 12878,
@@ -113679,16 +113683,17 @@
           "itemLevel": 367
         },
         "myth": {
-          "bonusList": 12902,
-          "itemLevel": 380
+          "bonusList": 13955,
+          "itemLevel": 389,
+          "aboveCap": true
         }
       },
       "defaultBonusLists": [],
       "stats": {
-        "primary": 163,
-        "sta": 3720,
-        "mastery": 91,
-        "crit": 43
+        "primary": 177,
+        "sta": 4124,
+        "mastery": 94,
+        "crit": 44
       },
       "sockets": 0,
       "onUse": false,
@@ -131535,7 +131540,7 @@
       "instance": "The Worldcore",
       "encounterId": 2904,
       "encounter": "Forgewatcher Eccutus",
-      "itemLevel": 380
+      "itemLevel": 389
     },
     {
       "itemId": 284590,
@@ -133794,7 +133799,7 @@
       "instance": "The Worldcore",
       "encounterId": 2906,
       "encounter": "The Oracle",
-      "itemLevel": 380
+      "itemLevel": 389
     },
     {
       "itemId": 290407,
