@@ -198124,6 +198124,25 @@
       "conditionalBonuses": []
     },
     {
+      "id": 284072,
+      "name": "Scarlet Judge's Mace",
+      "quality": 3,
+      "itemLevel": 62,
+      "requiredLevel": 57,
+      "inventoryType": 13,
+      "slot": "one-hand",
+      "classId": 2,
+      "subclassId": 4,
+      "allowableClass": -1,
+      "stats": {
+        "int": 11,
+        "spell-damage-versus-undead": 15
+      },
+      "effects": [],
+      "effectCategories": {},
+      "conditionalBonuses": []
+    },
+    {
       "id": 284079,
       "name": "High Clerist's Seal",
       "quality": 3,
